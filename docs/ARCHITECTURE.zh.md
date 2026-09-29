@@ -29,7 +29,7 @@
 | TLS / 反代 | Caddy 2 | 自动 Let's Encrypt，5 行配置 |
 | 主机 | Hetzner CX22 | €4.5/月，2vCPU/4GB/40GB，20TB 流量 |
 | 鉴权 | handle/邀请码兑换 → EdDSA 签名 bearer token | 不要账号、不要密码 |
-| 备份 | Litestream → R2 | SQLite 流式复制 |
+| 备份 | Litestream → R2（计划中） | SQLite 流式复制。**尚未实现**，见 `docs/features/beta-ops-hardening.md`。当前实际只有部署时的一次文件拷贝。 |
 | 扩展框架 | Vite + MV3 + React + TypeScript | 沿用 0.x |
 | 扩展 WS 客户端 | partysocket | ~3KB 的重连 WS 库，MV3 兼容 |
 | Anchoring | `@lumen/anchoring`（W3C selectors + `approx-string-match`） | ~250 行自有代码，三层回退（position → quote → fuzzy） |
@@ -126,7 +126,9 @@ CREATE TABLE companion_participants (
 -- 同伴事件（emoji + 聊天）不入库——只在 WebSocket 广播里活，会话结束就消失
 ```
 
-Litestream 每 ~10s 把 DB 文件复制到 R2/B2。同伴事件流量**故意不在**复制的 DB 里——它们设计上就是短暂的。
+计划中：Litestream 每 ~10s 把 DB 文件复制到 R2/B2。同伴事件流量**故意不在**复制的 DB 里——它们设计上就是短暂的。
+
+> 状态（2026-09）：Litestream 是设计目标，**尚未接入**。当前唯一的备份是部署时对 `data/` 的一次 `cp`（见 `scripts/deploy-lumen-vps.ps1`），它对正在写的 WAL 不安全，且两次部署之间不运行。过渡备份方案见 `docs/features/beta-ops-hardening.md`。
 
 ### 4.4 鉴权
 
@@ -315,7 +317,7 @@ Niconico 风格的滚动飘进的 ghost 评论在调研里很有吸引力，但�
 | 阅读模式隐藏了重要 Lens | 隐藏数量 badge | 提示"被 Quiet 模式隐藏了 N 条"，一键升级模式 |
 | Lens 创建竞态 | 服务端是单写者（SQLite） | append-only 不需要冲突解决，last-write-wins 即可 |
 | 邀请群里出现坏人 | token 撤销表 | `/admin/revoke <user>` 把对应所有 token 作废 |
-| SQLite 文件丢失 | Litestream 流式复制 | RPO ~10s，从 R2 恢复 |
+| SQLite 文件丢失 | Litestream 流式复制（计划中） | 目标 RPO ~10s，从 R2 恢复。尚未实现；过渡方案为定时 `sqlite3 .backup` + 异地备份 `keys.json`，见 `docs/features/beta-ops-hardening.md`。 |
 
 ## 10.当前 beta 明确**不**做
 

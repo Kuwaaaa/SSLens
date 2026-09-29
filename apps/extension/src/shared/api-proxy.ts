@@ -25,6 +25,10 @@ export async function fetchLensesForRoom(roomId: string, token: string): Promise
   return sendApiMessage<Lens[]>({ action: "fetchLensesForRoom", roomId, token });
 }
 
+export async function fetchLensById(lensId: string, token: string): Promise<Lens | null> {
+  return sendApiMessage<Lens | null>({ action: "fetchLensById", lensId, token });
+}
+
 export async function createLens(input: CreateLensInput, token: string): Promise<Lens> {
   return sendApiMessage<Lens>({ action: "createLens", input, token });
 }

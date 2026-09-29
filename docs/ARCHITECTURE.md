@@ -29,7 +29,7 @@ Everything in this architecture exists to support that accumulation. Anything th
 | TLS / proxy | Caddy 2 | Auto Let's Encrypt, 5-line config |
 | Host | Hetzner CX22 | €4.5/mo for 2vCPU/4GB/40GB, 20TB traffic |
 | Auth | EdDSA-signed bearer token from handle/invite redemption | No accounts, no passwords |
-| Backup | Litestream → R2 | Streaming SQLite replication |
+| Backup | Litestream → R2 (planned) | Streaming SQLite replication. NOT yet implemented — see `docs/features/beta-ops-hardening.md`. Current reality is a deploy-time file copy only. |
 | Extension framework | Vite + MV3 + React + TypeScript | Carry over from 0.x |
 | WS client (extension) | partysocket | ~3KB reconnecting WS, MV3-safe |
 | Anchoring | `@lumen/anchoring` (W3C selectors + `approx-string-match`) | ~250 LOC owned in-tree, three-layer restore (position → quote → fuzzy) |
@@ -127,7 +127,9 @@ CREATE TABLE companion_participants (
 -- WebSocket broadcast and are gone when the session ends.
 ```
 
-Litestream replicates the DB file to R2/B2 every ~10s. Companion event traffic is intentionally *not* in the replicated DB — it's ephemeral by design.
+Planned: Litestream replicates the DB file to R2/B2 every ~10s. Companion event traffic is intentionally *not* in the replicated DB — it's ephemeral by design.
+
+> Status (2026-09): Litestream is a design target, **not yet wired**. Today the only backup is a deploy-time `cp` of `data/` (see `scripts/deploy-lumen-vps.ps1`), which is unsafe against a live WAL and does not run between deploys. The interim backup plan lives in `docs/features/beta-ops-hardening.md`.
 
 ### 4.4 Auth
 
@@ -316,7 +318,7 @@ Anonymity is **moderation-aware**: the server still knows who wrote each Lens. T
 | Reading mode hides important Lens | Lens count badge | Show "N hidden by Quiet mode" affordance for one-tap upgrade |
 | Concurrent Lens creation race | Server is single writer (SQLite) | Last-write-wins is fine; no conflict resolution needed for append-only |
 | Bad actor in invite group | Token revocation table | `/admin/revoke <user>` invalidates all their tokens |
-| SQLite file loss | Litestream streaming replication | RPO ~10s; restore from R2 |
+| SQLite file loss | Litestream streaming replication (planned) | Target RPO ~10s / restore from R2. Not yet implemented; interim is a scheduled `sqlite3 .backup` + offsite `keys.json` copy per `docs/features/beta-ops-hardening.md`. |
 
 ## 10. What current beta explicitly will NOT build
 

@@ -51,6 +51,7 @@ export interface LensAnchor {
 export interface CreateLensInput {
   roomId: string;
   url: string;
+  pageTitle?: string;
   type: LensType;
   body: string;
   anchor: LensAnchor;
@@ -159,6 +160,7 @@ export function validateCreateLensInput(input: unknown): CreateLensInput | null 
   return {
     roomId: input.roomId,
     url: input.url,
+    ...(cleanOptionalString(input.pageTitle, 256) ? { pageTitle: cleanOptionalString(input.pageTitle, 256) } : {}),
     type: input.type,
     body: input.body,
     anchor,
@@ -197,6 +199,9 @@ export interface LensAuthor {
 
 export interface Lens {
   id: string;
+  url?: string;
+  pageTitle?: string;
+  roomId?: string;
   type: LensType;
   tags: LensTag[];
   refs?: LensRef[];

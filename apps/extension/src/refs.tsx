@@ -26,7 +26,7 @@ interface BlockToken {
 }
 
 const REF_RE = /\[\[(lens|url):([^\]|]+)(?:\|([^\]]+))?\]\]/g;
-const INLINE_RE = /(`([^`]+)`)|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\[\[(lens|url):([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+const INLINE_RE = /(`([^`]+)`)|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|\[\[(lens|url):([^\]|]+)(?:\|([^\]]+))?\]\]|(\*\*([^*]+)\*\*)|(\*([^*\n]+)\*)/g;
 
 export function parseBody(body: string): RefToken[] {
   const tokens: RefToken[] = [];
@@ -206,9 +206,9 @@ function renderBlock(
 function renderInline(text: string, knownLenses?: Lens[], onLensClick?: (lensId: string) => void): ReactNode[] {
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
-  INLINE_RE.lastIndex = 0;
+  const matcher = new RegExp(INLINE_RE.source, "g");
   let m: RegExpExecArray | null;
-  while ((m = INLINE_RE.exec(text)) !== null) {
+  while ((m = matcher.exec(text)) !== null) {
     if (m.index > lastIndex) nodes.push(text.slice(lastIndex, m.index));
 
     if (m[2] !== undefined) {
@@ -228,6 +228,10 @@ function renderInline(text: string, knownLenses?: Lens[], onLensClick?: (lensId:
     } else if (m[5] !== undefined) {
       const kind = m[5] as "lens" | "url";
       nodes.push(renderRef({ kind, value: m[6].trim(), label: m[7]?.trim() }, nodes.length, knownLenses, onLensClick));
+    } else if (m[9] !== undefined) {
+      nodes.push(<strong key={nodes.length}>{renderInline(m[9], knownLenses, onLensClick)}</strong>);
+    } else if (m[11] !== undefined) {
+      nodes.push(<em key={nodes.length}>{renderInline(m[11], knownLenses, onLensClick)}</em>);
     }
 
     lastIndex = m.index + m[0].length;
@@ -268,13 +272,13 @@ function renderRef(token: RefToken, key: number, knownLenses?: Lens[], onLensCli
     <button
       key={key}
       type="button"
-      className={`ref-lens${known ? "" : " unknown"}`}
+      className={"ref-lens" + (known ? "" : " unknown") + (!known && onLensClick ? " lookup" : "")}
       onClick={(e) => {
         e.stopPropagation();
-        if (known && onLensClick) onLensClick(token.value);
+        onLensClick?.(token.value);
       }}
-      disabled={!known}
-      title={known ? "Open referenced Lens" : "Referenced Lens isn't on this page (cross-page lookup is P1)"}
+      disabled={!known && !onLensClick}
+      title={known ? "Open referenced Lens" : onLensClick ? "Look up referenced Lens" : "Referenced Lens is not on this page"}
     >
       {display}
     </button>

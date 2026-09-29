@@ -6,6 +6,7 @@ import {
   applyHighlight,
   clearAllClusterHighlights,
   clearAllHighlights,
+  refreshMarkerDecorations,
 } from "../../marker";
 import type { ClusterHeatSegment } from "../types";
 
@@ -13,12 +14,14 @@ interface UseMarkerHighlightsOptions {
   visibleLenses: Lens[];
   clusterHeatSegments: ClusterHeatSegment[];
   getRange: (lensId: string) => Range | null;
+  layoutTick: number;
 }
 
 export function useMarkerHighlights({
   visibleLenses,
   clusterHeatSegments,
   getRange,
+  layoutTick,
 }: UseMarkerHighlightsOptions): void {
   useEffect(() => {
     clearAllHighlights();
@@ -26,8 +29,9 @@ export function useMarkerHighlights({
       const range = getRange(lens.id);
       if (range) applyHighlight(lens.id, range);
     }
+    refreshMarkerDecorations();
     return () => clearAllHighlights();
-  }, [visibleLenses, getRange]);
+  }, [visibleLenses, getRange, layoutTick]);
 
   useEffect(() => {
     clearAllClusterHighlights();

@@ -9,6 +9,7 @@ import {
   createLens,
   deleteLens,
   fetchLensesForRoom,
+  fetchLensById,
   reportLens,
   toggleReaction,
   updateLensAnchor,
@@ -23,6 +24,7 @@ chrome.runtime.onInstalled.addListener((details) => {
 
 type ApiRequest =
   | { namespace: "lumen.api"; action: "fetchLensesForRoom"; roomId: string; token: string }
+  | { namespace: "lumen.api"; action: "fetchLensById"; lensId: string; token: string }
   | { namespace: "lumen.api"; action: "createLens"; input: CreateLensInput; token: string }
   | { namespace: "lumen.api"; action: "updateLensAnchor"; lensId: string; anchor: LensAnchor; token: string }
   | { namespace: "lumen.api"; action: "deleteLens"; lensId: string; token: string }
@@ -41,6 +43,9 @@ chrome.runtime.onMessage.addListener((message: ApiRequest, _sender, sendResponse
       switch (message.action) {
         case "fetchLensesForRoom":
           sendResponse({ ok: true, value: await fetchLensesForRoom(message.roomId, message.token) });
+          break;
+        case "fetchLensById":
+          sendResponse({ ok: true, value: await fetchLensById(message.lensId, message.token) });
           break;
         case "createLens":
           sendResponse({ ok: true, value: await createLens(message.input, message.token) });

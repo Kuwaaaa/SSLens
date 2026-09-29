@@ -20,6 +20,7 @@ export async function publishLens(input: PublishLensInput): Promise<void> {
     {
       roomId: input.roomId,
       url: input.canonical,
+      pageTitle: document.title,
       type: input.type,
       body: input.body,
       anchor: createAnchor(input.range),

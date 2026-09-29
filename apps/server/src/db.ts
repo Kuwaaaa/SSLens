@@ -3,7 +3,7 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
 const DB_PATH = process.env.LUMEN_DB ?? "data/lumen.db";
-mkdirSync(dirname(DB_PATH), { recursive: true });
+if (DB_PATH !== ":memory:") mkdirSync(dirname(DB_PATH), { recursive: true });
 
 export const db = new Database(DB_PATH, { create: true });
 db.exec("PRAGMA journal_mode = WAL");
@@ -36,6 +36,7 @@ const SCHEMA = `
     id TEXT PRIMARY KEY,
     room_id TEXT NOT NULL,
     url TEXT NOT NULL,
+    page_title TEXT,
     author_id TEXT NOT NULL,
     anonymous INTEGER NOT NULL DEFAULT 0,
     type TEXT NOT NULL,
@@ -134,6 +135,10 @@ runMigration(2, "report review queue", () => {
   addColumnIfMissing("reports", "reviewed_at", "INTEGER");
   addColumnIfMissing("reports", "review_note", "TEXT");
   db.exec("CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status, created_at)");
+});
+
+runMigration(3, "lens source page title", () => {
+  addColumnIfMissing("lenses", "page_title", "TEXT");
 });
 
 if (import.meta.main) {

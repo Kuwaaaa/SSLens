@@ -85,6 +85,7 @@ interface LensRow {
   id: string;
   room_id: string;
   url: string;
+  page_title: string | null;
   author_id: string;
   anonymous: number;
   type: string;
@@ -202,6 +203,7 @@ function rowToLens(
       ? { id: "anonymous", handle: "Anonymous" }
       : { id: r.author_id, handle: r.handle, githubLogin: r.github_login },
     url: r.url,
+    pageTitle: r.page_title ?? new URL(r.url).hostname,
     roomId: r.room_id,
     createdAt: r.created_at,
     reactions,
@@ -211,6 +213,19 @@ function rowToLens(
     viewerIsAuthor: viewerId ? r.author_id === viewerId : false,
     canEditAnchor: viewerId ? r.author_id === viewerId || viewerIsOperator : false,
   };
+}
+
+function rowToLensReferencePreview(r: LensRow) {
+  const {
+    reactions: _reactions,
+    myReactions: _myReactions,
+    replyCount: _replyCount,
+    saveCount: _saveCount,
+    viewerIsAuthor: _viewerIsAuthor,
+    canEditAnchor: _canEditAnchor,
+    ...lens
+  } = rowToLens(r, undefined, {});
+  return lens;
 }
 
 function reactionsByLensForRoom(roomId: string): Map<string, Record<string, number>> {
@@ -232,6 +247,14 @@ function myReactionsByLensForRoom(roomId: string, userId: string): Map<string, R
     out.set(row.lens_id, existing);
   }
   return out;
+}
+
+export function handleGetLensById(lensId: string, user: TokenPayload): Response {
+  if (!/^[0-9A-HJKMNP-TV-Z]{26}$/.test(lensId)) return json({ error: "not_found" }, 404);
+  const row = fetchLensById.get(lensId);
+  if (!row) return json({ error: "not_found" }, 404);
+
+  return json({ lens: rowToLensReferencePreview(row) });
 }
 
 export function handleListLenses(req: Request, user: TokenPayload): Response {
@@ -607,10 +630,10 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
 
 const insertLens = db.query<
   unknown,
-  [string, string, string, string, number, string, string, string, string, string, number]
+  [string, string, string, string | null, string, number, string, string, string, string, string, number]
 >(`
-  INSERT INTO lenses (id, room_id, url, author_id, anonymous, type, tags, body, refs, anchor, created_at)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO lenses (id, room_id, url, page_title, author_id, anonymous, type, tags, body, refs, anchor, created_at)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 export async function handleCreateLens(
@@ -636,6 +659,7 @@ export async function handleCreateLens(
     id,
     body.roomId,
     body.url,
+    body.pageTitle ?? null,
     user.sub,
     body.anonymous ? 1 : 0,
     body.type,

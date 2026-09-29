@@ -3,6 +3,7 @@ import {
   json,
   handleRedeem,
   handleListLenses,
+  handleGetLensById,
   handleCreateLens,
   handleDeleteLens,
   handleUpdateLensAnchor,
@@ -108,6 +109,11 @@ const server = Bun.serve({
       }
 
       const lensMatch = url.pathname.match(/^\/api\/lenses\/([^/]+)$/);
+      if (lensMatch && req.method === "GET") {
+        const limited = checkRateLimit(req, "lensLookup", user);
+        if (limited) return limited;
+        return handleGetLensById(decodeURIComponent(lensMatch[1]), user);
+      }
       if (lensMatch && req.method === "DELETE") {
         const limited = checkRateLimit(req, "deleteLens", user);
         if (limited) return limited;

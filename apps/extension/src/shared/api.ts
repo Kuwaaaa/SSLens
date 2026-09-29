@@ -36,9 +36,20 @@ export async function fetchLensesForRoom(roomId: string, token: string): Promise
   return data.lenses;
 }
 
+export async function fetchLensById(lensId: string, token: string): Promise<Lens | null> {
+  const res = await fetch(API_BASE + "/api/lenses/" + encodeURIComponent(lensId), {
+    headers: { Authorization: "Bearer " + token },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("fetchLensById " + res.status);
+  const data = (await res.json()) as { lens: Lens };
+  return data.lens;
+}
+
 export interface CreateLensInput {
   roomId: string;
   url: string;
+  pageTitle?: string;
   type: LensType;
   body: string;
   anchor: LensAnchor;

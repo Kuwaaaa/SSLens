@@ -35,6 +35,7 @@ assert(refs[0].kind === "url" && refs[1].kind === "lens", "ref kinds preserved")
 const create = validateCreateLensInput({
   roomId: "a".repeat(64),
   url: "https://example.com/page",
+  pageTitle: "  Article title  ",
   type: "quick",
   body: "hello",
   anchor: { quote: { exact: "hello" } },
@@ -43,6 +44,7 @@ const create = validateCreateLensInput({
   anonymous: true,
 });
 assert(create?.anonymous === true, "create input accepts valid body");
+assert(create?.pageTitle === "Article title", "page title is trimmed");
 assert(validateCreateLensInput({ ...create, url: "ftp://example.com/file" }) === null, "non-http url rejected");
 assert(validateCreateLensInput({ ...create, type: "unknown" }) === null, "unknown type rejected");
 assert(validateCreateLensInput({ ...create, body: "" }) === null, "empty body rejected");

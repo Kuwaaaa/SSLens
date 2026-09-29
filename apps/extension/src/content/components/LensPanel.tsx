@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { REACTION_KINDS, type Lens, type ReactionKind } from "@lumen/schema";
 
-import { RenderBody } from "../../refs";
+import { LensBody } from "./LensBody";
 import { TargetIcon } from "./TargetIcon";
 
 const REACTION_CHOICES = REACTION_KINDS;
-const LONG_LENS_PREVIEW_CHARS = 520;
 
 interface LensPanelProps {
   lens: Lens;
   depth: number;
   stackLabel: string;
   hasAnchor: boolean;
+  external?: boolean;
   knownLenses?: Lens[];
   onLensClick?: (id: string) => void;
   onReact: (id: string, kind: ReactionKind) => void | Promise<void>;
@@ -23,6 +23,7 @@ export function LensPanel({
   depth,
   stackLabel,
   hasAnchor,
+  external = false,
   knownLenses,
   onLensClick,
   onReact,
@@ -31,8 +32,6 @@ export function LensPanel({
   const quote = lens.anchor?.quote?.exact ?? "";
   const [reactionBusy, setReactionBusy] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [bodyExpanded, setBodyExpanded] = useState(false);
-  const isLongBody = lens.body.length > LONG_LENS_PREVIEW_CHARS || lens.body.split(/\r?\n/).length > 10;
 
   async function toggleEmoji(kind: ReactionKind) {
     setReactionBusy(kind);
@@ -71,18 +70,13 @@ export function LensPanel({
         )}
       </div>
       {quote && <div className="quote">"{quote.slice(0, 160)}"</div>}
-      <div className={`body ${isLongBody ? "long" : ""} ${bodyExpanded ? "expanded" : ""}`}>
-        <div className="body-scroll">
-          <RenderBody body={lens.body} knownLenses={knownLenses} onLensClick={onLensClick} />
-        </div>
-        {isLongBody && !bodyExpanded && <div className="body-fade" aria-hidden="true" />}
-      </div>
-      {isLongBody && (
-        <button className="body-read-more" onClick={() => setBodyExpanded((v) => !v)}>
-          {bodyExpanded ? "Show less" : "Read more"}
-        </button>
+      {external && lens.url && (
+        <a className="lens-source-link" href={lens.url} target="_blank" rel="noopener noreferrer">
+          {lens.pageTitle || new URL(lens.url).hostname} - Open source page
+        </a>
       )}
-      <div className="reaction-bar" aria-label="Reactions">
+      <LensBody body={lens.body} knownLenses={knownLenses} onLensClick={onLensClick} />
+      {!external && <div className="reaction-bar" aria-label="Reactions">
         {visibleReactions.map((kind) => {
           const count = lens.reactions?.[kind] ?? 0;
           const selected = lens.myReactions?.includes(kind) ?? false;
@@ -121,7 +115,7 @@ export function LensPanel({
             ))}
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type LensType } from "@lumen/schema";
 
-import { clearAllHighlights } from "../marker";
+import { applyDraftHighlight, clearAllHighlights, clearDraftHighlight } from "../marker";
 import { BloomLayer } from "../shapes";
 import { useBloomRuntime } from "./bloom/useBloomRuntime";
 import { useCompanionRoom } from "./companion/useCompanionRoom";
@@ -32,10 +32,10 @@ import {
 import {
   activeStackForLens,
   lensesForActiveStack,
-  openReferencedLensStack,
   preferredLensIdAtPoint,
 } from "./lens-room/active-stack";
 import { useAnchorRegistry } from "./lens-room/anchor-registry";
+import { useLensReferenceLookup } from "./lens-room/useLensReferenceLookup";
 import { useLensRoom } from "./lens-room/useLensRoom";
 import { buildClusterHeatRects, buildClusterHeatSegments } from "./surface/clusters";
 import { scrollRangeIntoView } from "./surface/anchors";
@@ -106,6 +106,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const [activeLens, setActiveLens] = useState<ActiveLensStack | null>(null);
   const [draft, setDraft] = useState<SelectionDraft | null>(null);
   const [composerOpen, setComposerOpen] = useState(false);
+  const [composerHasContent, setComposerHasContent] = useState(false);
   const [reanchorTargetId, setReanchorTargetId] = useState<string | null>(null);
   const [reanchorBusy, setReanchorBusy] = useState(false);
   const [reanchorError, setReanchorError] = useState<string | null>(null);
@@ -158,6 +159,14 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     },
     onAuthRejected: handleAuthRejected,
   });
+  const { knownLenses, status: referenceStatus, openReference } = useLensReferenceLookup({
+    token,
+    roomId,
+    lenses,
+    clusterableLenses,
+    getRange,
+    setActiveLens,
+  });
   const [panelOpen, setPanelOpen] = useState(false);
   const layoutTick = useLayoutTick(lumenHidden);
   const { blooms, triggerBloom, removeBloom, resetBlooms } = useBloomRuntime(themeId);
@@ -198,6 +207,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     setActiveLens(null);
     setDraft(null);
     setComposerOpen(false);
+    setComposerHasContent(false);
     setReanchorTargetId(null);
     setReanchorError(null);
   }, []);
@@ -227,11 +237,18 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     visibleLenses,
     clusterHeatSegments,
     getRange,
+    layoutTick,
   });
   useEffect(() => {
     if (!token || lumenHidden) return;
     return () => clearAllHighlights();
   }, [token, roomId, lumenHidden]);
+
+  useEffect(() => {
+    if (composerOpen && draft) applyDraftHighlight(draft.range);
+    else clearDraftHighlight();
+    return () => clearDraftHighlight();
+  }, [composerOpen, draft]);
 
   // Auto-close only if the root Lens disappears. Ref children may be hidden
   // by the current reading mode and should stay readable inside the stack.
@@ -252,11 +269,15 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   }, []);
 
   const handleSelectionDraft = useCallback((nextDraft: SelectionDraft) => {
+    if (shouldPreserveComposerDraft(composerOpen, composerHasContent)) return;
+    setComposerOpen(false);
     setDraft(nextDraft);
-  }, []);
+  }, [composerOpen, composerHasContent]);
   const clearDraft = useCallback(() => {
+    if (shouldPreserveComposerDraft(composerOpen, composerHasContent)) return;
+    setComposerOpen(false);
     setDraft(null);
-  }, []);
+  }, [composerOpen, composerHasContent]);
   const openMarkerLensIds = useCallback((pointIds: string[]) => {
     const id = preferredLensIdAtPoint(pointIds, lenses, getRange);
     if (id) {
@@ -283,6 +304,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     if (!token || !draft) return;
     await publishLensDraft(input, draft.range);
     setComposerOpen(false);
+    setComposerHasContent(false);
     setDraft(null);
     window.getSelection()?.removeAllRanges();
   }
@@ -314,7 +336,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   if (!token) return <NoTokenHint />;
 
   const activeLensStack = activeLens
-    ? lensesForActiveStack(activeLens, lenses)
+    ? lensesForActiveStack(activeLens, knownLenses)
     : [];
   const activeLensRange = activeLens ? getRange(activeLens.rootId) : null;
   const activeLensClusterCount = activeLens ? activeLens.clusterIds.length + 1 : 0;
@@ -326,16 +348,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     if (!range) return;
     scrollRangeIntoView(range);
     setActiveLens(activeStackForLens(id, lenses, clusterableLenses, getRange));
-  }
-
-  function openReferencedLens(id: string) {
-    setActiveLens((current) => openReferencedLensStack(
-      current,
-      id,
-      lenses,
-      clusterableLenses,
-      getRange,
-    ));
   }
 
   function startReanchor(id: string) {
@@ -413,8 +425,10 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           draft={draft}
           referenceLenses={lenses}
           overlapLenses={draftOverlapLenses}
+          onContentStateChange={setComposerHasContent}
           onCancel={() => {
             setComposerOpen(false);
+            setComposerHasContent(false);
             setDraft(null);
           }}
           onSubmit={publish}
@@ -425,11 +439,15 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           key={activeLens.rootId}
           lenses={activeLensStack}
           clusterCount={activeLensClusterCount}
+          currentRoomId={roomId}
+          canGoBack={activeLens.childIds.length > 0}
+          onBack={() => setActiveLens((current) => current ? { ...current, childIds: current.childIds.slice(0, -1) } : null)}
+          referenceStatus={referenceStatus}
           rootAnchorRange={activeLensRange}
           hasAnchor={hasRange}
           onJumpToAnchor={jumpToLensAnchor}
-          knownLenses={lenses}
-          onLensClick={openReferencedLens}
+          knownLenses={knownLenses}
+          onLensClick={(id) => { void openReference(id); }}
           onReact={reactToLens}
           onMount={(rect) => triggerBloom(rect, "card-open")}
         />
@@ -440,5 +458,9 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       <CompanionEmojiLayer bursts={emojiBursts} />
     </>
   );
+}
+
+export function shouldPreserveComposerDraft(composerOpen: boolean, composerHasContent: boolean): boolean {
+  return composerOpen && composerHasContent;
 }
 

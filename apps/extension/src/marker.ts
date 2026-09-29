@@ -4,9 +4,14 @@
 import { LUMEN_THEMES, type LumenThemeId } from "./theme";
 
 const HIGHLIGHT_NAME = "lumen-marker";
+const DRAFT_HIGHLIGHT_NAME = "lumen-draft-marker";
 
 const lensRanges = new Map<string, Range>();
 let highlight: Highlight | null = null;
+let draftHighlight: Highlight | null = null;
+let markerOverlay: SVGSVGElement | null = null;
+let markerThemeColor = "#00a5c9";
+const LAGOON_MARKER_COLORS = ["#00a5c9", "#06c493", "#4361ee", "#2eb5cf"];
 
 function ensureHighlight(): Highlight {
   if (highlight) return highlight;
@@ -38,10 +43,26 @@ export function removeHighlight(lensId: string): void {
 export function clearAllHighlights(): void {
   if (highlight) highlight.clear();
   lensRanges.clear();
+  markerOverlay?.replaceChildren();
+  clearDraftHighlight();
 }
 
 export function getRangeForLens(lensId: string): Range | null {
   return lensRanges.get(lensId) ?? null;
+}
+
+export function applyDraftHighlight(range: Range): void {
+  if (typeof Highlight === "undefined" || typeof CSS === "undefined" || !CSS.highlights) return;
+  if (!draftHighlight) {
+    draftHighlight = new Highlight();
+    CSS.highlights.set(DRAFT_HIGHLIGHT_NAME, draftHighlight);
+  }
+  draftHighlight.clear();
+  draftHighlight.add(range);
+}
+
+export function clearDraftHighlight(): void {
+  draftHighlight?.clear();
 }
 
 // --- Cluster heat highlights (amber gets denser as more Lens overlap) ---
@@ -96,9 +117,11 @@ export function setMarkerTheme(themeId: LumenThemeId): void {
     document.head.appendChild(style);
   }
   style.textContent = markerStyleText(theme.marker);
+  markerThemeColor = theme.marker.primary;
+  refreshMarkerDecorations();
 }
 
-// Inject the global stylesheet that draws the dotted-underline on highlights.
+// Inject the global stylesheet that draws the fallback underline on highlights.
 // Called once on content-script init.
 export function injectMarkerStyles(themeId: LumenThemeId): void {
   setMarkerTheme(themeId);
@@ -112,26 +135,112 @@ function markerStyleText(marker: {
 }): string {
   return `
     ::highlight(${HIGHLIGHT_NAME}) {
-      text-decoration: underline dotted ${marker.primary};
-      text-decoration-thickness: 2px;
+      text-decoration: none;
+    }
+    ::highlight(${DRAFT_HIGHLIGHT_NAME}) {
+      background: color-mix(in srgb, ${marker.primary} 12%, transparent);
+      text-decoration: underline dotted color-mix(in srgb, ${marker.primary} 55%, transparent);
+      text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
     ::highlight(${clusterHeatName(2)}) {
-      text-decoration: underline dotted ${marker.cluster2};
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+      text-decoration: none;
     }
     ::highlight(${clusterHeatName(3)}) {
-      text-decoration: underline dotted ${marker.cluster3};
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+      text-decoration: none;
     }
     ::highlight(${clusterHeatName(4)}) {
-      text-decoration: underline dotted ${marker.cluster4};
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+      text-decoration: none;
     }
   `;
+}
+
+export function refreshMarkerDecorations(): void {
+  if (typeof document === "undefined") return;
+  if (!markerOverlay) {
+    markerOverlay = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    markerOverlay.setAttribute("aria-hidden", "true");
+    markerOverlay.dataset.lumenMarkerOverlay = "true";
+    markerOverlay.style.position = "fixed";
+    markerOverlay.style.inset = "0";
+    markerOverlay.style.width = "100vw";
+    markerOverlay.style.height = "100vh";
+    markerOverlay.style.pointerEvents = "none";
+    markerOverlay.style.zIndex = "2147483640";
+    document.documentElement.appendChild(markerOverlay);
+  }
+
+  markerOverlay.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
+  markerOverlay.replaceChildren();
+  let triangleIndex = 0;
+  for (const range of lensRanges.values()) {
+    for (const rect of Array.from(range.getClientRects())) {
+      if (rect.width < 2 || rect.height < 2) continue;
+      const y = Math.round(rect.bottom + 4) + 0.5;
+      const left = Math.round(rect.left - 3) + 0.5;
+      const right = Math.round(rect.right + 3) - 0.5;
+      appendSvgLine(markerOverlay, left, rect.top, left, rect.bottom, markerThemeColor, 0.5);
+      appendSvgLine(markerOverlay, right, rect.top, right, rect.bottom, markerThemeColor, 0.5);
+      appendSvgLine(markerOverlay, left, y, right, y, markerThemeColor, 0.2);
+
+      let x = left + 18;
+      while (x < right - 8) {
+        const triangleSeed = rect.left + rect.top + triangleIndex * 17;
+        appendSvgTriangle(
+          markerOverlay,
+          x,
+          y + seededRange(triangleSeed + 5, -2, 2),
+          LAGOON_MARKER_COLORS[triangleIndex++ % LAGOON_MARKER_COLORS.length],
+          seededRange(triangleSeed + 11, 0, 360),
+        );
+        x += 40 + seededRange(rect.left + rect.top + triangleIndex * 17, -8, 8);
+      }
+    }
+  }
+}
+
+function appendSvgLine(
+  root: SVGSVGElement,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  color: string,
+  opacity: number,
+): void {
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("x1", String(x1));
+  line.setAttribute("y1", String(y1));
+  line.setAttribute("x2", String(x2));
+  line.setAttribute("y2", String(y2));
+  line.setAttribute("stroke", color);
+  line.setAttribute("stroke-width", "1.5");
+  line.setAttribute("stroke-linecap", "square");
+  line.setAttribute("opacity", String(opacity));
+  root.appendChild(line);
+}
+
+function appendSvgTriangle(
+  root: SVGSVGElement,
+  x: number,
+  y: number,
+  color: string,
+  rotation: number,
+): void {
+  const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+  polygon.setAttribute("points", `${x},${y - 5} ${x - 4},${y + 1} ${x + 4},${y + 1}`);
+  polygon.setAttribute("fill", "none");
+  polygon.setAttribute("stroke", color);
+  polygon.setAttribute("stroke-width", "1.2");
+  polygon.setAttribute("opacity", "0.78");
+  polygon.setAttribute("transform", `rotate(${rotation} ${x} ${y - 2})`);
+  root.appendChild(polygon);
+}
+
+function seededRange(seed: number, minimum: number, maximum: number): number {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  const normalized = value - Math.floor(value);
+  return minimum + normalized * (maximum - minimum);
 }
 
 // Find which lenses (if any) cover the given client-coord point. Used to

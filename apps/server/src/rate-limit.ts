@@ -17,6 +17,7 @@ const TRUST_PROXY = /^(1|true|yes)$/i.test(process.env.LUMEN_TRUST_PROXY ?? "");
 const RULES: Record<string, LimitRule> = {
   redeem: { limit: 20, windowMs: 10 * 60_000 },
   createLens: { limit: 30, windowMs: 60_000 },
+  lensLookup: { limit: 60, windowMs: 60_000 },
   updateAnchor: { limit: 20, windowMs: 60_000 },
   deleteLens: { limit: 30, windowMs: 60_000 },
   reaction: { limit: 120, windowMs: 60_000 },

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Lens, ReactionKind } from "@lumen/schema";
 
 import type { CardPosition } from "../types";
+import { rangeIntersectsViewport } from "../surface/viewport";
 import { LensPanel } from "./LensPanel";
 
 const CARD_WIDTH = 340;
@@ -12,6 +13,10 @@ const VIEWPORT_GUTTER = 8;
 interface LensCardProps {
   lenses: Lens[];
   clusterCount: number;
+  currentRoomId: string;
+  canGoBack?: boolean;
+  onBack?: () => void;
+  referenceStatus?: string | null;
   rootAnchorRange: Range | null;
   hasAnchor: (id: string) => boolean;
   onJumpToAnchor: (id: string) => void;
@@ -52,6 +57,10 @@ function positionCardNear(
 export function LensCard({
   lenses,
   clusterCount,
+  currentRoomId,
+  canGoBack,
+  onBack,
+  referenceStatus,
   rootAnchorRange,
   hasAnchor,
   onJumpToAnchor,
@@ -67,6 +76,9 @@ export function LensCard({
   const [position, setPosition] = useState<CardPosition>(() =>
     positionCardNear(rootAnchorRange?.getBoundingClientRect()),
   );
+  const [anchorVisible, setAnchorVisible] = useState(() => (
+    rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : false
+  ));
   const rootLens = lenses[0] ?? null;
   const clusterSiblings = lenses.slice(1, clusterCount);
   const referencedLenses = lenses.slice(clusterCount);
@@ -102,6 +114,8 @@ export function LensCard({
     let frame: number | null = null;
     const update = () => {
       frame = null;
+      const nextAnchorVisible = rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : false;
+      setAnchorVisible((previous) => previous === nextAnchorVisible ? previous : nextAnchorVisible);
       const next = positionCardNear(
         rootAnchorRange?.getBoundingClientRect(),
         sectionRef.current?.getBoundingClientRect(),
@@ -126,7 +140,19 @@ export function LensCard({
   }, [rootAnchorRange, lenses.length, clusterCount, clusterExpanded]);
 
   return (
-    <section ref={sectionRef} className="card card-stack" style={position} data-lumen-overlay="">
+    <section
+      ref={sectionRef}
+      className="card card-stack"
+      style={{
+        ...position,
+        visibility: anchorVisible ? "visible" : "hidden",
+        pointerEvents: anchorVisible ? "auto" : "none",
+      }}
+      aria-hidden={!anchorVisible}
+      data-lumen-overlay=""
+    >
+      {canGoBack && <button type="button" className="reference-back" onClick={onBack}>Back to previous Lens</button>}
+      {referenceStatus && <div className="reference-status" role="status">{referenceStatus}</div>}
       {clusterCount > 1 && (
         <div className="cluster-note">{clusterCount} Lens on this passage</div>
       )}
@@ -137,6 +163,7 @@ export function LensCard({
           depth={index}
           stackLabel={index > 0 && index <= visibleClusterSiblings.length ? "Same passage" : "Referenced lens"}
           hasAnchor={hasAnchor(lens.id)}
+          external={!!lens.roomId && lens.roomId !== currentRoomId}
           knownLenses={knownLenses}
           onLensClick={onLensClick}
           onReact={onReact}
@@ -177,6 +204,7 @@ export function LensCard({
                 depth={visibleClusterSiblings.length + index + 1}
                 stackLabel="Same passage"
                 hasAnchor={hasAnchor(lens.id)}
+                external={!!lens.roomId && lens.roomId !== currentRoomId}
                 knownLenses={knownLenses}
                 onLensClick={onLensClick}
                 onReact={onReact}
@@ -198,6 +226,7 @@ export function LensCard({
           depth={primaryLenses.length + expandableClusterSiblings.length + index}
           stackLabel="Referenced lens"
           hasAnchor={hasAnchor(lens.id)}
+          external={!!lens.roomId && lens.roomId !== currentRoomId}
           knownLenses={knownLenses}
           onLensClick={onLensClick}
           onReact={onReact}
