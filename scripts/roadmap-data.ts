@@ -40,8 +40,13 @@ export function readRoadmapMarkdown(): string {
   return readFileSync(ROADMAP_MD_PATH, "utf8");
 }
 
-const DEFAULT_STATUS_ORDER = ["now", "next", "planned", "exploring", "deferred", "shipped"];
+// "ongoing" is continuous quality work that is always active and does not
+// compete for the "now" slot. It is ordered directly after "now".
+const DEFAULT_STATUS_ORDER = ["now", "ongoing", "next", "planned", "exploring", "deferred", "shipped"];
 const FEATURE_STATUSES = new Set(DEFAULT_STATUS_ORDER);
+// Feature statuses that count as active work rather than backlog. "ongoing"
+// tracks are always active; they just do not compete for the "now" slot.
+export const ACTIVE_FEATURE_STATUSES = ["now", "ongoing"];
 const STAGE_STATUSES = new Set(["planned", "next", "now", "done", "blocked", "cut"]);
 
 export function todayIsoDate(): string {

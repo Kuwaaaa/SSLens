@@ -193,6 +193,12 @@
         border-color: rgba(200, 118, 45, 0.28);
       }
 
+      .status-ongoing .status-pill {
+        color: var(--teal);
+        background: rgba(234, 245, 243, 0.72);
+        border-color: rgba(36, 81, 92, 0.24);
+      }
+
       .status-shipped .status-pill {
         color: #166534;
         background: #ecfdf3;
@@ -445,6 +451,7 @@
     <script>
       const statusLabels = {
         now: "Now",
+        ongoing: "Ongoing",
         next: "Next",
         planned: "Planned",
         exploring: "Exploring",
@@ -454,6 +461,7 @@
 
       const statusDescriptions = {
         now: "Currently being built, stabilized, or actively reviewed.",
+        ongoing: "Continuous quality work that stays active and does not compete for a Now slot.",
         next: "Likely to follow after the current active work settles.",
         planned: "Direction is accepted, but implementation is not active yet.",
         exploring: "Promising, but not committed as current beta implementation work.",

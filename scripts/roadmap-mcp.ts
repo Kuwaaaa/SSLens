@@ -1,4 +1,5 @@
 import {
+  ACTIVE_FEATURE_STATUSES,
   assertFeatureStatus,
   assertStageStatus,
   exportRoadmapMarkdown,
@@ -154,11 +155,17 @@ function saveAndExport(roadmap: RoadmapDocument): void {
 function listFeatures(params: unknown): ToolResult {
   const roadmap = readRoadmap();
   const status = isRecord(params) ? optionalText(params.status) : undefined;
+  // "active" is a meta-filter: active work is not only "now". "ongoing" is
+  // continuous quality work that is always active and must not be read as
+  // backlog just because it does not hold the "now" slot.
   const features = status
-    ? roadmap.features.filter((feature) => feature.status === status)
+    ? status === "active"
+      ? roadmap.features.filter((feature) => ACTIVE_FEATURE_STATUSES.includes(feature.status))
+      : roadmap.features.filter((feature) => feature.status === status)
     : roadmap.features;
   return jsonText({
     updatedAt: roadmap.updatedAt,
+    activeStatuses: ACTIVE_FEATURE_STATUSES,
     features: features.map(summarizeFeature),
   });
 }
@@ -212,6 +219,9 @@ function setStageStatus(params: unknown): ToolResult {
   feature.stages = stages;
   feature.lastWorkedAt = updatedAt;
   feature.updatedAt = updatedAt;
+  // Stage statuses are unchanged by the "ongoing" feature status: "now" is
+  // still the only stage status that names the current stage. An "ongoing"
+  // feature still has exactly one "now" stage.
   if (status === "now") {
     feature.currentStage = existing?.title ?? text(params.title, "title");
   }
@@ -260,7 +270,8 @@ function exportAgentMarkdown(): ToolResult {
 const tools = [
   {
     name: "list_features",
-    description: "List roadmap features, optionally filtered by status.",
+    description:
+      "List roadmap features, optionally filtered by status. Pass status \"active\" for all active work, which is both \"now\" (competing active tracks) and \"ongoing\" (continuous quality work that is always active). \"ongoing\" is never backlog.",
     inputSchema: {
       type: "object",
       properties: { status: { type: "string" } },

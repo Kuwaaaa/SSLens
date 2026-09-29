@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-08-09",
+  "updatedAt": "2026-09-28",
   "statusOrder": [
     "now",
+    "ongoing",
     "next",
     "planned",
     "exploring",
@@ -20,7 +21,7 @@
     {
       "id": "beta-stabilization",
       "title": "Beta Stabilization",
-      "status": "now",
+      "status": "ongoing",
       "phase": "Phase A",
       "progress": 62,
       "currentStage": "Dogfood and verification",
@@ -34,7 +35,7 @@
         "Review open reports",
         "Decide the backup and observability minimum for broader beta use"
       ],
-      "lastWorkedAt": "2026-05-06",
+      "lastWorkedAt": "2026-09-22",
       "scope": [
         "Keep production API-base build guard working",
         "Keep canonicalization tests passing",
@@ -64,6 +65,12 @@
           "id": "backup",
           "title": "Backup and observability review",
           "status": "next"
+        },
+        {
+          "id": "ops-hardening",
+          "title": "Ops hardening plan recorded",
+          "status": "next",
+          "updatedAt": "2026-09-22"
         }
       ],
       "updates": [
@@ -76,6 +83,16 @@
           "date": "2026-07-27",
           "kind": "roadmap",
           "text": "Added to the public roadmap as the active stabilization track."
+        },
+        {
+          "date": "2026-09-22",
+          "kind": "plan",
+          "text": "Long-term dev/ops audit produced a prioritized hardening plan at docs/features/beta-ops-hardening.md. Phases: (1) WAL-safe scheduled backup + offsite keys.json + token recovery; (2) CI workflow; (3) WS revocation/expiry re-check; (4) observability (fix /api/status false-positive writability probe, slow-request logging, windowed error rate, WS close-code logs); (5) config fail-fast + request-body cap + WS rate/abuse guards + rate-limit IP attribution; (6) moderation audit table + Biome + dep pinning + server tests. ARCHITECTURE.md/.zh.md corrected: Litestream marked planned (not shipped) to match apps/server/README.md."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Moved from now to the new ongoing category so continuous stabilization work is not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: stabilization stays always-active work, it simply no longer competes for a now slot."
         }
       ],
       "links": [
@@ -84,15 +101,15 @@
           "href": "./project-status.md"
         }
       ],
-      "updatedAt": "2026-07-27"
+      "updatedAt": "2026-09-25"
     },
     {
       "id": "roadmap-page",
       "title": "Roadmap Page",
-      "status": "now",
+      "status": "ongoing",
       "phase": "Project Communication",
       "progress": 100,
-      "currentStage": "Local MCP available",
+      "currentStage": "Content review",
       "summary": "Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.",
       "why": "A public roadmap helps beta users and future agents see what is moving without turning planning into a heavy project-management system.",
       "notePath": "./features/roadmap-page.md",
@@ -199,6 +216,11 @@
           "date": "2026-07-29",
           "kind": "mcp",
           "text": "Added a local stdio MCP server for roadmap resources and feature-stage update tools."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Moved to ongoing: the roadmap remains active for content review and maintenance without competing for a current Lens content implementation slot."
         }
       ],
       "links": [
@@ -211,12 +233,12 @@
           "href": "./technical/roadmap-studio-design.md"
         }
       ],
-      "updatedAt": "2026-07-27"
+      "updatedAt": "2026-09-25"
     },
     {
       "id": "theme-system",
       "title": "Theme System",
-      "status": "now",
+      "status": "ongoing",
       "phase": "Beta Quality",
       "progress": 88,
       "currentStage": "Visual QA",
@@ -321,6 +343,11 @@
           "date": "2026-08-09",
           "kind": "qa",
           "text": "Added a focused theme specimen/manual QA checklist and kept richer social theme customization deferred so the page-bound Lens layer remains quiet."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot."
         }
       ],
       "links": [
@@ -329,12 +356,12 @@
           "href": "./technical/theme-system-design.md"
         }
       ],
-      "updatedAt": "2026-08-09"
+      "updatedAt": "2026-09-25"
     },
     {
       "id": "operator-console",
       "title": "Operator Console",
-      "status": "next",
+      "status": "now",
       "phase": "Beta Operations",
       "progress": 32,
       "currentStage": "First-pass console implemented",
@@ -346,7 +373,8 @@
         "Add audit logging for delete, report review, dismiss, revoke, and future cluster review actions",
         "Define and implement durable analytics event capture for marker seen, card open/close, dwell, ref click, reaction, report, and anchor health",
         "Define Lens semantic text from body, type, tags, refs, anchor quote, page title, URL/domain, and page context",
-        "Prototype room-level semantic clustering before cross-page clustering"
+        "Prototype room-level semantic clustering before cross-page clustering",
+        "Cover image-region Lens moderation before this feature ships: author-drawn annotation geometry is user-generated visual content, and the current text-only report and review flow cannot moderate it"
       ],
       "lastWorkedAt": "2026-08-06",
       "scope": [
@@ -777,55 +805,401 @@
     {
       "id": "composer-markdown-preview",
       "title": "Composer Markdown Preview",
-      "status": "planned",
-      "phase": "Phase B",
-      "progress": 0,
-      "currentStage": "Not started",
-      "summary": "Let Lens authors preview Markdown before publishing when longer Lens content makes that useful.",
-      "why": "Markdown support is already useful for reading; preview may reduce publishing friction for knowledge and challenge Lens.",
+      "status": "now",
+      "phase": "Current Lens Content",
+      "progress": 85,
+      "currentStage": "Lightweight actions, local drafts, and verification",
+      "resumePoint": "Shared renderer, edit/preview/split modes, reference insertion, Markdown actions, and local drafts are implemented in the worktree. Typecheck, full tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.",
+      "nextActions": [
+        "Manual browser smoke for edit/preview/split, caret and scroll preservation, draft recovery, and publish",
+        "Add targeted composer tests for draft and insertion edge cases where feasible"
+      ],
+      "lastWorkedAt": "2026-09-25",
+      "summary": "Give Lens authors an optional, faithful Markdown preview before publishing without slowing down quick comments.",
+      "why": "Authors need to see the actual Lens reading experience, including references and anchor context, without slowing down quick comments.",
       "scope": [
-        "Preview toggle inside composer",
-        "Use the same lightweight Markdown renderer as Lens cards",
+        "Optional edit/preview toggle using the published Lens renderer and reference presentation",
+        "Preserve draft, caret, selection, and scroll when switching views",
+        "Responsive side-by-side preview where space allows, with anchor-context preview",
+        "Discoverable Lens reference insertion, lightweight Markdown actions, and local draft recovery",
         "Keep quick Lens creation fast"
       ],
       "outOfScope": [
-        "Full rich-text editor",
+        "Full rich-text or WYSIWYG editor",
         "Image uploads",
         "Tables unless real usage asks for them"
       ],
-      "stages": [],
-      "updates": [],
+      "stages": [
+        {
+          "id": "preview-parity",
+          "title": "Published-card preview parity",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "authoring-flow",
+          "title": "Preserved editing state and responsive preview",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "reference-insertion",
+          "title": "Reference insertion and preview feedback",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "drafts-and-qa",
+          "title": "Lightweight actions, local drafts, and verification",
+          "status": "now",
+          "updatedAt": "2026-09-25"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-25",
+          "kind": "design",
+          "text": "Expanded preview from a simple Markdown toggle to an optional, faithful Lens-reading preview; kept quick publishing and Markdown source editing. Implementation checklist is in the Lens Content Experience feature note."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Promoted to now at user request. First active stage is published-card preview parity; implementation progress remains zero until code work is verified."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "verification",
+          "text": "Implemented shared Lens body rendering and optional edit/preview/split authoring with Markdown actions, reference insertion, and local draft recovery. Full typecheck and test suite pass. Manual extension interactions remain unverified; image drawing-layer preview is deferred with image-region annotations."
+        }
+      ],
       "links": [
         {
           "label": "Lens reading design",
           "href": "./product/lens-reading-design.md"
+        },
+        {
+          "label": "Lens content experience plan",
+          "href": "./features/lens-content-experience.md"
+        },
+        {
+          "label": "Related: Image-Region Lens Annotations (deferred; drawing-layer preview is future work)",
+          "href": "./roadmap.md#image-region-lens-annotations"
+        },
+        {
+          "label": "Related: Cross-page Lens Reference Lookup (preview must show unresolved and cross-page references)",
+          "href": "./roadmap.md#cross-page-lens-reference-lookup"
+        },
+        {
+          "label": "Follow-up: Composer Authoring Refresh (replaces the edit/preview/split control and reference button layout)",
+          "href": "./roadmap.md#composer-authoring-refresh"
         }
       ],
-      "updatedAt": "2026-07-27"
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "composer-authoring-refresh",
+      "title": "Composer Authoring Refresh",
+      "status": "now",
+      "phase": "Current Lens Content",
+      "progress": 90,
+      "currentStage": "Composer tests, theme checks, and manual smoke",
+      "resumePoint": "Composer behavior fixes, footer-row layout, collapsed formatting menu, reference/anonymous/preview toggles, responsive split preview, draft discard, proportional auto-growing textarea, and readable publish errors are implemented. Typecheck, 26 extension tests, and the HTTPS production build pass. The current environment had no browser instance, so loaded-extension desktop/narrow visual smoke remains.",
+      "nextActions": [
+        "Load the extension and smoke-test outside click, auto-grow, format insertion, reference insertion, anonymous mode, preview, draft restore/discard, publish, and anchor scrolling",
+        "Check the footer at narrow viewport widths and both themes",
+        "Get owner visual review and make any final spacing adjustments"
+      ],
+      "summary": "Make writing a Lens feel like leaving a quick note beside a passage, not opening a document editor: tools recede into one footer row and the visual system is unified.",
+      "why": "The product frame says cards must feel human and quick publishing comes first, and that no Lens should feel like document editing. Today a user has to read past a three-way view switch, a technical label, a monospace box, and a row of tools before writing a one-line joke. The amber 'Lens already here' warning also frames other people's presence, which is the point of lumen, as a problem.",
+      "scope": [
+        "Behavior: outside click does not close the composer when the draft is non-empty (collapse or keep open instead of silently relying on autosave)",
+        "Behavior: proportional body font, a short writing prompt as placeholder, textarea starts at two lines and auto-grows; drop manual resize",
+        "Behavior: replace raw system error strings with human-readable messages",
+        "Layout: one footer row with Format (Aa), Reference ([[), Anonymous, and Preview toggles on the left and Cancel / Publish on the right",
+        "Layout: the six format buttons collapse behind Aa; the word 'link' becomes an icon consistent with the others",
+        "Layout: remove the full-width 'Insert reference' button; hide the reference toggle when the page has no other Lens; keep [[ typing as the trigger",
+        "Layout: an icon Anonymous toggle with tooltip replaces the 'Post as Anonymous' checkbox",
+        "Layout: remove the Edit / Preview / Side by side control; preview is an off-by-default toggle that splits side by side automatically when width allows",
+        "Layout: remove the 'Body' label",
+        "Layout: replace the amber overlap warning with a quiet top line such as '3 others wrote here · peek', with correct pluralization",
+        "Layout: move 'Local draft restored' to the top and add a discard action",
+        "Layout, open: the mockup shows the selected passage as a faint quote line at the top; the owner declined the matching behavior fix, so confirm at mockup review",
+        "Visual: reduce corner radii from six values (14/10/8/7/6/4px) to two or three",
+        "Visual: body text at least 14px; stop using 10-12px for primary content",
+        "Visual: a single accent colour; the amber palette goes away with the overlap warning",
+        "Keep existing preview parity, reference insertion, and local draft behavior from Composer Markdown Preview"
+      ],
+      "outOfScope": [
+        "New keyboard shortcuts (Ctrl/Cmd+Enter to publish, Escape to close); declined by the owner for now",
+        "Keeping the composer visible when the anchored selection scrolls off screen; declined by the owner for now",
+        "Showing the selected passage while editing as a behavior fix; declined for now (see the open scope note on the quote line)",
+        "Section 17 grazing marks applied to the composer quote line; optional idea, not part of this plan",
+        "Full rich-text or WYSIWYG editor",
+        "Changes to the published Lens card design"
+      ],
+      "stages": [
+        {
+          "id": "behavior-fixes",
+          "title": "Behavior fixes",
+          "status": "done",
+          "updatedAt": "2026-09-28"
+        },
+        {
+          "id": "layout-mockup",
+          "title": "Static layout mockup and owner review",
+          "status": "done",
+          "updatedAt": "2026-09-28"
+        },
+        {
+          "id": "layout-implementation",
+          "title": "Footer-row layout in the composer",
+          "status": "done",
+          "updatedAt": "2026-09-28"
+        },
+        {
+          "id": "visual-unification",
+          "title": "Radius, type scale, and accent unification",
+          "status": "done",
+          "updatedAt": "2026-09-28"
+        },
+        {
+          "id": "verification",
+          "title": "Composer tests, theme checks, and manual smoke",
+          "status": "now",
+          "updatedAt": "2026-09-28"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-28",
+          "kind": "design",
+          "text": "Plan agreed with the owner. Of six proposed behavior fixes, three were kept (outside-click safety, writing font and placeholder with auto-grow, readable errors); shortcuts, showing the passage while editing, and off-screen persistence were declined for now. The footer-row layout and visual unification were accepted as proposed."
+        },
+        {
+          "date": "2026-09-28",
+          "kind": "priority",
+          "text": "Promoted to now at the owner's request. Behavior fixes are the first active stage; implementation progress remains zero."
+        },
+        {
+          "date": "2026-09-28",
+          "kind": "progress",
+          "text": "Implemented the authoring refresh: non-empty drafts survive outside clicks; the body uses a proportional auto-growing textarea and readable errors; Edit/Preview/Split and Body chrome were replaced by a compact footer with collapsed formatting, reference, anonymous, and preview controls; overlap and restored-draft states were quieted; responsive split preview and existing Markdown/reference/draft behavior were preserved. Added focused behavior and error tests. Typecheck, 26 extension tests, and the HTTPS production build pass; loaded-extension visual smoke remains because no browser instance was available."
+        }
+      ],
+      "links": [
+        {
+          "label": "Lens content experience plan",
+          "href": "./features/lens-content-experience.md"
+        },
+        {
+          "label": "UI design language",
+          "href": "./product/ui-design-language.md"
+        },
+        {
+          "label": "Depends on: Composer Markdown Preview (manual smoke should land before its controls are replaced)",
+          "href": "./roadmap.md#composer-markdown-preview"
+        }
+      ],
+      "updatedAt": "2026-09-28"
     },
     {
       "id": "cross-page-lens-lookup",
       "title": "Cross-page Lens Reference Lookup",
-      "status": "planned",
-      "phase": "Post-stabilization",
-      "progress": 0,
-      "currentStage": "Not started",
+      "status": "now",
+      "phase": "Current Lens Content",
+      "progress": 85,
+      "currentStage": "Cross-page and same-page verification",
+      "resumePoint": "Server GET by Lens id, rate limiting, page-title storage, a read-only reference-preview response, extension bridge, loading/unavailable display, caching, and return navigation are in the worktree. Typecheck, full tests, focused lookup tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.",
+      "nextActions": [
+        "Verify same-page and cross-page navigation, missing/deleted refs, and SPA page changes in the extension",
+        "Check anonymous source preview and return behavior with real authenticated Lens data"
+      ],
+      "lastWorkedAt": "2026-09-25",
       "summary": "Resolve `[[lens:id]]` references when the referenced Lens is not on the current page.",
       "why": "Lens references are first-class; cross-page lookup makes the reference graph more useful without exposing Atlas UI.",
       "scope": [
         "Server lookup route",
+        "Lookup response carries the referenced Lens's full source page URL and title",
+        "Bounded, rate-limited lookup over non-enumerable Lens ids",
+        "Anonymous Lens author display redacted in the cross-page response while server-side authorship is preserved",
         "Disabled and loading chip states",
-        "Small referenced Lens preview"
+        "Small referenced Lens preview and return navigation",
+        "Searchable Lens insertion in the composer, without formal relationship labels"
       ],
       "outOfScope": [
         "Visible knowledge graph UI",
         "Atlas node editor",
-        "Recommendation feed"
+        "Recommendation feed",
+        "Formal reply, supplement, or rebuttal relationship types"
       ],
-      "stages": [],
-      "updates": [],
-      "links": [],
-      "updatedAt": "2026-07-27"
+      "stages": [
+        {
+          "id": "lookup-contract",
+          "title": "Id-enumeration and anonymity contract",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "server-and-bridge",
+          "title": "Server lookup and extension bridge",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "reference-navigation",
+          "title": "Preview states and return navigation",
+          "status": "done",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "verification",
+          "title": "Cross-page and same-page verification",
+          "status": "now",
+          "updatedAt": "2026-09-25"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-25",
+          "kind": "design",
+          "text": "Kept citations as free-form user expression, with lookup and navigation but no formal Lens relationship labels. Coordinated with composer insertion in the Lens Content Experience plan."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Promoted to now at user request. Lookup/access contract is the first active stage; implementation progress remains zero."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "decision",
+          "text": "Settled the cross-page privacy boundary: the lookup response returns the referenced Lens's full source page URL and title. The owner explicitly accepted the consequence that any holder of a Lens id can see that Lens's source page URL. This is no longer an open question. Two requirements remain and are a separate abuse surface from the privacy choice: the lookup must be bounded and rate-limited over non-enumerable Lens ids, and anonymous Lens author display must be redacted in the cross-page response while server-side authorship is preserved."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "verification",
+          "text": "Implemented authenticated, rate-limited Lens-id lookup with source page URL/title and anonymous author redaction, plus extension bridge and cross-page card navigation. Full typecheck and test suite and focused server lookup tests pass. Multi-level and real-page extension smoke checks remain open; image-anchored previews are deferred."
+        }
+      ],
+      "links": [
+        {
+          "label": "Lens content experience plan",
+          "href": "./features/lens-content-experience.md"
+        },
+        {
+          "label": "Related: Composer Markdown Preview (cross-page preview reuses the preview renderer)",
+          "href": "./roadmap.md#composer-markdown-preview"
+        },
+        {
+          "label": "Related: Image-Region Lens Annotations (deferred; image-anchored previews are future work)",
+          "href": "./roadmap.md#image-region-lens-annotations"
+        }
+      ],
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "image-region-lens-annotations",
+      "title": "Image-Region Lens Annotations",
+      "status": "planned",
+      "phase": "Current Lens Content",
+      "progress": 0,
+      "currentStage": "Deferred; feasibility spike when resumed",
+      "resumePoint": "Deferred at user request. Keep the image feasibility spike, target contract, and candidate design as future work; do not block composer preview or cross-page Lens lookup on image support.",
+      "nextActions": [
+        "Resume only after the user re-prioritizes image-region annotations",
+        "Start with image identity and image-side marker feasibility before authoring or candidate rendering"
+      ],
+      "lastWorkedAt": "2026-09-25",
+      "summary": "Attach text and author-drawn annotations to image content without obscuring the image by default.",
+      "why": "Multiple readers may explain different parts of an image-based formula while keeping the original article readable.",
+      "scope": [
+        "One restrained marker beside an image groups multiple user-authored Lens candidates",
+        "Text-first candidate card with no drawing layer visible by default",
+        "Order candidates by publication time, newest first, with stable id tie-breaking",
+        "Selecting a candidate shows only its arrows/highlighter drawing layer on the original image",
+        "Explicit image identity, relative drawing geometry, and safe orphan recovery"
+      ],
+      "outOfScope": [
+        "Showing the most-supported candidate automatically",
+        "Simultaneously stacking every candidate's drawings",
+        "Personal Lens collections or formal Lens relationship types",
+        "Unverified SVG, CSS-background, and canvas-rendered surfaces in the first pass"
+      ],
+      "stages": [
+        {
+          "id": "feasibility-spike",
+          "title": "Image feasibility spike",
+          "status": "planned",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "target-contract",
+          "title": "Image target and drawing contract",
+          "status": "planned",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "authoring",
+          "title": "Image drawing and Lens authoring",
+          "status": "planned"
+        },
+        {
+          "id": "candidate-reader",
+          "title": "Grouped marker and text-first candidate reader",
+          "status": "planned",
+          "updatedAt": "2026-09-25"
+        },
+        {
+          "id": "recovery-and-qa",
+          "title": "Recovery, accessibility, and real-page verification",
+          "status": "planned"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-25",
+          "kind": "design",
+          "text": "Agreed on a single image-side marker, text-first candidates, and user-selected drawing overlays hidden by default. Tool details, candidate ordering, and exact image support remain open design decisions."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Promoted to now at user request. Image target and drawing contract is the first active stage; implementation progress remains zero."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "decision",
+          "text": "Candidate ordering stays deliberately open. Support or popularity-based ordering is ruled out by the no-reputation principle, so ordering cannot be settled by borrowing a ranking signal. The grouped candidate reader is therefore blocked: candidate rendering cannot start until an ordering rule is chosen."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "decision",
+          "text": "Supersedes the previous ordering decision: show image annotation candidates by publication time, newest first, with stable id tie-breaking. The candidate-reader stage is planned rather than blocked; drawings remain hidden until the reader selects a candidate."
+        },
+        {
+          "date": "2026-09-25",
+          "kind": "priority",
+          "text": "Deferred at owner request. Keep the agreed design and implementation checklist, but do not start the image feasibility spike or implementation now. Composer preview and cross-page Lens lookup proceed independently of image support."
+        }
+      ],
+      "links": [
+        {
+          "label": "Lens content experience plan",
+          "href": "./features/lens-content-experience.md"
+        },
+        {
+          "label": "Lens anchoring design",
+          "href": "./technical/lens-anchoring.md"
+        },
+        {
+          "label": "Related: Composer Markdown Preview (drawing-layer preview is future work)",
+          "href": "./roadmap.md#composer-markdown-preview"
+        },
+        {
+          "label": "Related: Cross-page Lens Reference Lookup (image-anchored preview is future work)",
+          "href": "./roadmap.md#cross-page-lens-reference-lookup"
+        }
+      ],
+      "updatedAt": "2026-09-25"
     },
     {
       "id": "pdf-lens-surface",
@@ -930,6 +1304,36 @@
         }
       ],
       "updatedAt": "2026-08-09"
+    },
+    {
+      "id": "personal-lens-collections",
+      "title": "Personal Lens Collections",
+      "status": "deferred",
+      "phase": "Future Lens Organization",
+      "progress": 0,
+      "currentStage": "Deferred",
+      "summary": "Privately organize Lens cards and optionally publish a collection reference inside a Lens.",
+      "why": "Personal organization may become useful, but precise page-bound Lens annotation is the current focus.",
+      "scope": [
+        "Private personal collections by default",
+        "Optional publication of a collection reference inside a Lens",
+        "Revisit proposals, issues, and open contributions only when collaboration is reopened"
+      ],
+      "outOfScope": [
+        "Multi-person collection management in the current beta",
+        "Project-organization ownership in the current beta",
+        "Replacing page-bound Lens cards with collection content"
+      ],
+      "stages": [],
+      "updates": [
+        {
+          "date": "2026-09-25",
+          "kind": "decision",
+          "text": "Deferred personal collections and optional publication as Lens references. Multi-person participation and project ownership are out of scope; focus next on precise annotation of image and formula regions."
+        }
+      ],
+      "links": [],
+      "updatedAt": "2026-09-25"
     },
     {
       "id": "persistent-lounge",

@@ -2,9 +2,9 @@
 
 # lumen Roadmap For Agents
 
-Generated: 2026-08-09
+Generated: 2026-09-28
 Source: docs/roadmap.json
-Roadmap updated: 2026-08-09
+Roadmap updated: 2026-09-28
 
 ## Agent Rules
 
@@ -17,185 +17,10 @@ Roadmap updated: 2026-08-09
 
 ## now
 
-### Beta Stabilization
-
-Feature ID: `beta-stabilization`
-Status: `now`
-Phase: Phase A
-Progress: 62
-Current stage: Dogfood and verification
-Last worked: 2026-05-06
-
-Resume point:
-Continue with manual smoke testing and backup/observability review before inviting more beta users.
-
-Summary:
-Keep the current page-bound Lens loop stable before inviting more users.
-
-Why:
-The current beta hypothesis depends on reliable Lens creation, anchoring, reading modes, and companion opt-in behavior.
-
-Next actions:
-- Run focused automated tests
-- Run the manual smoke checklist from project status
-- Review open reports
-- Decide the backup and observability minimum for broader beta use
-
-Scope:
-- Keep production API-base build guard working
-- Keep canonicalization tests passing
-- Re-test companion mode after service-worker or WebSocket changes
-- Review open reports through the operator queue
-- Back up local and server data before broader beta use
-
-Out of scope:
-- Durable Lounge history
-- Atlas UI
-- Public reputation systems
-
-Stages:
-- done: Current Lens loop (2026-05-06)
-- now: Manual smoke tests (2026-07-27)
-- next: Backup and observability review
-
-Recent updates:
-- 2026-07-27 roadmap: Added to the public roadmap as the active stabilization track.
-- 2026-05-06 status: Project status moved to pre-release beta stabilization.
-
-Links:
-- [Feature note](./features/beta-stabilization.md)
-- [Project status](./project-status.md)
-
-
-### Roadmap Page
-
-Feature ID: `roadmap-page`
-Status: `now`
-Phase: Project Communication
-Progress: 100
-Current stage: Local MCP available
-Last worked: 2026-07-29
-
-Resume point:
-Roadmap is local/static-first, has a local stdio MCP server, and should stay out of the lumen cloud server boundary.
-
-Summary:
-Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.
-
-Why:
-A public roadmap helps beta users and future agents see what is moving without turning planning into a heavy project-management system.
-
-Next actions:
-- Review roadmap wording in the browser
-- Configure bun run mcp:roadmap in the MCP client that should read the roadmap
-- Keep lumen deployment free of Roadmap runtime
-
-Scope:
-- Roadmap JSON source of truth
-- Static docs page renderer
-- Feature stages and progress
-- Recent updates per feature
-- Homepage entry point
-- Generated agent Markdown
-- Feature notebook notes
-- Local-only roadmap preview server
-- Local stdio MCP server
-
-Out of scope:
-- GitHub issue synchronization
-- Automatic changelog generation
-- A full project-management dashboard
-
-Stages:
-- done: Roadmap schema (2026-07-27)
-- done: Roadmap page (2026-07-27)
-- cut: Feature CRUD API (2026-07-28)
-- cut: Roadmap SQLite persistence (2026-07-28)
-- done: Feature notebook and agent export (2026-07-28)
-- done: Separate from lumen server (2026-07-28)
-- done: Local Roadmap MCP (2026-07-29)
-- now: Content review (2026-07-28)
-
-Recent updates:
-- 2026-07-29 mcp: Added a local stdio MCP server for roadmap resources and feature-stage update tools.
-- 2026-07-28 architecture: Removed Roadmap from the lumen server boundary and kept it as a local/static project notebook.
-- 2026-07-28 agent: Added feature notebooks and generated docs/roadmap.md so fresh-context agents can resume feature work.
-- 2026-07-27 api: Roadmap Studio plan saved; public API, SQLite persistence, and operator feature CRUD moved into active development.
-- 2026-07-27 api: Added operator-only CRUD API design and implementation for roadmap features.
-
-Links:
-- [Feature note](./features/roadmap-page.md)
-- [Roadmap page](./roadmap.html)
-- [Roadmap Studio design](./technical/roadmap-studio-design.md)
-
-
-### Theme System
-
-Feature ID: `theme-system`
-Status: `now`
-Phase: Beta Quality
-Progress: 88
-Current stage: Visual QA
-Last worked: 2026-08-09
-
-Resume point:
-Theme switching has a documented specimen/manual QA checklist. Continue by running Classic and Signal through the checklist on real pages, then gradually replace CSS override rules with direct token consumption.
-
-Summary:
-Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.
-
-Why:
-lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.
-
-Next actions:
-- Run the theme QA checklist across Classic and Signal on real pages from both popup and webpage InfoPanel entry points
-- Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior
-- Progressively replace the post-hoc CSS override layer with direct token consumption in component styles
-- Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable
-
-Scope:
-- Core theme contract
-- Extension CSS token extraction
-- Stored theme preference
-- Shadow host theme application
-- Popup theme selector
-- A second built-in theme
-- Theme-aware bloom and generated motion
-- Specimen coverage for major states
-
-Out of scope:
-- User-created custom themes
-- Theme marketplace
-- Replacing reading modes with theme choices
-
-Stages:
-- done: Design contract (2026-07-27)
-- done: Extract CSS tokens (2026-08-03)
-- done: Persist and apply theme preference (2026-08-03)
-- done: Popup theme switcher (2026-08-03)
-- done: Second built-in theme (2026-08-03)
-- done: Theme-aware bloom and motion (2026-08-03)
-- done: Specimen coverage (2026-08-09)
-- now: Visual QA (2026-08-09)
-
-Recent updates:
-- 2026-08-09 qa: Added a focused theme specimen/manual QA checklist and kept richer social theme customization deferred so the page-bound Lens layer remains quiet.
-- 2026-08-07 implementation: Merged theme switching into main and added the webpage InfoPanel UI skin switcher, so Classic and Signal can be changed from the page overlay as well as the extension popup.
-- 2026-08-06 planning: Re-reviewed the theme-system follow-up through the single-responsibility lens. Next work should stay focused on specimen/manual visual QA and gradual token cleanup; theme storage/application/generated visuals should remain separate from content overlay orchestration, and content.tsx extraction should happen only where it preserves behavior and reduces coupling.
-- 2026-08-03 implementation: Committed theme switching foundation on codex/theme-switching at 9776f67: added theme profiles, stored theme preference, popup skin selector, Shadow host theme attributes, theme-aware marker styles, and theme-aware bloom generation with Classic and Signal skins.
-- 2026-07-27 design: Theme system design documented with a roadmap feedback contract for future implementation stages.
-
-Links:
-- [Feature note](./features/theme-system.md)
-- [Theme system design](./technical/theme-system-design.md)
-
-
-## next
-
 ### Operator Console
 
 Feature ID: `operator-console`
-Status: `next`
+Status: `now`
 Phase: Beta Operations
 Progress: 32
 Current stage: First-pass console implemented
@@ -216,6 +41,7 @@ Next actions:
 - Define and implement durable analytics event capture for marker seen, card open/close, dwell, ref click, reaction, report, and anchor health
 - Define Lens semantic text from body, type, tags, refs, anchor quote, page title, URL/domain, and page context
 - Prototype room-level semantic clustering before cross-page clustering
+- Cover image-region Lens moderation before this feature ships: author-drawn annotation geometry is user-generated visual content, and the current text-only report and review flow cannot moderate it
 
 Scope:
 - Operator-only web console served by the lumen server
@@ -269,60 +95,137 @@ Links:
 - [Operator Console Insights design](./technical/operator-console-insights-design.zh.md)
 
 
-## planned
-
 ### Composer Markdown Preview
 
 Feature ID: `composer-markdown-preview`
-Status: `planned`
-Phase: Phase B
-Progress: 0
-Current stage: Not started
-Last worked: Unknown
+Status: `now`
+Phase: Current Lens Content
+Progress: 85
+Current stage: Lightweight actions, local drafts, and verification
+Last worked: 2026-09-25
 
 Resume point:
-None recorded.
+Shared renderer, edit/preview/split modes, reference insertion, Markdown actions, and local drafts are implemented in the worktree. Typecheck, full tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.
 
 Summary:
-Let Lens authors preview Markdown before publishing when longer Lens content makes that useful.
+Give Lens authors an optional, faithful Markdown preview before publishing without slowing down quick comments.
 
 Why:
-Markdown support is already useful for reading; preview may reduce publishing friction for knowledge and challenge Lens.
+Authors need to see the actual Lens reading experience, including references and anchor context, without slowing down quick comments.
 
 Next actions:
-- None listed.
+- Manual browser smoke for edit/preview/split, caret and scroll preservation, draft recovery, and publish
+- Add targeted composer tests for draft and insertion edge cases where feasible
 
 Scope:
-- Preview toggle inside composer
-- Use the same lightweight Markdown renderer as Lens cards
+- Optional edit/preview toggle using the published Lens renderer and reference presentation
+- Preserve draft, caret, selection, and scroll when switching views
+- Responsive side-by-side preview where space allows, with anchor-context preview
+- Discoverable Lens reference insertion, lightweight Markdown actions, and local draft recovery
 - Keep quick Lens creation fast
 
 Out of scope:
-- Full rich-text editor
+- Full rich-text or WYSIWYG editor
 - Image uploads
 - Tables unless real usage asks for them
 
 Stages:
-- None listed.
+- done: Published-card preview parity (2026-09-25)
+- done: Preserved editing state and responsive preview (2026-09-25)
+- done: Reference insertion and preview feedback (2026-09-25)
+- now: Lightweight actions, local drafts, and verification (2026-09-25)
 
 Recent updates:
-- None listed.
+- 2026-09-25 verification: Implemented shared Lens body rendering and optional edit/preview/split authoring with Markdown actions, reference insertion, and local draft recovery. Full typecheck and test suite pass. Manual extension interactions remain unverified; image drawing-layer preview is deferred with image-region annotations.
+- 2026-09-25 priority: Promoted to now at user request. First active stage is published-card preview parity; implementation progress remains zero until code work is verified.
+- 2026-09-25 design: Expanded preview from a simple Markdown toggle to an optional, faithful Lens-reading preview; kept quick publishing and Markdown source editing. Implementation checklist is in the Lens Content Experience feature note.
 
 Links:
 - [Lens reading design](./product/lens-reading-design.md)
+- [Lens content experience plan](./features/lens-content-experience.md)
+- [Related: Image-Region Lens Annotations (deferred; drawing-layer preview is future work)](./roadmap.md#image-region-lens-annotations)
+- [Related: Cross-page Lens Reference Lookup (preview must show unresolved and cross-page references)](./roadmap.md#cross-page-lens-reference-lookup)
+- [Follow-up: Composer Authoring Refresh (replaces the edit/preview/split control and reference button layout)](./roadmap.md#composer-authoring-refresh)
+
+
+### Composer Authoring Refresh
+
+Feature ID: `composer-authoring-refresh`
+Status: `now`
+Phase: Current Lens Content
+Progress: 90
+Current stage: Composer tests, theme checks, and manual smoke
+Last worked: Unknown
+
+Resume point:
+Composer behavior fixes, footer-row layout, collapsed formatting menu, reference/anonymous/preview toggles, responsive split preview, draft discard, proportional auto-growing textarea, and readable publish errors are implemented. Typecheck, 26 extension tests, and the HTTPS production build pass. The current environment had no browser instance, so loaded-extension desktop/narrow visual smoke remains.
+
+Summary:
+Make writing a Lens feel like leaving a quick note beside a passage, not opening a document editor: tools recede into one footer row and the visual system is unified.
+
+Why:
+The product frame says cards must feel human and quick publishing comes first, and that no Lens should feel like document editing. Today a user has to read past a three-way view switch, a technical label, a monospace box, and a row of tools before writing a one-line joke. The amber 'Lens already here' warning also frames other people's presence, which is the point of lumen, as a problem.
+
+Next actions:
+- Load the extension and smoke-test outside click, auto-grow, format insertion, reference insertion, anonymous mode, preview, draft restore/discard, publish, and anchor scrolling
+- Check the footer at narrow viewport widths and both themes
+- Get owner visual review and make any final spacing adjustments
+
+Scope:
+- Behavior: outside click does not close the composer when the draft is non-empty (collapse or keep open instead of silently relying on autosave)
+- Behavior: proportional body font, a short writing prompt as placeholder, textarea starts at two lines and auto-grows; drop manual resize
+- Behavior: replace raw system error strings with human-readable messages
+- Layout: one footer row with Format (Aa), Reference ([[), Anonymous, and Preview toggles on the left and Cancel / Publish on the right
+- Layout: the six format buttons collapse behind Aa; the word 'link' becomes an icon consistent with the others
+- Layout: remove the full-width 'Insert reference' button; hide the reference toggle when the page has no other Lens; keep [[ typing as the trigger
+- Layout: an icon Anonymous toggle with tooltip replaces the 'Post as Anonymous' checkbox
+- Layout: remove the Edit / Preview / Side by side control; preview is an off-by-default toggle that splits side by side automatically when width allows
+- Layout: remove the 'Body' label
+- Layout: replace the amber overlap warning with a quiet top line such as '3 others wrote here · peek', with correct pluralization
+- Layout: move 'Local draft restored' to the top and add a discard action
+- Layout, open: the mockup shows the selected passage as a faint quote line at the top; the owner declined the matching behavior fix, so confirm at mockup review
+- Visual: reduce corner radii from six values (14/10/8/7/6/4px) to two or three
+- Visual: body text at least 14px; stop using 10-12px for primary content
+- Visual: a single accent colour; the amber palette goes away with the overlap warning
+- Keep existing preview parity, reference insertion, and local draft behavior from Composer Markdown Preview
+
+Out of scope:
+- New keyboard shortcuts (Ctrl/Cmd+Enter to publish, Escape to close); declined by the owner for now
+- Keeping the composer visible when the anchored selection scrolls off screen; declined by the owner for now
+- Showing the selected passage while editing as a behavior fix; declined for now (see the open scope note on the quote line)
+- Section 17 grazing marks applied to the composer quote line; optional idea, not part of this plan
+- Full rich-text or WYSIWYG editor
+- Changes to the published Lens card design
+
+Stages:
+- done: Behavior fixes (2026-09-28)
+- done: Static layout mockup and owner review (2026-09-28)
+- done: Footer-row layout in the composer (2026-09-28)
+- done: Radius, type scale, and accent unification (2026-09-28)
+- now: Composer tests, theme checks, and manual smoke (2026-09-28)
+
+Recent updates:
+- 2026-09-28 progress: Implemented the authoring refresh: non-empty drafts survive outside clicks; the body uses a proportional auto-growing textarea and readable errors; Edit/Preview/Split and Body chrome were replaced by a compact footer with collapsed formatting, reference, anonymous, and preview controls; overlap and restored-draft states were quieted; responsive split preview and existing Markdown/reference/draft behavior were preserved. Added focused behavior and error tests. Typecheck, 26 extension tests, and the HTTPS production build pass; loaded-extension visual smoke remains because no browser instance was available.
+- 2026-09-28 priority: Promoted to now at the owner's request. Behavior fixes are the first active stage; implementation progress remains zero.
+- 2026-09-28 design: Plan agreed with the owner. Of six proposed behavior fixes, three were kept (outside-click safety, writing font and placeholder with auto-grow, readable errors); shortcuts, showing the passage while editing, and off-screen persistence were declined for now. The footer-row layout and visual unification were accepted as proposed.
+
+Links:
+- [Lens content experience plan](./features/lens-content-experience.md)
+- [UI design language](./product/ui-design-language.md)
+- [Depends on: Composer Markdown Preview (manual smoke should land before its controls are replaced)](./roadmap.md#composer-markdown-preview)
 
 
 ### Cross-page Lens Reference Lookup
 
 Feature ID: `cross-page-lens-lookup`
-Status: `planned`
-Phase: Post-stabilization
-Progress: 0
-Current stage: Not started
-Last worked: Unknown
+Status: `now`
+Phase: Current Lens Content
+Progress: 85
+Current stage: Cross-page and same-page verification
+Last worked: 2026-09-25
 
 Resume point:
-None recorded.
+Server GET by Lens id, rate limiting, page-title storage, a read-only reference-preview response, extension bridge, loading/unavailable display, caching, and return navigation are in the worktree. Typecheck, full tests, focused lookup tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.
 
 Summary:
 Resolve `[[lens:id]]` references when the referenced Lens is not on the current page.
@@ -331,26 +234,276 @@ Why:
 Lens references are first-class; cross-page lookup makes the reference graph more useful without exposing Atlas UI.
 
 Next actions:
-- None listed.
+- Verify same-page and cross-page navigation, missing/deleted refs, and SPA page changes in the extension
+- Check anonymous source preview and return behavior with real authenticated Lens data
 
 Scope:
 - Server lookup route
+- Lookup response carries the referenced Lens's full source page URL and title
+- Bounded, rate-limited lookup over non-enumerable Lens ids
+- Anonymous Lens author display redacted in the cross-page response while server-side authorship is preserved
 - Disabled and loading chip states
-- Small referenced Lens preview
+- Small referenced Lens preview and return navigation
+- Searchable Lens insertion in the composer, without formal relationship labels
 
 Out of scope:
 - Visible knowledge graph UI
 - Atlas node editor
 - Recommendation feed
+- Formal reply, supplement, or rebuttal relationship types
 
 Stages:
-- None listed.
+- done: Id-enumeration and anonymity contract (2026-09-25)
+- done: Server lookup and extension bridge (2026-09-25)
+- done: Preview states and return navigation (2026-09-25)
+- now: Cross-page and same-page verification (2026-09-25)
 
 Recent updates:
-- None listed.
+- 2026-09-25 verification: Implemented authenticated, rate-limited Lens-id lookup with source page URL/title and anonymous author redaction, plus extension bridge and cross-page card navigation. Full typecheck and test suite and focused server lookup tests pass. Multi-level and real-page extension smoke checks remain open; image-anchored previews are deferred.
+- 2026-09-25 decision: Settled the cross-page privacy boundary: the lookup response returns the referenced Lens's full source page URL and title. The owner explicitly accepted the consequence that any holder of a Lens id can see that Lens's source page URL. This is no longer an open question. Two requirements remain and are a separate abuse surface from the privacy choice: the lookup must be bounded and rate-limited over non-enumerable Lens ids, and anonymous Lens author display must be redacted in the cross-page response while server-side authorship is preserved.
+- 2026-09-25 priority: Promoted to now at user request. Lookup/access contract is the first active stage; implementation progress remains zero.
+- 2026-09-25 design: Kept citations as free-form user expression, with lookup and navigation but no formal Lens relationship labels. Coordinated with composer insertion in the Lens Content Experience plan.
 
 Links:
-- None listed.
+- [Lens content experience plan](./features/lens-content-experience.md)
+- [Related: Composer Markdown Preview (cross-page preview reuses the preview renderer)](./roadmap.md#composer-markdown-preview)
+- [Related: Image-Region Lens Annotations (deferred; image-anchored previews are future work)](./roadmap.md#image-region-lens-annotations)
+
+
+## ongoing
+
+### Beta Stabilization
+
+Feature ID: `beta-stabilization`
+Status: `ongoing`
+Phase: Phase A
+Progress: 62
+Current stage: Dogfood and verification
+Last worked: 2026-09-22
+
+Resume point:
+Continue with manual smoke testing and backup/observability review before inviting more beta users.
+
+Summary:
+Keep the current page-bound Lens loop stable before inviting more users.
+
+Why:
+The current beta hypothesis depends on reliable Lens creation, anchoring, reading modes, and companion opt-in behavior.
+
+Next actions:
+- Run focused automated tests
+- Run the manual smoke checklist from project status
+- Review open reports
+- Decide the backup and observability minimum for broader beta use
+
+Scope:
+- Keep production API-base build guard working
+- Keep canonicalization tests passing
+- Re-test companion mode after service-worker or WebSocket changes
+- Review open reports through the operator queue
+- Back up local and server data before broader beta use
+
+Out of scope:
+- Durable Lounge history
+- Atlas UI
+- Public reputation systems
+
+Stages:
+- done: Current Lens loop (2026-05-06)
+- now: Manual smoke tests (2026-07-27)
+- next: Backup and observability review
+- next: Ops hardening plan recorded (2026-09-22)
+
+Recent updates:
+- 2026-09-25 priority: Moved from now to the new ongoing category so continuous stabilization work is not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: stabilization stays always-active work, it simply no longer competes for a now slot.
+- 2026-09-22 plan: Long-term dev/ops audit produced a prioritized hardening plan at docs/features/beta-ops-hardening.md. Phases: (1) WAL-safe scheduled backup + offsite keys.json + token recovery; (2) CI workflow; (3) WS revocation/expiry re-check; (4) observability (fix /api/status false-positive writability probe, slow-request logging, windowed error rate, WS close-code logs); (5) config fail-fast + request-body cap + WS rate/abuse guards + rate-limit IP attribution; (6) moderation audit table + Biome + dep pinning + server tests. ARCHITECTURE.md/.zh.md corrected: Litestream marked planned (not shipped) to match apps/server/README.md.
+- 2026-07-27 roadmap: Added to the public roadmap as the active stabilization track.
+- 2026-05-06 status: Project status moved to pre-release beta stabilization.
+
+Links:
+- [Feature note](./features/beta-stabilization.md)
+- [Project status](./project-status.md)
+
+
+### Roadmap Page
+
+Feature ID: `roadmap-page`
+Status: `ongoing`
+Phase: Project Communication
+Progress: 100
+Current stage: Content review
+Last worked: 2026-07-29
+
+Resume point:
+Roadmap is local/static-first, has a local stdio MCP server, and should stay out of the lumen cloud server boundary.
+
+Summary:
+Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.
+
+Why:
+A public roadmap helps beta users and future agents see what is moving without turning planning into a heavy project-management system.
+
+Next actions:
+- Review roadmap wording in the browser
+- Configure bun run mcp:roadmap in the MCP client that should read the roadmap
+- Keep lumen deployment free of Roadmap runtime
+
+Scope:
+- Roadmap JSON source of truth
+- Static docs page renderer
+- Feature stages and progress
+- Recent updates per feature
+- Homepage entry point
+- Generated agent Markdown
+- Feature notebook notes
+- Local-only roadmap preview server
+- Local stdio MCP server
+
+Out of scope:
+- GitHub issue synchronization
+- Automatic changelog generation
+- A full project-management dashboard
+
+Stages:
+- done: Roadmap schema (2026-07-27)
+- done: Roadmap page (2026-07-27)
+- cut: Feature CRUD API (2026-07-28)
+- cut: Roadmap SQLite persistence (2026-07-28)
+- done: Feature notebook and agent export (2026-07-28)
+- done: Separate from lumen server (2026-07-28)
+- done: Local Roadmap MCP (2026-07-29)
+- now: Content review (2026-07-28)
+
+Recent updates:
+- 2026-09-25 priority: Moved to ongoing: the roadmap remains active for content review and maintenance without competing for a current Lens content implementation slot.
+- 2026-07-29 mcp: Added a local stdio MCP server for roadmap resources and feature-stage update tools.
+- 2026-07-28 architecture: Removed Roadmap from the lumen server boundary and kept it as a local/static project notebook.
+- 2026-07-28 agent: Added feature notebooks and generated docs/roadmap.md so fresh-context agents can resume feature work.
+- 2026-07-27 api: Roadmap Studio plan saved; public API, SQLite persistence, and operator feature CRUD moved into active development.
+
+Links:
+- [Feature note](./features/roadmap-page.md)
+- [Roadmap page](./roadmap.html)
+- [Roadmap Studio design](./technical/roadmap-studio-design.md)
+
+
+### Theme System
+
+Feature ID: `theme-system`
+Status: `ongoing`
+Phase: Beta Quality
+Progress: 88
+Current stage: Visual QA
+Last worked: 2026-08-09
+
+Resume point:
+Theme switching has a documented specimen/manual QA checklist. Continue by running Classic and Signal through the checklist on real pages, then gradually replace CSS override rules with direct token consumption.
+
+Summary:
+Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.
+
+Why:
+lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.
+
+Next actions:
+- Run the theme QA checklist across Classic and Signal on real pages from both popup and webpage InfoPanel entry points
+- Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior
+- Progressively replace the post-hoc CSS override layer with direct token consumption in component styles
+- Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable
+
+Scope:
+- Core theme contract
+- Extension CSS token extraction
+- Stored theme preference
+- Shadow host theme application
+- Popup theme selector
+- A second built-in theme
+- Theme-aware bloom and generated motion
+- Specimen coverage for major states
+
+Out of scope:
+- User-created custom themes
+- Theme marketplace
+- Replacing reading modes with theme choices
+
+Stages:
+- done: Design contract (2026-07-27)
+- done: Extract CSS tokens (2026-08-03)
+- done: Persist and apply theme preference (2026-08-03)
+- done: Popup theme switcher (2026-08-03)
+- done: Second built-in theme (2026-08-03)
+- done: Theme-aware bloom and motion (2026-08-03)
+- done: Specimen coverage (2026-08-09)
+- now: Visual QA (2026-08-09)
+
+Recent updates:
+- 2026-09-25 priority: Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot.
+- 2026-08-09 qa: Added a focused theme specimen/manual QA checklist and kept richer social theme customization deferred so the page-bound Lens layer remains quiet.
+- 2026-08-07 implementation: Merged theme switching into main and added the webpage InfoPanel UI skin switcher, so Classic and Signal can be changed from the page overlay as well as the extension popup.
+- 2026-08-06 planning: Re-reviewed the theme-system follow-up through the single-responsibility lens. Next work should stay focused on specimen/manual visual QA and gradual token cleanup; theme storage/application/generated visuals should remain separate from content overlay orchestration, and content.tsx extraction should happen only where it preserves behavior and reduces coupling.
+- 2026-08-03 implementation: Committed theme switching foundation on codex/theme-switching at 9776f67: added theme profiles, stored theme preference, popup skin selector, Shadow host theme attributes, theme-aware marker styles, and theme-aware bloom generation with Classic and Signal skins.
+
+Links:
+- [Feature note](./features/theme-system.md)
+- [Theme system design](./technical/theme-system-design.md)
+
+
+## planned
+
+### Image-Region Lens Annotations
+
+Feature ID: `image-region-lens-annotations`
+Status: `planned`
+Phase: Current Lens Content
+Progress: 0
+Current stage: Deferred; feasibility spike when resumed
+Last worked: 2026-09-25
+
+Resume point:
+Deferred at user request. Keep the image feasibility spike, target contract, and candidate design as future work; do not block composer preview or cross-page Lens lookup on image support.
+
+Summary:
+Attach text and author-drawn annotations to image content without obscuring the image by default.
+
+Why:
+Multiple readers may explain different parts of an image-based formula while keeping the original article readable.
+
+Next actions:
+- Resume only after the user re-prioritizes image-region annotations
+- Start with image identity and image-side marker feasibility before authoring or candidate rendering
+
+Scope:
+- One restrained marker beside an image groups multiple user-authored Lens candidates
+- Text-first candidate card with no drawing layer visible by default
+- Order candidates by publication time, newest first, with stable id tie-breaking
+- Selecting a candidate shows only its arrows/highlighter drawing layer on the original image
+- Explicit image identity, relative drawing geometry, and safe orphan recovery
+
+Out of scope:
+- Showing the most-supported candidate automatically
+- Simultaneously stacking every candidate's drawings
+- Personal Lens collections or formal Lens relationship types
+- Unverified SVG, CSS-background, and canvas-rendered surfaces in the first pass
+
+Stages:
+- planned: Image feasibility spike (2026-09-25)
+- planned: Image target and drawing contract (2026-09-25)
+- planned: Image drawing and Lens authoring
+- planned: Grouped marker and text-first candidate reader (2026-09-25)
+- planned: Recovery, accessibility, and real-page verification
+
+Recent updates:
+- 2026-09-25 priority: Deferred at owner request. Keep the agreed design and implementation checklist, but do not start the image feasibility spike or implementation now. Composer preview and cross-page Lens lookup proceed independently of image support.
+- 2026-09-25 decision: Supersedes the previous ordering decision: show image annotation candidates by publication time, newest first, with stable id tie-breaking. The candidate-reader stage is planned rather than blocked; drawings remain hidden until the reader selects a candidate.
+- 2026-09-25 decision: Candidate ordering stays deliberately open. Support or popularity-based ordering is ruled out by the no-reputation principle, so ordering cannot be settled by borrowing a ranking signal. The grouped candidate reader is therefore blocked: candidate rendering cannot start until an ordering rule is chosen.
+- 2026-09-25 priority: Promoted to now at user request. Image target and drawing contract is the first active stage; implementation progress remains zero.
+- 2026-09-25 design: Agreed on a single image-side marker, text-first candidates, and user-selected drawing overlays hidden by default. Tool details, candidate ordering, and exact image support remain open design decisions.
+
+Links:
+- [Lens content experience plan](./features/lens-content-experience.md)
+- [Lens anchoring design](./technical/lens-anchoring.md)
+- [Related: Composer Markdown Preview (drawing-layer preview is future work)](./roadmap.md#composer-markdown-preview)
+- [Related: Cross-page Lens Reference Lookup (image-anchored preview is future work)](./roadmap.md#cross-page-lens-reference-lookup)
 
 
 ## exploring
@@ -444,6 +597,47 @@ Recent updates:
 Links:
 - [Theme system](./features/theme-system.md)
 - [Persistent Lounge design](./product/persistent-lounge-design.md)
+
+
+### Personal Lens Collections
+
+Feature ID: `personal-lens-collections`
+Status: `deferred`
+Phase: Future Lens Organization
+Progress: 0
+Current stage: Deferred
+Last worked: Unknown
+
+Resume point:
+None recorded.
+
+Summary:
+Privately organize Lens cards and optionally publish a collection reference inside a Lens.
+
+Why:
+Personal organization may become useful, but precise page-bound Lens annotation is the current focus.
+
+Next actions:
+- None listed.
+
+Scope:
+- Private personal collections by default
+- Optional publication of a collection reference inside a Lens
+- Revisit proposals, issues, and open contributions only when collaboration is reopened
+
+Out of scope:
+- Multi-person collection management in the current beta
+- Project-organization ownership in the current beta
+- Replacing page-bound Lens cards with collection content
+
+Stages:
+- None listed.
+
+Recent updates:
+- 2026-09-25 decision: Deferred personal collections and optional publication as Lens references. Multi-person participation and project ownership are out of scope; focus next on precise annotation of image and formula regions.
+
+Links:
+- None listed.
 
 
 ### Persistent Lounge
