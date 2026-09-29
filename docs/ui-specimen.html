@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lumen UI Specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   lumen UI Specimen
+   A local design debug surface. Not shipped product UI.
+   Purpose:
+   1. Cover the component states listed in docs/technical/theme-system-design.md
+   2. Let us test every component against 4 host-page backgrounds
+   3. Compare the CURRENT "purple glass" identity vs a "light / optics"
+      identity proposal that stays constant while palette themes change
+   ========================================================================= */
+
+/* ---- Theme contract (mirrors theme-system-design.md section 4) ---------- */
+:root{
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* semantic palette - CURRENT (classic purple/amber) */
+  --c-text:#1a1a1a;
+  --c-muted:#776b80;
+  --c-primary:#4a1a7a;
+  --c-primary-bright:#8b5cf6;
+  --c-accent:#f59e0b;
+  --c-danger:#b91c1c;
+  --c-warning:#b45309;
+  --c-success:#15803d;
+  --c-live:#22c55e;
+
+  --surface-panel:rgba(255,255,255,0.97);
+  --surface-soft:#faf6ff;
+  --surface-accent-soft:#fffbeb;
+
+  --border-subtle:rgba(107,33,168,0.18);
+  --border-strong:rgba(107,33,168,0.32);
+
+  --radius-control:8px;
+  --radius-panel:16px;
+  --radius-pill:999px;
+
+  --shadow-panel:0 20px 50px rgba(80,60,130,0.22);
+  --shadow-control:0 6px 20px rgba(80,60,130,0.18);
+
+  --motion-enter:180ms cubic-bezier(0.2,0.8,0.2,1);
+  --bloom-dur:820ms;
+  --bloom-ease:cubic-bezier(0.16,1,0.3,1);
+
+  /* identity treatment switches - CURRENT = flat glass */
+  --marker-treat:underline;   /* underline | lens */
+  --orb-treat:pill;           /* pill | lens */
+  --bloom-edge:solid;         /* solid | prism */
+  --optic-glow:0;             /* 0..1 how much optical glow to show */
+}
+
+/* ---- Identity proposal: LIGHT / OPTICS ---------------------------------
+   Keeps the palette but changes BEHAVIOUR: markers read as a lens sweep,
+   the orb is a real optical element, bloom edges carry prismatic split,
+   and hovered elements emit a soft focus glow. This is the "constant core"
+   that would survive a palette theme swap. ------------------------------- */
+[data-identity="light"]{
+  --marker-treat:lens;
+  --orb-treat:lens;
+  --bloom-edge:prism;
+  --optic-glow:1;
+  --shadow-panel:0 18px 44px rgba(80,60,130,0.18), 0 0 30px rgba(139,92,246,0.10);
+}
+
+/* ---- Palette theme swap demo (proves core survives) --------------------- */
+[data-palette="paper"]{
+  --c-text:#26211b; --c-muted:#776d63;
+  --c-primary:#24515c; --c-primary-bright:#3a8794; --c-accent:#c8762d;
+  --surface-panel:rgba(255,253,248,0.98); --surface-soft:#eaf5f3; --surface-accent-soft:#fdf3e7;
+  --border-subtle:rgba(36,81,92,0.18); --border-strong:rgba(36,81,92,0.32);
+  --shadow-panel:0 18px 44px rgba(54,45,32,0.18);
+}
+
+/* =========================================================================
+   Specimen chrome (the debug page shell itself - neutral, not lumen UI)
+   ========================================================================= */
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-ui);color:#e7e3ee;background:#14121a}
+.toolbar{
+  position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:18px;align-items:center;
+  padding:14px 22px;background:#0d0b12;border-bottom:1px solid rgba(255,255,255,0.08)
+}
+.toolbar h1{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.01em;color:#fff}
+.toolbar h1 small{font:600 10px/1 var(--font-mono);letter-spacing:0.14em;text-transform:uppercase;color:#8b5cf6;margin-left:8px}
+.tgroup{display:flex;align-items:center;gap:7px}
+.tgroup>label{font:600 10px/1 var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:#8e86a0}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,0.12);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:#c9c3d6;font:600 12px var(--font-ui);padding:6px 11px;cursor:pointer}
+.seg button.on{background:#8b5cf6;color:#fff}
+.seg button+button{border-left:1px solid rgba(255,255,255,0.12)}
+
+/* the simulated host reading page --------------------------------------- */
+.hoststage{padding:34px;min-height:60vh}
+.hostpage{
+  position:relative;max-width:1180px;margin:0 auto;padding:44px 52px;border-radius:14px;
+  line-height:1.75;font-size:16px;overflow:hidden
+}
+/* host background variants */
+[data-host="paper"] .hostpage{background:#ffffff;color:#1f2430}
+[data-host="dark"]  .hostpage{background:#0f1420;color:#c7cede}
+[data-host="image"] .hostpage{background:
+  linear-gradient(rgba(20,10,40,0.35),rgba(20,10,40,0.35)),
+  linear-gradient(135deg,#7c3aed,#2563eb 40%,#0ea5e9 70%,#f59e0b);color:#fff}
+[data-host="code"]  .hostpage{background:#0d1117;color:#adbac7;font-family:var(--font-mono);font-size:14px}
+.hostpage h2{font-size:30px;line-height:1.15;letter-spacing:-0.03em;margin:0 0 18px}
+.hostpage p{max-width:720px;margin:0 0 16px}
+
+/* =========================================================================
+   lumen COMPONENTS (consume the theme contract only)
+   ========================================================================= */
+
+/* marker: underline (current) vs lens sweep (proposal) ------------------- */
+.mark{position:relative;cursor:pointer;color:inherit}
+[data-host="dark"] .mark,[data-host="image"] .mark,[data-host="code"] .mark{color:inherit}
+/* current: gradient underline + dotted dots */
+:root .mark, [data-identity="current"] .mark{
+  background:linear-gradient(to bottom,transparent 58%,color-mix(in srgb,var(--c-primary-bright) 22%,transparent) 58%);
+}
+[data-identity="current"] .mark.hot{
+  background:linear-gradient(to bottom,transparent 52%,color-mix(in srgb,var(--c-accent) 30%,transparent) 52%);
+}
+/* proposal: a thin light beam that brightens on hover, plus a faint halo */
+[data-identity="light"] .mark{
+  padding:0 2px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c-primary-bright) 14%,transparent),transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--c-primary-bright) 45%,transparent);
+  transition:box-shadow 260ms var(--bloom-ease),background 260ms ease;
+}
+[data-identity="light"] .mark:hover{
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c-primary-bright) 26%,transparent) 40%,color-mix(in srgb,var(--c-accent) 22%,transparent),transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--c-accent) 60%,transparent),0 0 14px color-mix(in srgb,var(--c-primary-bright) 35%,transparent);
+}
+[data-identity="light"] .mark.hot{
+  box-shadow:0 1px 0 color-mix(in srgb,var(--c-accent) 55%,transparent),0 0 12px color-mix(in srgb,var(--c-accent) 30%,transparent);
+}
+
+/* the Lens orb --------------------------------------------------------- */
+.orb{
+  position:absolute;right:26px;bottom:26px;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 15px;border:1px solid var(--border-subtle);border-radius:var(--radius-pill);
+  background:linear-gradient(135deg,#fff,var(--surface-soft));color:var(--c-primary);
+  font-size:13px;font-weight:800;box-shadow:var(--shadow-control)
+}
+.orb .live{width:7px;height:7px;border-radius:999px;background:var(--c-live);box-shadow:0 0 8px var(--c-live)}
+.orb .badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:var(--surface-accent-soft);color:var(--c-warning);font-size:10px}
+/* proposal: lens orb = optical disc with refraction highlight + glow */
+[data-identity="light"] .orb{
+  width:46px;height:46px;padding:0;justify-content:center;border-radius:999px;
+  background:radial-gradient(circle at 35% 28%,#fff 0%,var(--surface-soft) 38%,color-mix(in srgb,var(--c-primary-bright) 22%,#fff) 100%);
+  box-shadow:var(--shadow-control),inset 0 0 0 1px rgba(255,255,255,0.7),inset -6px -8px 14px color-mix(in srgb,var(--c-primary) 18%,transparent),0 0 24px color-mix(in srgb,var(--c-primary-bright) 30%,transparent);
+  gap:0;position:absolute
+}
+[data-identity="light"] .orb .txt{font:800 12px var(--font-ui);color:var(--c-primary)}
+[data-identity="light"] .orb .badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px}
+[data-identity="light"] .orb .live{position:absolute;bottom:2px;right:2px}
+
+/* Lens card ------------------------------------------------------------ */
+.gallery{max-width:1180px;margin:0 auto;padding:8px 34px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.section-h{max-width:1180px;margin:28px auto 4px;padding:0 34px;color:#c9c3d6;font:700 12px var(--font-mono);letter-spacing:0.14em;text-transform:uppercase}
+.section-h small{display:block;margin-top:5px;font:400 12px var(--font-ui);letter-spacing:0;text-transform:none;color:#8e86a0}
+.card{
+  position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;overflow:hidden;
+  border:1px solid var(--border-subtle);border-radius:var(--radius-panel);
+  background:var(--surface-panel);color:var(--c-text);box-shadow:var(--shadow-panel)
+}
+/* type is shown by a SHAPE glyph, not a colour (keeps palette for state) */
+.type{display:flex;align-items:center;gap:9px}
+.glyph{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;color:var(--c-primary)}
+.glyph svg{width:22px;height:22px}
+.eyebrow{font:700 10px var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--c-muted)}
+.card h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-0.02em;color:var(--c-text)}
+.card p{margin:0;font-size:13.5px;line-height:1.55;color:var(--c-muted)}
+.author{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--c-muted)}
+.avatar{width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,var(--c-primary-bright),var(--c-accent))}
+.quote{margin:2px 0 0;padding:9px 11px;border-left:3px solid var(--border-strong);border-radius:8px;background:var(--surface-soft);color:var(--c-muted);font-size:12px;font-style:italic;line-height:1.45}
+.rx{display:flex;flex-wrap:wrap;gap:6px}
+.rx span{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 9px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--surface-panel);color:var(--c-primary);font-size:12px;font-weight:700;cursor:pointer}
+.rx span.picked{background:var(--surface-accent-soft);border-color:color-mix(in srgb,var(--c-accent) 45%,transparent);color:var(--c-warning)}
+
+/* composer ------------------------------------------------------------- */
+.composer{gap:10px;border-radius:8px}
+.composer textarea{width:100%;min-height:74px;resize:none;border:1px solid var(--border-subtle);border-radius:6px;background:var(--surface-soft);color:var(--c-text);font:400 15px/1.5 var(--font-ui);padding:10px}
+.composer .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.composer-tools{display:flex;align-items:center;gap:4px}
+.composer-tools button{height:30px;min-width:30px;padding:0 7px;border:1px solid var(--border-subtle);border-radius:6px;background:transparent;color:var(--c-muted);font:700 11px var(--font-ui);cursor:pointer}
+.composer-tools button.on{border-color:var(--border-strong);color:var(--c-primary);background:var(--surface-soft)}
+.btn{border:0;border-radius:var(--radius-control);padding:8px 16px;font:700 13px var(--font-ui);cursor:pointer;background:var(--c-primary);color:#fff;box-shadow:var(--shadow-control)}
+.btn.ghost{background:transparent;color:var(--c-primary);border:1px solid var(--border-subtle);box-shadow:none}
+
+/* reading mode + companion + toss -------------------------------------- */
+.modeswitch{display:inline-flex;border:1px solid var(--border-subtle);border-radius:999px;background:var(--surface-panel);padding:3px}
+.modeswitch button{border:0;background:transparent;color:var(--c-muted);font:600 12px var(--font-ui);padding:6px 13px;border-radius:999px;cursor:pointer}
+.modeswitch button.on{background:var(--c-primary);color:#fff}
+.companion .row2{display:flex;align-items:center;justify-content:space-between;color:var(--c-primary);font-size:12px;font-weight:800}
+.chat{padding:7px 10px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--surface-soft);color:var(--c-muted);font-size:12px}
+.toss{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--surface-panel);color:var(--c-primary);font:800 12px var(--font-mono);box-shadow:var(--shadow-control)}
+
+/* state chips ---------------------------------------------------------- */
+.states{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 11px;border-radius:999px;font:700 12px var(--font-ui);border:1px solid transparent}
+.chip.err{background:color-mix(in srgb,var(--c-danger) 12%,transparent);color:var(--c-danger);border-color:color-mix(in srgb,var(--c-danger) 30%,transparent)}
+.chip.warn{background:color-mix(in srgb,var(--c-warning) 12%,transparent);color:var(--c-warning);border-color:color-mix(in srgb,var(--c-warning) 30%,transparent)}
+.chip.ok{background:color-mix(in srgb,var(--c-success) 12%,transparent);color:var(--c-success);border-color:color-mix(in srgb,var(--c-success) 30%,transparent)}
+.chip.disabled{background:rgba(120,120,120,0.12);color:#9a94a4;border-color:rgba(120,120,120,0.25)}
+.chip.live{background:color-mix(in srgb,var(--c-live) 14%,transparent);color:var(--c-success);border-color:color-mix(in srgb,var(--c-live) 34%,transparent)}
+.chip.orphan{background:var(--surface-soft);color:var(--c-muted);border-color:var(--border-subtle);border-style:dashed}
+
+/* cluster heat + collapse --------------------------------------------- */
+.stack{position:relative;height:120px}
+.stack .card{position:absolute;left:0;width:70%}
+.stack .card:nth-child(1){top:0;z-index:3}
+.stack .card:nth-child(2){top:10px;left:14px;z-index:2;filter:brightness(0.98)}
+.stack .card:nth-child(3){top:20px;left:28px;z-index:1;filter:brightness(0.96)}
+.heat{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font:700 11px var(--font-mono);background:linear-gradient(90deg,color-mix(in srgb,var(--c-primary-bright) 18%,transparent),color-mix(in srgb,var(--c-accent) 22%,transparent));color:var(--c-primary)}
+
+/* bloom ---------------------------------------------------------------- */
+.bloombox{position:relative;height:150px;display:grid;place-items:center}
+.bloombtn{z-index:2}
+.bloom{position:absolute;inset:0;pointer-events:none}
+.shape{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);border:2px solid var(--co);opacity:0;transform:translate(-50%,-50%) scale(0)}
+.shape.fill{background:var(--co);border-color:transparent}
+.shape.circle{border-radius:999px}
+.shape.square{border-radius:3px}
+.shape.plus::before,.shape.plus::after{position:absolute;inset:50% auto auto 50%;width:100%;height:2px;background:var(--co);content:"";transform:translate(-50%,-50%)}
+.shape.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+/* prismatic edge for the optics identity */
+[data-identity="light"] .shape:not(.fill){box-shadow:0 0 6px color-mix(in srgb,var(--co) 60%,transparent);border-image:linear-gradient(90deg,#22d3ee,#8b5cf6,#f59e0b) 1}
+.playing .shape{animation:bloom var(--bloom-dur) var(--bloom-ease) var(--d) both}
+@keyframes bloom{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(0)}
+  20%{opacity:1;transform:translate(calc(-50% + var(--dx)*0.35),calc(-50% + var(--dy)*0.35)) scale(1.1) rotate(16deg)}
+  60%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(40deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.18),calc(-50% + var(--dy)*1.18)) scale(0.5) rotate(66deg)}
+}
+
+/* reading-mode dimming (quiet hides social weight) --------------------- */
+[data-mode="quiet"] .social-weight{opacity:0.28}
+[data-mode="thinking"] .social-weight{opacity:0.7}
+[data-mode="full"] .social-weight{opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
+}
+[data-reduce="on"] *,[data-reduce="on"] *::before,[data-reduce="on"] *::after{animation-duration:1ms!important;transition-duration:1ms!important}
+</style>
+</head>
+<body data-host="paper" data-identity="current" data-palette="classic" data-mode="thinking" data-reduce="off">
+
+<div class="toolbar">
+  <h1>lumen<small>UI specimen</small></h1>
+  <div class="tgroup"><label>host bg</label>
+    <div class="seg" id="host">
+      <button data-v="paper" class="on">paper</button>
+      <button data-v="dark">dark docs</button>
+      <button data-v="image">image</button>
+      <button data-v="code">code</button>
+    </div>
+  </div>
+  <div class="tgroup"><label>identity</label>
+    <div class="seg" id="identity">
+      <button data-v="current" class="on">current glass</button>
+      <button data-v="light">light / optics</button>
+    </div>
+  </div>
+  <div class="tgroup"><label>palette</label>
+    <div class="seg" id="palette">
+      <button data-v="classic" class="on">classic</button>
+      <button data-v="paper">paper</button>
+    </div>
+  </div>
+  <div class="tgroup"><label>mode</label>
+    <div class="seg" id="mode">
+      <button data-v="quiet">quiet</button>
+      <button data-v="thinking" class="on">thinking</button>
+      <button data-v="full">full</button>
+    </div>
+  </div>
+  <div class="tgroup"><label>reduced motion</label>
+    <div class="seg" id="reduce">
+      <button data-v="off" class="on">off</button>
+      <button data-v="on">on</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Simulated host page with in-context markers + orb ===== -->
+<div class="hoststage">
+  <article class="hostpage">
+    <h2>The web feels different when someone has been here before.</h2>
+    <p>Most pages are silent after publication. Readers arrive alone, think alone,
+      and leave no trace for the next person.</p>
+    <p>lumen adds a small social layer that respects the page. A Lens can attach to
+      <span class="mark">this exact passage</span>, persist over time, and become part of
+      the page's memory. Other readers can react to <span class="mark hot">a passage that got hot</span>
+      without turning the page into a wall of motion.</p>
+    <p>Comments, questions, references, and tiny reactions accumulate where they belong:
+      beside the thing people were reading.</p>
+    <div class="orb"><span class="live"></span><span class="txt">4</span><span class="badge">2</span></div>
+  </article>
+</div>
+
+<!-- ===== Lens card types (shape-coded, not colour-coded) ===== -->
+<div class="section-h">Lens card types
+  <small>Type is signalled by an outline glyph, keeping the palette free to mean state (hot / live / you).</small></div>
+<div class="gallery">
+  <!-- quick -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h10M4 19h7"/></svg></span><span class="eyebrow">quick</span></div>
+    <div class="author"><span class="avatar"></span>maya · 2h</div>
+    <p>This is exactly my last sprint review. Dangerously familiar.</p>
+    <div class="rx social-weight"><span class="picked">lol 3</span><span>true 2</span><span>+</span></div>
+  </article>
+  <!-- question -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 1 1 3.6 2.7c-.7.3-1 .8-1 1.6M12 17h.01"/></svg></span><span class="eyebrow">question</span></div>
+    <h3>Is the author assuming too much here?</h3>
+    <p>Can someone give a real-world example of when this actually holds?</p>
+    <div class="quote">"…the social unit is a card anchored to real text."</div>
+    <div class="rx social-weight"><span>3 replies</span><span>+</span></div>
+  </article>
+  <!-- poll -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></span><span class="eyebrow">poll</span></div>
+    <h3>Rewrite or refactor?</h3>
+    <div class="rx social-weight" style="flex-direction:column;align-items:stretch">
+      <span style="justify-content:space-between;width:100%">refactor <b>62%</b></span>
+      <span style="justify-content:space-between;width:100%">rewrite <b>38%</b></span>
+    </div>
+  </article>
+  <!-- knowledge -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4-8 4-8-4 8-4zM4 11l8 4 8-4M4 15l8 4 8-4"/></svg></span><span class="eyebrow">knowledge</span></div>
+    <h3>Sunk cost is glowing here.</h3>
+    <p>The more a team has already invested, the harder it becomes to judge whether continuing still makes sense.</p>
+    <div class="rx social-weight"><span>save</span><span class="picked">aha 5</span></div>
+  </article>
+  <!-- long lens: preview + read more -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="eyebrow">knowledge · long</span></div>
+    <h3>Why this code works</h3>
+    <p>The closure captures the loop variable by reference, so by the time the callback runs the loop has finished and every handler sees the final value. Rebinding with a block-scoped… <a href="#" style="color:var(--c-primary);font-weight:700;text-decoration:none">Read more</a></p>
+    <div class="rx social-weight"><span>true 4</span></div>
+  </article>
+  <!-- referenced lens -->
+  <article class="card">
+    <div class="type"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span><span class="eyebrow">reference</span></div>
+    <h3>See also</h3>
+    <p>Builds on <a href="#" style="color:var(--c-primary);font-weight:700;text-decoration:none">[[lens:sunk-cost]]</a> and <a href="#" style="color:var(--c-primary);font-weight:700;text-decoration:none">[[url:hbr.org/…]]</a>.</p>
+  </article>
+</div>
+
+<!-- ===== Composer + controls ===== -->
+<div class="section-h">Creation &amp; controls</div>
+<div class="gallery">
+  <article class="card composer">
+    <div class="eyebrow">new lens · anchored to selection</div>
+    <textarea placeholder="Leave a trace beside this passage…"></textarea>
+    <div class="row">
+      <div class="composer-tools">
+        <button class="on" title="Formatting">Aa</button>
+        <button title="Reference a Lens">[[</button>
+        <button title="Post anonymously">Anon</button>
+        <button title="Preview">Preview</button>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn ghost">Cancel</button><button class="btn">Publish</button></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="eyebrow">reading mode</div>
+    <div class="modeswitch" id="modeMirror"><button data-v="quiet">Quiet</button><button data-v="thinking" class="on">Thinking</button><button data-v="full">Full</button></div>
+    <p>Quiet dims social weight to a whisper; Full brings the room up. In the optics identity this maps to how <b>bright</b> the page is lit.</p>
+    <div class="states">
+      <span class="heat social-weight">◕ 12 here</span>
+      <span class="chip live social-weight">● 2 live</span>
+    </div>
+  </article>
+
+  <article class="card companion">
+    <div class="row2"><span>Companion on</span><span>2 here</span></div>
+    <div class="chat">alex: I am on this paragraph too.</div>
+    <div class="chat">maya: leaving a Lens, this is the good bit.</div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="toss">aha</span><span class="toss">lol</span><span style="font-size:12px;color:var(--c-muted)">tiny, opt-in, ephemeral</span></div>
+  </article>
+</div>
+
+<!-- ===== States & density ===== -->
+<div class="section-h">States, density &amp; the signature bloom</div>
+<div class="gallery">
+  <article class="card">
+    <div class="eyebrow">system states</div>
+    <div class="states">
+      <span class="chip ok">saved</span>
+      <span class="chip warn">re-anchoring…</span>
+      <span class="chip err">failed to post</span>
+      <span class="chip disabled">no token</span>
+      <span class="chip orphan">orphaned lens</span>
+    </div>
+    <p>Every theme must cover these. Orphan uses a dashed outline (structure), not a scary colour.</p>
+  </article>
+
+  <article class="card">
+    <div class="eyebrow">cluster heat &amp; stacking</div>
+    <p>A hot passage collapses many Lens into a stack with a heat count, instead of stacking transparency.</p>
+    <div class="stack">
+      <div class="card"><div class="heat">◕ 20 lens</div><h3 style="font-size:15px">top of stack</h3></div>
+      <div class="card"></div>
+      <div class="card"></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="eyebrow">geometric bloom · signature</div>
+    <p>The one motion that should recur everywhere a Lens appears. Toggle identity to see prismatic edges.</p>
+    <div class="bloombox">
+      <button class="btn bloombtn" id="bloomBtn">Open a Lens</button>
+      <div class="bloom" id="bloom">
+        <span class="shape circle"      style="--s:12px;--co:#8b5cf6;--dx:-46px;--dy:-30px;--d:0ms"></span>
+        <span class="shape square fill" style="--s:11px;--co:#f59e0b;--dx:40px;--dy:-40px;--d:60ms"></span>
+        <span class="shape plus"        style="--s:15px;--co:#7c3aed;--dx:52px;--dy:18px;--d:120ms"></span>
+        <span class="shape circle fill" style="--s:9px;--co:#22d3ee;--dx:-30px;--dy:44px;--d:90ms"></span>
+        <span class="shape square"      style="--s:13px;--co:#8b5cf6;--dx:8px;--dy:54px;--d:150ms"></span>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+const root = document.body;
+function wire(id, attr, mirror){
+  document.getElementById(id).addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    root.setAttribute(attr, b.dataset.v);
+    [...e.currentTarget.children].forEach(c=>c.classList.toggle('on', c===b));
+    if(mirror){ const m=document.getElementById(mirror); if(m)[...m.children].forEach(c=>c.classList.toggle('on', c.dataset.v===b.dataset.v)); }
+  });
+}
+wire('host','data-host');
+wire('identity','data-identity');
+wire('palette','data-palette');
+wire('mode','data-mode','modeMirror');
+wire('reduce','data-reduce');
+// mode mirror inside a card drives the same attribute
+document.getElementById('modeMirror').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  root.setAttribute('data-mode',b.dataset.v);
+  [...document.getElementById('mode').children].forEach(c=>c.classList.toggle('on',c.dataset.v===b.dataset.v));
+  [...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));
+});
+// bloom replay
+const bloom=document.getElementById('bloom');
+document.getElementById('bloomBtn').addEventListener('click',()=>{
+  bloom.classList.remove('playing'); void bloom.offsetWidth; bloom.classList.add('playing');
+});
+</script>
+</body>
+</html>
