@@ -1,5 +1,6 @@
 param(
   [string]$HostName = "tencent_a",
+  [string]$SshConfig = "$env:USERPROFILE\.ssh\config",
   [string]$PublicPrefix = "/lumen",
   [string]$ComposeDir = "/root/dockerServers/lumen-server",
   [string]$ReleaseRoot = "/opt/lumen/releases",
@@ -14,22 +15,22 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-function Run($command, $arguments) {
-  Write-Host "+ $command $arguments"
-  $process = Start-Process -FilePath $command -ArgumentList $arguments -NoNewWindow -Wait -PassThru
-  if ($process.ExitCode -ne 0) {
-    throw "$command exited with code $($process.ExitCode)"
+function Run([string]$command, [string[]]$arguments) {
+  Write-Host "+ $command $($arguments -join ' ')"
+  & $command @arguments
+  if ($LASTEXITCODE -ne 0) {
+    throw "$command exited with code $LASTEXITCODE"
   }
 }
 
-function RunRemoteScript($hostName, $remoteArgs, $script) {
+function RunRemoteScript($hostName, $sshConfig, $remoteArgs, $script) {
   $script = $script.TrimStart([char]0xFEFF) -replace "`r`n", "`n"
   $scriptPath = Join-Path ([System.IO.Path]::GetTempPath()) "lumen-remote-deploy-$stamp.sh"
   $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
   [System.IO.File]::WriteAllText($scriptPath, $script, $utf8NoBom)
 
   try {
-    $arguments = "/c ""ssh.exe $hostName $($remoteArgs -join " ") < ""$scriptPath"""""
+    $arguments = @("/c", "ssh.exe -F `"$sshConfig`" $hostName $($remoteArgs -join ' ') < `"$scriptPath`"")
     Run "cmd.exe" $arguments
   }
   finally {
@@ -49,7 +50,7 @@ $releaseDir = "$ReleaseRoot/$stamp"
 Push-Location $repoRoot
 try {
   if (-not $SkipTypecheck) {
-    Run "cmd.exe" "/c bun run typecheck"
+    Run "cmd.exe" @("/c", "bun run typecheck")
   }
 
   if (Test-Path $archivePath) {
@@ -66,10 +67,14 @@ try {
     "--exclude=apps/extension/dist.*",
     "--exclude=.env",
     "--exclude=.env.local",
+    "--exclude=.env.*",
+    "--exclude=.claude",
+    "--exclude=.agent-reference",
+    "--exclude=tmp-shots",
     "."
   )
-  Run "tar.exe" ($tarArgs -join " ")
-  Run "scp.exe" "$archivePath ${HostName}:$remoteArchive"
+  Run "tar.exe" $tarArgs
+  Run "scp.exe" @("-F", $SshConfig, $archivePath, "${HostName}:$remoteArchive")
 
   $remoteScript = @'
 set -euo pipefail
@@ -85,7 +90,10 @@ SKIP_ADOPTION="$8"
 SKIP_OPENRESTY="$9"
 
 SERVICE="lumen-server"
-OPENRESTY_CONF="/usr/local/openresty/nginx/conf/conf.d/drug-manager-pocketbase.conf"
+OPENRESTY_CONF="$(grep -RlF "location ^~ ${PUBLIC_PREFIX}/" /usr/local/openresty/nginx/conf/conf.d --include='*.conf' | head -n 1 || true)"
+if [ -z "$OPENRESTY_CONF" ]; then
+  OPENRESTY_CONF="/usr/local/openresty/nginx/conf/conf.d/drug-manager-pocketbase.conf"
+fi
 BACKUP_ROOT="/opt/lumen/backups"
 STAMP="$(basename "$RELEASE_DIR")"
 MANUAL_CONTAINER=""
@@ -147,7 +155,13 @@ docker run --rm \
 
 log "backup data"
 mkdir -p "$BACKUP_ROOT/$STAMP"
-cp -a "$DATA_DIR" "$BACKUP_ROOT/$STAMP/data"
+DB_SNAPSHOT="$DATA_DIR/.deploy-backup-$STAMP.db"
+rm -f "$DB_SNAPSHOT"
+docker compose -f "$COMPOSE_DIR/docker-compose.yml" exec -T "$SERVICE" \
+  bun -e "import { Database } from 'bun:sqlite'; const db = new Database('/app/data/lumen.db'); db.exec(\"VACUUM INTO '/app/data/.deploy-backup-$STAMP.db'\"); db.close();" \
+  < /dev/null
+mkdir -p "$BACKUP_ROOT/$STAMP/data"
+mv "$DB_SNAPSHOT" "$BACKUP_ROOT/$STAMP/data/lumen.db"
 cp -a "$KEYS_DIR" "$BACKUP_ROOT/$STAMP/keys"
 echo "backup: $BACKUP_ROOT/$STAMP"
 
@@ -271,7 +285,7 @@ trap - EXIT
     $skipOpenRestyValue
   )
 
-  RunRemoteScript $HostName $remoteArgs $remoteScript
+  RunRemoteScript $HostName $SshConfig $remoteArgs $remoteScript
 }
 finally {
   Pop-Location

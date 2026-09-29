@@ -1,5 +1,6 @@
 param(
   [string]$HostName = "tencent_a",
+  [string]$SshConfig = "$env:USERPROFILE\.ssh\config",
   [string]$PublicBase = "http://122.51.9.220/lumen",
   [string]$RootBase = "http://122.51.9.220",
   [string]$ComposeDir = "/root/dockerServers/lumen-server",
@@ -85,7 +86,13 @@ function QuoteArg([string]$argument) {
 }
 
 function Ssh($remoteCommand, $allowFail = $false) {
-  RunText "ssh.exe" "$HostName ""$remoteCommand""" $allowFail
+  RunTextList "ssh.exe" @(
+    "-F", $SshConfig,
+    "-o", "BatchMode=yes",
+    "-o", "ConnectTimeout=10",
+    $HostName,
+    $remoteCommand
+  ) $allowFail
 }
 
 function InvokeHttp($url, $method = "GET", $body = $null, $headers = @()) {
@@ -178,7 +185,7 @@ try {
 }
 
 try {
-  $nginx = Ssh "/usr/local/openresty/nginx/sbin/nginx -t 2>&1 && systemctl is-active openresty && grep -n 'location .*lumen' /usr/local/openresty/nginx/conf/conf.d/drug-manager-pocketbase.conf"
+  $nginx = Ssh "/usr/local/openresty/nginx/sbin/nginx -T 2>&1 && systemctl is-active openresty"
   Assert "OpenResty config valid and active" ($nginx.Stdout -match "successful" -and $nginx.Stdout -match "active") "nginx -t ok"
   Assert "OpenResty has /lumen locations" ($nginx.Stdout -match "location = /lumen" -and $nginx.Stdout -match "location \^~ /lumen/") "prefix block present"
 } catch {
@@ -194,7 +201,7 @@ Assert "root /api/health remains non-lumen" ($rootHealth.Status -eq 200 -and $ro
 
 $console = InvokeHttp "$PublicBase/"
 Assert "operator console loads" ($console.Status -eq 200 -and $console.Body -match "lumen operator console") "status=$($console.Status)"
-Assert "operator console is prefix-aware" ($console.Body -match "BASE_PATH" -and $console.Body -match "serverBasePath" -and $console.Body -match "\$\(`"privacy-link`"\)\.href") "base path script present"
+Assert "operator console is prefix-aware" ($console.Body -match "BASE_PATH" -and $console.Body -match "location\.origin \+ BASE_PATH" -and $console.Body -match "privacy-link") "base path script present"
 
 $privacy = InvokeHttp "$PublicBase/privacy"
 Assert "privacy page loads under prefix" ($privacy.Status -eq 200 -and $privacy.Body -match "<html") "status=$($privacy.Status)"
@@ -224,6 +231,7 @@ if ($SkipSmokeWrite) {
       $createBody = @{
         roomId = $room.roomId
         url = $room.canonical
+        pageTitle = "VPS smoke article $stamp"
         type = "quick"
         tags = @("smoke")
         body = "VPS smoke test $stamp"
@@ -237,6 +245,10 @@ if ($SkipSmokeWrite) {
 
       $list = InvokeHttp "$PublicBase/api/lenses?room=$($room.roomId)" "GET" $null @("Authorization: Bearer $token")
       Assert "list smoke lens" ($list.Status -eq 200 -and $list.Body -match [Regex]::Escape($lensId)) "status=$($list.Status)"
+
+      $lookup = InvokeHttp "$PublicBase/api/lenses/$lensId" "GET" $null @("Authorization: Bearer $token")
+      $lookupJson = JsonBody $lookup
+      Assert "lookup smoke lens" ($lookup.Status -eq 200 -and $lookupJson.lens.id -eq $lensId -and $lookupJson.lens.pageTitle -eq "VPS smoke article $stamp" -and $lookup.Body -notmatch 'myReactions|viewerIsAuthor|canEditAnchor') "status=$($lookup.Status)"
     }
   }
 }
@@ -279,17 +291,20 @@ try {
 import { Database } from "bun:sqlite";
 const db = new Database("/app/data/lumen.db", { readonly: true });
 const tables = db.query("select name from sqlite_master where type='table' order by name").all().map((row) => row.name);
+const lensColumns = db.query("pragma table_info(lenses)").all().map((row) => row.name);
+const migrations = db.query("select id from schema_migrations order by id").all().map((row) => row.id);
 const counts = {};
 for (const table of ["users", "lenses", "reactions", "reports", "schema_migrations", "token_revocations"]) {
   if (tables.includes(table)) counts[table] = db.query(`select count(*) as n from ${table}`).get().n;
 }
-console.log(JSON.stringify({ tables, counts }));
+console.log(JSON.stringify({ tables, lensColumns, migrations, counts }));
 '@
   $remoteDb = $dbScript -replace "`r`n", "`n"
   $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remoteDb))
   $db = Ssh "echo $encoded | base64 -d | docker compose -f $ComposeDir/docker-compose.yml exec -T $Service bun -"
   $dbJson = $db.Stdout.Trim() | ConvertFrom-Json
   Assert "database has current migration tables" ($dbJson.tables -contains "schema_migrations" -and $dbJson.tables -contains "token_revocations") (($dbJson.tables -join ","))
+  Assert "database has Lens lookup migration" ($dbJson.lensColumns -contains "page_title" -and $dbJson.migrations -contains 3) ("columns=$($dbJson.lensColumns -join ',') migrations=$($dbJson.migrations -join ',')")
   Assert "database has users and lenses" ($dbJson.counts.users -ge 1 -and $dbJson.counts.lenses -ge 1) ("users=$($dbJson.counts.users) lenses=$($dbJson.counts.lenses)")
 } catch {
   Fail "database inspection" $_.Exception.Message

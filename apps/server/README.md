@@ -27,7 +27,8 @@ bun run issue-invite -- --by founder
 | GET | `/api/room` | none | `?url=<url>` | `{ url, canonical, roomId }` |
 | POST | `/api/redeem` | none | `{ handle, code? }` | `{ userId, handle, token }` or `409` if handle exists |
 | GET | `/api/lenses` | bearer | `?room=<sha256>` | `{ lenses: [...] }` |
-| POST | `/api/lenses` | bearer | `{ roomId, url, type, body, anchor, tags?, refs?, anonymous? }` | `{ lens }` |
+| GET | `/api/lenses/:id` | bearer | - | `{ lens }` read-only reference preview or `404` |
+| POST | `/api/lenses` | bearer | `{ roomId, url, pageTitle?, type, body, anchor, tags?, refs?, anonymous? }` | `{ lens }` |
 | PATCH | `/api/lenses/:id/anchor` | bearer | `{ anchor }` | `{ lens }` |
 | DELETE | `/api/lenses/:id` | bearer + operator | - | `{ lensId, deleted }` |
 | POST | `/api/reactions` | bearer | `{ lensId, kind }` | `{ lensId, kind, selected, reactions, myReactions }` |
@@ -109,6 +110,63 @@ SQLite at `data/lumen.db`. Schema is applied automatically on every import of
 `src/db.ts`. The base schema uses `CREATE TABLE IF NOT EXISTS`, and additive
 changes are tracked in `schema_migrations` so existing beta databases can be
 opened safely. Drop the file to reset local development data.
+
+## VPS deployment
+
+Validated on 2026-09-25 against the `tencent_a` SSH host. The Compose project
+lives at `/root/dockerServers/lumen-server`, mounts `/opt/lumen/current` at
+`/app`, and keeps the SQLite database and signing keys in `/opt/lumen/data` and
+`/opt/lumen/keys`.
+
+From the repository root on Windows:
+
+```powershell
+bun run typecheck
+bun run test
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-lumen-vps.ps1 -SkipOpenResty
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-lumen-vps.ps1
+```
+
+`-SkipOpenResty` is the normal application-only deployment path when the
+existing `/lumen` proxy is already healthy. Omit it only when the deployment
+must create or repair that prefix. The deploy script explicitly reads
+`%USERPROFILE%\.ssh\config`, excludes local environment and agent files from
+the archive, installs frozen dependencies into a timestamped release, creates
+a consistent SQLite snapshot with `VACUUM INTO`, backs up signing keys, switches
+the current symlink, restarts the container, and rolls back the symlink on
+failure.
+
+The check script's default smoke test creates a disposable user and Lens so it
+can verify registration, room resolution, Lens creation/list/lookup, and the
+public WebSocket. Use `-SkipSmokeWrite` for a non-writing health, migration,
+proxy, console, and rollback-artifact check.
+
+Deployment state and rollback artifacts:
+
+```bash
+readlink -f /opt/lumen/current
+ls -1 /opt/lumen/backups
+cd /root/dockerServers/lumen-server && docker compose ps
+```
+
+To roll back an application release, point `/opt/lumen/current` at the prior
+directory under `/opt/lumen/releases` and restart `lumen-server`. Restore a
+database or key snapshot only for data recovery, not for a routine code
+rollback.
+
+### Deployment record: 2026-09-25
+
+- Target: `tencent_a`, Compose service `lumen-server`.
+- Effective command: `scripts/deploy-lumen-vps.ps1 -SkipOpenResty`.
+- Release switched from `/opt/lumen/releases/20260806012725` to
+  `/opt/lumen/releases/20260925152328`.
+- Consistent database and key backup stored at
+  `/opt/lumen/backups/20260925152328`.
+- Full smoke verified registration, duplicate-handle rejection, room lookup,
+  Lens create/list/id lookup, and prefixed WebSocket connectivity.
+- Final `check-lumen-vps.ps1 -SkipSmokeWrite` passed container, logs,
+  OpenResty, public routing, console, migration 3 (`lenses.page_title`), data,
+  and rollback-artifact checks.
 
 ## Auth
 
