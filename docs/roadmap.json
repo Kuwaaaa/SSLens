@@ -240,17 +240,18 @@
       "title": "Theme System",
       "status": "ongoing",
       "phase": "Beta Quality",
-      "progress": 88,
-      "currentStage": "Lens surface phase 2 verified; full theme QA remains",
+      "progress": 92,
+      "currentStage": "Paper skin implementation and theme QA",
       "summary": "Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.",
       "why": "lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.",
       "notePath": "./features/theme-system.md",
       "resumePoint": "Approved Lens surface phases 1 and 2 are complete: opaque hue-194 paper, shared prose reference tokens, and a height-capped flat passage thread. Mocked-bridge Chromium verification covers scrolling position, one-entry expansion, anchor hover/focus, keyboard/touch controls, both themes and viewport clamping. Keep in-card Peek/Push navigation and composer simplification for phases 3 and 4; real-site/live-worker QA remains.",
       "nextActions": [
-        "Run the theme QA checklist across Classic and Signal on real pages from both popup and webpage InfoPanel entry points",
+        "Run the theme QA checklist across Classic, Signal, and Paper on real pages from both popup and webpage InfoPanel entry points",
         "Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior",
         "Progressively replace the post-hoc CSS override layer with direct token consumption in component styles",
-        "Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable"
+        "Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable",
+        "Verify Paper marker palette, restrained bloom counts, and popup token contrast on unknown hosts"
       ],
       "lastWorkedAt": "2026-10-09",
       "scope": [
@@ -298,6 +299,12 @@
           "title": "Second built-in theme",
           "status": "done",
           "updatedAt": "2026-08-03"
+        },
+        {
+          "id": "paper-skin",
+          "title": "Paper skin",
+          "status": "now",
+          "updatedAt": "2026-10-09"
         },
         {
           "id": "motion",
@@ -375,6 +382,11 @@
           "date": "2026-10-09",
           "kind": "progress",
           "text": "Owner approved the lumen style profile at tools/art-director/profiles/lumen/style-profile.md. It defines a closed motion vocabulary (Enter, Bloom, Expand, Toss, plus the new Settle and Handoff), a two-curve rule (functional cubic-bezier(0.2,0.8,0.2,1); expressive cubic-bezier(0.16,1,0.3,1)), intensity tiers mapped to Quiet/Thinking/Full plus an opt-in Companion burst tier, six rules carried over from the linusbio reference system, anti-references and review rubric additions. Known legacy exception: Expand animates max-height/margin/padding. The profile was produced with the general-purpose art-director toolkit (tools/art-director, not part of the lumen runtime)."
+        },
+        {
+          "date": "2026-10-09",
+          "kind": "implementation",
+          "text": "Started the approved Paper skin as an independent third theme: warm opaque reading tokens, deep teal and ochre semantic accents, theme-aware marker decoration colors, and restrained bloom generation. Classic remains the default and Signal remains available."
         }
       ],
       "links": [

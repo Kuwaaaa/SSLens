@@ -1,4 +1,4 @@
-export const LUMEN_THEME_IDS = ["classic", "signal"] as const;
+export const LUMEN_THEME_IDS = ["classic", "signal", "paper"] as const;
 
 export type LumenThemeId = (typeof LUMEN_THEME_IDS)[number];
 
@@ -59,6 +59,23 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
       spread: 64,
       cardOpenCount: { top: 3, bottom: 3, side: 2 },
       markerCount: 3,
+    },
+  },
+  paper: {
+    id: "paper",
+    label: "Paper",
+    description: "Warm annotated paper surfaces with deep teal rules and restrained bloom.",
+    marker: {
+      primary: "#2f6f73",
+      cluster2: "#a66a2c",
+      cluster3: "#8b4f2a",
+      cluster4: "#6f3e2b",
+    },
+    bloom: {
+      colors: ["hsl(194 42% 26%)", "hsl(194 42% 38%)", "hsl(194 42% 52%)"],
+      spread: 42,
+      cardOpenCount: { top: 3, bottom: 3, side: 1 },
+      markerCount: 2,
     },
   },
 };

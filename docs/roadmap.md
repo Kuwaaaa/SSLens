@@ -566,8 +566,8 @@ Links:
 Feature ID: `theme-system`
 Status: `ongoing`
 Phase: Beta Quality
-Progress: 88
-Current stage: Lens surface phase 2 verified; full theme QA remains
+Progress: 92
+Current stage: Paper skin implementation and theme QA
 Last worked: 2026-10-09
 
 Resume point:
@@ -580,10 +580,11 @@ Why:
 lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.
 
 Next actions:
-- Run the theme QA checklist across Classic and Signal on real pages from both popup and webpage InfoPanel entry points
+- Run the theme QA checklist across Classic, Signal, and Paper on real pages from both popup and webpage InfoPanel entry points
 - Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior
 - Progressively replace the post-hoc CSS override layer with direct token consumption in component styles
 - Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable
+- Verify Paper marker palette, restrained bloom counts, and popup token contrast on unknown hosts
 
 Scope:
 - Core theme contract
@@ -606,6 +607,7 @@ Stages:
 - done: Persist and apply theme preference (2026-08-03)
 - done: Popup theme switcher (2026-08-03)
 - done: Second built-in theme (2026-08-03)
+- now: Paper skin (2026-10-09)
 - done: Theme-aware bloom and motion (2026-08-03)
 - done: Specimen coverage (2026-08-09)
 - now: Visual QA (2026-08-09)
@@ -613,11 +615,11 @@ Stages:
 - done: Height-capped passage thread and reference-token polish (2026-10-02)
 
 Recent updates:
+- 2026-10-09 implementation: Started the approved Paper skin as an independent third theme: warm opaque reading tokens, deep teal and ochre semantic accents, theme-aware marker decoration colors, and restrained bloom generation. Classic remains the default and Signal remains available.
 - 2026-10-09 progress: Owner approved the lumen style profile at tools/art-director/profiles/lumen/style-profile.md. It defines a closed motion vocabulary (Enter, Bloom, Expand, Toss, plus the new Settle and Handoff), a two-curve rule (functional cubic-bezier(0.2,0.8,0.2,1); expressive cubic-bezier(0.16,1,0.3,1)), intensity tiers mapped to Quiet/Thinking/Full plus an opt-in Companion burst tier, six rules carried over from the linusbio reference system, anti-references and review rubric additions. Known legacy exception: Expand animates max-height/margin/padding. The profile was produced with the general-purpose art-director toolkit (tools/art-director, not part of the lumen runtime).
 - 2026-10-02 verification: Completed approved Lens surface phase 2: shared majority/intersection/union passage rule, preserved root-first and range-specific cluster order, flat capped thread with initial three/more loading, scroll position hints, one expanded entry, keyboard navigation, exact temporary anchor highlights, hover/focus/touch actions and eligible re-anchoring. Lightened composer references and ellipsized unboxed scope suffixes. Typecheck, full tests (70 extension tests), production build and mocked-bridge Chromium checks passed; 11 screenshots are in tmp-shots/impl/phase2/. Reference append/Back remains unchanged; phases 3 and 4 are not implemented.
 - 2026-10-02 verification: Completed approved Lens surface phase 1 against lens-surface-lab Proposed variants: shared opaque light paper for Classic/Signal, hue-194 value hierarchy, type-pill removal, shared reference glyph/label/scope states, refs-only pills, atomic editor deletion, and unavailable refs without a removed-Lens banner. Typecheck, unit tests, production build, and a mocked-bridge Chromium fixture passed; screenshots are in tmp-shots/impl/phase1/. Signal night chrome and legacy marker palettes remain outside the reading-surface adapter; no later-phase navigation or composer restructuring was built.
 - 2026-09-25 priority: Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot.
-- 2026-08-09 qa: Added a focused theme specimen/manual QA checklist and kept richer social theme customization deferred so the page-bound Lens layer remains quiet.
 
 Links:
 - [Feature note](./features/theme-system.md)

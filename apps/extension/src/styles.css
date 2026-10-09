@@ -78,6 +78,42 @@
   --lumen-idle-dot: #486272;
 }
 
+:host([data-lumen-theme="paper"]) {
+  color: #292721;
+  --lumen-color-text: #292721;
+  --lumen-color-heading: #234b50;
+  --lumen-color-muted: #6b6a61;
+  --lumen-color-subtle: #77776e;
+  --lumen-color-primary: #2f6f73;
+  --lumen-color-primary-hover: rgba(47, 111, 115, 0.1);
+  --lumen-color-primary-soft: #e8efeb;
+  --lumen-color-primary-wash: #f4f7f1;
+  --lumen-color-accent: #a66a2c;
+  --lumen-color-accent-text: #7a4d24;
+  --lumen-color-accent-soft: #f6eadc;
+  --lumen-color-danger: #a44b3f;
+  --lumen-color-success: #3f735a;
+  --lumen-surface-panel: #fffaf0;
+  --lumen-surface-solid: #fffdf8;
+  --lumen-surface-control: #fffdf8;
+  --lumen-surface-code: #253535;
+  --lumen-text-code: #f8f3e9;
+  --lumen-border-subtle: rgba(47, 111, 115, 0.2);
+  --lumen-border-strong: rgba(47, 111, 115, 0.34);
+  --lumen-border-control: rgba(47, 111, 115, 0.32);
+  --lumen-border-accent: rgba(166, 106, 44, 0.34);
+  --lumen-shadow-control: 0 5px 16px rgba(70, 58, 40, 0.16);
+  --lumen-shadow-panel: 0 16px 38px rgba(70, 58, 40, 0.18);
+  --lumen-shadow-picker: 0 10px 22px rgba(70, 58, 40, 0.14);
+  --lumen-orb-bg: linear-gradient(135deg, #fffdf8, #e8efeb);
+  --lumen-body-fade: linear-gradient(to bottom, transparent, #fffaf0 78%);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(232, 239, 235, 0.5), transparent);
+  --lumen-tooltip-bg: #234b50;
+  --lumen-live-dot: #3f735a;
+  --lumen-idle-dot: #9b9a8d;
+  --lumen-motion-bloom-duration: 720ms;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -2980,6 +3016,20 @@ button, input, textarea, select {
 :host([data-lumen-theme="signal"]) {
   --lumen-reading-rule: hsl(194 54% 24% / 0.27);
   --lumen-reading-shadow: 0 7px 20px hsl(194 54% 13% / 0.18), 0 1px 0 hsl(194 16% 100% / 0.65) inset;
+}
+
+:host([data-lumen-theme="paper"]) {
+  --lumen-reading-surface: hsl(39 36% 97% / var(--lumen-surface-alpha));
+  --lumen-reading-raised: hsl(39 42% 99% / var(--lumen-surface-alpha));
+  --lumen-reading-ink: hsl(36 23% 17%);
+  --lumen-reading-meta: hsl(190 28% 34%);
+  --lumen-reading-muted: hsl(36 15% 40%);
+  --lumen-reading-primary: hsl(190 38% 27%);
+  --lumen-reading-rule: hsl(190 38% 27% / 0.2);
+  --lumen-reading-rule-strong: hsl(190 38% 27% / 0.34);
+  --lumen-reading-wash: hsl(190 38% 34% / 0.06);
+  --lumen-reading-texture: repeating-linear-gradient(7deg, hsl(36 23% 17% / 0.016) 0 1px, transparent 1px 9px), repeating-linear-gradient(93deg, hsl(39 42% 100% / 0.42) 0 1px, transparent 1px 14px);
+  --lumen-reading-shadow: 0 5px 16px hsl(36 23% 17% / 0.12), 0 1px 0 hsl(39 42% 100% / 0.8) inset;
 }
 
 :host([data-lumen-theme]) :is(.card, .composer) {

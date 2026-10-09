@@ -26,6 +26,16 @@ html[data-lumen-theme="signal"] {
   --lumen-color-primary-hover: #dcecef;
 }
 
+html[data-lumen-theme="paper"] {
+  --lumen-color-primary: #2f6f73;
+  --lumen-color-primary-soft: #e8efeb;
+  --lumen-color-primary-hover: #e8efeb;
+  --lumen-popup-bg: #f5efe3;
+  --lumen-surface-control: #fffaf0;
+  --lumen-border-control: rgba(47, 111, 115, 0.3);
+  --lumen-border-section: rgba(47, 111, 115, 0.22);
+}
+
 body {
   width: 292px;
   background-image: repeating-linear-gradient(7deg, rgba(62, 55, 44, 0.018) 0 1px, transparent 1px 8px);

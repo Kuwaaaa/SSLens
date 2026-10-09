@@ -13,7 +13,7 @@ let draftHighlight: Highlight | null = null;
 let entryHighlight: Highlight | null = null;
 let markerOverlay: SVGSVGElement | null = null;
 let markerThemeColor = "#00a5c9";
-const LAGOON_MARKER_COLORS = ["#00a5c9", "#06c493", "#4361ee", "#2eb5cf"];
+let markerThemeColors = ["#00a5c9", "#06c493", "#4361ee", "#2eb5cf"];
 
 function ensureHighlight(): Highlight {
   if (highlight) return highlight;
@@ -132,6 +132,7 @@ export function setMarkerTheme(themeId: LumenThemeId): void {
   }
   style.textContent = markerStyleText(theme.marker);
   markerThemeColor = theme.marker.primary;
+  markerThemeColors = [theme.marker.primary, theme.marker.cluster2, theme.marker.cluster3, theme.marker.cluster4];
   refreshMarkerDecorations();
 }
 
@@ -204,7 +205,7 @@ export function refreshMarkerDecorations(): void {
           markerOverlay,
           x,
           y + seededRange(triangleSeed + 5, -2, 2),
-          LAGOON_MARKER_COLORS[triangleIndex++ % LAGOON_MARKER_COLORS.length],
+          markerThemeColors[triangleIndex++ % markerThemeColors.length],
           seededRange(triangleSeed + 11, 0, 360),
         );
         x += 40 + seededRange(rect.left + rect.top + triangleIndex * 17, -8, 8);
