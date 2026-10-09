@@ -99,6 +99,17 @@ function companionList(roomId: string): string[] {
   return [...(companionPresence.get(roomId)?.keys() ?? [])];
 }
 
+function companionTopic(roomId: string): string {
+  return `companion:${roomId}`;
+}
+
+function publishCompanionStatus(roomId: string): void {
+  serverRef?.publish(roomId, JSON.stringify({
+    type: "companion_status",
+    occupied: companionList(roomId).length > 0,
+  }));
+}
+
 function pruneCompanionChatHistory(roomId: string, now = Date.now()): CompanionChatRecord[] {
   const fresh = (companionChatHistory.get(roomId) ?? [])
     .filter((message) => now - message.at <= COMPANION_CHAT_HISTORY_MAX_AGE_MS)
@@ -178,18 +189,20 @@ function companionHandle(userId: string): string {
   return findUserHandle.get(userId)?.handle ?? "unknown";
 }
 
-function leaveCompanion(ws: ServerWebSocket<WSData>) {
+function leaveCompanion(ws: ServerWebSocket<WSData>, connectionOpen = true) {
   if (!ws.data.companionRoomId) return;
   const roomId = ws.data.companionRoomId;
   ws.data.companionRoomId = null;
+  if (connectionOpen) ws.unsubscribe(companionTopic(roomId));
   if (companionLeave(roomId, ws.data.user.sub) && serverRef) {
     const users = companionList(roomId);
     if (users.length === 0) pruneCompanionChatHistory(roomId);
-    serverRef.publish(roomId, JSON.stringify({
+    serverRef.publish(companionTopic(roomId), JSON.stringify({
       type: "companion_left",
       userId: ws.data.user.sub,
       users,
     }));
+    publishCompanionStatus(roomId);
   }
 }
 
@@ -244,6 +257,10 @@ export const websocket = {
         roomId: msg.roomId,
         presence: presenceList(msg.roomId),
       }));
+      ws.send(JSON.stringify({
+        type: "companion_status",
+        occupied: companionList(msg.roomId).length > 0,
+      }));
 
       if (newToRoom) {
         ws.publish(msg.roomId, JSON.stringify({ type: "presence_join", userId: ws.data.user.sub }));
@@ -267,6 +284,7 @@ export const websocket = {
       }
       if (ws.data.companionRoomId) leaveCompanion(ws);
       ws.data.companionRoomId = roomId;
+      ws.subscribe(companionTopic(roomId));
       const newToCompanion = companionJoin(roomId, ws.data.user.sub);
       const users = companionList(roomId);
       ws.send(JSON.stringify({ type: "companion_presence", users }));
@@ -275,17 +293,23 @@ export const websocket = {
         messages: pruneCompanionChatHistory(roomId),
       }));
       if (newToCompanion) {
-        ws.publish(roomId, JSON.stringify({
+        ws.publish(companionTopic(roomId), JSON.stringify({
           type: "companion_joined",
           userId: ws.data.user.sub,
           users,
         }));
+        publishCompanionStatus(roomId);
       }
+      ws.send(JSON.stringify({ type: "companion_status", occupied: true }));
       return;
     }
 
     if (msg.type === "companion_leave") {
+      const roomId = ws.data.companionRoomId;
       leaveCompanion(ws);
+      if (roomId) {
+        ws.send(JSON.stringify({ type: "companion_status", occupied: companionList(roomId).length > 0 }));
+      }
       return;
     }
 
@@ -308,7 +332,7 @@ export const websocket = {
         at: Date.now(),
       });
       ws.send(payload);
-      ws.publish(roomId, payload);
+      ws.publish(companionTopic(roomId), payload);
       return;
     }
 
@@ -328,7 +352,7 @@ export const websocket = {
       rememberCompanionChat(roomId, message);
       const payload = JSON.stringify({ type: "companion_chat", ...message });
       ws.send(payload);
-      ws.publish(roomId, payload);
+      ws.publish(companionTopic(roomId), payload);
       return;
     }
 
@@ -340,7 +364,7 @@ export const websocket = {
 
   close(ws: ServerWebSocket<WSData>) {
     wsConnectionCount = Math.max(0, wsConnectionCount - 1);
-    leaveCompanion(ws);
+    leaveCompanion(ws, false);
     if (!ws.data.roomId) return;
     const roomId = ws.data.roomId;
     if (presenceLeave(roomId, ws.data.user.sub) && serverRef) {

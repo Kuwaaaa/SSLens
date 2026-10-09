@@ -10,10 +10,10 @@
 // The service worker owns the real WebSocket so HTTPS pages do not directly
 // connect to an insecure ws:// backend during the no-domain beta.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { type LensType } from "@lumen/schema";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type Lens, type LensType } from "@lumen/schema";
 
-import { applyDraftHighlight, clearAllHighlights, clearDraftHighlight } from "../marker";
+import { applyDraftHighlight, clearAllHighlights, clearDraftHighlight, highlightLensEntry } from "../marker";
 import { BloomLayer } from "../shapes";
 import { useBloomRuntime } from "./bloom/useBloomRuntime";
 import { useCompanionRoom } from "./companion/useCompanionRoom";
@@ -36,9 +36,16 @@ import {
 } from "./lens-room/active-stack";
 import { useAnchorRegistry } from "./lens-room/anchor-registry";
 import { useLensReferenceLookup } from "./lens-room/useLensReferenceLookup";
+import { waitForLandingLens } from "./lens-room/lens-landing";
+import { openLensSourcePage, takePendingLensLanding } from "../shared/lens-landing-proxy";
+import { KEPT_STORE_KEY, type KeptItem, parseKeptStore } from "../shared/kept-store";
+import { keepLens, listKept, removeKept } from "../shared/kept-shelf-proxy";
+import { lensReferenceDisplayLabel } from "../reference-token";
+import type { PendingLensLanding } from "../shared/pending-lens-landings";
 import { useLensRoom } from "./lens-room/useLensRoom";
 import { buildClusterHeatRects, buildClusterHeatSegments } from "./surface/clusters";
 import { scrollRangeIntoView } from "./surface/anchors";
+import { rangeIntersectsViewport } from "./surface/viewport";
 import { useLayoutTick } from "./surface/useLayoutTick";
 import { useMarkerClicks } from "./surface/useMarkerClicks";
 import { useMarkerHighlights } from "./surface/useMarkerHighlights";
@@ -70,8 +77,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     tabHidden,
     settingsReady,
     lumenHidden,
-    changeReadingMode,
-    changeTheme,
     hideTab,
     restoreTab,
     handleAuthRejected,
@@ -107,15 +112,18 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const [draft, setDraft] = useState<SelectionDraft | null>(null);
   const [composerOpen, setComposerOpen] = useState(false);
   const [composerHasContent, setComposerHasContent] = useState(false);
+  const [composerReferenceBody, setComposerReferenceBody] = useState("");
   const [reanchorTargetId, setReanchorTargetId] = useState<string | null>(null);
   const [reanchorBusy, setReanchorBusy] = useState(false);
   const [reanchorError, setReanchorError] = useState<string | null>(null);
+  const [keptItems, setKeptItems] = useState<KeptItem[]>([]);
   const {
     active: companionActive,
     emojiBursts,
     chatOpen,
     messages: companionMessages,
     count: companionCount,
+    occupied: companionOccupied,
     reset: resetCompanion,
     handleBridgeOpen: handleCompanionBridgeOpen,
     handleBridgeClose: handleCompanionBridgeClose,
@@ -159,17 +167,37 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     },
     onAuthRejected: handleAuthRejected,
   });
-  const { knownLenses, status: referenceStatus, openReference } = useLensReferenceLookup({
+  const { knownLenses, unavailableLensIds, resolveReference } = useLensReferenceLookup({
     token,
     roomId,
     lenses,
     clusterableLenses,
+    activeLens,
     getRange,
-    setActiveLens,
+    composerBody: composerReferenceBody,
   });
   const [panelOpen, setPanelOpen] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void listKept().then((store) => { if (active) setKeptItems(store.items); }).catch(() => {});
+    const onChanged = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
+      if (area !== "local" || !changes[KEPT_STORE_KEY]) return;
+      setKeptItems(parseKeptStore(changes[KEPT_STORE_KEY].newValue).items);
+    };
+    chrome.storage.onChanged.addListener(onChanged);
+    return () => { active = false; chrome.storage.onChanged.removeListener(onChanged); };
+  }, []);
   const layoutTick = useLayoutTick(lumenHidden);
   const { blooms, triggerBloom, removeBloom, resetBlooms } = useBloomRuntime(themeId);
+  const lensFlashTimer = useRef<number | null>(null);
+  const flashLensRange = useCallback((range: Range) => {
+    if (lensFlashTimer.current !== null) window.clearTimeout(lensFlashTimer.current);
+    highlightLensEntry(range);
+    lensFlashTimer.current = window.setTimeout(() => {
+      highlightLensEntry(null);
+      lensFlashTimer.current = null;
+    }, 900);
+  }, []);
   const bloomRestoredMarker = useCallback((range: Range) => {
     window.setTimeout(() => {
       const rect = range.getBoundingClientRect();
@@ -178,9 +206,47 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       }
     }, 80);
   }, [triggerBloom]);
+  useEffect(() => () => {
+    if (lensFlashTimer.current !== null) window.clearTimeout(lensFlashTimer.current);
+  }, []);
+  const landingRequest = useRef<ReturnType<typeof waitForLandingLens> | null>(null);
+  const pendingLandingRequest = useRef<Promise<PendingLensLanding | null> | null>(null);
+  const [pendingLanding, setPendingLanding] = useState<PendingLensLanding | null>(null);
+  const openedLanding = useRef<PendingLensLanding | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    pendingLandingRequest.current ??= takePendingLensLanding();
+    void pendingLandingRequest.current.then((landing) => {
+      if (!cancelled) setPendingLanding(landing);
+    }).catch((error) => console.warn("[lumen] could not retrieve a pending Lens landing:", error));
+    return () => { cancelled = true; };
+  }, [roomId]);
+  useEffect(() => {
+    if (!pendingLanding || !token || lumenHidden || openedLanding.current === pendingLanding
+      || pendingLanding.expiresAt <= Date.now()) return;
+    const request = waitForLandingLens(pendingLanding.lensId, (lens) => {
+      openedLanding.current = pendingLanding;
+      setDraft(null);
+      setActiveLens({ rootId: lens.id, clusterIds: [] });
+      const range = getRange(lens.id);
+      if (range) {
+        scrollRangeIntoView(range);
+        flashLensRange(range);
+      }
+    }, () => console.warn("[lumen] timed out waiting for the source page Lens"));
+    landingRequest.current = request;
+    request.update(lenses);
+    return () => {
+      request.cancel();
+      if (landingRequest.current === request) landingRequest.current = null;
+    };
+  }, [pendingLanding, token, lumenHidden, getRange, flashLensRange]);
+  useEffect(() => {
+    landingRequest.current?.update(lenses);
+  }, [lenses]);
   const handleDeletedLensEvent = useCallback((lensId: string) => {
     handleLensDeleted(lensId);
-    setActiveLens((prev) => prev && (prev.rootId === lensId || prev.clusterIds.includes(lensId) || prev.childIds.includes(lensId))
+    setActiveLens((prev) => prev && (prev.rootId === lensId || prev.clusterIds.includes(lensId))
       ? null
       : prev);
   }, [handleLensDeleted]);
@@ -261,6 +327,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        if (e.defaultPrevented) return;
         setActiveLens(null);
       }
     }
@@ -330,6 +397,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     }
   }
 
+  const highlightEntry = useCallback((id: string | null) => highlightLensEntry(id ? getRange(id) : null), [getRange]);
+
   if (!settingsReady) return null;
   if (tabHidden) return <RestoreTabButton onClick={restoreTab} />;
   if (lumenHidden) return null;
@@ -341,17 +410,39 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const activeLensRange = activeLens ? getRange(activeLens.rootId) : null;
   const activeLensClusterCount = activeLens ? activeLens.clusterIds.length + 1 : 0;
   const companionConnected = wsBridge.connected;
-  const hiddenCount = lenses.length - visibleLenses.length - orphanIds.size;
 
   function jumpToLensAnchor(id: string) {
     const range = getRange(id);
     if (!range) return;
     scrollRangeIntoView(range);
+    flashLensRange(range);
     setActiveLens(activeStackForLens(id, lenses, clusterableLenses, getRange));
+  }
+
+  async function toggleKept(lens: Lens) {
+    try {
+      if (keptItems.some((item) => item.lensId === lens.id)) {
+        const next = await removeKept(lens.id);
+        setKeptItems(next.items);
+        return;
+      }
+      const next = await keepLens({
+        lensId: lens.id,
+        label: lensReferenceDisplayLabel(lens),
+        pageTitle: lens.pageTitle || document.title,
+        url: lens.url || window.location.href,
+        roomId: lens.roomId || roomId,
+        keptAt: Date.now(),
+      });
+      setKeptItems(next.items);
+    } catch (error) {
+      console.error("[lumen] kept shelf update failed", error);
+    }
   }
 
   function startReanchor(id: string) {
     setReanchorTargetId(id);
+    setPanelOpen(true);
     setReanchorError(null);
     setComposerOpen(false);
     setDraft(null);
@@ -361,20 +452,14 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   return (
     <>
       <Orb
-        count={visibleLenses.length}
-        live={companionConnected}
-        companionActive={companionActive}
-        companionCount={companionCount}
-        extraCount={hiddenCount + orphanIds.size}
+        occupied={companionConnected ? companionOccupied : null}
+        expanded={panelOpen}
         onToggle={() => setPanelOpen((v) => !v)}
       />
       <ClusterHeatOverlay rects={clusterHeatRects} />
       {panelOpen && (
         <InfoPanel
-          mode={readingMode}
-          theme={themeId}
-          visible={visibleLenses.length}
-          hidden={hiddenCount}
+          total={lenses.length}
           orphanLenses={lenses.filter((l) => orphanIds.has(l.id))}
           currentLens={activeLensStack[activeLensStack.length - 1] ?? null}
           canonical={canonical}
@@ -387,8 +472,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           chatOpen={chatOpen}
           companionMessages={companionMessages}
           currentUserId={currentUser?.userId ?? null}
-          onModeChange={(mode) => void changeReadingMode(mode)}
-          onThemeChange={(theme) => void changeTheme(theme)}
           onClose={() => setPanelOpen(false)}
           onHideTab={hideTab}
           onFindCompanion={() => joinCompanion(wsBridge.send)}
@@ -402,6 +485,14 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
             setReanchorTargetId(null);
             setReanchorError(null);
           }}
+          keptItems={keptItems}
+          onRemoveKept={async (lensId) => { const next = await removeKept(lensId); setKeptItems(next.items); }}
+          onOpenKept={(item) => {
+            const local = knownLenses.find((lens) => lens.id === item.lensId && item.roomId === roomId);
+            if (local) { setActiveLens(activeStackForLens(local.id, lenses, clusterableLenses, getRange)); setPanelOpen(false); }
+            else if (item.url) void openLensSourcePage(item.url, item.lensId);
+          }}
+          unavailableLensIds={new Set(keptItems.filter((item) => !knownLenses.some((lens) => lens.id === item.lensId)).map((item) => item.lensId))}
         />
       )}
       {draft && !composerOpen && !reanchorTargetId && (
@@ -424,8 +515,13 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
         <ComposerPanel
           draft={draft}
           referenceLenses={lenses}
+          knownLenses={knownLenses}
+          currentRoomId={roomId}
+          unavailableLensIds={unavailableLensIds}
+          onReferenceBodyChange={setComposerReferenceBody}
           overlapLenses={draftOverlapLenses}
           onContentStateChange={setComposerHasContent}
+          keptItems={keptItems}
           onCancel={() => {
             setComposerOpen(false);
             setComposerHasContent(false);
@@ -440,16 +536,28 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           lenses={activeLensStack}
           clusterCount={activeLensClusterCount}
           currentRoomId={roomId}
-          canGoBack={activeLens.childIds.length > 0}
-          onBack={() => setActiveLens((current) => current ? { ...current, childIds: current.childIds.slice(0, -1) } : null)}
-          referenceStatus={referenceStatus}
           rootAnchorRange={activeLensRange}
           hasAnchor={hasRange}
           onJumpToAnchor={jumpToLensAnchor}
+          getRange={getRange}
+          onHighlight={highlightEntry}
+          onReport={reportLensById}
+          onReanchor={startReanchor}
           knownLenses={knownLenses}
-          onLensClick={(id) => { void openReference(id); }}
+          unavailableLensIds={unavailableLensIds}
+          resolveReference={resolveReference}
+          onFlashLens={(id) => {
+            const range = getRange(id);
+            if (!range) return;
+            if (!rangeIntersectsViewport(range)) scrollRangeIntoView(range);
+            flashLensRange(range);
+          }}
+          origin={{ url: window.location.href, title: document.title }}
+          landingOrigin={pendingLanding?.origin}
+          onMount={pendingLanding ? undefined : (rect) => triggerBloom(rect, "card-open")}
           onReact={reactToLens}
-          onMount={(rect) => triggerBloom(rect, "card-open")}
+          keptIds={new Set(keptItems.map((item) => item.lensId))}
+          onKeepToggle={toggleKept}
         />
       )}
       {blooms.map((b) => (

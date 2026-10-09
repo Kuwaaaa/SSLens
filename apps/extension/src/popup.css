@@ -7,48 +7,40 @@ html, body {
 }
 
 html {
-  --lumen-color-text: #1a1a1a;
-  --lumen-color-muted: #777;
-  --lumen-color-subtle: #888;
-  --lumen-color-primary: #4a1a7a;
-  --lumen-color-primary-soft: #f1e8ff;
-  --lumen-color-primary-hover: #faf6ff;
-  --lumen-color-danger: #b91c1c;
-  --lumen-popup-bg: #fafafa;
-  --lumen-surface-control: #fff;
-  --lumen-border-control: #d4c4ea;
-  --lumen-border-section: #eee;
+  --lumen-color-text: #292721;
+  --lumen-color-muted: #746c60;
+  --lumen-color-subtle: #746c60;
+  --lumen-color-primary: #38636a;
+  --lumen-color-primary-soft: #e8efeb;
+  --lumen-color-primary-hover: #e8efeb;
+  --lumen-color-danger: #a44b3f;
+  --lumen-popup-bg: #f5efe3;
+  --lumen-surface-control: #fffaf0;
+  --lumen-border-control: rgba(56, 99, 106, 0.3);
+  --lumen-border-section: rgba(56, 99, 106, 0.22);
 }
 
 html[data-lumen-theme="signal"] {
-  --lumen-color-text: #dbeafe;
-  --lumen-color-muted: #8aa7b5;
-  --lumen-color-subtle: #7f9bad;
-  --lumen-color-primary: #22d3ee;
-  --lumen-color-primary-soft: rgba(34, 211, 238, 0.12);
-  --lumen-color-primary-hover: rgba(34, 211, 238, 0.14);
-  --lumen-color-danger: #fca5a5;
-  --lumen-popup-bg: #08121c;
-  --lumen-surface-control: #0f2232;
-  --lumen-border-control: rgba(125, 211, 252, 0.34);
-  --lumen-border-section: rgba(125, 211, 252, 0.14);
+  --lumen-color-primary: #27687a;
+  --lumen-color-primary-soft: #dcecef;
+  --lumen-color-primary-hover: #dcecef;
 }
 
 body {
-  width: 280px;
-  min-height: 200px;
+  width: 292px;
+  background-image: repeating-linear-gradient(7deg, rgba(62, 55, 44, 0.018) 0 1px, transparent 1px 8px);
 }
 
 .popup {
-  padding: 16px 18px;
+  padding: 18px;
   display: grid;
   gap: 8px;
 }
 
 .popup h1 {
-  font-size: 18px;
-  margin: 0 0 4px;
-  letter-spacing: -0.02em;
+  font: 500 28px/1 Georgia, serif;
+  margin: 0 0 2px;
+  letter-spacing: 0;
 }
 
 .popup p {
@@ -87,9 +79,9 @@ body {
   margin-top: 4px;
   padding: 7px 12px;
   border: 1px solid var(--lumen-color-primary);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--lumen-color-primary);
-  color: var(--lumen-popup-bg);
+  color: #fffaf0;
   font-weight: 500;
   font-size: 13px;
   cursor: pointer;
@@ -97,8 +89,15 @@ body {
 }
 
 .popup button.secondary {
-  background: var(--lumen-surface-control);
+  background: transparent;
   color: var(--lumen-color-primary);
+}
+
+.popup button:focus-visible,
+.popup a:focus-visible,
+.popup input:focus-visible {
+  outline: 2px solid var(--lumen-color-primary);
+  outline-offset: 2px;
 }
 
 .popup button:disabled {
@@ -123,33 +122,47 @@ body {
   color: var(--lumen-color-primary);
 }
 
-/* --- Reading mode picker --- */
+/* --- Compact global controls --- */
 
-.popup .mode-section {
-  display: grid;
-  gap: 4px;
-  margin-top: 8px;
-  padding-top: 8px;
+.popup .popup-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 10px;
   border-top: 1px solid var(--lumen-border-section);
+}
+
+.popup .popup-setting-label {
+  flex-shrink: 0;
+  color: var(--lumen-color-muted);
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .popup .mode-buttons,
 .popup .theme-buttons {
-  display: flex;
-  gap: 4px;
-  margin-top: 2px;
+  display: inline-flex;
+  min-width: 0;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--lumen-border-section);
+  border-radius: 4px;
+  background: var(--lumen-surface-control);
 }
 
 .popup .mode-btn,
 .popup .theme-btn {
-  flex: 1;
+  min-width: 0;
+  min-height: 28px;
   margin: 0;
-  padding: 5px 8px;
-  border: 1px solid var(--lumen-border-control);
-  border-radius: 6px;
-  background: var(--lumen-surface-control);
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
   color: var(--lumen-color-primary);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   font-family: inherit;
   text-transform: capitalize;
@@ -159,33 +172,13 @@ body {
 .popup .mode-btn.active,
 .popup .theme-btn.active {
   background: var(--lumen-color-primary);
-  color: var(--lumen-popup-bg);
+  color: #fffaf0;
 }
 
 .popup .mode-btn:disabled,
 .popup .theme-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.popup .mode-desc {
-  font-size: 11px;
-  color: var(--lumen-color-subtle);
-  margin: 4px 0 0;
-}
-
-.popup .theme-section {
-  display: grid;
-  gap: 4px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--lumen-border-section);
-}
-
-.popup .theme-btn span {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .popup .site-toggle {
@@ -195,7 +188,7 @@ body {
   margin-top: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--lumen-border-section);
-  color: var(--lumen-color-primary);
+  color: var(--lumen-color-text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -205,4 +198,16 @@ body {
   height: 14px;
   margin: 0;
   accent-color: var(--lumen-color-primary);
+}
+
+.popup .popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 11px;
+  border-top: 1px solid var(--lumen-border-section);
+}
+
+.popup .popup-footer button {
+  margin: 0;
 }

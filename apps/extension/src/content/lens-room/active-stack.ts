@@ -67,7 +67,6 @@ export function activeStackForLens(
     return {
       rootId: id,
       clusterIds: [],
-      childIds: [],
     };
   }
   return {
@@ -77,7 +76,6 @@ export function activeStackForLens(
       lenses,
       getRange,
     ),
-    childIds: [],
   };
 }
 
@@ -87,27 +85,8 @@ export function preferredLensIdAtPoint(ids: string[], lenses: Lens[], getRange: 
 
 export function lensesForActiveStack(stack: ActiveLensStack | null, lenses: Lens[]): Lens[] {
   return stack
-    ? [stack.rootId, ...stack.clusterIds, ...stack.childIds]
+    ? [stack.rootId, ...stack.clusterIds]
         .map((id) => lenses.find((lens) => lens.id === id) ?? null)
         .filter((lens): lens is Lens => !!lens)
     : [];
-}
-
-export function openReferencedLensStack(
-  current: ActiveLensStack | null,
-  id: string,
-  lenses: Lens[],
-  clusterableLenses: Lens[],
-  getRange: RangeLookup,
-): ActiveLensStack {
-  if (!current) return activeStackForLens(id, lenses, clusterableLenses, getRange);
-  const existingIndex = current.childIds.indexOf(id);
-  if (current.rootId === id) return { ...current, childIds: [] };
-  if (current.clusterIds.includes(id)) {
-    return activeStackForLens(id, lenses, clusterableLenses, getRange);
-  }
-  if (existingIndex >= 0) {
-    return { ...current, childIds: current.childIds.slice(0, existingIndex + 1) };
-  }
-  return { ...current, childIds: [...current.childIds, id] };
 }

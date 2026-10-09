@@ -6,6 +6,7 @@ import type { WsRoomEvent, WsSend } from "../ws/useWsBridge";
 import {
   companionEmojiForEvent,
   companionMessagesForEvent,
+  companionOccupancyForEvent,
   companionUsersForEvent,
 } from "./companion-events";
 
@@ -16,6 +17,7 @@ function clamp(n: number, min: number, max: number): number {
 export function useCompanionRoom() {
   const [active, setActive] = useState(false);
   const [users, setUsers] = useState<string[]>([]);
+  const [occupied, setOccupied] = useState<boolean | null>(null);
   const [emojiBursts, setEmojiBursts] = useState<CompanionEmojiBurst[]>([]);
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState<CompanionChatMessage[]>([]);
@@ -47,6 +49,7 @@ export function useCompanionRoom() {
   const reset = useCallback(() => {
     setActive(false);
     setUsers([]);
+    setOccupied(null);
     setEmojiBursts([]);
     setChatOpen(false);
     setMessages([]);
@@ -60,6 +63,7 @@ export function useCompanionRoom() {
 
   const handleBridgeClose = useCallback(() => {
     setUsers([]);
+    setOccupied(null);
   }, []);
 
   const handleBeforeBridgeDisconnect = useCallback((send: WsSend) => {
@@ -72,6 +76,8 @@ export function useCompanionRoom() {
   }, []);
 
   const handleEvent = useCallback((msg: WsRoomEvent) => {
+    const nextOccupancy = companionOccupancyForEvent(msg);
+    if (nextOccupancy !== null) setOccupied(nextOccupancy);
     setUsers((current) => companionUsersForEvent(current, msg) ?? current);
 
     if (!activeRef.current) return;
@@ -131,6 +137,7 @@ export function useCompanionRoom() {
     chatOpen,
     messages,
     count: users.length,
+    occupied,
     reset,
     handleBridgeOpen,
     handleBridgeClose,

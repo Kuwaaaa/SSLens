@@ -5,10 +5,12 @@ import { LUMEN_THEMES, type LumenThemeId } from "./theme";
 
 const HIGHLIGHT_NAME = "lumen-marker";
 const DRAFT_HIGHLIGHT_NAME = "lumen-draft-marker";
+const ENTRY_HIGHLIGHT_NAME = "lumen-entry-marker";
 
 const lensRanges = new Map<string, Range>();
 let highlight: Highlight | null = null;
 let draftHighlight: Highlight | null = null;
+let entryHighlight: Highlight | null = null;
 let markerOverlay: SVGSVGElement | null = null;
 let markerThemeColor = "#00a5c9";
 const LAGOON_MARKER_COLORS = ["#00a5c9", "#06c493", "#4361ee", "#2eb5cf"];
@@ -45,6 +47,7 @@ export function clearAllHighlights(): void {
   lensRanges.clear();
   markerOverlay?.replaceChildren();
   clearDraftHighlight();
+  highlightLensEntry(null);
 }
 
 export function getRangeForLens(lensId: string): Range | null {
@@ -63,6 +66,17 @@ export function applyDraftHighlight(range: Range): void {
 
 export function clearDraftHighlight(): void {
   draftHighlight?.clear();
+}
+
+export function highlightLensEntry(range: Range | null): void {
+  entryHighlight?.clear();
+  if (!range || typeof Highlight === "undefined" || typeof CSS === "undefined" || !CSS.highlights) return;
+  if (!entryHighlight) {
+    entryHighlight = new Highlight();
+    entryHighlight.priority = 10;
+    CSS.highlights.set(ENTRY_HIGHLIGHT_NAME, entryHighlight);
+  }
+  entryHighlight.add(range);
 }
 
 // --- Cluster heat highlights (amber gets denser as more Lens overlap) ---
@@ -137,7 +151,7 @@ function markerStyleText(marker: {
     ::highlight(${HIGHLIGHT_NAME}) {
       text-decoration: none;
     }
-    ::highlight(${DRAFT_HIGHLIGHT_NAME}) {
+    ::highlight(${DRAFT_HIGHLIGHT_NAME}), ::highlight(${ENTRY_HIGHLIGHT_NAME}) {
       background: color-mix(in srgb, ${marker.primary} 12%, transparent);
       text-decoration: underline dotted color-mix(in srgb, ${marker.primary} 55%, transparent);
       text-decoration-thickness: 1px;

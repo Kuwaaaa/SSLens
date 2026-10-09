@@ -30,7 +30,7 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
   classic: {
     id: "classic",
     label: "Classic",
-    description: "Soft purple and amber, matching lumen's current card-and-bloom language.",
+    description: "Editorial paper Lens surfaces with a soft teal hierarchy; legacy chrome is unchanged.",
     marker: {
       primary: "#6b21a8",
       cluster2: "#b45309",
@@ -38,7 +38,7 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
       cluster4: "#92400e",
     },
     bloom: {
-      colors: ["#8b5cf6", "#7c3aed", "#f59e0b"],
+      colors: ["hsl(194 54% 24%)", "hsl(194 54% 40%)", "hsl(194 54% 58%)"],
       spread: 55,
       cardOpenCount: { top: 4, bottom: 4, side: 2 },
       markerCount: 4,
@@ -47,7 +47,7 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
   signal: {
     id: "signal",
     label: "Signal",
-    description: "A sharper night-reading skin with cyan signal lines and ember accents.",
+    description: "Editorial paper Lens surfaces with sharper teal rules; existing night chrome remains.",
     marker: {
       primary: "#0891b2",
       cluster2: "#d97706",
@@ -55,7 +55,7 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
       cluster4: "#c2410c",
     },
     bloom: {
-      colors: ["#22d3ee", "#38bdf8", "#f97316", "#facc15"],
+      colors: ["hsl(194 54% 24%)", "hsl(194 54% 40%)", "hsl(194 54% 58%)", "hsl(194 54% 78%)"],
       spread: 64,
       cardOpenCount: { top: 3, bottom: 3, side: 2 },
       markerCount: 3,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { friendlyComposerError } from "./Composer";
+import { composerSubmitPayload, friendlyComposerError } from "./Composer";
 
 describe("Composer errors", () => {
   test("turns authentication failures into an actionable message", () => {
@@ -13,5 +13,10 @@ describe("Composer errors", () => {
     expect(friendlyComposerError(new Error("unexpected response"))).toBe(
       "Could not publish this Lens. Your draft is still here.",
     );
+  });
+
+  test("preserves the anonymous flag in the publish payload", () => {
+    expect(composerSubmitPayload("  hello  ", true)).toEqual({ type: "quick", body: "hello", tags: [], anonymous: true });
+    expect(composerSubmitPayload("hello", false).anonymous).toBe(false);
   });
 });

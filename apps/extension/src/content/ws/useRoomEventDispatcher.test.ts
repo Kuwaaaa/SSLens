@@ -40,6 +40,7 @@ describe("room event dispatcher", () => {
 
     dispatchRoomEvent({ type: "subscribed" }, handlers);
     dispatchRoomEvent({ type: "companion_presence" }, handlers);
+    dispatchRoomEvent({ type: "companion_status", occupied: true }, handlers);
     dispatchRoomEvent({ type: "lens_created", lens: lens("a") }, handlers);
     dispatchRoomEvent({ type: "lens_anchor_updated", lens: lens("b") }, handlers);
     dispatchRoomEvent({ type: "lens_deleted", lensId: "c" }, handlers);
@@ -47,6 +48,7 @@ describe("room event dispatcher", () => {
 
     expect(calls).toEqual([
       "companion:companion_presence",
+      "companion:companion_status",
       "created:a",
       "marker",
       "anchor:b",

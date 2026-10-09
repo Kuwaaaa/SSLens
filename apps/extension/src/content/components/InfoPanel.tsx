@@ -1,18 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import type { Lens, ReadingMode } from "@lumen/schema";
+import type { Lens } from "@lumen/schema";
 
-import { LUMEN_THEME_IDS, LUMEN_THEMES, type LumenThemeId } from "../../theme";
 import { writeClipboardText } from "../browser/clipboard";
 import type { CompanionChatMessage } from "../types";
 import { CompanionChat } from "./CompanionChat";
-
-const READING_MODES: ReadingMode[] = ["quiet", "thinking", "full"];
+import type { KeptItem } from "../../shared/kept-store";
 
 interface InfoPanelProps {
-  mode: ReadingMode;
-  theme: LumenThemeId;
-  visible: number;
-  hidden: number;
+  total: number;
   orphanLenses: Lens[];
   currentLens: Lens | null;
   canonical: string;
@@ -25,8 +20,6 @@ interface InfoPanelProps {
   chatOpen: boolean;
   companionMessages: CompanionChatMessage[];
   currentUserId: string | null;
-  onModeChange: (mode: ReadingMode) => void;
-  onThemeChange: (theme: LumenThemeId) => void;
   onClose: () => void;
   onHideTab: () => void;
   onFindCompanion: () => void;
@@ -37,13 +30,14 @@ interface InfoPanelProps {
   onReport: (id: string) => void | Promise<void>;
   onReanchor: (id: string) => void;
   onCancelReanchor: () => void;
+  keptItems?: KeptItem[];
+  onRemoveKept?: (lensId: string) => void | Promise<void>;
+  onOpenKept?: (item: KeptItem) => void;
+  unavailableLensIds?: ReadonlySet<string>;
 }
 
 export function InfoPanel({
-  mode,
-  theme,
-  visible,
-  hidden,
+  total,
   orphanLenses,
   currentLens,
   canonical,
@@ -56,8 +50,6 @@ export function InfoPanel({
   chatOpen,
   companionMessages,
   currentUserId,
-  onModeChange,
-  onThemeChange,
   onClose,
   onHideTab,
   onFindCompanion,
@@ -68,6 +60,7 @@ export function InfoPanel({
   onReport,
   onReanchor,
   onCancelReanchor,
+  keptItems = [], onRemoveKept, onOpenKept, unavailableLensIds,
 }: InfoPanelProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [reportState, setReportState] = useState<"idle" | "reported" | "failed">("idle");
@@ -128,97 +121,30 @@ export function InfoPanel({
       <div className="ip-header">
         <div>
           <strong>lumen</strong>
-          <div className="ip-header-meta">{visible} visible</div>
+          <div className="ip-header-meta">{total} {total === 1 ? "Lens" : "Lenses"} on this page</div>
         </div>
-        <button className="close" onClick={onClose} aria-label="Close">x</button>
-      </div>
-
-      {chatFocused && (
-        <div className="ip-chat-summary">
-          <span>{mode}</span>
-          <span>{LUMEN_THEMES[theme].label}</span>
-          <span>{visible} visible</span>
-          <span>{companionConnected ? "Companion live" : "Companion offline"}</span>
-        </div>
-      )}
-
-      <div className={`ip-section ip-control-section ${chatFocused ? "soft-collapsed" : ""}`}>
-        <div className="ip-section-head">
-          <span className="ip-label">Reading mode</span>
-          <span className="pill">{mode}</span>
-        </div>
-        <div className="ip-mode-switch" role="group" aria-label="Reading mode">
-          {READING_MODES.map((m) => (
-            <button
-              key={m}
-              className={mode === m ? "active" : ""}
-              onClick={() => onModeChange(m)}
-              aria-pressed={mode === m}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={`ip-section ip-control-section ${chatFocused ? "soft-collapsed" : ""}`}>
-        <div className="ip-section-head">
-          <span className="ip-label">UI skin</span>
-          <span className="pill">{LUMEN_THEMES[theme].label}</span>
-        </div>
-        <div className="ip-theme-switch" role="group" aria-label="UI skin">
-          {LUMEN_THEME_IDS.map((id) => (
-            <button
-              key={id}
-              className={theme === id ? "active" : ""}
-              onClick={() => onThemeChange(id)}
-              aria-pressed={theme === id}
-            >
-              <span>{LUMEN_THEMES[id].label}</span>
-            </button>
-          ))}
-        </div>
-        <div className="ip-theme-desc">{LUMEN_THEMES[theme].description}</div>
-      </div>
-
-      <div className={`ip-section ip-lens-status ${chatFocused ? "soft-collapsed" : ""}`}>
-        <div className="ip-section-head">
-          <span className="ip-label">Page lens</span>
-          <button className="ip-link-action" onClick={onHideTab}>Hide this tab</button>
-        </div>
-        <div className="ip-stat-grid">
-          <div className="ip-stat">
-            <strong>{visible}</strong>
-            <span>visible</span>
-          </div>
-          <div className="ip-stat">
-            <strong>{hidden}</strong>
-            <span>filtered</span>
-          </div>
-          <div className="ip-stat">
-            <strong>{orphanLenses.length}</strong>
-            <span>orphan</span>
-          </div>
-        </div>
-        {hidden > 0 && <div className="ip-hint">{hidden} hidden by {mode} mode.</div>}
-        {orphanLenses.length > 0 && <div className="ip-hint">{orphanLenses.length} Lens lost their anchor.</div>}
+        <button className="close" onClick={onClose} aria-label="Close">&times;</button>
       </div>
 
       <div className="ip-section companion-dock">
-        <div className="ip-section-head">
+        <div className="ip-section-head companion-head">
           <span className="ip-label">Companion</span>
           {companionActive && (
-            <span className={`pill ${companionConnected ? "" : "muted"}`}>
-              {companionConnected ? "live" : "offline"}
+            <span className="ip-companion-controls">
+              <span className={`pill ${companionConnected ? "" : "muted"}`}>
+                {companionConnected ? (companionCount <= 1 ? "Only you here" : `${companionCount} here now`) : "offline"}
+              </span>
+              <button className="ip-link-action" onClick={onLeaveCompanion}>Leave</button>
             </span>
+          )}
+          {!companionActive && (
+            <button className="ip-action companion" onClick={onFindCompanion} disabled={!companionConnected}>
+              {companionConnected ? "Find companion" : "Connecting..."}
+            </button>
           )}
         </div>
         {companionActive ? (
           <>
-            <div className="ip-row">
-              <span>{companionCount <= 1 ? "Only you here now" : `${companionCount} here now`}</span>
-              <button className="ip-link-action" onClick={onLeaveCompanion}>Leave</button>
-            </div>
             <div className="companion-toss-row" aria-label="Toss emoji">
               {companionEmojiChoices.map((emoji) => (
                 <button
@@ -243,14 +169,7 @@ export function InfoPanel({
               onSend={onSendCompanionChat}
             />
           </>
-        ) : (
-          <>
-            <div className="ip-hint">Opt in for live presence, emoji toss, and tiny chat on this page.</div>
-            <button className="ip-action companion" onClick={onFindCompanion} disabled={!companionConnected}>
-              {companionConnected ? "Find companion" : "Connecting..."}
-            </button>
-          </>
-        )}
+        ) : null}
       </div>
 
       {currentLens && (
@@ -280,6 +199,18 @@ export function InfoPanel({
             </div>
         </div>
       )}
+
+      <div className="ip-section kept-section">
+        <div className="ip-section-head"><span className="ip-label">Kept</span></div>
+        {keptItems.length === 0 ? <div className="ip-hint">Right-click a Lens and choose Keep to use it on any page.</div> : keptItems.map((item) => (
+          <div className={`kept-row${unavailableLensIds?.has(item.lensId) ? " is-unavailable" : ""}`} key={item.lensId}>
+            <button type="button" className="kept-row-main" disabled={unavailableLensIds?.has(item.lensId)} onClick={() => onOpenKept?.(item)}>
+              <span className="kept-row-label">{item.label}</span><span className="kept-row-page">{item.pageTitle}</span>
+            </button>
+            <button type="button" className="kept-row-remove" aria-label={`Remove ${item.label} from Kept`} onClick={() => void onRemoveKept?.(item.lensId)}>×</button>
+          </div>
+        ))}
+      </div>
 
       {orphanLenses.length > 0 && (
         <div className={`ip-section ${chatFocused ? "soft-collapsed" : ""}`}>
@@ -336,6 +267,9 @@ export function InfoPanel({
             </div>
           </div>
         )}
+      </div>
+      <div className="ip-footer">
+        <button className="ip-link-action" onClick={onHideTab}>Hide this tab</button>
       </div>
     </section>
   );

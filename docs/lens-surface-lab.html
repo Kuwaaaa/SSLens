@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>lumen — Lens surface lab</title>
+<style>
+:root {
+  --ink:hsl(194 54% 13%); --meta:hsl(194 54% 32%); --quiet:hsl(194 54% 40%);
+  --teal:hsl(194 54% 24%); --rule:hsl(194 54% 24% / .17); --wash:hsl(194 54% 40% / .055);
+  --paper:hsl(194 16% 96%); --sheet:hsl(194 16% 98%); --open:hsl(38 70% 48%);
+  --translucent-alpha:.91; --radius:4px; --body-size:17px; --meta-size:11px;
+  --prose:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--sheet); color:var(--ink); font:14px/1.6 var(--ui); }
+button,input { font:inherit; } button { cursor:pointer; }
+button:focus-visible,a:focus-visible,[contenteditable]:focus-visible,input:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+button:disabled { cursor:default; opacity:.55; } [hidden] { display:none!important; }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.icon-defs { position:absolute; width:0; height:0; overflow:hidden; }
+.lab { max-width:1320px; margin:auto; padding:42px 40px 80px; }
+.masthead { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid var(--rule); padding-bottom:12px; }
+.wordmark { font:500 23px/1 var(--prose); letter-spacing:-.04em; }
+.edition { font:11px/1.5 var(--ui); letter-spacing:.09em; text-transform:uppercase; color:var(--meta); }
+h1 { margin:28px 0 10px; font:500 clamp(30px,4vw,45px)/1.15 var(--prose); letter-spacing:-.025em; }
+.lede { max-width:700px; margin:0 0 24px; color:var(--meta); }
+.brief { display:grid; grid-template-columns:1fr 1fr; gap:36px; border-block:1px solid var(--rule); padding:18px 0; }
+.brief h2 { font:600 12px/1.5 var(--ui); margin:0 0 5px; }
+.brief p { margin:0; font-size:12px; color:var(--meta); }
+.toolbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:13px 0; background:var(--sheet); border-bottom:1px solid var(--rule); }
+.switcher,.jump-links { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.switcher span { margin-right:8px; font-size:11px; color:var(--meta); }
+.switcher button { background:none; border:1px solid transparent; padding:5px 11px; border-radius:3px; color:var(--meta); font-size:12px; }
+.switcher button[aria-pressed="true"] { border-color:var(--rule); background:var(--wash); color:var(--ink); }
+.jump-links a { color:var(--meta); font-size:11px; text-decoration:none; padding:4px 6px; }
+.jump-links a:hover { text-decoration:underline; }
+.study { margin-top:48px; scroll-margin-top:78px; }
+.section-head { display:grid; grid-template-columns:38px 1fr; gap:12px; margin-bottom:20px; align-items:baseline; }
+.section-number { font:12px/1 var(--ui); color:var(--quiet); }
+.section-head h2 { margin:0 0 5px; font:500 26px/1.2 var(--prose); }
+.section-head p { margin:0; color:var(--meta); font-size:12px; max-width:800px; }
+.study-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.specimen { min-width:0; } .specimen.wide { grid-column:1/-1; }
+.specimen-label { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; font-size:12px; }
+.specimen-label span { color:var(--quiet); font-size:11px; }
+.caption { color:var(--meta); font-size:12px; margin:10px 0 0; }
+.host { --host-bg:#f5f3ec; --host-ink:#343c3e; --host-muted:#5b6365; position:relative; isolation:isolate; min-width:0; padding:26px; border-radius:5px; background:var(--host-bg); color:var(--host-ink); overflow-wrap:anywhere; }
+.host[data-host="dark"] { --host-bg:hsl(194 22% 11%); --host-ink:hsl(194 12% 89%); --host-muted:hsl(194 15% 72%); }
+.host[data-host="image"] { --host-ink:hsl(194 16% 95%); --host-muted:hsl(194 20% 83%); background:radial-gradient(ellipse at 80% 8% in srgb,hsl(194 54% 40% / .7),transparent 55%),linear-gradient(135deg in srgb,hsl(194 54% 13%),hsl(194 54% 24%)); }
+.host-bar { display:flex; justify-content:space-between; gap:12px; color:var(--host-muted); font:10px/1.5 var(--ui); letter-spacing:.04em; margin-bottom:20px; }
+.host h3 { margin:0 0 10px; font:500 25px/1.25 var(--prose); }
+.host-text { font:16px/1.8 var(--prose); margin-bottom:20px; } .host-text p { margin:0 0 10px; }
+.host-text [lang="zh-CN"] { font-size:15px; line-height:1.9; }
+.anchor { color:inherit; border-inline:1px solid currentColor; padding-inline:3px; box-decoration-break:clone; -webkit-box-decoration-break:clone; border-block:1px solid transparent; }
+.anchor.is-highlighted { border-block-color:currentColor; background:color-mix(in srgb,currentColor 10%,transparent); }
+.sub-anchor { border:1px solid transparent; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.sub-anchor.is-highlighted { border-color:currentColor; background:color-mix(in srgb,currentColor 10%,transparent); }
+.anchor.flash { animation:anchor-flash 1.3s ease-out; }
+@keyframes anchor-flash { 0%,45% { background:color-mix(in srgb,currentColor 15%,transparent); border-block-color:currentColor; } }
+.surface { color:var(--ink); background-color:var(--paper); border:1px solid var(--rule); border-radius:var(--radius); background-image:repeating-linear-gradient(7deg,hsl(194 54% 13% / .017) 0 1px,transparent 1px 8px),repeating-linear-gradient(93deg,hsl(194 16% 100% / .35) 0 1px,transparent 1px 13px); box-shadow:0 5px 16px hsl(194 54% 13% / .08),0 1px 0 hsl(194 16% 100% / .65) inset; font:var(--body-size)/1.65 var(--prose); letter-spacing:0; width:100%; }
+.mount { width:min(100%,440px); margin-left:auto; }
+.card-head { padding:15px 18px 13px; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:12px; }
+.shared-quote { margin:0; font:14px/1.5 var(--prose); color:var(--meta); }
+.lens-count { white-space:nowrap; color:var(--quiet); font:var(--meta-size)/1.4 var(--ui); }
+.entry { position:relative; padding:12px 18px 8px; } .entry+.entry { border-top:1px solid var(--rule); }
+.meta { font:var(--meta-size)/1.6 var(--ui); color:var(--meta); } .entry .meta { margin-bottom:6px; }
+.entry p { margin:0 0 9px; }
+.entry [lang="zh-CN"],.writing[lang="zh-CN"],.preview-body[lang="zh-CN"] { line-height:1.85; font-size:16px; }
+.own-anchor { font:11px/1.6 var(--ui); color:var(--quiet); margin:-2px 0 8px; }
+.entry-body > :last-child { margin-bottom:0; }
+.actions { min-height:18px; height:18px; margin-top:3px; display:flex; gap:12px; align-items:center; opacity:0; pointer-events:none; transition:opacity .12s; }
+.entry:hover .actions,.entry:focus-within .actions,.entry.is-hovered .actions { opacity:1; pointer-events:auto; }
+.text-button { padding:2px 0; border:0; background:none; color:var(--teal); font:11px/1.6 var(--ui); }
+.text-button:hover { text-decoration:underline; } .actions .text-button { display:inline-flex; align-items:center; gap:4px; padding:0; line-height:16px; }
+.actions svg { width:12px; height:12px; }
+.more { display:block; border:0; border-top:1px solid var(--rule); width:100%; text-align:left; padding:11px 18px; color:var(--teal); background:none; font:12px/1.5 var(--ui); }
+.overflow-entries>.entry:first-child { border-top:1px solid var(--rule); }
+.current { padding:14px 16px; background:rgba(255,255,255,.98); color:#1a1a1a; border:1px solid rgba(107,33,168,.18); border-radius:14px; box-shadow:0 20px 50px rgba(80,60,130,.22); font:13px/1.5 var(--ui); }
+.current .meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:#777; margin-bottom:8px; }
+.current-type { padding:2px 7px; border-radius:999px; color:#6b21a8; background:#f3e8ff; font:600 10px/1.4 var(--ui); }
+.current-quote { color:#666; font-style:italic; border-left:3px solid rgba(107,33,168,.3); margin:0 0 6px; padding-left:8px; font-size:12px; }
+.current .repeated { margin-bottom:6px; color:#92400e; font:700 10px/1.5 var(--ui); letter-spacing:.04em; }
+.current .nested { margin:14px 0 0 12px; padding-left:12px; border-left:2px solid rgba(245,158,11,.35); }
+.current p { margin:0 0 8px; }
+.current-tools { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:10px; }
+.current-tools .current-reaction { display:inline-flex; justify-content:center; align-items:center; width:24px; height:24px; padding:0; border:1px solid rgba(107,33,168,.16); border-radius:50%; background:#fff; color:#4a1a7a; font:600 15px/1 var(--ui); }
+.current-tools .current-copy { margin-left:auto; padding:3px 6px; border:0; border-radius:4px; background:none; color:#777; font:650 10px/1.5 var(--ui); }
+.current-tools .current-locate { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:1px solid rgba(107,33,168,.2); border-radius:6px; background:#fff; color:#4a1a7a; }
+.current-locate svg { width:14px; height:14px; stroke-width:1.7; }
+.current-ref { display:inline-flex; gap:3px; align-items:center; margin:0 1px; padding:1px 7px; border:1px solid rgba(107,33,168,.25); border-radius:4px; background:rgba(241,232,255,.6); color:#4a1a7a; font:500 11px/1.2 var(--ui); }
+.ref { color:var(--teal); font:inherit; background:none; border:0; border-radius:0; padding:0; display:inline; text-align:left; line-height:inherit; }
+.ref-label { text-decoration:underline dotted; text-decoration-color:hsl(194 54% 40% / .6); text-underline-offset:3px; }
+.ref:hover .ref-label,.ref:focus-visible .ref-label { text-decoration-style:solid; }
+.ref-glyph { display:inline-block; flex-shrink:0; width:.92em; height:.72em; margin:0 .24em 0 .06em; border:0; vertical-align:.02em; fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:butt; stroke-linejoin:miter; }
+.ref-glyph.url { width:13px; height:13px; border:1px solid currentColor; border-radius:50%; font:8px/11px var(--ui); text-align:center; vertical-align:1px; }
+.ref-scope { color:var(--quiet); font:11px/1.6 var(--ui); }
+.ref-list { display:flex; flex-wrap:wrap; gap:8px; margin:13px 0; }
+.ref-list .ref { border:1px solid var(--rule); border-radius:3px; padding:3px 7px; font:12px/1.65 var(--ui); background:var(--wash); }
+.ref-list .ref-label { text-decoration:none; }
+.ref.unavailable { color:var(--quiet); cursor:default; } .ref.unavailable .ref-label { text-decoration:line-through; }
+.token { position:relative; display:inline-flex; max-width:100%; align-items:baseline; gap:3px; background:var(--wash); border-bottom:1px solid var(--rule); padding:0 3px; vertical-align:baseline; white-space:normal; }
+.token .ref { font:14px/1.6 var(--prose); }
+.token-remove { flex-shrink:0; width:18px; height:20px; padding:0; border:0; color:var(--meta); background:none; font:14px/1 var(--ui); opacity:0; }
+.token:hover .token-remove,.token:focus-within .token-remove { opacity:1; }
+.token-popover { position:absolute; top:calc(100% + 7px); left:0; width:150px; padding:7px; z-index:8; font:12px/1.4 var(--ui); }
+.token-popover button { display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); padding:7px; border-radius:2px; }
+.token-popover button:hover { background:var(--wash); }
+.composer { padding:16px 18px 13px; position:relative; }
+.composer-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; gap:12px; }
+.composer-title h4 { margin:0; font:500 20px/1.2 var(--prose); }
+.target-quote { color:var(--meta); font:12px/1.5 var(--prose); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-bottom:1px solid var(--rule); padding-bottom:11px; margin-bottom:14px; }
+.writing,.preview-body { min-height:132px; max-height:310px; overflow-y:auto; overflow-wrap:anywhere; font:var(--body-size)/1.65 var(--prose); }
+.writing:empty::before { content:attr(data-placeholder); color:var(--quiet); pointer-events:none; }
+.writing p,.preview-body p { margin:0 0 10px; }
+.writing { max-height:none; overflow:visible; }
+.identity { border:0; padding:0; background:none; color:var(--meta); font:var(--meta-size)/1.6 var(--ui); margin-top:12px; display:block; }
+.identity:hover { text-decoration:underline dotted; }
+.composer-foot { display:flex; justify-content:space-between; gap:12px; align-items:center; border-top:1px solid var(--rule); margin-top:10px; padding-top:10px; }
+.tools { display:flex; gap:5px; }
+.icon-button { position:relative; display:grid; place-items:center; width:32px; height:32px; border:1px solid transparent; border-radius:3px; color:var(--meta); background:none; }
+.icon-button:hover,.icon-button[aria-pressed="true"] { background:var(--wash); border-color:var(--rule); }
+.icon-button::after { content:attr(aria-label); position:absolute; bottom:calc(100% + 6px); left:0; width:max-content; max-width:180px; padding:4px 7px; color:var(--paper); background:var(--ink); border-radius:3px; font:11px/1.4 var(--ui); opacity:0; pointer-events:none; z-index:9; }
+.icon-button:hover::after,.icon-button:focus-visible::after { opacity:1; }
+.primary { border:1px solid var(--teal); background:var(--teal); color:var(--sheet); border-radius:3px; padding:7px 14px; font:600 12px/1.5 var(--ui); }
+.primary:hover { background:var(--ink); }
+.format-help { padding:8px 0; font:11px/1.7 var(--ui); color:var(--meta); border-bottom:1px solid var(--rule); }
+.picker { border:1px solid var(--rule); border-radius:3px; background:var(--sheet); padding:10px; margin:12px 0; font:12px/1.5 var(--ui); }
+.picker-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.picker input { width:100%; padding:7px; margin:8px 0 5px; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:2px; font-size:12px; }
+.picker-result { display:block; width:100%; padding:8px 4px; border:0; border-top:1px solid var(--rule); background:none; color:var(--teal); text-align:left; font-size:12px; }
+.picker-result small { display:block; color:var(--quiet); font-size:10px; }
+.preview-tag { font:10px/1.5 var(--ui); color:var(--quiet); }
+.current-composer { padding:16px 18px; border:1px solid rgba(77,68,54,.2); border-radius:4px; color:#292721; background-color:#f5efe3; background-image:repeating-linear-gradient(7deg,rgba(62,55,44,.018) 0 1px,transparent 1px 8px); box-shadow:0 18px 42px rgba(0,0,0,.22); font-family:var(--ui); }
+.current-composer h4 { margin:0; font:500 23px/1.1 var(--prose); }
+.current-composer-footer { display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-top:1px solid rgba(56,99,106,.22); padding-top:10px; }
+.current-composer-footer button { padding:4px 2px; border:0; background:none; color:#746c60; font:600 11px/1.5 var(--ui); }
+.current-composer-footer .current-publish { margin-left:auto; border:1px solid #38636a; border-radius:3px; padding:6px 10px; background:#38636a; color:#fffaf0; }
+.current-writing { min-height:138px; padding:15px 12px 18px 16px; border:1px solid #38636a; border-left:2px solid #a44b3f; box-shadow:inset 0 0 0 1px rgba(56,99,106,.15); background-color:rgba(255,250,240,.62); background-image:repeating-linear-gradient(to bottom,transparent 0 29px,rgba(56,99,106,.1) 29px 30px); color:#292721; font:17px/30px var(--prose); margin:12px 0; }
+.stack-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,440px); gap:40px; align-items:start; }
+.stack-stage .host-text { position:sticky; top:85px; } .stack-column { min-width:0; }
+.stack { min-height:320px; position:relative; }
+.stack::before { content:""; position:absolute; top:14px; left:-1px; height:18px; width:3px; background:var(--open); }
+.trail { padding:12px 16px; display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--rule); font:11px/1.5 var(--ui); min-height:48px; flex-wrap:wrap; }
+.trail button { color:var(--meta); border:0; background:none; padding:3px; font-size:11px; }
+.trail button:hover { text-decoration:underline; } .trail .back { font-size:18px; padding:0 6px 0 0; }
+.trail-current { color:var(--ink); } .trail-menu { flex-basis:100%; padding:6px; background:var(--wash); }
+.view { padding:18px; } .view h4 { font:500 22px/1.3 var(--prose); margin:8px 0 12px; } .view p { margin:0 0 13px; }
+.source { font:11px/1.6 var(--ui); color:var(--meta); border-bottom:1px solid var(--rule); padding-bottom:10px; margin-bottom:12px; }
+.view-foot { display:flex; justify-content:space-between; gap:16px; margin-top:16px; font-size:11px; }
+.view-kind { color:var(--quiet); font:10px/1.6 var(--ui); text-transform:uppercase; letter-spacing:.04em; }
+.url-art { height:70px; background:hsl(194 54% 24%); position:relative; overflow:hidden; margin:12px 0; }
+.url-art::after { content:""; position:absolute; width:70%; height:110%; top:40%; left:30%; border:1px solid hsl(194 54% 78%); border-radius:50%; transform:rotate(-12deg); }
+.stack-controls { display:flex; justify-content:space-between; margin-top:9px; align-items:center; gap:12px; font:11px/1.5 var(--ui); color:var(--host-muted); }
+.stack-controls button { color:inherit; }
+.landing { grid-column:1/-1; margin-top:25px; border-top:1px solid var(--rule); padding-top:22px; }
+.landing .host-bar { margin-bottom:12px; } .landing .return { margin:0 0 14px; display:inline-block; }
+.landing .surface { max-width:420px; margin-left:auto; } .landing .host-text { position:static; }
+.peek-target { display:flex; align-items:baseline; gap:3px; margin-bottom:7px; color:var(--teal); font:12px/1.5 var(--ui); }
+.peek { position:fixed; z-index:1000; width:min(310px,calc(100vw - 24px)); padding:13px 16px; pointer-events:auto; font-size:15px; }
+.peek .meta { margin-bottom:7px; } .peek p { margin:0 0 8px; } .peek-note { color:var(--quiet); font:10px/1.5 var(--ui); }
+.compare-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; }
+.compare-pair .pair-label { margin-bottom:9px; color:var(--host-muted); font:11px/1.5 var(--ui); }
+.legend { display:flex; gap:28px; flex-wrap:wrap; padding:14px 0; font-size:12px; color:var(--meta); }
+.legend b { font-weight:600; color:var(--ink); }
+.lab-foot { border-top:1px solid var(--rule); margin-top:44px; padding-top:15px; color:var(--meta); font-size:11px; }
+.status { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); padding:10px 16px; max-width:calc(100vw - 32px); z-index:50; font:12px/1.5 var(--ui); width:max-content; }
+@media (hover:none) { .actions { opacity:1; pointer-events:auto; } .token-remove { opacity:1; } }
+@media (max-width:980px) { .study-grid { grid-template-columns:1fr; } .stack-stage { gap:22px; grid-template-columns:1fr; } .stack-stage .host-text { position:static; } .stack-column { max-width:500px; width:100%; margin-left:auto; } }
+@media (max-width:600px) { .lab { padding:24px 16px 50px; } .brief { grid-template-columns:1fr; gap:16px; } .host { padding:20px 14px; } .compare-pair { grid-template-columns:1fr; } .toolbar { position:static; } .jump-links { gap:1px; } .section-head { grid-template-columns:28px 1fr; } .specimen-label { flex-wrap:wrap; gap:4px; } .edition { font-size:9px; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } .anchor.flash { border-block-color:currentColor; background:color-mix(in srgb,currentColor 10%,transparent); } }
+@media (forced-colors:active) { .surface { border:1px solid CanvasText; } .ref-label { text-decoration-color:LinkText; } .stack::before { background:Highlight; } }
+
+.paper-card { --surface-alpha:1; background-color:hsl(194 16% 96% / var(--surface-alpha)); }
+body[data-paper-variant="translucent"] .paper-card:not([data-fixed-variant]),.paper-card[data-fixed-variant="translucent"] { --surface-alpha:var(--translucent-alpha); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.thread { display:flex; flex-direction:column; max-height:min(60vh,520px); overflow:hidden; }
+.thread.is-busy { height:min(60vh,520px); }
+.thread .card-head { position:sticky; top:0; z-index:2; flex-shrink:0; }
+.thread-scroll-shell { min-height:0; flex:1 1 auto; display:flex; position:relative; }
+.thread-scroll { position:relative; min-height:0; flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--rule) transparent; }
+.thread-scroll-shell::before,.thread-scroll-shell::after { content:""; position:absolute; z-index:3; left:0; right:0; height:20px; pointer-events:none; opacity:0; }
+.thread-scroll-shell::before { top:0; background:linear-gradient(hsl(194 16% 96% / .75),hsl(194 16% 96% / 0)); }
+.thread-scroll-shell::after { bottom:0; background:linear-gradient(hsl(194 16% 96% / 0),hsl(194 16% 96% / .75)); }
+.thread.has-scroll-top .thread-scroll-shell::before,.thread.has-scroll-bottom .thread-scroll-shell::after { opacity:1; }
+.thread-entry { cursor:pointer; }
+.thread-entry .entry-body { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; max-height:5.55em; overflow:hidden; }
+.thread-entry.is-expanded .entry-body { display:block; max-height:none; overflow:visible; }
+.thread-entry .entry-body h4 { font-size:18px; margin:13px 0 8px; }
+.thread-entry .entry-body ul { padding-left:20px; }
+.thread-entry .entry-body pre { background:var(--wash); padding:10px; font:12px/1.6 Consolas,monospace; overflow-x:auto; white-space:pre; }
+.thread-entry .entry-body > :last-child { margin-bottom:0; }
+.entry-toggle { color:inherit; font:inherit; border:0; background:none; padding:0; text-align:left; cursor:pointer; }
+.entry-open-state { font:10px/1.6 var(--ui); color:var(--quiet); margin-top:4px; }
+.position-hint { font:var(--meta-size)/1.4 var(--ui); color:var(--quiet); white-space:nowrap; }
+.material-heading { margin-top:34px; border-top:1px solid var(--rule); padding-top:20px; }
+.material-heading h3,.contrast-report h3 { margin:0 0 8px; font:500 22px/1.3 var(--prose); }
+.material-heading p,.contrast-report p { margin:0 0 16px; font:12px/1.65 var(--ui); color:var(--meta); }
+.material-host { margin-top:20px; }
+.material-host .compare-pair { position:relative; }
+.material-card { overflow:hidden; }
+.material-card .entry { padding-bottom:16px; }
+.material-card .entry-body p { margin-bottom:10px; }
+.material-reading { position:relative; }
+.material-reading::before { content:""; position:absolute; inset:18% -12px 20% 18%; border:1px solid var(--host-muted); border-radius:50%; pointer-events:none; }
+.material-reading::after { content:""; position:absolute; inset:45% 6% -12px 30%; border:1px solid var(--host-muted); border-radius:50%; pointer-events:none; }
+.material-reading .paper-card { position:relative; z-index:1; }
+.contrast-caption { margin:10px 0 0; font:11px/1.6 var(--ui); color:var(--host-muted); }
+.contrast-report { margin-top:24px; }
+.table-scroll { overflow-x:auto; }
+.contrast-report table { width:100%; border-collapse:collapse; font:12px/1.6 var(--ui); text-align:left; }
+.contrast-report caption { text-align:left; font-size:11px; color:var(--meta); margin-bottom:8px; }
+.contrast-report th,.contrast-report td { border-bottom:1px solid var(--rule); padding:10px 14px 10px 0; vertical-align:top; }
+.contrast-report th { font-weight:600; }
+.contrast-report .fail { font-weight:700; text-decoration:underline double; }
+.contrast-report p { margin-top:12px; }
+
+</style>
+</head>
+<body data-paper-variant="opaque">
+<svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-format" viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8M4 3v5M20 3v5"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M8 5H4v14h4M16 5h4v14h-4M8 9h8M8 15h8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><path d="m12 20-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M15 4H4v11"/></symbol>
+<symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
+</defs></svg>
+<main class="lab">
+<header>
+  <div class="masthead"><span class="wordmark">lumen</span><span class="edition">Working study / Lens surfaces / 01</span></div>
+  <h1>One passage. Many voices.<br>One sheet to hold them.</h1>
+  <p class="lede">Cards, references, navigation and writing — quieter together. The host remains the artifact. All pages, people and links below are fictional fixtures; nothing is posted or opened.</p>
+  <div class="brief">
+    <div><h2>Decided · design migration</h2><p>One shared quote; flat sibling entries; no type pill. References read like words. Peek → push → explicit leave. Migration approved: cards and composer share the teal design language, paper, type and 4px corners.</p></div>
+    <div><h2>Decided / still comparing</h2><p>Light paper stays the default on dark hosts. Threads stay capped; entries open one at a time. Opaque vs 91% paper is a comparison only — see the computed contrasts in §05. SVG enclosure, trail and identity controls stay as reviewed.</p></div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="Lab controls">
+  <div class="switcher" role="group" aria-label="Host background"><span>Study hosts</span><button type="button" data-background="paper" aria-pressed="true">Paper</button><button type="button" data-background="dark" aria-pressed="false">Dark</button><button type="button" data-background="image" aria-pressed="false">Image-ish</button></div>
+  <div class="switcher material-switcher" role="group" aria-label="Study card material"><span>Card paper</span><button type="button" data-material="opaque" aria-pressed="true">Opaque</button><button type="button" data-material="translucent" aria-pressed="false">91% + blur</button></div>
+  <div class="jump-links"><a href="#passages">01 Passage</a><a href="#references">02 References</a><a href="#navigation">03 Navigation</a><a href="#composing">04 Composer</a><a href="#comparison">05 Compare</a></div>
+</nav>
+<section class="study" id="passages" aria-labelledby="passage-title">
+  <div class="section-head"><span class="section-number">01</span><div><h2 id="passage-title">A passage thread, not a reply tree</h2><p>Quote once. Equal voices. Click an entry (or Enter / Space) to open it; one at a time. A capped card scrolls internally, never pulling the page long. Hover or focus for actions.</p></div></div>
+  <div class="study-grid" id="thread-specimens"></div>
+  <p class="caption">“Current” reproduces the shipped styling: white cards, violet controls and repeated quote blocks, plus indented amber passage groups. Only these shipped-state comparisons break the proposed palette rules.</p>
+</section>
+<section class="study" id="references" aria-labelledby="reference-title">
+  <div class="section-head"><span class="section-number">02</span><div><h2 id="reference-title">References that stay in the sentence</h2><p>Enclosure glyph + excerpt + quiet scope. Inline text gets a dotted underline; only a standalone list gets a compact pill.</p></div></div>
+  <div class="study-grid">
+    <article class="specimen"><div class="specimen-label"><b>Reading · prose and list</b><span>Four references, identical targets</span></div><div class="host" data-host="paper" data-follow-host><div class="host-bar"><span>FIELD NOTES / MARINE ECOLOGY</span><span>Example host</span></div><h3>A small world at low tide</h3><div class="host-text"><p>The edge of a pool is a border that moves twice a day. Look closely before deciding what belongs where.</p></div><div class="mount" id="reading-refs"></div></div><p class="caption">Unavailable targets remain readable but inert. Unresolved labels never expose storage IDs.</p></article>
+    <article class="specimen"><div class="specimen-label"><b>Writing · atomic reference</b><span>Click token; hover for ×</span></div><div class="host" data-host="paper" data-follow-host><div class="host-bar"><span>FIELD NOTES / MARINE ECOLOGY</span><span>Example host</span></div><h3>The passage you are writing on</h3><div class="host-text"><p>In the lower pools, urchins graze among the algae. A little distance changes the whole scene.</p></div><div class="mount" id="atomic-composer"></div></div><p class="caption">The token is one non-editable unit in the editable sentence. Backspace removes it as a unit; click offers open / replace / remove.</p></article>
+  </div>
+</section>
+<section class="study" id="navigation" aria-labelledby="navigation-title">
+  <div class="section-head"><span class="section-number">03</span><div><h2 id="navigation-title">Peek → Push → Leave</h2><p>Hover a reference for a light preview. Click through four views in one card. Back arrow or Esc returns; only “Open on page” simulates leaving.</p></div></div>
+  <div class="legend"><span><b>Peek</b> / no history change</span><span><b>Push</b> / same card, new view</span><span><b>Leave</b> / explicit destination + return</span></div>
+  <div class="host stack-stage" data-host="paper" data-follow-host id="stack-host">
+    <article class="host-text"><div class="host-bar"><span>COASTAL FIELD NOTES</span><span>coast.example / tide-pools</span></div><h3>Between two tides</h3><p>Walk slowly from the splash zone toward the water. <span class="anchor" data-anchor="zonation">Zonation changes over just a few metres</span>; what looks like one habitat is several.</p><p>Along the upper edge, <span class="anchor" data-anchor="barnacles">barnacles crust</span> the exposed rock. Lower down, <span class="anchor" data-anchor="urchins">urchins graze among the algae</span>, making bare patches that are easy to miss.</p><p lang="zh-CN">潮水退去后，岩面像一张临时地图。别急着找名字，先看看谁住在这里。</p><div class="meta" style="color:var(--host-muted)">Host text never blurs. Anchor flashes inherit the host’s ink.</div></article>
+    <div class="stack-column"><section class="surface paper-card stack" id="stack-card" aria-label="Reference navigation card" tabindex="-1"></section><div class="stack-controls"><span id="depth-label" aria-live="polite">Depth 1 / 4</span><button class="text-button" type="button" id="reset-stack">Reset study</button></div></div>
+    <section class="landing" id="landing" aria-label="Simulated destination page" hidden></section>
+  </div>
+  <p class="caption">Four levels: Zonation → Urchin barrens → a cross-page Lens → a URL preview. A future page-preview view would push onto this same trail. At depth four, the middle ancestor collapses into “…”. Leave stays inside this lab; no URL is fetched.</p>
+</section>
+<section class="study" id="composing" aria-labelledby="composer-title">
+  <div class="section-head"><span class="section-number">04</span><div><h2 id="composer-title">Writing on the same sheet</h2><p>Passage at the top. A calm, unruled editor. Plain-language identity. Three named icon tools and Publish — English and Chinese, in four states.</p></div></div>
+  <div class="study-grid" id="composer-specimens"></div>
+  <p class="caption">Same material as optics lab §18: crossed paper fibres, editorial prose, compact controls, 4px corners. Here the stock is cool-neutral; red rules, inset frames and ruled baselines are removed. System fonts only; CJK has an explicit serif fallback and more line space.</p>
+</section>
+<section class="study" id="comparison" aria-labelledby="comparison-title">
+  <div class="section-head"><span class="section-number">05</span><div><h2 id="comparison-title">The whole shift, on two hosts</h2><p>Shipped vs approved language stays side by side below. Then compare opaque and translucent paper on three pinned hosts; the toolbar changes study cards, not pinned material pairs.</p></div></div>
+  <div id="comparison-specimens"></div>
+  <div class="material-heading"><h3>Opaque paper / 91% paper</h3><p>Same ink, same content; three pinned hosts. Blur stays within the translucent card. Computed sRGB background contrast, not a screenshot measurement or a material decision.</p></div>
+  <div id="material-specimens"></div>
+  <div class="contrast-report"><h3>Computed body-text contrast</h3><div class="table-scroll"><table><caption>WCAG body threshold: 4.5:1 · darker paper-fibre case included</caption><thead><tr><th scope="col">Host</th><th scope="col">Opaque</th><th scope="col">91% + blur</th><th scope="col">Worst effective background</th></tr></thead><tbody id="contrast-results"></tbody></table></div><p id="contrast-method"></p></div>
+</section>
+<footer class="lab-foot">Static surface study, not a product implementation. On proposed surfaces, warm ink appears only in the open-card tick (3 × 18px). Shipped-state schematics intentionally retain violet, amber and red. No external fonts or network requests. Computed material contrasts are reported in §05; viewport behavior and real host-text interference still need browser review.</footer>
+</main>
+<aside class="surface peek" id="peek" role="tooltip" aria-label="Reference peek" hidden></aside>
+<div class="surface status" id="status" role="status" hidden></div>
+<script>
+'use strict';
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[character]));
+const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${name}"></use></svg>`;
+const quote = 'Zonation changes over just a few metres; barnacles crust the upper rocks';
+const entries = [
+  { author:'@mira9', time:'12m ago', body:'<p>This is a whole apartment building pretending to be a rock.</p>' },
+  { author:'@lin', time:'8m ago', anchor:'barnacles', body:'<p lang="zh-CN">原来藤壶住的是海边顶楼。每天两次停水，还不能搬家。</p>' },
+  { author:'@noah', time:'4m ago', body:'<p>Wait — is the boundary mostly about drying out, or who eats whom?</p>' },
+  { author:'@ines', time:'3m ago', body:'<p>Both, I think. The neighbours are part of the weather.</p>' },
+  { author:'@wen', time:'2m ago', body:'<p lang="zh-CN">“邻居也是天气的一部分”，这句我要记下来。</p>' },
+  { author:'@tom', time:'1m ago', body:'<p>Now I want a tiny lift between the tide levels.</p>' },
+  { author:'@sora', time:'just now', body:'<p>Seen this on our beach walk. Never noticed the bands before.</p>' },{ author:'@bea', time:'just now', body:'<p>We watched one snail cross that bare patch for ten minutes. A very small commute.</p><p>The tide came back before it got to the next tuft of algae. I am choosing to believe it knew the timetable.</p>' },
+  { author:'@jia', time:'just now', body:'<p lang="zh-CN">蹲下来才看见，石头不是空的。那些小小的壳，每个都是一间亮着灯的屋子。</p>' },
+  { author:'@eli', time:'just now', body:'<p>Does anybody else name the pools on their usual walk? Ours has a Kitchen and a Tiny Airport.</p>' },
+  { author:'@ren', time:'just now', body:'<p lang="zh-CN">这块岩石的邻里关系，比我们小区还复杂。</p><p lang="zh-CN">下次带朋友来，不讲名字了，先让他们找三个不同的邻居。</p>' },
+  { author:'@sam', time:'just now', body:'<p>The upper floor gets the best view and the worst plumbing.</p>' },
+  { author:'@mei', time:'just now', body:'<p lang="zh-CN">上次只拍了海，这次想拍一块有人住的石头。</p>' },
+  { author:'@alex', time:'just now', body:'<p>My favourite field note: “busy, although nothing seems to be happening.”</p>' },
+  { author:'@ada', time:'just now', body:'<p>Going back tomorrow. Same rock, different tide, a whole other story.</p>' }
+];
+const references = {
+  zonation:{ label:'Zonation over a few metres', author:'@mira9', body:'A whole apartment building pretending to be a rock.', page:'Between two tides', anchor:'zonation' },
+  urchins:{ label:'Urchin barrens are not empty', author:'@noah', body:'A bare patch can be very busy. The grazers are simply doing their job.', page:'Between two tides', anchor:'urchins' },
+  cross:{ label:'The pool has night shifts', scope:'Life in the Tide Pool', author:'@lin', body:'白天看到的不是全部。等潮水回来，这里又换了一班住户。', page:'Life in the Tide Pool', domain:'en.wikipedia.org' },
+  url:{ label:'Tide pool field guide', glyph:'C', scope:'coast.example', body:'A pocket guide to looking closely, without collecting anything.', page:'Tide pool field guide', domain:'coast.example', kind:'url' },
+  unresolved:{ label:'Lens on Rocky shores', body:'This Lens has not been resolved yet.', page:'Rocky shores', unresolved:true },
+  unavailable:{ label:'A note on collecting shells', unavailable:true }
+};
+function refGlyph(reference) {
+    if(reference.kind === 'url') return `<span class="ref-glyph url" aria-hidden="true">${escapeHtml(reference.glyph)}</span>`;
+    return '<svg class="ref-glyph lens-glyph" viewBox="0 0 16 14" aria-hidden="true" focusable="false"><path d="M6 2H2v10M10 12h4V2"></path></svg>';
+  }
+function refMarkup(key,extra = '') {
+    const reference = references[key];
+    const label = `${refGlyph(reference)}<span class="ref-label">${escapeHtml(reference.label)}</span>${reference.scope ? `<span class="ref-scope"> · ${escapeHtml(reference.scope)}</span>` : ''}`;
+    if(reference.unavailable) return `<span class="ref unavailable" aria-label="${escapeHtml(reference.label)} — unavailable">${label}</span>`;
+    return `<button type="button" class="ref ${reference.unresolved ? 'unresolved' : ''}" data-ref="${key}" ${extra}>${label}</button>`;
+  }
+function atomicToken(key) {
+  return `<span class="token" contenteditable="false" data-token="${key}">${refMarkup(key,'data-token-trigger aria-haspopup="true" aria-expanded="false"')}<button type="button" class="token-remove" aria-label="Remove reference">×</button><span class="surface token-popover" role="group" aria-label="Reference actions" hidden><button type="button" data-token-action="open">Open preview</button><button type="button" data-token-action="replace">Replace reference</button><button type="button" data-token-action="remove">Remove reference</button></span></span>`;
+}
+function hostText(chinese = false) {
+  return `<div class="host-bar"><span>COASTAL FIELD NOTES</span><span>Example host</span></div><h3>${chinese ? '潮间带的一天' : 'Between two tides'}</h3><div class="host-text">${chinese ? '<p lang="zh-CN"><span class="anchor" data-anchor="zonation">短短几米，潮间带的住户就换了一批。<span class="sub-anchor" data-anchor="barnacles">藤壶覆盖着上层岩面</span></span>；下方的海胆在藻丛间觅食。</p><p lang="zh-CN">每一层都有自己的邻居，潮水每天两次改变边界。</p>' : '<p><span class="anchor" data-anchor="zonation">Zonation changes over just a few metres; <span class="sub-anchor" data-anchor="barnacles">barnacles crust</span> the upper rocks</span>. Lower down, <span class="anchor" data-anchor="urchins">urchins graze among the algae</span>.</p>'}</div>`;
+}
+const longEntry = { author:'@mira9', time:'12m ago', body:`<p>I used to think the stripes were just about how long each bit of rock stays wet. Then someone pointed out the grazers.</p><h4>The neighbours matter, too</h4><p>Upper-shore animals need to survive the air. Lower down, more time underwater also means more time with hungry neighbours. It is less a tidy staircase than a set of overlapping negotiations.</p><ul><li>Start with where the water reaches.</li><li>Look for bare patches beside the algae.</li><li>Come back at another tide, if you can.</li></ul><p lang="zh-CN">别把这张地图看成固定的楼层。潮水、季节和隔壁那只海胆，都在慢慢改写边界。</p><pre><code>field_note = place + tide + neighbours</code></pre><p>On our last walk, two nearby pools looked completely different. One had a carpet of algae; the other had urchins and bare stone. Same afternoon, very different company.</p><p>Take a photo, not a resident. The best thing about these small worlds is that they are still there when you come back.</p>` };
+let threadSerial = 0;
+function actionRow() {
+  return `<div class="actions"><button type="button" class="text-button" data-react aria-pressed="false">${icon('react')}<span>React</span></button><button type="button" class="text-button" data-copy>${icon('copy')}Copy ref</button><button type="button" class="text-button" data-locate>${icon('locate')}Locate</button></div>`;
+}
+function entryMarkup(entry,index,cardId,options) {
+  const expanded = options.expandedIndex === index;
+  const bodyId = `${cardId}-entry-${index+1}`;
+  return `<article class="entry thread-entry${options.hoverIndex === index ? ' is-hovered' : ''}${expanded ? ' is-expanded' : ''}" tabindex="0" data-entry-index="${index+1}" data-entry-anchor="${entry.anchor || 'zonation'}" aria-label="Lens by ${escapeHtml(entry.author)}"><div class="meta"><button type="button" class="entry-toggle" data-entry-toggle aria-expanded="${expanded}" aria-controls="${bodyId}">${entry.author} · ${entry.time}</button></div>${entry.anchor ? '<div class="own-anchor">on “...barnacles crust”</div>' : ''}<div class="entry-body" id="${bodyId}">${entry.body}</div><div class="entry-open-state"${expanded ? '' : ' hidden'}>Expanded · click to fold</div>${actionRow()}</article>`;
+}
+function threadCard(count,options = {}) {
+  const cardId = `passage-thread-${++threadSerial}`;
+  const selected = entries.slice(0,count).map((entry,index) => options.longIndex === index ? {...longEntry,author:entry.author} : entry);
+  const initiallyLoaded = options.loadAll ? count : Math.min(3,count);
+  const remaining = selected.slice(initiallyLoaded);
+  return `<section class="surface paper-card thread${count > 3 ? ' is-busy' : ''}" id="${cardId}" data-entry-total="${count}" aria-label="Passage with ${count} ${count === 1 ? 'Lens' : 'Lenses'}"><header class="card-head"><blockquote class="shared-quote">“${quote}”</blockquote><span class="position-hint" title="Position in passage thread" aria-label="Entry position">1 of ${count}</span></header><div class="thread-scroll-shell"><div class="thread-scroll" tabindex="0" role="region" aria-label="Passage entries; scroll to read" data-thread-scroll>${selected.slice(0,initiallyLoaded).map((entry,index) => entryMarkup(entry,index,cardId,options)).join('')}${remaining.length ? `<template class="pending-entries">${remaining.map((entry,index) => entryMarkup(entry,index+initiallyLoaded,cardId,options)).join('')}</template><button type="button" class="more" data-more aria-label="Load ${remaining.length} more entries inside this card">${remaining.length} more</button>` : ''}</div></div></section>`;
+}
+function currentCard() {
+    return `<section class="surface current" aria-label="Shipped card styling">${entries.slice(0,3).map((entry,index) => `<article class="${index ? 'nested' : ''}">${index ? '<div class="repeated">SAME PASSAGE</div>' : ''}<div class="meta"><span class="current-type">quick</span><span>${entry.author}</span><span>· ${entry.time}</span></div><blockquote class="current-quote">“${quote}”</blockquote>${entry.body}${index === 0 ? `<p><span class="current-ref">${refGlyph(references.urchins)}Urchin barrens are not empty</span></p>` : ''}<div class="current-tools"><button type="button" class="current-reaction" aria-label="Shipped add reaction">+</button><button type="button" class="current-copy">Copy ref</button><button type="button" class="current-locate" aria-label="Shipped locate anchor">${icon('locate')}</button></div></article>`).join('')}</section>`;
+  }
+const threadStates = [
+  ['Current · shipped state','Three entries · shipped styling',currentCard()],
+  ['Proposed · one voice','1 entry · same capped container',threadCard(1)],
+  ['Proposed · shared passage','3 siblings · @lin hover state shown',threadCard(3,{hoverIndex:1})],
+  ['Proposed · a busy passage','7 entries · 3 loaded, more appends within',threadCard(7,{longIndex:1})],
+  ['Proposed · a longer conversation','15 entries · internal scroll, one open at a time',threadCard(15,{loadAll:true,longIndex:1})],
+  ['Proposed · long entry open','15 entries · one long entry expanded inside the cap',threadCard(15,{loadAll:true,longIndex:1,expandedIndex:1})]
+];
+document.querySelector('#thread-specimens').innerHTML = threadStates.map(([title,subtitle,card],index) => `<article class="specimen ${index === 5 ? 'wide' : ''}"><div class="specimen-label"><b>${title}</b><span>${subtitle}</span></div><div class="host" data-host="paper" data-follow-host>${hostText()}<div class="mount">${card}</div></div></article>`).join('');
+document.querySelector('#reading-refs').innerHTML = `<section class="surface paper-card"><header class="card-head"><blockquote class="shared-quote">“The edge of a pool is a border that moves twice a day.”</blockquote><span class="lens-count">1 Lens</span></header><article class="entry"><div class="meta">@mira9 · 12m ago</div><p>Start with ${refMarkup('zonation')}, then compare ${refMarkup('cross')}. The ${refMarkup('url')} is handy; I’m still waiting to read ${refMarkup('unresolved')}.</p><p lang="zh-CN">同一块岩石，潮水一退，就换了邻居。</p><div class="meta">The same four references, as a list</div><div class="ref-list">${['zonation','cross','url','unresolved'].map(key => refMarkup(key)).join('')}</div><div class="meta">Unavailable · not a link</div><p>${refMarkup('unavailable')}</p>${actionRow()}</article></section>`;
+const language = {
+  en:{ title:'New Lens', quote:`“${quote}”`, placeholder:'What did you notice?', identity:'Posting as @mira9', anonymous:'Posting anonymously', format:'Format text', reference:'Insert reference', preview:'Preview', publish:'Publish', picker:'Insert a reference', search:'Search Lenses or paste a URL', draft:'I thought this was just about the tide. Then I read ', after:' — the neighbours matter, too.', previewTag:'Preview · not published', formatHelp:'Markdown: **bold** · *italic* · > quote · - list', close:'Close picker' },
+  zh:{ title:'写一张 Lens', quote:'“短短几米，潮间带的住户就换了一批。”', placeholder:'你在这里注意到了什么？', identity:'以 @mira9 的身份发布', anonymous:'匿名发布', format:'文字格式', reference:'插入引用', preview:'预览', publish:'发布', picker:'插入引用', search:'搜索 Lens，或粘贴网址', draft:'本来以为只是潮水的高低，看了', after:'才发现，邻居也在改变这里的边界。', previewTag:'预览 · 尚未发布', formatHelp:'Markdown：**加粗** · *斜体* · > 引用 · - 列表', close:'关闭引用选择器' }
+};
+function pickerMarkup(locale) {
+    const copy = language[locale];
+    return `<div class="picker" hidden><div class="picker-head"><span>${copy.picker}</span><button type="button" class="text-button" data-picker-close aria-label="${copy.close}">×</button></div><input type="search" aria-label="${copy.search}" placeholder="${copy.search}">${['urchins','cross','url'].map(key => `<button type="button" class="picker-result" data-pick="${key}">${refGlyph(references[key])}<span>${escapeHtml(references[key].label)}</span><small>${escapeHtml(references[key].scope || 'On this page')}</small></button>`).join('')}<div class="meta picker-empty" hidden>${locale === 'zh' ? '没有匹配的示例引用。' : 'No matching fixture references.'}</div></div>`;
+  }
+function composerMarkup(locale,state) {
+  const copy = language[locale];
+  const chinese = locale === 'zh';
+  const draft = state === 'empty' ? '' : `${copy.draft}${atomicToken('urchins')}${copy.after}`;
+  const preview = state === 'preview';
+  return `<section class="surface composer" data-locale="${locale}" aria-label="${copy.title} — ${state}"><header class="composer-title"><h4>${copy.title}</h4><span class="preview-tag" ${preview ? '' : 'hidden'}>${copy.previewTag}</span></header><div class="target-quote" title="${escapeHtml(copy.quote)}">${copy.quote}</div><div class="format-help" hidden>${copy.formatHelp}</div><div class="writing" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${copy.placeholder}" data-placeholder="${copy.placeholder}" lang="${chinese ? 'zh-CN' : 'en'}" spellcheck="${!chinese}" ${preview ? 'hidden' : ''}>${draft}</div><div class="preview-body" lang="${chinese ? 'zh-CN' : 'en'}" ${preview ? '' : 'hidden'}>${copy.draft}${refMarkup('urchins')}${copy.after}</div>${pickerMarkup(locale)}<button type="button" class="identity" data-anonymous aria-pressed="false">${copy.identity}</button><footer class="composer-foot"><div class="tools"><button type="button" class="icon-button" data-format aria-label="${copy.format}" title="${copy.format}" aria-pressed="false">${icon('format')}</button><button type="button" class="icon-button" data-picker aria-label="${copy.reference}" title="${copy.reference}" aria-expanded="${state === 'picker'}">${icon('ref')}</button><button type="button" class="icon-button" data-preview aria-label="${copy.preview}" title="${copy.preview}" aria-pressed="${preview}">${icon('eye')}</button></div><button type="button" class="primary" data-publish ${state === 'empty' ? 'disabled' : ''}>${copy.publish}</button></footer></section>`;
+}
+document.querySelector('#atomic-composer').innerHTML = composerMarkup('en','typing');
+const states = [['empty','Empty / 空白'],['typing','Typing with refs / 带引用的草稿'],['picker','Reference picker / 引用选择器'],['preview','Preview / 预览']];
+document.querySelector('#composer-specimens').innerHTML = `<article class="specimen wide"><div class="specimen-label"><b>Shipped composer → shared paper</b><span>Current intentionally retains shipped decoration</span></div><div class="host" data-host="paper" data-follow-host>${hostText()}<div class="compare-pair"><div><div class="pair-label">Current · shipped state · quote absent</div><section class="surface current-composer" aria-label="Shipped composer styling"><h4>New Lens</h4><div class="current-writing">This rock has more neighbours than my building.</div><footer class="current-composer-footer"><button type="button">Aa</button><button type="button">[[</button><button type="button">Anon</button><button type="button">Preview</button><button type="button" class="current-publish">Publish</button></footer></section></div><div><div class="pair-label">Proposed · same sheet as the card</div>${composerMarkup('en','typing')}</div></div></div></article>${states.map(([state,label]) => ['en','zh'].map(locale => `<article class="specimen"><div class="specimen-label"><b>${label}</b><span>${locale === 'en' ? 'English' : '简体中文'}</span></div><div class="host" data-host="paper" data-follow-host>${hostText(locale === 'zh')}<div class="mount">${composerMarkup(locale,state)}</div></div></article>`).join('')).join('')}`;
+document.querySelectorAll('.composer').forEach(composer => {
+  if (composer.querySelector('[data-picker]').getAttribute('aria-expanded') === 'true') composer.querySelector('.picker').hidden = false;
+});
+document.querySelector('#comparison-specimens').innerHTML = ['paper','dark'].map(background => `<article class="specimen"><div class="specimen-label"><b>${background === 'paper' ? 'Paper host' : 'Dark host'}</b><span>Pinned · identical content</span></div><div class="host" data-host="${background}">${hostText()}<div class="compare-pair"><div><div class="pair-label">Current · shipped state</div>${currentCard()}</div><div><div class="pair-label">Proposed · shared quote, flat voices</div>${threadCard(3)}</div></div></div><p class="caption">${background === 'paper' ? 'Light stock leaves the host’s typography in charge.' : 'Decided: light paper stays on dark hosts for now. A separate material pair below tests translucency without choosing it.'}</p></article>`).join('');
+function updateThreadScroll(thread) {
+  const scroll = thread.querySelector('[data-thread-scroll]');
+  const visible = [...scroll.querySelectorAll('.thread-entry')];
+  const first = visible.find(entry => entry.offsetTop+entry.offsetHeight > scroll.scrollTop+8) || visible[visible.length-1];
+  const hint = thread.querySelector('.position-hint');
+  if(first) hint.textContent = `${first.dataset.entryIndex} of ${thread.dataset.entryTotal}`;
+  thread.classList.toggle('has-scroll-top',scroll.scrollTop > 2);
+  thread.classList.toggle('has-scroll-bottom',scroll.scrollTop+scroll.clientHeight < scroll.scrollHeight-2);
+}
+function setThreadEntryState(entry,expanded) {
+  entry.classList.toggle('is-expanded',expanded);
+  entry.querySelector('[data-entry-toggle]').setAttribute('aria-expanded',String(expanded));
+  entry.querySelector('.entry-open-state').hidden = !expanded;
+}
+function toggleThreadEntry(entry) {
+  const thread = entry.closest('.thread');
+  const expanded = !entry.classList.contains('is-expanded');
+  thread.querySelectorAll('.thread-entry.is-expanded').forEach(other => setThreadEntryState(other,false));
+  setThreadEntryState(entry,expanded);
+  const scroll = thread.querySelector('[data-thread-scroll]');
+  if(expanded) scroll.scrollTop = Math.max(0,entry.offsetTop-8);
+  updateThreadScroll(thread);
+}
+function appendThreadEntries(button) {
+  const thread = button.closest('.thread');
+  const pending = thread.querySelector('.pending-entries');
+  if(!pending) return;
+  const scroll = thread.querySelector('[data-thread-scroll]');
+  const position = scroll.scrollTop;
+  button.insertAdjacentHTML('beforebegin',pending.innerHTML);
+  pending.remove();
+  button.remove();
+  scroll.scrollTop = position;
+  updateThreadScroll(thread);
+}
+function refreshThreads() {
+  document.querySelectorAll('.thread').forEach(updateThreadScroll);
+}
+function colorFromCss(value) {
+  const color = value.trim();
+  if(color.startsWith('#')) {
+    const hex = color.slice(1);
+    return [0,2,4].map(index => parseInt(hex.slice(index,index+2),16));
+  }
+  const components = color.match(/-?\d*\.?\d+/g).map(Number);
+  if(color.startsWith('rgb')) return components.slice(0,3);
+  const [hue,saturation,lightness] = components;
+  return hslToRgb(hue,saturation,lightness);
+}
+function hslToRgb(hue,saturation,lightness) {
+  const saturationValue = saturation/100;
+  const lightnessValue = lightness/100;
+  const chroma = (1-Math.abs(2*lightnessValue-1))*saturationValue;
+  const intermediate = chroma*(1-Math.abs((hue/60)%2-1));
+  const offset = lightnessValue-chroma/2;
+  const sectors = [[chroma,intermediate,0],[intermediate,chroma,0],[0,chroma,intermediate],[0,intermediate,chroma],[intermediate,0,chroma],[chroma,0,intermediate]];
+  return sectors[Math.floor(hue/60)%6].map(channel => (channel+offset)*255);
+}
+function compositeColor(foreground,background,alpha) {
+  return foreground.map((channel,index) => channel*alpha+background[index]*(1-alpha));
+}
+function relativeLuminance(color) {
+  const linear = color.map(channel => {
+    const value = channel/255;
+    return value <= .04045 ? value/12.92 : ((value+.055)/1.055)**2.4;
+  });
+  return linear[0]*.2126+linear[1]*.7152+linear[2]*.0722;
+}
+function contrastRatio(foreground,background) {
+  const foregroundLuminance = relativeLuminance(foreground);
+  const backgroundLuminance = relativeLuminance(background);
+  return (Math.max(foregroundLuminance,backgroundLuminance)+.05)/(Math.min(foregroundLuminance,backgroundLuminance)+.05);
+}
+function hostFieldColor(host,horizontal,vertical,width = 1,height = 1) {
+  if(host === 'paper') return colorFromCss('#f5f3ec');
+  if(host === 'dark') return hslToRgb(194,22,11);
+  const deep = hslToRgb(194,54,13);
+  const middle = hslToRgb(194,54,24);
+  const light = hslToRgb(194,54,40);
+  const progress = (horizontal*width+vertical*height)/(width+height);
+  const base = compositeColor(middle,deep,progress);
+  const radius = Math.hypot((horizontal-.8)/(.8*Math.SQRT2),(vertical-.08)/(.92*Math.SQRT2));
+  const glowAlpha = .7*Math.max(0,1-radius/.55);
+  return compositeColor(light,base,glowAlpha);
+}
+function measureMaterial(host,alpha,width = 1,height = 1) {
+  const style = getComputedStyle(document.documentElement);
+  const paper = colorFromCss(style.getPropertyValue('--paper'));
+  const ink = colorFromCss(style.getPropertyValue('--ink'));
+  const steps = host === 'image' ? 64 : 0;
+  let worst = {ratio:Infinity,background:null,point:null};
+  for(let row = 0; row <= steps; row++) {
+    for(let column = 0; column <= steps; column++) {
+      const horizontal = steps ? column/steps : 0;
+      const vertical = steps ? row/steps : 0;
+      const hostColor = hostFieldColor(host,horizontal,vertical,width,height);
+      const base = compositeColor(paper,hostColor,alpha);
+      const background = compositeColor(ink,base,.017);
+      const ratio = contrastRatio(ink,background);
+      if(ratio < worst.ratio) worst = {ratio,background,point:[horizontal,vertical]};
+    }
+  }
+  return {...worst,host,alpha,passing:worst.ratio >= 4.5};
+}
+function printMaterialContrasts() {
+  const alpha = Number(getComputedStyle(document.documentElement).getPropertyValue('--translucent-alpha'));
+  const hostNames = {paper:'Paper',dark:'Dark',image:'Image-ish'};
+  const rows = ['paper','dark','image'].map(host => {
+    const stage = document.querySelector(`.material-host[data-host="${host}"]`);
+    const rect = stage.getBoundingClientRect();
+    const opaque = measureMaterial(host,1,rect.width || 1,rect.height || 1);
+    const translucent = measureMaterial(host,alpha,rect.width || 1,rect.height || 1);
+    const text = result => `${result.ratio.toFixed(2)}:1 · ${result.passing ? 'PASS' : 'FAIL (< 4.5:1)'}`;
+    stage.querySelector('[data-contrast="opaque"]').textContent = `Computed body contrast ${text(opaque)}`;
+    stage.querySelector('[data-contrast="translucent"]').textContent = `Computed worst body contrast ${text(translucent)}`;
+    return `<tr><th scope="row">${hostNames[host]}</th><td class="${opaque.passing ? '' : 'fail'}">${text(opaque)}</td><td class="${translucent.passing ? '' : 'fail'}">${text(translucent)}</td><td>Opaque rgb(${opaque.background.map(Math.round).join(' ')}) / 91% rgb(${translucent.background.map(Math.round).join(' ')})</td></tr>`;
+  });
+  document.querySelector('#contrast-results').innerHTML = rows.join('');
+  document.querySelector('#contrast-method').textContent = 'Computed, not pixel-measured: sRGB source-over paper × alpha + host × (1 − alpha), then the darkest 1.7% paper fibre; WCAG relative luminance. Image-ish: 65 × 65 samples over the full host field, including its darkest corner, not just the current card position. The 6px blur gets no contrast credit: it averages field colours within that bound. Host glyphs, decorative lines and shadows are excluded. A PASS here is not a real-page contrast audit or approval of translucency.';
+}
+function materialCard(variant) {
+  return `<section class="surface paper-card material-card" data-fixed-variant="${variant}" aria-label="${variant} paper card"><header class="card-head"><blockquote class="shared-quote">“${quote}”</blockquote><span class="lens-count">1 Lens</span></header><article class="entry"><div class="meta">@mira9 · 12m ago</div><div class="entry-body"><p>This is a whole apartment building pretending to be a rock.</p><p lang="zh-CN">同一块岩石，潮水一退，就换了邻居。这里一直有人，只是我们刚刚看见。</p></div></article></section>`;
+}
+function renderMaterialStudies() {
+  const names = {paper:'Paper host',dark:'Dark host',image:'Image-ish host'};
+  document.querySelector('#material-specimens').innerHTML = ['paper','dark','image'].map(host => `<article class="specimen"><div class="specimen-label"><b>${names[host]} · material study</b><span>Pinned · no material choice implied</span></div><div class="host material-host" data-host="${host}">${hostText()}<div class="compare-pair"><div><div class="pair-label">Opaque paper · current default</div><div class="material-reading">${materialCard('opaque')}</div><p class="contrast-caption" data-contrast="opaque"></p></div><div><div class="pair-label">91% paper · 6px backdrop blur · comparison</div><div class="material-reading">${materialCard('translucent')}</div><p class="contrast-caption" data-contrast="translucent"></p></div></div></div></article>`).join('');
+  printMaterialContrasts();
+}
+renderMaterialStudies();
+refreshThreads();
+window.addEventListener('resize',() => { refreshThreads(); printMaterialContrasts(); });
+document.addEventListener('scroll',event => {
+  if(event.target.matches?.('[data-thread-scroll]')) updateThreadScroll(event.target.closest('.thread'));
+},true);
+const views = {
+  zonation:{ title:'Zonation…', key:'zonation', body:`<p>This is a whole apartment building pretending to be a rock.</p><p>The bare patch below makes more sense after ${refMarkup('urchins','data-push="urchins"')}.</p>` },
+  urchins:{ title:'Urchin barrens…', key:'urchins', body:`<p>A bare patch can be very busy. The grazers are simply doing their job.</p><p>I kept thinking about ${refMarkup('cross','data-push="cross"')}.</p>` },
+  cross:{ title:'Night shifts…', key:'cross', body:`<p lang="zh-CN">白天看到的不是全部。等潮水回来，这里又换了一班住户。</p><p>Worth taking ${refMarkup('url','data-push="url"')} on the next walk.</p>`, cross:true },
+  url:{ title:'Field guide', key:'url', heading:'Tide pool field guide', body:'<div class="url-art" aria-hidden="true"></div><p>A pocket guide to looking closely, without collecting anything.</p><p class="meta">Preview fixture · source not fetched</p>', url:true }
+};
+let trail = ['zonation'];
+let showMiddle = false;
+let statusTimer;
+let peekTimer;
+let activePeekTarget = null;
+let savedLandingTrail = null;
+const stackCard = document.querySelector('#stack-card');
+const peek = document.querySelector('#peek');
+function notify(message) {
+  const status = document.querySelector('#status');
+  status.textContent = message; status.hidden = false;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { status.hidden = true; },2600);
+}
+function anchorIn(scope,key) { return scope.querySelector(`[data-anchor="${key}"]`); }
+function flashAnchor(scope,key) {
+  const target = anchorIn(scope,key);
+  if (!target) return;
+  target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+  setTimeout(() => target.classList.remove('flash'),1400);
+}
+function renderStack(focus = false) {
+  const active = views[trail[trail.length-1]];
+  const ancestors = trail.slice(0,-1);
+  const crumb = (key,index) => `<button type="button" data-trail-index="${index}">${views[key].title}</button><span aria-hidden="true">›</span>`;
+  const crumbs = trail.length > 3
+    ? `${crumb(ancestors[0],0)}<button type="button" data-trail-middle aria-label="Show hidden trail levels" aria-expanded="${showMiddle}">…</button><span aria-hidden="true">›</span>${crumb(ancestors[ancestors.length-1],ancestors.length-1)}`
+    : ancestors.map(crumb).join('');
+  const source = active.cross ? '<div class="source">Read-only · on Life in the Tide Pool — en.wikipedia.org</div>' : active.url ? '<div class="source">URL preview · coast.example / field-guide</div>' : '<div class="source">On this page · Between two tides</div>';
+  stackCard.innerHTML = `<header class="trail"><button type="button" class="back" data-back aria-label="Back to previous view" ${trail.length === 1 ? 'disabled' : ''}>←</button>${crumbs}<span class="trail-current" aria-current="page">${active.title}</span>${showMiddle && trail.length > 3 ? `<div class="trail-menu">${ancestors.slice(1,-1).map((key,index) => `<button type="button" data-trail-index="${index+1}">${views[key].title}</button>`).join('')}</div>` : ''}</header><article class="view">${active.url ? `<div class="view-kind">URL view</div><h4>${active.heading}</h4>` : ''}${source}${!active.url ? `<div class="meta" style="margin-bottom:12px">${references[active.key].author} · ${active.cross ? 'yesterday' : '12m ago'}</div>` : ''}${active.body}<footer class="view-foot"><span class="meta">${active.cross ? 'Reactions stay on the source page' : active.url ? 'Another view kind, same stack' : 'Click a reference to push'}</span><button type="button" class="text-button" data-leave>Open on page ↗</button></footer></article>`;
+  document.querySelector('#depth-label').textContent = `Depth ${trail.length} / 4 · Esc to go back`;
+  if (focus) stackCard.focus({preventScroll:true});
+}
+function hidePeek() {
+  clearTimeout(peekTimer);
+  if(activePeekTarget) activePeekTarget.removeAttribute('aria-describedby');
+  activePeekTarget = null;
+  peek.hidden = true;
+}
+function pushView(key) {
+  if (!document.querySelector('#landing').hidden) returnFromLanding();
+  hidePeek();
+  if (!views[key]) { notify('Reference unresolved · nothing opened.'); return; }
+  if (trail[trail.length-1] === key) { stackCard.focus({preventScroll:true}); return; }
+  if (trail.length >= 4) { notify('This study ends at four levels. Go back or reset.'); return; }
+  trail.push(key); showMiddle = false; renderStack(true);
+  if (references[key].anchor) flashAnchor(document.querySelector('#stack-host'),references[key].anchor);
+}
+function goBack() {
+  if (trail.length < 2) return;
+  trail.pop(); showMiddle = false; renderStack(true);
+  const key = trail[trail.length-1];
+  if (references[key].anchor) flashAnchor(document.querySelector('#stack-host'),references[key].anchor);
+}
+function positionPeek() {
+    if(peek.hidden || !activePeekTarget) return;
+    const rect = activePeekTarget.getBoundingClientRect();
+    if(activePeekTarget.isConnected === false || rect.bottom < 0 || rect.top > window.innerHeight) { hidePeek(); return; }
+    const width = peek.offsetWidth;
+    const height = peek.offsetHeight;
+    const below = rect.bottom+8;
+    const top = below+height+12 <= window.innerHeight ? below : Math.max(12,rect.top-height-8);
+    peek.style.left = `${Math.max(12,Math.min(rect.left,window.innerWidth-width-12))}px`;
+    peek.style.top = `${Math.max(12,Math.min(top,window.innerHeight-height-12))}px`;
+  }
+function showPeek(target) {
+    const reference = references[target.dataset.ref || target.dataset.pick];
+    if(!reference || reference.unavailable) return;
+    clearTimeout(peekTimer);
+    if(activePeekTarget && activePeekTarget !== target) activePeekTarget.removeAttribute('aria-describedby');
+    activePeekTarget = target;
+    target.setAttribute('aria-describedby','peek');
+    peek.innerHTML = `<div class="peek-target">${refGlyph(reference)}<span>${escapeHtml(reference.label)}</span></div><div class="meta">${escapeHtml(reference.author || (reference.kind === 'url' ? reference.domain : 'Awaiting source'))} · ${escapeHtml(reference.page || 'Referenced Lens')}</div><p>${escapeHtml(reference.body)}</p><div class="peek-note">Peek only · history unchanged · click the reference to push</div>`;
+    peek.hidden = false;
+    positionPeek();
+  }
+function schedulePeekHide() {
+  clearTimeout(peekTimer);
+  peekTimer = setTimeout(() => {
+    if(activePeekTarget && activePeekTarget.contains(document.activeElement)) return;
+    hidePeek();
+  },220);
+}
+function showPicker(composer,replacing = null) {
+  if (composer.querySelector('.writing').hidden) togglePreview(composer);
+  composer.replacingToken = replacing;
+  composer.querySelector('.picker').hidden = false;
+  composer.querySelector('[data-picker]').setAttribute('aria-expanded','true');
+  composer.querySelector('.picker input').focus({preventScroll:true});
+}
+function closePicker(composer) {
+  composer.querySelector('.picker').hidden = true;
+  composer.querySelector('[data-picker]').setAttribute('aria-expanded','false');
+  composer.replacingToken = null;
+}
+function updatePublish(composer) {
+  composer.querySelector('[data-publish]').disabled = !composer.querySelector('.writing').textContent.trim();
+}
+function togglePreview(composer) {
+  const writing = composer.querySelector('.writing');
+  const preview = composer.querySelector('.preview-body');
+  const showing = preview.hidden;
+  if (showing) {
+    const clone = writing.cloneNode(true);
+    clone.querySelectorAll('.token').forEach(token => { token.outerHTML = refMarkup(token.dataset.token); });
+    preview.innerHTML = clone.innerHTML;
+    closePicker(composer);
+  }
+  writing.hidden = showing; preview.hidden = !showing;
+  composer.querySelector('.preview-tag').hidden = !showing;
+  composer.querySelector('[data-preview]').setAttribute('aria-pressed',String(showing));
+}
+function removeToken(token) {
+  const composer = token.closest('.composer');
+  const writing = token.closest('.writing');
+  token.remove();
+  if (writing && !writing.textContent.trim()) writing.innerHTML = '';
+  updatePublish(composer);
+}
+function simulateLeave() {
+  const key = trail[trail.length-1];
+  const view = views[key];
+  const reference = references[key];
+  savedLandingTrail = [...trail];
+  const landing = document.querySelector('#landing');
+  const source = view.cross ? 'Life in the Tide Pool — en.wikipedia.org' : view.url ? 'Tide pool field guide — coast.example' : 'Between two tides — coast.example';
+  const passage = view.cross ? 'When the tide returns, the pool has night shifts.' : view.url ? 'Look closely. Leave the residents where they are.' : key === 'urchins' ? 'urchins graze among the algae' : quote;
+  landing.innerHTML = `<div class="host-bar"><span>SIMULATED DESTINATION / ${escapeHtml(source)}</span><span>No browser navigation</span></div><button type="button" class="text-button return" data-return>← from Between two tides</button><h3>${escapeHtml(reference.page)}</h3><div class="host-text"><p><span class="anchor" data-anchor="destination">${escapeHtml(passage)}</span></p></div><section class="surface paper-card"><header class="card-head"><blockquote class="shared-quote">“${escapeHtml(passage)}”</blockquote><span class="lens-count">${view.url ? 'Page preview' : '1 Lens'}</span></header><article class="entry"><div class="meta">${reference.author || reference.domain} · ${view.url ? 'URL destination' : 'target opened'}</div><p>${escapeHtml(reference.body)}</p></article></section>`;
+  landing.hidden = false; stackCard.hidden = true;
+  document.querySelector('.stack-controls').hidden = true;
+  flashAnchor(landing,'destination');
+  landing.querySelector('[data-return]').focus({preventScroll:true});
+  landing.scrollIntoView({block:'nearest'}); hidePeek();
+}
+function returnFromLanding() {
+  document.querySelector('#landing').hidden = true; stackCard.hidden = false;
+  document.querySelector('.stack-controls').hidden = false;
+  if (savedLandingTrail) trail = [...savedLandingTrail];
+  renderStack(true);
+}
+renderStack();
+document.addEventListener('click',async event => {
+  const threadEntry = event.target.closest('.thread-entry');
+  if(threadEntry && !event.target.closest('button,a,.ref,.actions') && window.getSelection()?.toString().trim() === '') {
+    toggleThreadEntry(threadEntry);
+    return;
+  }
+  const target = event.target.closest('button');
+  if (!target) {
+    if (!event.target.closest('.token')) document.querySelectorAll('.token-popover').forEach(popover => { popover.hidden = true; popover.closest('.token').querySelector('[data-token-trigger]').setAttribute('aria-expanded','false'); });
+    return;
+  }
+  if (target.dataset.background) {
+    document.querySelectorAll('[data-follow-host]').forEach(host => { host.dataset.host = target.dataset.background; });
+    document.querySelectorAll('[data-background]').forEach(button => button.setAttribute('aria-pressed',String(button === target)));
+    refreshThreads();
+  } else if(target.dataset.material) {
+    document.body.dataset.paperVariant = target.dataset.material;
+    document.querySelectorAll('[data-material]').forEach(button => button.setAttribute('aria-pressed',String(button === target)));
+  } else if(target.hasAttribute('data-entry-toggle')) {
+    toggleThreadEntry(target.closest('.thread-entry'));
+  } else if (target.hasAttribute('data-more')) {
+    appendThreadEntries(target);
+
+  } else if (target.hasAttribute('data-react')) {
+    const reacted = target.getAttribute('aria-pressed') !== 'true';
+    target.setAttribute('aria-pressed',String(reacted));
+    target.querySelector('span').textContent = reacted ? 'Reacted · 1' : 'React';
+  } else if (target.hasAttribute('data-copy')) {
+    const entry = target.closest('.entry');
+    const fixtureRef = `[[lens:demo-${entry.dataset.entryAnchor || 'zonation'}-${entries.findIndex(item => entry.querySelector('.meta').textContent.includes(item.author))+1}]]`;
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(fixtureRef); notify('Copied a fixture reference.');
+    } catch { notify('Clipboard unavailable on this local file. Demo action only.'); }
+  } else if (target.hasAttribute('data-locate')) {
+    const entry = target.closest('.entry');
+    flashAnchor(target.closest('.host'),entry.dataset.entryAnchor || 'zonation');
+  } else if (target.hasAttribute('data-token-trigger')) {
+    const popover = target.closest('.token').querySelector('.token-popover');
+    const open = popover.hidden;
+    document.querySelectorAll('.token-popover').forEach(other => { other.hidden = true; other.closest('.token').querySelector('[data-token-trigger]').setAttribute('aria-expanded','false'); });
+    popover.hidden = !open; target.setAttribute('aria-expanded',String(open)); hidePeek();
+  } else if (target.classList.contains('token-remove') || target.dataset.tokenAction === 'remove') {
+    removeToken(target.closest('.token'));
+  } else if (target.dataset.tokenAction === 'replace') {
+    const token = target.closest('.token');
+    token.querySelector('.token-popover').hidden = true;
+    token.querySelector('[data-token-trigger]').setAttribute('aria-expanded','false');
+    showPicker(token.closest('.composer'),token);
+  } else if (target.dataset.tokenAction === 'open') {
+    const token = target.closest('.token');
+    token.querySelector('.token-popover').hidden = true;
+    token.querySelector('[data-token-trigger]').setAttribute('aria-expanded','false');
+    document.querySelector('#navigation').scrollIntoView({block:'start'}); pushView(token.dataset.token);
+  } else if (target.dataset.ref) {
+    if (target.dataset.ref === 'unresolved') { notify('Referenced Lens not resolved · no raw ID shown.'); hidePeek(); return; }
+    if (!target.closest('#stack-card')) document.querySelector('#navigation').scrollIntoView({block:'start'});
+    pushView(target.dataset.push || target.dataset.ref);
+  } else if (target.hasAttribute('data-back')) { goBack();
+  } else if (target.hasAttribute('data-trail-index')) {
+    trail = trail.slice(0,Number(target.dataset.trailIndex)+1); showMiddle = false; renderStack(true);
+    const key = trail[trail.length-1];
+    if (references[key].anchor) flashAnchor(document.querySelector('#stack-host'),references[key].anchor);
+  } else if (target.hasAttribute('data-trail-middle')) { showMiddle = !showMiddle; renderStack();
+  } else if (target.hasAttribute('data-leave')) { simulateLeave();
+  } else if (target.hasAttribute('data-return')) { returnFromLanding();
+  } else if (target.id === 'reset-stack') { trail = ['zonation']; showMiddle = false; hidePeek(); renderStack(true);
+  } else if (target.hasAttribute('data-anonymous')) {
+    const composer = target.closest('.composer');
+    const anonymous = target.getAttribute('aria-pressed') !== 'true';
+    target.setAttribute('aria-pressed',String(anonymous));
+    target.textContent = language[composer.dataset.locale][anonymous ? 'anonymous' : 'identity'];
+  } else if (target.hasAttribute('data-format')) {
+    const help = target.closest('.composer').querySelector('.format-help');
+    help.hidden = !help.hidden; target.setAttribute('aria-pressed',String(!help.hidden));
+  } else if (target.hasAttribute('data-picker')) {
+    const composer = target.closest('.composer');
+    if (composer.querySelector('.picker').hidden) showPicker(composer); else closePicker(composer);
+  } else if (target.hasAttribute('data-picker-close')) { closePicker(target.closest('.composer'));
+  } else if (target.hasAttribute('data-pick')) {
+    const composer = target.closest('.composer');
+    if (composer.replacingToken) composer.replacingToken.outerHTML = atomicToken(target.dataset.pick);
+    else composer.querySelector('.writing').insertAdjacentHTML('beforeend',` ${atomicToken(target.dataset.pick)} `);
+    closePicker(composer); updatePublish(composer); composer.querySelector('.writing').focus({preventScroll:true});
+  } else if (target.hasAttribute('data-preview')) { togglePreview(target.closest('.composer'));
+  } else if (target.hasAttribute('data-publish')) {
+    notify(target.closest('.composer').dataset.locale === 'zh' ? '仅为原型演示，未发布任何内容。' : 'Prototype only — nothing was published.');
+  }
+});
+document.addEventListener('pointerover',event => {
+  const reference = event.target.closest('[data-ref], [data-pick]');
+  if (reference && !reference.contains(event.relatedTarget)) showPeek(reference);
+  const entry = event.target.closest('[data-entry-anchor="barnacles"]');
+  if (entry && !entry.contains(event.relatedTarget)) anchorIn(entry.closest('.host'),'barnacles')?.classList.add('is-highlighted');
+});
+document.addEventListener('pointerout',event => {
+  const reference = event.target.closest('[data-ref], [data-pick]');
+  if (reference && !reference.contains(event.relatedTarget)) schedulePeekHide();
+  const entry = event.target.closest('[data-entry-anchor="barnacles"]');
+  if (entry && !entry.contains(event.relatedTarget)) anchorIn(entry.closest('.host'),'barnacles')?.classList.remove('is-highlighted');
+});
+peek.addEventListener('pointerenter',() => clearTimeout(peekTimer));
+peek.addEventListener('pointerleave',schedulePeekHide);
+document.addEventListener('focusin',event => {
+  const reference = event.target.closest('[data-ref], [data-pick]');
+  if (reference) showPeek(reference);
+  const entry = event.target.closest('[data-entry-anchor="barnacles"]');
+  if (entry) anchorIn(entry.closest('.host'),'barnacles')?.classList.add('is-highlighted');
+});
+document.addEventListener('focusout',event => {
+  const reference = event.target.closest('[data-ref], [data-pick]');
+  if (reference) schedulePeekHide();
+  const entry = event.target.closest('[data-entry-anchor="barnacles"]');
+  if (entry && !entry.contains(event.relatedTarget)) anchorIn(entry.closest('.host'),'barnacles')?.classList.remove('is-highlighted');
+});
+document.addEventListener('input',event => {
+  const composer = event.target.closest('.composer');
+  if (!composer) return;
+  if (event.target.matches('.picker input')) {
+    const search = event.target.value.toLowerCase().trim();
+    const results = [...composer.querySelectorAll('.picker-result')];
+    results.forEach(result => { result.hidden = !result.textContent.toLowerCase().includes(search); });
+    composer.querySelector('.picker-empty').hidden = results.some(result => !result.hidden);
+  } else if (event.target.closest('.writing')) updatePublish(composer);
+});
+document.addEventListener('paste',event => {
+  if (!event.target.closest('.writing')) return;
+  event.preventDefault();
+  const selection = window.getSelection();
+  if (!selection.rangeCount || !event.clipboardData) return;
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+  const text = document.createTextNode(event.clipboardData.getData('text/plain'));
+  range.insertNode(text); range.setStartAfter(text); range.collapse(true);
+  selection.removeAllRanges(); selection.addRange(range);
+  updatePublish(event.target.closest('.composer'));
+});
+document.addEventListener('keydown',event => {
+  if((event.key === 'Enter' || event.key === ' ') && event.target.matches('.thread-entry')) {
+    event.preventDefault();
+    toggleThreadEntry(event.target);
+    return;
+  }
+  if (event.key === 'Escape') {
+    const openToken = document.querySelector('.token-popover:not([hidden])');
+    if (openToken) {
+      openToken.hidden = true;
+      const trigger = openToken.closest('.token').querySelector('[data-token-trigger]');
+      trigger.setAttribute('aria-expanded','false'); trigger.focus(); event.preventDefault(); return;
+    }
+    if (!peek.hidden) { hidePeek(); event.preventDefault(); return; }
+    const composer = event.target.closest('.composer');
+    if (composer && !composer.querySelector('.picker').hidden) { closePicker(composer); composer.querySelector('[data-picker]').focus(); event.preventDefault(); return; }
+    if (composer || event.target.matches('input,textarea,[contenteditable="true"]')) return;
+    if (!document.querySelector('#landing').hidden) { returnFromLanding(); event.preventDefault(); return; }
+    if (trail.length > 1) { goBack(); event.preventDefault(); }
+  }
+  if (event.key !== 'Backspace' && event.key !== 'Delete') return;
+  const writing = event.target.closest('.writing');
+  if (!writing) return;
+  const selection = window.getSelection();
+  if (!selection.rangeCount || !selection.isCollapsed) return;
+  const range = selection.getRangeAt(0);
+  let neighbour = null;
+  if (range.startContainer.nodeType === Node.TEXT_NODE) {
+    if (event.key === 'Backspace' && range.startOffset === 0) neighbour = range.startContainer.previousSibling;
+    if (event.key === 'Delete' && range.startOffset === range.startContainer.textContent.length) neighbour = range.startContainer.nextSibling;
+  } else neighbour = range.startContainer.childNodes[range.startOffset+(event.key === 'Backspace' ? -1 : 0)];
+  if (neighbour?.nodeType === Node.ELEMENT_NODE && neighbour.matches('.token')) { event.preventDefault(); removeToken(neighbour); }
+});
+window.addEventListener('scroll',positionPeek,{passive:true,capture:true});
+window.addEventListener('resize',positionPeek);
+</script>
+</body>
+</html>

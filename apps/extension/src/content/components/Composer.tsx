@@ -3,27 +3,40 @@ import type { Lens } from "@lumen/schema";
 
 import type { SelectionDraft } from "../types";
 import { rangeIntersectsViewport } from "../surface/viewport";
-import { LensBody } from "./LensBody";
+import { LensPanel } from "./LensPanel";
+import { LensPeek } from "./LensPeek";
 import { ReferenceAwareEditor, type ReferenceAwareEditorHandle } from "./ReferenceAwareEditor";
+import { ReferenceToken, referencePresentation } from "../../reference-token";
+import type { KeptItem } from "../../shared/kept-store";
 
 type LensPanelMode = "closed" | "peek" | "reference";
 
 interface ComposerProps {
   draft: SelectionDraft;
   referenceLenses: Lens[];
+  knownLenses?: Lens[];
+  currentRoomId?: string;
+  unavailableLensIds?: ReadonlySet<string>;
+  onReferenceBodyChange?: (body: string) => void;
   overlapLenses: Lens[];
   onCancel: () => void;
   onContentStateChange: (hasContent: boolean) => void;
   onSubmit: (input: { type: "quick"; body: string; tags: string[]; anonymous: boolean }) => void | Promise<void>;
+  keptItems?: KeptItem[];
 }
 
 export function Composer({
   draft,
   referenceLenses,
+  knownLenses = referenceLenses,
+  currentRoomId,
+  unavailableLensIds,
+  onReferenceBodyChange,
   overlapLenses,
   onCancel,
   onContentStateChange,
   onSubmit,
+  keptItems = [],
 }: ComposerProps) {
   const [body, setBody] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -31,6 +44,8 @@ export function Composer({
   const [refQuery, setRefQuery] = useState("");
   const [previewOpen, setPreviewOpen] = useState(false);
   const [formatMenuOpen, setFormatMenuOpen] = useState(false);
+  const [replaceRaw, setReplaceRaw] = useState<string | null>(null);
+  const [peek, setPeek] = useState<{ lensId: string; anchor: HTMLElement; lens: Lens | null; loading: boolean } | null>(null);
   const selectionRef = useRef<[number, number]>([0, 0]);
   const dirtyRef = useRef(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
@@ -52,10 +67,22 @@ export function Composer({
     return "lumen.composerDraft." + (hash >>> 0).toString(36);
   }, [draft.text]);
   const panelLenses = lensPanelMode === "peek" ? overlapLenses : referenceLenses;
-  const matchingLenses = panelLenses.filter((lens) => {
+  const filterLens = (lens: Lens) => {
     const query = refQuery.trim().toLowerCase();
     return !query || lens.body.toLowerCase().includes(query) || lens.author?.handle.toLowerCase().includes(query);
+  };
+  const pageMatches = panelLenses.filter(filterLens).slice(0, 20);
+  const keptMatches = keptItems.filter((item) => item.roomId !== currentRoomId && !panelLenses.some((lens) => lens.id === item.lensId)).filter((item) => {
+    const query = refQuery.trim().toLowerCase();
+    return !query || item.label.toLowerCase().includes(query) || item.pageTitle.toLowerCase().includes(query);
   }).slice(0, 20);
+  const keptLenses = keptMatches.map((item) => ({ id: item.lensId, body: item.label, pageTitle: item.pageTitle, url: item.url, roomId: item.roomId, createdAt: new Date(item.keptAt).toISOString(), anonymous: false, author: { handle: "kept" }, type: "quick", tags: [], reactions: {}, myReactions: [], anchor: { quote: { exact: item.label } } } as unknown as Lens));
+
+  useEffect(() => {
+    onReferenceBodyChange?.(body);
+  }, [body, onReferenceBodyChange]);
+
+  useEffect(() => () => onReferenceBodyChange?.(""), [onReferenceBodyChange]);
 
   useEffect(() => {
     let cancelled = false;
@@ -94,7 +121,7 @@ export function Composer({
     setBusy(true);
     setError(null);
     try {
-      await onSubmit({ type: "quick", body: body.trim(), tags: [], anonymous });
+      await onSubmit(composerSubmitPayload(body, anonymous));
       void chrome.storage.local.remove(draftKey).catch(() => {});
     } catch (e) {
       setError(friendlyComposerError(e));
@@ -104,10 +131,37 @@ export function Composer({
   }
 
   function insertLensRef(lensId: string) {
-    editorRef.current?.insertReference(lensId);
+    if (replaceRaw) {
+      editorRef.current?.replaceReference(replaceRaw, `[[lens:${lensId}]]`);
+      setReplaceRaw(null);
+    } else editorRef.current?.insertReference(lensId);
     dirtyRef.current = true;
+    setFormatMenuOpen(false);
     setLensPanelMode("closed");
   }
+
+  function openReference(raw: string, anchor: HTMLElement) {
+    const id = raw.match(/^\[\[lens:([^|\]]+)/)?.[1];
+    if (!id) return;
+    const lens = knownLenses.find((item) => item.id === id) ?? null;
+    setPeek({ lensId: id, anchor, lens, loading: !lens });
+  }
+
+  const previewLens = useMemo(() => ({
+    id: "composer-preview",
+    body: body || "",
+    url: window.location.href,
+    pageTitle: document.title,
+    roomId: currentRoomId ?? "",
+    createdAt: new Date().toISOString(),
+    anonymous,
+    author: { handle: "mira9" },
+    anchor: { quote: { exact: draft.text } },
+    type: "quick",
+    tags: [],
+    reactions: {},
+    myReactions: [],
+  } as unknown as Lens), [anonymous, body, currentRoomId, draft.text]);
 
   function togglePreview() {
     setPreviewOpen((value) => !value);
@@ -174,6 +228,7 @@ export function Composer({
       aria-hidden={!anchorVisible}
       data-lumen-overlay=""
     >
+      <div className="composer-heading">New lens</div>
       {restored && (
         <div className="composer-draft-note">
           <span>Local draft restored</span>
@@ -191,7 +246,9 @@ export function Composer({
           <ReferenceAwareEditor
             ref={editorRef}
             value={body}
-            knownLenses={referenceLenses}
+            knownLenses={knownLenses}
+            currentRoomId={currentRoomId}
+            unavailableLensIds={unavailableLensIds}
             placeholder="Leave a thought beside this passage..."
             onChange={(nextBody, selection) => {
               dirtyRef.current = true;
@@ -200,38 +257,53 @@ export function Composer({
               const openRef = nextBody.slice(0, selection[0]).match(/\[\[([^\]\n]*)$/);
               if (openRef) {
                 setRefQuery(openRef[1]);
+                setFormatMenuOpen(false);
                 setLensPanelMode("reference");
               }
             }}
+            onReferenceOpen={openReference}
+            onReferenceReplace={(raw) => { setReplaceRaw(raw); setRefQuery(""); setLensPanelMode("reference"); }}
           />
           {lensPanelMode !== "closed" && (
             <div className="ref-insert-list">
               {lensPanelMode === "reference" && <input aria-label="Find a Lens on this page" type="text" placeholder="Find a Lens on this page" value={refQuery} onChange={(event) => setRefQuery(event.target.value)} />}
-              {matchingLenses.map((lens) => (
-                <button key={lens.id} type="button" className="ref-insert-item" onClick={() => insertLensRef(lens.id)}>
+              {panelLenses.length > 0 && <div className="ref-insert-group-label">This page</div>}
+              {pageMatches.map((lens) => (
+                <button key={lens.id} type="button" className="ref-insert-item" disabled={unavailableLensIds?.has(lens.id)} aria-label={referencePresentation({ kind: "lens", value: lens.id, lens, currentRoomId, unavailable: unavailableLensIds?.has(lens.id) }).accessibleName} onClick={() => insertLensRef(lens.id)}>
                   <span className="ref-insert-meta"><span>@{lens.anonymous ? "Anonymous" : lens.author?.handle ?? "unknown"}</span></span>
-                  <span className="ref-insert-body">{lens.body.slice(0, lensPanelMode === "peek" ? 120 : 72)}</span>
+                  <ReferenceToken kind="lens" value={lens.id} lens={lens} currentRoomId={currentRoomId} unavailable={unavailableLensIds?.has(lens.id)} variant="picker" />
                 </button>
               ))}
-              {matchingLenses.length === 0 && <span className="ref-insert-empty">{lensPanelMode === "peek" ? "No overlapping Lens." : "No matching Lens on this page."}</span>}
+              {lensPanelMode === "reference" && <div className="ref-insert-group-label">Kept</div>}
+              {lensPanelMode === "reference" && keptLenses.map((lens) => (
+                <button key={lens.id} type="button" className="ref-insert-item" onClick={() => insertLensRef(lens.id)} aria-label={`Lens reference: ${lens.body}, on ${lens.pageTitle}`}>
+                  <span className="ref-insert-meta">{lens.pageTitle}</span>
+                  <ReferenceToken kind="lens" value={lens.id} lens={lens} currentRoomId={currentRoomId} variant="picker" />
+                </button>
+              ))}
+              {lensPanelMode === "reference" && keptLenses.length === 0 && <span className="ref-insert-empty">Right-click a Lens and choose Keep to use it on any page.</span>}
+              {lensPanelMode === "peek" && pageMatches.length === 0 && <span className="ref-insert-empty">No overlapping Lens.</span>}
             </div>
           )}
         </div>
         {previewOpen && (
-          <div className="card composer-preview-card" aria-label="Lens preview" onClickCapture={(event) => {
+          <div className="composer-preview-pane" aria-label="Lens preview" onClickCapture={(event) => {
             if ((event.target as Element).closest("a, .ref-lens")) event.preventDefault();
           }}>
-            <div className="meta"><span>{anonymous ? "@Anonymous" : "Your Lens"}</span></div>
-            <div className="quote">"{draft.text.slice(0, 160)}"</div>
-            {body.trim() ? <LensBody body={body} knownLenses={referenceLenses} /> : <p className="composer-preview-empty">Your Lens will appear here.</p>}
+            <div className="thread-header"><blockquote className="thread-shared-quote">"{draft.text.slice(0, 160)}"</blockquote></div>
+            {body.trim() ? <LensPanel lens={previewLens} depth={0} stackLabel="" entryMode="single" expanded hasAnchor={true} showActions={false} currentRoomId={currentRoomId} knownLenses={knownLenses} unavailableLensIds={unavailableLensIds} onReact={async () => {}} onJumpToAnchor={() => {}} /> : <p className="composer-preview-empty">Your Lens will appear here.</p>}
           </div>
         )}
       </div>
       {error && <div className="err">{error}</div>}
+      <button type="button" className="composer-identity" role="switch" aria-checked={anonymous} onClick={() => setAnonymous((value) => !value)}>
+        <span>{anonymous ? "Posting anonymously" : "Posting as @mira9"}</span>
+        {anonymous && <small>Your handle is still recorded for moderation.</small>}
+      </button>
       <div className="composer-footer">
         <div className="composer-tools">
           <div className="composer-format">
-            <button type="button" className={formatMenuOpen ? "tool-toggle selected" : "tool-toggle"} aria-expanded={formatMenuOpen} title="Formatting" onClick={() => setFormatMenuOpen((value) => !value)}>Aa</button>
+            <button type="button" className={formatMenuOpen ? "tool-toggle selected" : "tool-toggle"} aria-label="Format" aria-expanded={formatMenuOpen} data-tooltip="Format" onClick={() => { setLensPanelMode("closed"); setFormatMenuOpen((value) => !value); }}><ComposerIcon kind="format" /></button>
             {formatMenuOpen && (
               <div className="composer-markdown-actions" role="group" aria-label="Markdown formatting">
                 <button type="button" aria-label="Bold" title="Bold" onClick={() => insertMarkdown("**", "**", "bold")}><strong>B</strong></button>
@@ -243,19 +315,22 @@ export function Composer({
               </div>
             )}
           </div>
-          {referenceLenses.length > 0 && (
-            <button type="button" className={lensPanelMode === "reference" ? "tool-toggle selected" : "tool-toggle"} aria-pressed={lensPanelMode === "reference"} title="Reference a Lens" onClick={() => setLensPanelMode((mode) => mode === "reference" ? "closed" : "reference")}>{"[["}</button>
-          )}
-          <button type="button" className={anonymous ? "tool-toggle selected" : "tool-toggle"} aria-pressed={anonymous} title="Post anonymously" onClick={() => setAnonymous((value) => !value)}>Anon</button>
-          <button type="button" className={previewOpen ? "tool-toggle selected" : "tool-toggle"} aria-pressed={previewOpen} title="Preview" onClick={togglePreview}>Preview</button>
+          <button type="button" className={lensPanelMode === "reference" ? "tool-toggle selected" : "tool-toggle"} aria-label="Insert reference" aria-pressed={lensPanelMode === "reference"} data-tooltip="Insert reference" onClick={() => { setFormatMenuOpen(false); setLensPanelMode((mode) => mode === "reference" ? "closed" : "reference"); }}><ComposerIcon kind="reference" /></button>
+          <button type="button" className={previewOpen ? "tool-toggle selected" : "tool-toggle"} aria-label="Preview" aria-pressed={previewOpen} data-tooltip="Preview" onClick={togglePreview}><ComposerIcon kind="preview" /></button>
         </div>
         <div className="composer-actions">
           <button type="button" className="cancel" onClick={() => { void saveDraft().catch(() => {}); onCancel(); }} disabled={busy}>Cancel</button>
           <button type="button" onClick={submit} disabled={busy}>{busy ? "Publishing..." : "Publish"}</button>
         </div>
       </div>
+      {peek && <LensPeek peek={peek} currentRoomId={currentRoomId ?? ""} onEnter={() => {}} onLeave={() => {}} onDismiss={() => setPeek(null)} onPush={() => setPeek(null)} />}
     </div>
   );
+}
+
+function ComposerIcon({ kind }: { kind: "format" | "reference" | "preview" }) {
+  const path = kind === "format" ? "M2 4h12M2 8h8M2 12h12" : kind === "reference" ? "M5 2H2v12h3M11 2h3v12h-3" : "M1.5 8s2.5-4 6.5-4 6.5 4 6.5 4-2.5 4-6.5 4-6.5-4-6.5-4Zm6.5-2v4M6 8h4";
+  return <svg className="composer-icon" viewBox="0 0 16 16" aria-hidden="true"><path d={path} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 export function friendlyComposerError(error: unknown): string {
@@ -265,6 +340,10 @@ export function friendlyComposerError(error: unknown): string {
   if (/429|rate.?limit|too many/i.test(message)) return "Too many attempts. Wait a moment, then retry.";
   if (/network|fetch|offline|connect/i.test(message)) return "Could not reach lumen. Check your connection and retry.";
   return "Could not publish this Lens. Your draft is still here.";
+}
+
+export function composerSubmitPayload(body: string, anonymous: boolean) {
+  return { type: "quick" as const, body: body.trim(), tags: [] as string[], anonymous };
 }
 
 function positionComposerNear(

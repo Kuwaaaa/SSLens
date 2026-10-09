@@ -9,7 +9,8 @@
 // fenced code, inline code, links, and existing reference chips.
 
 import { useMemo, type ReactNode } from "react";
-import type { Lens } from "@lumen/schema";
+import { ReferenceToken, type ReferenceContext, type ReferenceValue } from "./reference-token";
+export { lensReferenceDisplayLabel, lensReferenceLabel } from "./reference-token";
 
 export interface RefToken {
   kind: "text" | "lens" | "url";
@@ -49,17 +50,15 @@ export function parseBody(body: string): RefToken[] {
   return tokens;
 }
 
-export interface RenderBodyProps {
+export interface RenderBodyProps extends ReferenceContext {
   body: string;
-  knownLenses?: Lens[];
-  onLensClick?: (lensId: string) => void;
 }
 
-export function RenderBody({ body, knownLenses, onLensClick }: RenderBodyProps) {
+export function RenderBody({ body, ...references }: RenderBodyProps) {
   const blocks = useMemo(() => parseBlocks(body), [body]);
   return (
     <div className="lens-markdown">
-      {blocks.map((block, i) => renderBlock(block, i, knownLenses, onLensClick))}
+      {blocks.map((block, i) => renderBlock(block, i, references))}
     </div>
   );
 }
@@ -172,22 +171,21 @@ function parseBlocks(body: string): BlockToken[] {
 function renderBlock(
   block: BlockToken,
   key: number,
-  knownLenses?: Lens[],
-  onLensClick?: (lensId: string) => void,
+  references: ReferenceContext,
 ): ReactNode {
   if (block.kind === "heading") {
     const Tag = block.level === 1 ? "h3" : block.level === 2 ? "h4" : "h5";
-    return <Tag key={key}>{renderInline(block.text ?? "", knownLenses, onLensClick)}</Tag>;
+    return <Tag key={key}>{renderInline(block.text ?? "", references)}</Tag>;
   }
   if (block.kind === "blockquote") {
-    return <blockquote key={key}>{renderInline(block.text ?? "", knownLenses, onLensClick)}</blockquote>;
+    return <blockquote key={key}>{renderInline(block.text ?? "", references)}</blockquote>;
   }
   if (block.kind === "ul" || block.kind === "ol") {
     const Tag = block.kind;
     return (
       <Tag key={key}>
         {(block.items ?? []).map((item, i) => (
-          <li key={i}>{renderInline(item, knownLenses, onLensClick)}</li>
+          <li key={i}>{renderInline(item, references)}</li>
         ))}
       </Tag>
     );
@@ -200,10 +198,12 @@ function renderBlock(
       </pre>
     );
   }
-  return <p key={key}>{renderInline(block.text ?? "", knownLenses, onLensClick)}</p>;
+  const text = block.text ?? "";
+  const onlyRefs = isReferenceList(text);
+  return <p key={key} className={onlyRefs ? "reference-list" : undefined}>{renderInline(text, references, onlyRefs ? "pill" : "inline")}</p>;
 }
 
-function renderInline(text: string, knownLenses?: Lens[], onLensClick?: (lensId: string) => void): ReactNode[] {
+function renderInline(text: string, references: ReferenceContext, variant: "inline" | "pill" = "inline"): ReactNode[] {
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   const matcher = new RegExp(INLINE_RE.source, "g");
@@ -227,11 +227,11 @@ function renderInline(text: string, knownLenses?: Lens[], onLensClick?: (lensId:
       );
     } else if (m[5] !== undefined) {
       const kind = m[5] as "lens" | "url";
-      nodes.push(renderRef({ kind, value: m[6].trim(), label: m[7]?.trim() }, nodes.length, knownLenses, onLensClick));
+      nodes.push(renderRef({ kind, value: m[6].trim(), label: m[7]?.trim() }, nodes.length, references, variant));
     } else if (m[9] !== undefined) {
-      nodes.push(<strong key={nodes.length}>{renderInline(m[9], knownLenses, onLensClick)}</strong>);
+      nodes.push(<strong key={nodes.length}>{renderInline(m[9], references)}</strong>);
     } else if (m[11] !== undefined) {
-      nodes.push(<em key={nodes.length}>{renderInline(m[11], knownLenses, onLensClick)}</em>);
+      nodes.push(<em key={nodes.length}>{renderInline(m[11], references)}</em>);
     }
 
     lastIndex = m.index + m[0].length;
@@ -240,70 +240,21 @@ function renderInline(text: string, knownLenses?: Lens[], onLensClick?: (lensId:
   return nodes;
 }
 
-function renderRef(token: RefToken, key: number, knownLenses?: Lens[], onLensClick?: (lensId: string) => void): ReactNode {
-  if (token.kind === "url") {
-    if (!isSafeHttpUrl(token.value)) {
-      const display = token.label ?? token.value;
-      return (
-        <span key={key} className="ref-url unknown" title="Only http and https URL refs are supported">
-          {display}
-        </span>
-      );
-    }
-    const display = token.label ?? prettyUrl(token.value);
-    return (
-      <a
-        key={key}
-        className="ref-url"
-        href={token.value}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {display} -&gt;
-      </a>
-    );
-  }
-
-  const lens = knownLenses?.find((l) => l.id === token.value);
-  const known = !!lens;
-  const display = token.label ?? (lens ? truncate(lens.body, 32) : `lens:${token.value.slice(0, 8)}...`);
-  return (
-    <button
-      key={key}
-      type="button"
-      className={"ref-lens" + (known ? "" : " unknown") + (!known && onLensClick ? " lookup" : "")}
-      onClick={(e) => {
-        e.stopPropagation();
-        onLensClick?.(token.value);
-      }}
-      disabled={!known && !onLensClick}
-      title={known ? "Open referenced Lens" : onLensClick ? "Look up referenced Lens" : "Referenced Lens is not on this page"}
-    >
-      {display}
-    </button>
-  );
+export function isReferenceList(text: string): boolean {
+  const tokens = parseBody(text);
+  return tokens.some((token) => token.kind !== "text") && tokens.every((token) => token.kind !== "text" || !token.value.trim());
 }
 
-function prettyUrl(u: string): string {
-  try {
-    const url = new URL(u);
-    return `${url.host}${url.pathname.length > 1 ? url.pathname : ""}`;
-  } catch {
-    return u;
-  }
-}
-
-function isSafeHttpUrl(u: string): boolean {
-  try {
-    const url = new URL(u);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
-function truncate(s: string, max: number): string {
-  if (s.length <= max) return s;
-  return s.slice(0, max).trimEnd() + "...";
+function renderRef(token: ReferenceValue, key: number, references: ReferenceContext, variant: "inline" | "pill"): ReactNode {
+  return <ReferenceToken
+    key={key}
+    {...token}
+    variant={variant}
+    lens={references.knownLenses?.find((lens) => lens.id === token.value)}
+    currentRoomId={references.currentRoomId}
+    unavailable={references.unavailableLensIds?.has(token.value)}
+    onActivate={references.onLensClick ? (anchor) => references.onLensClick?.(token.value, anchor) : undefined}
+    onPeek={references.onLensPeek ? (anchor, immediate) => references.onLensPeek?.(token.value, anchor, immediate) : undefined}
+    onPeekEnd={references.onLensPeekEnd ? () => references.onLensPeekEnd?.(token.value) : undefined}
+  />;
 }

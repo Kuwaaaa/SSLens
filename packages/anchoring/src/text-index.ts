@@ -99,8 +99,11 @@ export function flatOffsetsToRange(
   end: number,
   index: TextIndex,
 ): Range | null {
-  const startEntry = index.entries.find((e) => start >= e.start && start <= e.end);
-  const endEntry = index.entries.find((e) => end >= e.start && end <= e.end);
+  const startEntry = index.entries.find((entry) => start >= entry.start && start < entry.end)
+    ?? (start === end ? index.entries.find((entry) => start === entry.end) : undefined);
+  const endEntry = start === end
+    ? startEntry
+    : index.entries.find((entry) => end > entry.start && end <= entry.end);
   if (!startEntry || !endEntry) return null;
   const range = document.createRange();
   range.setStart(startEntry.node, start - startEntry.start);

@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>lumen · companion lab</title>
+  <style>
+    /* Tokens: lumen owns one hue; the host owns its ink. */
+    :root {
+      --deep:hsl(194 50% 10%); --ink:hsl(194 58% 24%);
+      --bright:hsl(194 55% 40%); --middle:hsl(194 55% 58%);
+      --pale:hsl(194 55% 78%); --soft:hsl(194 52% 95%); --warm:hsl(32 90% 60%);
+      --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --ease:cubic-bezier(.2,.7,.2,1);
+    }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font:12.5px/1.6 var(--ui); color:var(--ink); background:var(--soft); }
+    button,input,select { font:inherit; }
+    button { color:inherit; cursor:pointer; border:0; background:none; padding:4px 7px; border-radius:3px; }
+    button:hover { background:color-mix(in srgb,currentColor 7%,transparent); }
+    button:disabled { cursor:default; opacity:.4; }
+    :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    input,select { color:inherit; min-width:0; }
+    input[type="text"],input[type="url"] { border:0; border-radius:3px; background:color-mix(in srgb,white 10%,transparent); padding:8px 9px; width:100%; }
+    input::placeholder { color:color-mix(in srgb,currentColor 65%,transparent); }
+    input[type="checkbox"],input[type="range"] { accent-color:var(--bright); }
+    input[type="range"] { width:100%; height:16px; margin:4px 0; }
+    input[type="range"] { appearance:none; background:transparent; }
+    input[type="range"]::-webkit-slider-runnable-track { height:2px; background:var(--pale); }
+    input[type="range"]::-moz-range-track { height:2px; background:var(--pale); }
+    input[type="range"]::-webkit-slider-thumb { appearance:none; width:11px; height:11px; margin-top:-4.5px; border:0; border-radius:2px; background:var(--bright); }
+    input[type="range"]::-moz-range-thumb { width:11px; height:11px; border:0; border-radius:2px; background:var(--bright); }
+    input[type="checkbox"] { margin:0; }
+    .quiet { color:var(--bright); }
+    .small { font-size:11px; line-height:1.55; }
+    .section-title { margin:0; font-size:12.5px; font-weight:600; }
+    .row { display:flex; align-items:center; gap:8px; }
+    .spread { justify-content:space-between; }
+    .text-button { padding:0; color:var(--bright); }
+    .text-button:hover { background:none; text-decoration:underline; text-underline-offset:3px; }
+    .emoji { filter:none; }
+    /* Lab chrome stays outside the host viewport. */
+    .lab { padding:12px 22px 10px; }
+    .lab-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px 25px; }
+    .lab-name { display:flex; align-items:baseline; gap:10px; margin-right:auto; }
+    .lab-name strong { font-size:14px; font-weight:600; letter-spacing:-.025em; }
+    .lab-name span { font:10px var(--mono); color:var(--bright); }
+    .control-group { display:flex; gap:8px; align-items:center; }
+    .control-label { font-size:11px; color:var(--bright); }
+    .segments { display:flex; gap:2px; flex-wrap:wrap; }
+    .segments button { font-size:11.5px; padding:4px 8px; }
+    .segments button[aria-pressed="true"],.tabs button[aria-selected="true"] { background:var(--ink); color:var(--soft); }
+    .lab-bottom { display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; margin-top:8px; }
+    .lab-bottom button { font-size:11.5px; }
+    .lab-feedback { font-size:11px; color:var(--bright); flex:1; min-width:180px; }
+    .lab-open { color:var(--soft); background:var(--ink); font-size:11.5px; padding:5px 10px; }
+    .lab-open:hover { background:var(--bright); }
+    .notes summary { cursor:pointer; font-size:11px; color:var(--bright); width:fit-content; }
+    .notes { margin-top:6px; }
+    .notes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 28px; padding:14px 0 6px; }
+    .notes-grid h2 { font-size:11.5px; margin:0 0 3px; }
+    .notes-grid p { font-size:11px; margin:0; color:var(--bright); max-width:38em; }
+    /* Host colours are intentionally independent of lumen tokens. */
+    .host { --host-background:#faf9f5; position:relative; height:calc(100dvh - var(--chrome-height,110px)); min-height:420px; overflow:hidden; color:#30352f; background:var(--host-background); }
+    .host[data-host="dark"] { --host-background:#171b1d; color:#d8ddd9; }
+    .host[data-host="blue-gradient"] { --host-background:#17446a; color:#e1ebf2; background-image:linear-gradient(155deg,#315e94,transparent); }
+    .host-scroll { height:100%; overflow-y:auto; scrollbar-width:none; overscroll-behavior:contain; }
+    .host-scroll::-webkit-scrollbar { display:none; }
+    .article { width:min(590px,calc(100% - 96px)); margin-left:max(48px,calc((100% - 1060px) / 2)); padding:52px 0 72px; font-size:16px; line-height:1.9; }
+    .article-meta { display:flex; align-items:center; gap:16px; font:10px/1.5 var(--mono); letter-spacing:.04em; color:inherit; opacity:.64; }
+    .article h1 { font:400 clamp(29px,3.3vw,43px)/1.19 var(--ui); letter-spacing:-.045em; margin:22px 0 19px; max-width:520px; }
+    .article .deck { font-size:16px; line-height:1.65; color:inherit; opacity:.72; margin-bottom:31px; }
+    .article p { margin:0 0 23px; }
+    .article footer { margin-top:40px; font:10px/1.7 var(--mono); color:inherit; opacity:.58; }
+    .host-hint { position:absolute; bottom:16px; left:22px; font:10px/1.6 var(--mono); pointer-events:none; color:color-mix(in srgb,currentColor 65%,transparent); }
+    /* A. At rest the edge is one pixel. Approach changes widths only. */
+    .rail { position:absolute; right:0; top:0; bottom:0; width:24px; z-index:5; }
+    .rail-spine { position:absolute; right:0; top:0; bottom:0; width:1px; background:color-mix(in srgb,currentColor 24%,transparent); transition:width 240ms var(--ease); }
+    .rail-tick { position:absolute; right:0; width:1px; background:color-mix(in srgb,currentColor 56%,transparent); clip-path:polygon(0 15%,100% 0,100% 83%,0 100%); transition:width 240ms var(--ease); }
+    .rail:hover .rail-spine,.rail:focus-within .rail-spine,.rail.approach .rail-spine { width:3px; }
+    .rail:hover .rail-tick,.rail:focus-within .rail-tick,.rail.approach .rail-tick { width:var(--tick-width,7px); }
+    .rail-foot { position:absolute; right:0; bottom:18px; width:3px; height:22px; padding:0; border-radius:0; overflow:hidden; background:color-mix(in srgb,currentColor 55%,transparent); transition:width 240ms var(--ease); }
+    .rail-foot::before { content:"+"; position:absolute; inset:0; display:grid; place-items:center; color:currentColor; font:12px/1 var(--mono); opacity:0; transition:opacity 160ms var(--ease); }
+    .rail-foot::after { content:""; position:absolute; top:0; bottom:0; left:0; width:1px; background:var(--warm); opacity:0; }
+    .rail:hover .rail-foot,.rail:focus-within .rail-foot,.rail.approach .rail-foot { width:18px; }
+    .rail:hover .rail-foot::before,.rail:focus-within .rail-foot::before,.rail.approach .rail-foot::before { opacity:1; }
+    .host[data-presence="sparse"] .rail-foot::after,.host[data-presence="busy"] .rail-foot::after { opacity:1; }
+    .rail-foot:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
+    .rail-hit { position:absolute; right:0; bottom:6px; width:24px; height:40px; cursor:pointer; }
+    .attention-tick { position:absolute; right:0; z-index:2; width:9px; height:14px; padding:0; background:var(--warm); clip-path:polygon(0 25%,100% 0,100% 75%,0 100%); pointer-events:auto; cursor:pointer; }
+    .attention-tick[data-direction="above"]::after,.attention-tick[data-direction="below"]::after { content:""; position:absolute; right:8px; top:4px; width:4px; height:4px; border-top:1px solid var(--warm); border-left:1px solid var(--warm); transform:rotate(45deg); }
+    .attention-tick[data-direction="below"]::after { top:5px; transform:rotate(225deg); }
+    /* B. The capped deep field belongs to the panel, never the host. */
+    .panel-dock { --panel-primary:hsl(194 52% 95%); --panel-secondary:hsl(194 55% 82%); --panel-tertiary:hsl(194 40% 72%); position:absolute; right:24px; bottom:18px; width:330px; max-width:calc(100% - 42px); max-height:calc(100% - 36px); padding:22px 13px 16px; background:hsl(194 50% 10%); color:var(--panel-primary); border-radius:6px; isolation:isolate; z-index:4; overflow:hidden; transform-origin:right bottom; animation:panel-in 240ms var(--ease); }
+    .deep-field { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; }
+    .field-shape { position:absolute; filter:blur(52px); border-radius:42%; opacity:.52; }
+    .field-shape:nth-child(1) { width:310px; height:350px; top:-105px; left:-175px; background:hsl(194 50% 20%); transform:rotate(-30deg); }
+    .field-shape:nth-child(2) { width:245px; height:330px; right:-155px; top:55px; background:hsl(194 52% 24%); transform:rotate(24deg); }
+    .field-shape:nth-child(3) { width:310px; height:210px; bottom:-125px; left:-60px; background:hsl(194 48% 16%); }
+    .field-shape:nth-child(4) { width:230px; height:210px; bottom:35px; right:-155px; background:hsl(194 50% 22%); }
+    .field-focus { position:absolute; top:8px; right:23px; width:5px; height:5px; background:hsl(194 40% 70%); clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%); }
+    .panel-surface { border-radius:6px; max-height:calc(var(--host-height,790px) - 74px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--pale) transparent; }
+    .panel-view { padding:16px 16px 14px; color:var(--panel-primary); }
+    .panel-view .quiet,.panel-view .small,.panel-view .section-caption,.panel-view .join-note,.panel-view .composer-hint,.panel-view .source,.panel-view .upload-limits,.panel-view .track-help,.panel-view .message-head,.panel-view .remix,.panel-view .player-time,.panel-view .queue .by,.panel-view .stage-label,.panel-view .parameter output,.panel-view .fx-limits,.panel-view .saved-ref p,.panel-view .listening-card p { color:var(--panel-secondary); }
+    .panel-view .text-button,.panel-view .overflow-trigger { color:var(--panel-secondary); }
+    .panel-status { align-items:flex-start; gap:4px; }
+    .panel-status h2 { font-size:12.5px; font-weight:600; margin:0; }
+    .panel-status button { font-size:11px; white-space:nowrap; }
+    .overflow { position:relative; }
+    .overflow-trigger { padding:0 4px; font-size:16px; line-height:1.2; }
+    .receiver-menu { position:absolute; z-index:6; right:-1px; top:25px; width:226px; padding:12px; border-radius:3px; background:var(--ink); color:var(--soft); }
+    .receiver-menu select { width:100%; padding:5px; background:var(--deep); border:0; margin:5px 0 12px; }
+    .receiver-menu label,.receiver-menu button { font-size:11.5px; }
+    .join-note { margin:8px 0 0; font-size:11px; color:var(--pale); }
+    .join-primary { display:block; width:100%; margin-top:10px; text-align:center; color:var(--soft); background:var(--ink); padding:8px 10px; }
+    .panel-section { margin-top:20px; }
+    .section-caption { font-size:10.5px; color:var(--panel-tertiary); line-height:1.55; margin:4px 0 9px; }
+    .tabs { display:flex; gap:3px; }
+    .tabs button { font-size:12px; padding:2px 6px; }
+    .sticker-shelf { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; margin-top:10px; }
+    .sticker-shelf button { min-height:35px; padding:5px 3px; display:grid; place-items:center; }
+    .sticker-art { width:27px; height:27px; display:inline-block; vertical-align:middle; }
+    .content-sticker { object-fit:contain; color:initial; }
+    .sticker-art svg { width:100%; height:100%; overflow:visible; }
+    .emoji-shelf button { font-size:22px; }
+    .mine-shelf { grid-template-columns:repeat(4,1fr); }
+    .mine-shelf button { min-height:44px; border-radius:5px; background:color-mix(in srgb,currentColor 6%,transparent); }
+    .mine-art { opacity:.85; }
+    .upload-slot { font-size:10.5px; }
+    .upload-limits { margin:6px 0 0; font:9.5px var(--mono); color:var(--bright); }
+    .chat-log { height:133px; overflow-y:auto; padding:0 3px 0 0; scrollbar-width:thin; scrollbar-color:var(--pale) transparent; transition:height 240ms var(--ease); }
+    .message { margin-bottom:9px; font-size:12px; line-height:1.6; }
+    .message-head { font:9.5px/1.5 var(--mono); color:var(--panel-secondary); margin-bottom:2px; }
+    .message p { margin:0; overflow-wrap:anywhere; }
+    .message .sticker-art { width:22px; height:22px; margin-left:3px; }
+    .fx-chip { font:10px/1.6 var(--mono); padding:2px 5px; margin:0 2px; color:var(--panel-primary); background:color-mix(in srgb,white 10%,transparent); }
+    .remix { font-size:10px; margin-left:3px; color:var(--panel-secondary); }
+    .unread { width:5px; height:5px; background:var(--warm); display:inline-block; margin-left:6px; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+    .composer { margin-top:12px; }
+    .composer-line { display:flex; gap:4px; align-items:center; }
+    .composer input { font-size:12px; }
+    .composer-tools { display:flex; align-items:center; gap:10px; margin-top:7px; }
+    .composer-tools button { font-size:12px; padding:2px 0; }
+    .composer-hint { font-size:9.5px; color:var(--bright); margin-left:auto; }
+    /* F. Listening is silent until its own explicit opt-in. */
+    .listening-card { background:color-mix(in srgb,white 9%,transparent); border-radius:4px; padding:9px 10px; transition:max-height 240ms var(--ease),padding 240ms var(--ease); overflow:hidden; }
+    .listening-card.collapsed { max-height:35px; padding-block:7px; }
+    .listening-card.collapsed > :not(:first-child),.toss-section.collapsed .section-caption { display:none; }
+    .toss-section.collapsed { max-height:35px; overflow:hidden; margin-top:12px; }
+    .panel-dock.chat-focus .toss-section,.panel-dock.chat-focus .listening-card { max-height:35px; }
+    .panel-dock.chat-focus .toss-section { padding-bottom:0; }
+    .panel-dock.chat-focus .chat-log { height:320px; }
+    .chat-focus-toggle { flex:0 0 auto; white-space:nowrap; font-size:10px; padding:0; color:var(--panel-secondary); }
+    .chat-focus-toggle:hover { background:none; text-decoration:underline; }
+    .live-light { display:inline-block; width:4px; height:4px; margin-right:6px; background:var(--warm); border-radius:1px; }
+    .track-title { font-size:12px; font-weight:500; margin:6px 0 1px; }
+    .source { font:9.5px/1.6 var(--mono); color:var(--bright); width:fit-content; padding:1px 4px; border-radius:2px; background:color-mix(in srgb,var(--bright) 8%,transparent); }
+    .listening-card p { font-size:10.5px; color:var(--bright); margin:8px 0; }
+    .join-listening { font-size:12px; background:var(--ink); color:var(--soft); padding:5px 10px; }
+    .join-listening:hover { background:var(--bright); }
+    .progress-track { height:1px; background:var(--pale); margin:14px 0 7px; }
+    .progress-fill { display:block; height:1px; width:0; background:var(--bright); }
+    .player-controls button { font-size:12px; padding:2px 0; }
+    .player-time { font:9px var(--mono); color:var(--bright); margin-left:auto; }
+    .queue { list-style:none; padding:0; margin:12px 0; display:grid; gap:6px; }
+    .queue li { display:flex; justify-content:space-between; gap:7px; font-size:10.5px; }
+    .queue li span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .queue .by { font:9px/1.8 var(--mono); color:var(--bright); white-space:nowrap; }
+    .add-track { display:flex; gap:5px; }
+    .add-track input { font-size:10.5px; padding:5px 6px; }
+    .add-track button { font-size:10.5px; padding:3px; }
+    .track-help { font-size:9px; color:var(--bright); margin:5px 0 9px; }
+    /* C / D. Host effects borrow host ink; every effect is inert. */
+    .effects-layer { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2; color:inherit; }
+    .toss { position:absolute; right:-14px; width:36px; height:36px; color:color-mix(in srgb,currentColor 80%,transparent); animation:toss-arc 1800ms var(--ease) forwards; }
+    .toss .sticker-art { width:28px; height:28px; padding:0; background:none; }
+    .toss .content-sticker { font-size:28px; line-height:28px; }
+    @keyframes toss-arc { 0% { transform:translate(0,0) rotate(0); opacity:0; } 12% { opacity:1; } 50% { transform:translate(-91px,-43px) rotate(-14deg); opacity:.8; } 100% { transform:translate(-136px,16px) rotate(-24deg); opacity:0; } }
+    .point-contour { position:absolute; inset:0; width:100%; height:100%; overflow:visible; color:inherit; pointer-events:none; opacity:0; }
+    .point-contour path { fill:none; stroke:currentColor; stroke-width:.75; stroke-linejoin:round; vector-effect:non-scaling-stroke; pointer-events:none; }
+    .point-contour .point-base { stroke-opacity:.3; }
+    .point-contour .point-tail { display:none; }
+    .point-contour .point-hit { stroke:transparent; stroke-width:12; pointer-events:stroke; cursor:pointer; }
+    /* The star is light, not paint: a pale outline carried by a cool halo. */
+    .point-star { position:absolute; width:14px; height:14px; overflow:visible; color:hsl(194 70% 94%); transform-origin:50% 50%; pointer-events:auto; cursor:pointer;
+      filter:drop-shadow(0 0 1px hsl(194 90% 52%)) drop-shadow(0 0 4px hsl(194 88% 56% / .7)) drop-shadow(0 0 9px hsl(194 85% 60% / .3)); }
+    .point-star polygon { fill:hsl(194 80% 90% / .18); stroke:currentColor; stroke-width:.9; stroke-linejoin:round; }
+    .point-bloom { position:absolute; width:30px; height:30px; overflow:visible; color:hsl(194 70% 92%); pointer-events:none; filter:drop-shadow(0 0 3px hsl(194 85% 60% / .8)); }
+    .point-bloom line { stroke:currentColor; stroke-width:.9; stroke-linecap:round; }
+    .point-label { position:absolute; opacity:0; white-space:nowrap; font:9.5px/1.5 var(--mono); padding:0 2px 3px; color:color-mix(in srgb,currentColor 58%,transparent); transform:translateY(-100%); pointer-events:auto; cursor:pointer; }
+    .point-label::after { content:"seen?"; margin-left:4px; opacity:0; }
+    .point-label:hover::after { opacity:.65; }
+    .point-trace-button { padding:0; color:inherit; font:inherit; text-align:left; }
+    .point-trace-button:hover { text-decoration:underline; text-underline-offset:2px; }
+    .point-seen { margin-left:6px; padding:0; color:var(--panel-secondary); font:9px var(--mono); }
+    .point-seen:hover { text-decoration:underline; }
+    .seen-suffix { margin-left:5px; color:var(--panel-secondary); font:9px var(--mono); }
+    .point-action { position:absolute; z-index:6; padding:3px 8px; font:11px/1.5 var(--ui); color:var(--ink); background:var(--soft); border-radius:2px; }
+    /* E. Parametric FX sub-view with a bounded local preview stage. */
+    .fx-heading { margin:15px 0 2px; font-weight:600; font-size:15px; }
+    .fx-primitives { margin:13px 0; gap:4px; }
+    .fx-primitives button { font-size:12px; padding:4px 7px; }
+    .fx-stage { height:112px; background:color-mix(in srgb,var(--bright) 8%,transparent); position:relative; overflow:hidden; border-radius:3px; }
+    .stage-label { position:absolute; bottom:6px; left:8px; font:9px var(--mono); color:var(--bright); }
+    .stage-rail { position:absolute; top:12px; bottom:12px; right:9px; width:1px; background:color-mix(in srgb,currentColor 25%,transparent); }
+    .fx-parameters { display:grid; gap:12px; margin:15px 0; }
+    .parameter label { display:flex; justify-content:space-between; font-size:11px; }
+    .parameter output { font:10px var(--mono); color:var(--bright); }
+    .origin-label { display:block; font-size:11px; margin-bottom:6px; }
+    .origin-options button { font-size:10px; padding:3px 5px; }
+    .caption-field { margin-top:14px; }
+    .caption-field label { display:block; font-size:11px; margin-bottom:5px; }
+    .fx-limits { font:9px/1.7 var(--mono); color:var(--bright); margin:13px 0; }
+    .save-row { display:flex; gap:8px; margin-top:12px; }
+    .save-row button { font-size:12px; }
+    .save-fx { color:var(--soft); background:var(--ink); }
+    .save-fx:hover { background:var(--bright); }
+    .saved-ref { margin-top:13px; background:color-mix(in srgb,var(--bright) 8%,transparent); padding:8px; border-radius:3px; }
+    .saved-ref code { font:11px var(--mono); }
+    .saved-ref p { margin:5px 0 0; font-size:10px; color:var(--bright); }
+    .fx-art { position:absolute; pointer-events:none; color:color-mix(in srgb,currentColor var(--effect-ink,70%),transparent); animation:effect-life var(--duration,1800ms) var(--ease) forwards; }
+    .fx-art svg { display:block; width:100%; height:100%; overflow:visible; }
+    .fx-art .grow { transform-origin:center; animation:fx-grow var(--duration,1800ms) var(--ease) forwards; }
+    .fx-caption { width:160px; height:auto; padding:6px 9px; font:12px/1.6 var(--ui); }
+    .fx-caption small { display:block; font:9px var(--mono); }
+    @keyframes effect-life { 0% { opacity:0; } 16%,67% { opacity:1; } 100% { opacity:0; } }
+    @keyframes fx-grow { from { transform:scale(.35); } to { transform:scale(1); } }
+    @keyframes panel-in { from { opacity:0; transform:scale(.98); } to { opacity:1; transform:scale(1); } }
+    /* Reduced motion uses static timed fallbacks, not fast animations. */
+    .reduce *,.reduce *::before,.reduce *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .reduce .toss { right:20px; opacity:.8; transform:none; }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      .toss { right:20px; opacity:.8; transform:none; }
+    }
+    @media (max-width:700px) {
+      .lab { padding:10px 12px 8px; }
+      .lab-top { gap:8px 13px; }
+      .lab-name { flex-basis:100%; }
+      .lab-bottom { gap:6px 10px; }
+      .lab-bottom > .control-group { flex-wrap:wrap; gap:4px 8px; }
+      .article-meta { flex-wrap:wrap; gap:5px 12px; }
+      .notes-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .lab-feedback { flex-basis:100%; }
+      .article { width:calc(100% - 64px); margin-left:28px; padding-top:35px; font-size:15px; }
+      .host-hint { font-size:9px; left:12px; max-width:calc(100% - 48px); }
+      .panel-dock { right:20px; bottom:18px; max-width:calc(100% - 32px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lab controls and feature captions are not extension UI. -->
+  <header class="lab" id="lab">
+    <div class="lab-top">
+      <div class="lab-name"><strong>lumen</strong><span>companion / interaction lab</span></div>
+      <div class="control-group"><span class="control-label">host</span><div class="segments" id="host-switch" aria-label="Host background"><button data-host="paper" aria-pressed="true">paper</button><button data-host="dark" aria-pressed="false">dark</button><button data-host="blue-gradient" aria-pressed="false">blue-gradient</button></div></div>
+      <div class="control-group"><span class="control-label">presence</span><div class="segments" id="presence-switch" aria-label="Presence texture"><button data-presence="idle" aria-pressed="false">idle</button><button data-presence="sparse" aria-pressed="true">someone here</button><button data-presence="busy" aria-pressed="false">busy</button></div></div>
+      <label class="control-group small"><input type="checkbox" id="reduce-motion"> reduced motion</label><label class="control-group small"><input type="checkbox" id="simulate-hidden"> simulate tab hidden</label>
+    </div>
+    <div class="lab-bottom">
+      <div class="control-group"><span class="control-label">simulate other user</span><button data-simulate="toss">↖ toss</button><button data-simulate="point">⌜ point</button><button data-simulate="seen">seen</button><button data-simulate="fx">▷ send fx</button><button data-simulate="track">+ add track</button></div>
+      <span class="lab-feedback" id="lab-feedback" role="status">click the tab at the bottom of the right edge to find companion.</span><button class="lab-open" id="lab-open" type="button">open panel</button>
+    </div>
+    <details class="notes"><summary>field notes · six small experiments</summary><div class="notes-grid">
+      <section><h2>A / an edge, not an object</h2><p>Approach the hairline to widen its existing marks. Presence changes from sparse angular ticks to fused texture; counts stay inside.</p></section>
+      <section><h2>B / company on demand</h2><p>A borderless surface sits in four capped, blurred teal forms and a sharp focal point. Joining is explicit; the host stays untouched.</p></section>
+      <section><h2>C / from the rail</h2><p>Geometric stickers, old emoji and personal art travel from the right edge into the margin, borrowing the host's ink.</p></section>
+      <section><h2>D / look here</h2><p>Select a passage and point. A star runs around one quiet contour, briefly making a room around the sentence before both fade.</p></section>
+      <section><h2>E / a small effect, not code</h2><p>Five primitives, bounded parameters and immutable references. Replay or remix a chip; receiver controls always take precedence.</p></section>
+      <section><h2>F / listen only if you join</h2><p>A silent invitation becomes a shared mock player and an open queue. Links never load; progress is simulated, with no audio.</p></section>
+    </div></details>
+  </header>
+  <!-- The host article is an artifact, not a backdrop to be blurred. -->
+  <main class="host" id="host" data-host="paper" aria-label="Mock host viewport">
+    <div class="host-scroll" id="host-scroll"><article class="article" id="article">
+      <div class="article-meta"><span>FIELD LETTERS</span><span>on reading together</span><span>no. 014</span></div>
+      <h1>A page is a place,<br>if we let it be.</h1>
+      <p class="deck">A small note on the company we find at the edge of what we read.</p>
+      <p>There is a particular kind of quiet in a public library. Not silence exactly, but the knowledge that someone nearby is following another sentence. We do not need to speak to feel less alone. A chair moving, a page turning: enough to make a room.</p>
+      <p id="point-passage">Perhaps a webpage can hold a little of that feeling. <span id="point-quote">Not a crowd in front of the words, but a trace of company beside them. Something at the margin that says: someone paused here, too.</span> The page should still belong to the person reading it.</p>
+      <p>我们一起阅读，并不意味着我们必须同时说话。有时候，只是知道另一个人也停在这一段，就已经足够。留一点空白给文字，也留一点空白给彼此。热闹不是唯一一种在场的方式。</p>
+      <p>A gesture can be smaller than a message. An open hand, a glance, a small geometric bloom. It arrives from the edge and leaves again. The movement has an origin, and the thought has somewhere to land. Neither asks to become the main event.</p>
+      <p id="second-passage">Then there is the moment when you want to say, look here. Not at the whole page. At this particular turn of phrase, where an ordinary idea suddenly changes shape. A light enclosure can make a temporary room around a sentence without painting over it.</p>
+      <p>音乐也可以是这样的邀请：不是打开页面就自动响起，而是一张安静的卡片。你可以加入，也可以继续自己的阅读。有人添了一首歌，有人轻轻跳过；这个小房间不需要一位主持人。</p>
+      <p id="offscreen-point-passage">Some things deserve to stay. A question worth returning to, a reference, a story that makes the next visit different. Others are simply the weather of a room: a greeting, a song, a laugh. It helps to give these different kinds of presence different places.</p>
+      <p>The best company leaves the page more itself. You can close the conversation, leave the listening, or read on your own. The words have not moved. The light has not changed. At the edge, a fine line waits for the next time you want to find someone.</p>
+      <footer>End of a fictional host article.<br>Try pointing at Latin or Chinese text, including a selection that wraps.</footer>
+    </article></div>
+    <div class="effects-layer" id="effects-layer" aria-hidden="true"></div>
+    <div class="host-hint">select a sentence to point · company is opt-in · the page stays yours</div>
+    <!-- Rail marks remain the same elements during approach. -->
+    <div class="rail" id="rail"><div class="rail-spine"></div><div id="rail-texture" aria-hidden="true"></div><div id="rail-attention" aria-hidden="true"></div><div class="rail-hit" id="rail-hit" aria-hidden="true"></div><button class="rail-foot" id="rail-foot" aria-label="Open companion panel" aria-expanded="false" aria-controls="panel-dock"></button></div>
+    <button class="point-action" id="point-action" hidden>point</button>
+    <!-- Borderless companion panel, anchored at the rail foot. -->
+    <aside class="panel-dock" id="panel-dock" aria-label="Companion" hidden>
+      <div class="deep-field" aria-hidden="true"><i class="field-shape"></i><i class="field-shape"></i><i class="field-shape"></i><i class="field-shape"></i><i class="field-focus"></i></div>
+      <div class="panel-surface" id="panel-surface">
+        <div class="panel-view" id="companion-view">
+          <div class="row spread panel-status">
+            <h2>companion <span id="presence-count" class="quiet">· 3 here now</span></h2>
+            <div class="row"><button class="text-button" id="join-companion">find companion</button><div class="overflow"><button class="overflow-trigger" id="overflow-trigger" aria-label="Receiver controls" aria-expanded="false" aria-controls="receiver-menu">···</button><div class="receiver-menu" id="receiver-menu" hidden><label for="effects-policy">effects</label><select id="effects-policy"><option value="all">all</option><option value="stickers">stickers only</option><option value="off">off</option></select><button id="mute-user" aria-pressed="false">mute @mira</button><button id="close-panel">close panel</button></div></div></div>
+          </div>
+          <p class="join-note" id="join-note">join to toss or talk. reading stays yours.</p><button class="join-primary" id="join-primary" type="button">find companion</button>
+          <!-- Official stickers, classic emoji and local upload placeholders. -->
+          <section class="panel-section toss-section" id="toss-section" aria-labelledby="toss-title">
+            <div class="row spread"><h3 class="section-title" id="toss-title">a small hello</h3><div class="tabs" role="tablist" aria-label="Sticker collection"><button role="tab" id="tab-lumen" aria-selected="true" aria-controls="shelf-lumen" data-shelf="lumen">lumen</button><button role="tab" id="tab-emoji" aria-selected="false" aria-controls="shelf-emoji" data-shelf="emoji" tabindex="-1">emoji</button><button role="tab" id="tab-mine" aria-selected="false" aria-controls="shelf-mine" data-shelf="mine" tabindex="-1">mine</button></div></div>
+            <p class="section-caption">a gesture from the edge, then gone.</p>
+            <div class="sticker-shelf" id="shelf-lumen" role="tabpanel" aria-labelledby="tab-lumen"></div>
+            <div class="sticker-shelf emoji-shelf" id="shelf-emoji" role="tabpanel" aria-labelledby="tab-emoji" hidden></div>
+            <div id="shelf-mine" role="tabpanel" aria-labelledby="tab-mine" hidden><div class="sticker-shelf mine-shelf" id="mine-grid"></div><p class="upload-limits">256px · 100kb · webp</p><input type="file" id="upload-sticker" accept="image/webp" hidden></div>
+          </section>
+          <!-- Ephemeral tiny chat and immutable replay chips. -->
+          <section class="panel-section" aria-labelledby="chat-title">
+            <div class="row spread"><h3 class="section-title" id="chat-title">tiny chat<span class="unread" id="unread-dot" hidden></span></h3><span class="small quiet">just for now</span></div>
+            <p class="section-caption" id="chat-caption">join to see the conversation.</p><div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Companion messages"></div>
+          </section>
+          <!-- Silent invitation and joined shared queue. -->
+          <section class="panel-section" aria-label="Listening">
+            <div class="listening-card collapsed" id="listening-card">
+              <div class="row spread"><span class="small"><i class="live-light" aria-hidden="true"></i>listening room</span><span class="small quiet" id="listening-state">not joined</span></div>
+              <div class="track-title" id="track-title">a window left open</div><div class="source" id="track-source">bilibili · BV1xx</div>
+              <div id="listening-invite"><p>nothing plays until you join.<br>listen along, or keep your quiet.</p><button class="join-listening" id="join-listening">listen along</button></div>
+              <div id="listening-player" hidden>
+                <div class="progress-track"><span class="progress-fill" id="progress-fill"></span></div><div class="row player-controls"><button id="play-pause" aria-label="Pause mock listening">pause</button><button id="skip-track">skip</button><span class="player-time" id="player-time">0:00 / 3:42</span></div>
+                <ul class="queue" id="queue" aria-label="Upcoming tracks"></ul>
+                <form class="add-track" id="add-track-form"><input type="url" id="track-link" aria-label="Track link" placeholder="paste a music link" required><button type="submit">add</button></form>
+                <div class="track-help" id="track-help">bilibili / youtube / netease / .mp3</div><button class="text-button small" id="leave-listening">leave listening</button><p>mock progress only · no audio loads</p>
+              </div>
+            </div>
+          </section>
+          <!-- Composer point reuses the current host selection. -->
+          <form class="composer" id="chat-form">
+            <div class="composer-line"><input type="text" id="chat-input" maxlength="280" placeholder="say something small" aria-label="Chat message" disabled><button type="submit" id="send-chat" aria-label="Send message" disabled>↵</button></div>
+            <div class="composer-tools"><button type="button" id="composer-sticker" disabled>sticker</button><button type="button" id="composer-fx" disabled>fx</button><button type="button" id="composer-point" disabled>point</button><span class="composer-hint">select text to point</span></div>
+          </form>
+        </div>
+        <!-- FX is a sub-view, never a code editor. -->
+        <section class="panel-view" id="fx-view" aria-labelledby="fx-heading" hidden>
+          <div class="row spread"><button class="text-button small" id="fx-back">← companion</button><span class="small quiet">a bounded gesture</span></div><h2 class="fx-heading" id="fx-heading">make an effect</h2><p class="section-caption">one shape, a few choices. no code.</p><div class="small quiet" id="remix-attribution" hidden>after @mira</div>
+          <div class="segments fx-primitives" id="fx-primitives" aria-label="Effect primitive"><button data-primitive="edge trail" aria-pressed="false">edge trail</button><button data-primitive="bloom" aria-pressed="true">bloom</button><button data-primitive="ripple" aria-pressed="false">ripple</button><button data-primitive="scatter" aria-pressed="false">scatter</button><button data-primitive="caption" aria-pressed="false">caption</button></div>
+          <div class="fx-stage" id="fx-stage" aria-label="Live effect preview"><div class="stage-rail"></div><span class="stage-label">preview · panel ink</span></div>
+          <div class="fx-parameters">
+            <div class="parameter"><label for="fx-intensity">intensity<output id="intensity-output">45%</output></label><input id="fx-intensity" type="range" min="10" max="100" value="45"></div>
+            <div class="parameter"><label for="fx-duration">duration<output id="duration-output">1.8s</output></label><input id="fx-duration" type="range" min="600" max="3000" step="100" value="1800"></div>
+            <div class="parameter"><label for="fx-size">size<output id="size-output">96px</output></label><input id="fx-size" type="range" min="32" max="160" step="4" value="96"></div>
+          </div>
+          <div class="origin-label" id="origin-label">origin</div><div class="segments origin-options" id="fx-origins" aria-labelledby="origin-label"><button data-origin="rail edge" aria-pressed="false">rail edge</button><button data-origin="margin" aria-pressed="true">margin</button><button data-origin="selection" aria-pressed="false">anchored to selection</button></div>
+          <div class="caption-field"><label for="fx-caption">short caption <span class="quiet">· optional, 24 characters</span></label><input type="text" id="fx-caption" maxlength="24" placeholder="a little thought"></div><p class="fx-limits">≤15% viewport · ≤3s · no flashing &gt;3hz</p>
+          <div class="save-row"><button id="save-fx" class="save-fx">save effect</button><button id="preview-page">try on page</button></div><div class="saved-ref" id="saved-ref" hidden><div class="row spread"><code id="saved-id"></code><button class="text-button small" id="copy-fx">copy ref</button></div><p>immutable · changes make a new reference</p><button class="text-button small" id="send-fx">send to chat</button></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <script>
+    "use strict";
+    /* State and small DOM helpers. No network, framework or persistence. */
+    const get = (id) => document.getElementById(id);
+    const host = get('host');
+    const layer = get('effects-layer');
+    const rail = get('rail');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const state = {
+      joined:false, presence:'sparse', shelf:'lumen', policy:'all', muted:false, chatFocus:false,
+      listening:false, paused:false, playhead:0, selection:null, point:null,
+      draft:{primitive:'bloom',intensity:45,duration:1800,size:96,origin:'margin',caption:''},
+      after:null, saved:null, revision:0, messages:[]
+    };
+    const companionView = get('companion-view');
+    const chatSection = companionView.querySelector('[aria-labelledby="chat-title"]');
+    const listeningSection = companionView.querySelector('[aria-label="Listening"]');
+    companionView.insertBefore(listeningSection,chatSection);
+    get('join-companion').hidden = true;
+    const chatHeader = get('chat-title').parentElement;
+    const chatFocusToggle = make('button','chat-focus-toggle','focus chat');
+    chatFocusToggle.id = 'chat-focus-toggle';
+    chatFocusToggle.type = 'button';
+    chatHeader.replaceChild(chatFocusToggle,chatHeader.lastElementChild);
+    const effects = new Map([['3fa9c1',Object.freeze({primitive:'bloom',intensity:45,duration:1800,size:96,origin:'margin',caption:'',author:'mira',after:null})]]);
+    const stickers = [
+      {name:'wave',art:'<path d="M5 20a9 9 0 0 0 9-9M8 23a15 15 0 0 0 15-15M3 15a4 4 0 0 0 4-4"/>'},
+      {name:'eye',art:'<path d="m3 14 7-7h8l7 7-7 7h-8Z"/><path d="m14 10 4 4-4 4-4-4Z"/>'},
+      {name:'spark',art:'<path d="m14 3 2 8 9 3-9 2-2 9-3-9-8-2 8-3Z"/>'},
+      {name:'question',art:'<path d="M7 8 11 4h7l3 4v4l-7 5v3M14 24h.1"/>'},
+      {name:'bloom',art:'<path d="m14 3 5 5 6 6-6 5-5 6-5-6-6-5 6-6Z"/><path d="M14 3v22M3 14h22M8 8l12 12M8 20 20 8"/>'},
+      {name:'here',art:'<path d="M10 5H5v18h5M18 5h5v18h-5M11 14h6M14 11v6"/>'}
+    ];
+    const personal = [
+      {name:'fold',art:'<path d="M5 6h18v17H5Zm0 0 9 10L23 6M14 16v7"/>'},
+      {name:'little mountain',art:'<path d="m3 22 8-16 5 10 4-6 5 12ZM9 11l2 3 2-3"/>'},
+      {name:'window',art:'<path d="M5 5h18v18H5ZM14 5v18M5 14h18M9 9h2"/>'}
+    ];
+    const emoji = ['👋','👀','😂','🔥','🤔','💯'];
+    let previewTimer;
+    let pointTimer;
+    let pointFrame;
+    let pointSequence = 0;
+    const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+    const notify = (text) => { get('lab-feedback').textContent = text; };
+    function make(tag,className,text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+    function svg(art,viewBox='0 0 28 28') {
+      const wrapper = make('span','sticker-art');
+      wrapper.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter" stroke-linecap="square" aria-hidden="true">'+art+'</svg>';
+      return wrapper;
+    }
+    function stickerNode(sticker) {
+      if (!sticker.url) return svg(sticker.art);
+      const image = document.createElement('img');
+      image.className = 'sticker-art content-sticker';
+      image.src = sticker.url;
+      image.alt = sticker.name;
+      return image;
+    }
+    function emojiSilhouette(symbol) {
+      return make('span','sticker-art content-sticker',symbol);
+    }
+    function requireJoin() {
+      if (state.joined) return true;
+      notify('open + and find companion first. nothing arrives until you join.');
+      return false;
+    }
+    function chooseSegment(parent,key,value) {
+      parent.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed',String(button.dataset[key] === value)));
+    }
+    function resizeChrome() {
+      document.documentElement.style.setProperty('--chrome-height',get('lab').getBoundingClientRect().height+'px');
+      document.documentElement.style.setProperty('--host-height',host.clientHeight+'px');
+      get('point-action').hidden = true;
+      renderPoint();
+    }
+    new ResizeObserver(resizeChrome).observe(get('lab'));
+    window.addEventListener('resize',resizeChrome);
+    /* A / B. Rail texture and explicit companion membership. */
+    function renderPresence() {
+      const texture = get('rail-texture');
+      texture.replaceChildren();
+      const count = state.presence === 'idle' ? 0 : state.presence === 'sparse' ? 3 : 12;
+      get('presence-count').textContent = '· '+(count+(state.joined && !count ? 1 : 0))+' here now';
+      const density = state.presence === 'idle' ? 0 : state.presence === 'sparse' ? 9 : 74;
+      for (let index=0; index<density; index++) {
+        const tick = make('i','rail-tick');
+        const phase = (index*37%101)/101;
+        tick.style.top = (13+index*(state.presence === 'busy' ? .96 : 7.3)+phase*2.8)+'%';
+        tick.style.height = (state.presence === 'busy' ? 8+index%13 : 4+index%7)+'px';
+        tick.style.setProperty('--tick-width',(3+index*7%6)+'px');
+        texture.append(tick);
+      }
+    }
+    function setPanel(open,focus=true) {
+      get('panel-dock').hidden = !open;
+      get('rail-foot').setAttribute('aria-expanded',String(open));
+      get('rail-foot').setAttribute('aria-label',open ? 'Close companion panel' : 'Open companion panel');
+      get('receiver-menu').hidden = true;
+      get('overflow-trigger').setAttribute('aria-expanded','false');
+      if (open && focus) get('join-companion').focus({preventScroll:true});
+      if (!open) get('rail-foot').focus({preventScroll:true});
+    }
+    function setChatFocus(active) {
+      state.chatFocus = active;
+      get('panel-dock').classList.toggle('chat-focus',active);
+      get('chat-focus-toggle').textContent = active ? 'close chat focus' : 'focus chat';
+      get('listening-card').classList.toggle('collapsed',active);
+      get('toss-section').classList.toggle('collapsed',active);
+    }
+    function toggleMembership() {
+      state.joined = !state.joined;
+      get('join-companion').textContent = state.joined ? 'leave' : 'find companion';
+      get('join-companion').hidden = !state.joined;
+      get('join-primary').hidden = state.joined;
+      get('join-note').hidden = state.joined;
+      for (const id of ['chat-input','send-chat','composer-sticker','composer-fx','composer-point']) get(id).disabled = !state.joined;
+      document.querySelectorAll('[data-toss]').forEach((button) => { button.disabled = !state.joined; });
+      get('chat-caption').textContent = state.joined ? 'small talk; effects can be replayed or remixed.' : 'join to see the conversation.';
+      if (state.joined) {
+        state.messages = [
+          {author:'mira',text:'this sentence feels like a room. '+String.fromCharCode(91,91)+'fx:3fa9c1'+String.fromCharCode(93,93)},
+          {author:'rowan',text:'a little hello from the margin'},
+          {author:'mira',text:'no need to say anything. just reading.'}
+        ];
+        notify('companion joined. listening stays silent until you join it separately.');
+      } else {
+        state.messages = [];
+        state.saved = null;
+        get('chat-input').value = '';
+        get('unread-dot').hidden = true;
+        leaveListening();
+        clearEffects();
+        showCompanion();
+        notify('left companion. quiet reading, unchanged.');
+      }
+      renderChat();
+      if (state.joined) get('chat-log').scrollTop = 0;
+      renderPresence();
+      setChatFocus(false);
+    }
+    host.addEventListener('pointermove',(event) => rail.classList.toggle('approach',event.clientX > host.getBoundingClientRect().right-80));
+    host.addEventListener('pointerleave',() => rail.classList.remove('approach'));
+    get('rail-foot').addEventListener('click',() => setPanel(get('panel-dock').hidden));
+    get('rail-hit').addEventListener('click',() => setPanel(get('panel-dock').hidden));
+    get('lab-open').addEventListener('click',() => setPanel(true));
+    get('join-companion').addEventListener('click',toggleMembership);
+    get('join-primary').addEventListener('click',toggleMembership);
+    get('chat-focus-toggle').addEventListener('click',() => setChatFocus(!state.chatFocus));
+    get('chat-log').addEventListener('focusin',() => setChatFocus(true));
+    get('chat-log').addEventListener('click',() => setChatFocus(true));
+    get('chat-input').addEventListener('focus',() => setChatFocus(true));
+    get('close-panel').addEventListener('click',() => setPanel(false));
+    get('host-switch').addEventListener('click',(event) => {
+      const button = event.target.closest('[data-host]');
+      if (!button) return;
+      host.dataset.host = button.dataset.host;
+      chooseSegment(get('host-switch'),'host',button.dataset.host);
+    });
+    get('presence-switch').addEventListener('click',(event) => {
+      const button = event.target.closest('[data-presence]');
+      if (!button) return;
+      state.presence = button.dataset.presence;
+      host.dataset.presence = state.presence;
+      chooseSegment(get('presence-switch'),'presence',state.presence);
+      renderPresence();
+    });
+    /* C. Sticker collections, local upload validation and edge-origin tosses. */
+    function populateStickers() {
+      get('shelf-lumen').replaceChildren();
+      get('shelf-emoji').replaceChildren();
+      get('mine-grid').replaceChildren();
+      for (const [collection,target] of [[stickers,'shelf-lumen'],[personal,'mine-grid']]) {
+        collection.forEach((sticker) => {
+          const button = make('button',target === 'mine-grid' ? 'mine-art' : '');
+          button.setAttribute('aria-label','Toss '+sticker.name);
+          button.dataset.toss = sticker.name;
+          button.disabled = !state.joined;
+          button.append(stickerNode(sticker));
+          button.addEventListener('click',() => { if (requireJoin()) toss(sticker); });
+          get(target).append(button);
+        });
+      }
+      emoji.forEach((symbol) => {
+        const button = make('button','emoji',symbol);
+        button.setAttribute('aria-label','Toss '+symbol);
+        button.dataset.toss = symbol;
+        button.disabled = !state.joined;
+        button.addEventListener('click',() => { if (requireJoin()) toss(symbol); });
+        get('shelf-emoji').append(button);
+      });
+      const upload = make('button','upload-slot','+ upload');
+      upload.addEventListener('click',() => get('upload-sticker').click());
+      get('mine-grid').append(upload);
+    }
+    function switchShelf(name) {
+      state.shelf = name;
+      document.querySelectorAll('[data-shelf]').forEach((button) => {
+        const active = button.dataset.shelf === name;
+        button.setAttribute('aria-selected',String(active));
+        button.tabIndex = active ? 0 : -1;
+        get('shelf-'+button.dataset.shelf).hidden = !active;
+      });
+    }
+    document.querySelectorAll('[data-shelf]').forEach((button,index,buttons) => {
+      button.addEventListener('click',() => switchShelf(button.dataset.shelf));
+      button.addEventListener('keydown',(event) => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length-1 : (index+(event.key === 'ArrowRight' ? 1 : buttons.length-1))%buttons.length;
+        switchShelf(buttons[next].dataset.shelf);
+        buttons[next].focus();
+      });
+    });
+    get('upload-sticker').addEventListener('change',async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+      if (file.type !== 'image/webp' || file.size > 100*1024) return notify('use a webp image, at most 100kb and 256px on each side.');
+      try {
+        const bitmap = await createImageBitmap(file);
+        const valid = bitmap.width <= 256 && bitmap.height <= 256;
+        bitmap.close();
+        if (!valid) return notify('this image is too large. use at most 256 × 256px.');
+        const url = URL.createObjectURL(file);
+        uploadedUrls.push(url);
+        personal[2] = {name:'your upload',url};
+        populateStickers();
+        notify('local sticker ready. its silhouette borrows the page ink; nothing was uploaded.');
+      } catch { notify('this image could not be read. try a valid webp image.'); }
+    });
+    function allowReceived(kind,author='mira') {
+      return state.joined && !(author === 'mira' && state.muted) && state.policy !== 'off' && (kind === 'sticker' || state.policy === 'all');
+    }
+    function toss(sticker,received=false) {
+      if (received && !allowReceived('sticker')) return notify('received toss hidden by your receiver controls.');
+      const active = layer.querySelectorAll('.toss');
+      if (active.length >= 4) active[0].remove();
+      const art = make('div','toss');
+      const panelTop = get('panel-dock').hidden ? host.clientHeight : get('panel-dock').getBoundingClientRect().top-host.getBoundingClientRect().top;
+      art.style.top = clamp(Math.min(host.clientHeight*.22,panelTop-38),30,host.clientHeight-80)+'px';
+      if (typeof sticker === 'string') art.append(emojiSilhouette(sticker));
+      else art.append(stickerNode(sticker));
+      layer.append(art);
+      setTimeout(() => art.remove(),1800);
+      if (received) notify('@mira tossed a small hello from the rail.');
+    }
+    /* Tiny chat uses text nodes. User text is never inserted as HTML. */
+    function renderChat() {
+      const log = get('chat-log');
+      const atEnd = log.scrollHeight-log.scrollTop-log.clientHeight < 18;
+      log.replaceChildren();
+      state.messages.forEach((message) => {
+        const entry = make('div','message');
+        entry.append(make('div','message-head','@'+message.author));
+        const body = make('p');
+        const pattern = /\[\[fx:([a-f0-9]{6,64})\]\]/g;
+        let lastIndex = 0;
+        for (const match of message.text.matchAll(pattern)) {
+          body.append(document.createTextNode(message.text.slice(lastIndex,match.index)));
+          const chip = make('button','fx-chip','▷ '+match[0]);
+          chip.setAttribute('aria-label','Replay fx:'+match[1]);
+          const effect = effects.get(match[1]);
+          chip.disabled = !effect;
+          if (effect) {
+            chip.addEventListener('click',() => replayEffect(effect));
+            body.append(chip);
+            const remix = make('button','text-button remix','remix');
+            remix.addEventListener('click',() => openFx(effect));
+            body.append(remix);
+          } else {
+            chip.title = 'effect not available in this local lab';
+            body.append(chip);
+          }
+          lastIndex = match.index+match[0].length;
+        }
+        body.append(document.createTextNode(message.text.slice(lastIndex)));
+        if (message.pointRange) {
+          body.replaceChildren();
+          const replay = make('button','point-trace-button','✦ '+message.text);
+          replay.addEventListener('click',() => replayPointMessage(message));
+          body.append(replay);
+          if (message.author !== 'you') {
+            const seen = make('button','point-seen','seen');
+            seen.addEventListener('click',() => acknowledgePoint(message.pointId,'you'));
+            body.append(seen);
+          } else if (message.seenBy?.length) {
+            const names=message.seenBy.slice(0,3).map((name)=>'@'+name).join(', ');
+            body.append(make('span','seen-suffix','seen · '+names+(message.seenBy.length>3?' +'+(message.seenBy.length-3):'')));
+          }
+        }
+        if (message.sticker) body.append(stickerNode(message.sticker));
+        entry.append(body);
+        log.append(entry);
+      });
+      if (atEnd) log.scrollTop = log.scrollHeight;
+    }
+    function addMessage(message,received=false) {
+      if (received && (!state.joined || state.muted && message.author === 'mira')) return;
+      state.messages.push(message);
+      state.messages = state.messages.slice(-30);
+      if (received) get('unread-dot').hidden = false;
+      renderChat();
+    }
+    get('chat-form').addEventListener('submit',(event) => {
+      event.preventDefault();
+      const text = get('chat-input').value.trim();
+      if (!requireJoin() || !text) return;
+      addMessage({author:'you',text:text.slice(0,280)});
+      get('chat-input').value = '';
+      get('chat-log').scrollTop = get('chat-log').scrollHeight;
+    });
+    for (const type of ['pointerenter','focusin']) get('chat-log').addEventListener(type,() => { get('unread-dot').hidden = true; });
+    get('composer-sticker').addEventListener('click',() => {
+      switchShelf('lumen');
+      get('panel-surface').scrollTop = 0;
+      get('shelf-lumen').querySelector('button').focus();
+    });
+    /* D. Capture article selections for the range-anchored point marquee. */
+    function captureSelection() {
+      const selection = window.getSelection();
+      if (!selection.rangeCount || selection.isCollapsed) {
+        get('point-action').hidden = true;
+        return;
+      }
+      const range = selection.getRangeAt(0);
+      if (!get('article').contains(range.startContainer) || !get('article').contains(range.endContainer)) {
+        get('point-action').hidden = true;
+        return;
+      }
+      state.selection = range.cloneRange();
+      const rect = range.getClientRects()[0];
+      if (!rect) return;
+      const bounds = host.getBoundingClientRect();
+      const action = get('point-action');
+      action.style.left = clamp(rect.left-bounds.left,8,bounds.width-65)+'px';
+      action.style.top = clamp(rect.top-bounds.top-27,8,bounds.height-30)+'px';
+      action.hidden = false;
+    }
+    document.addEventListener('selectionchange',captureSelection);
+    get('point-action').addEventListener('pointerdown',(event) => event.preventDefault());
+    function expirePendingPoint(point) {
+      clearTimeout(pointTimer);
+      pointTimer=setTimeout(()=>{ if(state.point===point&&point.pending){ state.point=null; renderPoint(); notify('@'+point.author+' point expired while pending.'); } },120000);
+    }
+    function pointAt(range,received=false) {
+      if (!range) return notify('select a passage in the article, then point.');
+      if (received && !allowReceived('point')) return notify('incoming point hidden by your receiver controls.');
+      clearTimeout(pointTimer);
+      const point = {id:'point-'+(++pointSequence),range:range.cloneRange(),author:received ? 'mira' : 'you',received,pending:false,started:0,reduced:document.body.classList.contains('reduce'),hovered:false,releaseStarted:0,ackAt:0,twinkleAt:0};
+      state.point = point;
+      if (!received) window.getSelection().removeAllRanges();
+      get('point-action').hidden = true;
+      const quote=point.range.toString().trim();
+      addMessage({author:point.author,text:'pointed at "'+quote.slice(0,32)+(quote.length>32?'...':'')+'"',pointRange:point.range.cloneRange(),pointId:point.id,seenBy:[]},received);
+      if (received && !canPlayPoint(point)) {
+        point.pending = true;
+        expirePendingPoint(point);
+        notify('@mira pointed. the warm rail tick waits until the passage is in view.');
+      } else {
+        startPoint(point);
+      }
+      renderPoint();
+    }
+    function startPoint(point) {
+      if (!point || (!point.pending && point.started)) return;
+      point.pending = false;
+      point.started = performance.now();
+      point.reduced = document.body.classList.contains('reduce');
+      clearTimeout(pointTimer);
+      notify(point.received ? '@mira point is here. the star runs around the contour.' : 'point sent. the star runs around the contour, then both fade.');
+    }
+    function pointRects(range) { return [...range.getClientRects()].filter((rect) => rect.width > .5 && rect.height > .5).sort((a,b) => a.top-b.top || a.left-b.left); }
+    function rangeAnchor(range) { return range.startContainer.nodeType===Node.ELEMENT_NODE ? range.startContainer : range.startContainer.parentElement; }
+    function pointVisible(range) {
+      const bounds=host.getBoundingClientRect(), rects=pointRects(range);
+      const total=rects.reduce((sum,r) => sum+r.width*r.height,0);
+      const visible=rects.reduce((sum,r) => sum+Math.max(0,Math.min(r.bottom,bounds.bottom)-Math.max(r.top,bounds.top))*Math.max(0,Math.min(r.right,bounds.right)-Math.max(r.left,bounds.left)),0);
+      return total>0 && visible/total>=.6;
+    }
+    function canPlayPoint(point) { return document.visibilityState==='visible' && document.hasFocus() && !get('simulate-hidden').checked && pointVisible(point.range); }
+    /* D. A range-anchored contour with a continuously travelling gap. */
+    function roundedContour(points,radius=3) {
+      const around=(from,to,amount)=>{ const distance=Math.hypot(to[0]-from[0],to[1]-from[1])||1; return [from[0]+(to[0]-from[0])*amount/distance,from[1]+(to[1]-from[1])*amount/distance]; };
+      const corners=points.map((point,index)=>{ const previous=points[(index-1+points.length)%points.length],next=points[(index+1)%points.length]; const amount=Math.min(radius,Math.hypot(previous[0]-point[0],previous[1]-point[1])/2,Math.hypot(next[0]-point[0],next[1]-point[1])/2); return {point,before:around(point,previous,amount),after:around(point,next,amount)}; });
+      return corners.map((corner,index)=>(index?'L':'M')+corner.before.map((value)=>value.toFixed(1)).join(' ')+' Q'+corner.point.map((value)=>value.toFixed(1)).join(' ')+' '+corner.after.map((value)=>value.toFixed(1)).join(' ')).join(' ')+' Z';
+    }
+    function contourGeometry(range,bounds,loose=0) {
+      const lines=[];
+      pointRects(range).forEach((rect)=>{ const line=lines.at(-1); if(line&&Math.abs(line.top-rect.top)<1.5){line.left=Math.min(line.left,rect.left);line.right=Math.max(line.right,rect.right);line.bottom=Math.max(line.bottom,rect.bottom);}else lines.push({left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom}); });
+      if(!lines.length) return null;
+      const x=(value)=>value-bounds.left,y=(value)=>value-bounds.top,px=7+loose,py=4+loose*.6,first=lines[0],last=lines.at(-1),points=[];
+      if(lines.length===1) {
+        points.push([x(first.left-px),y(first.top-py)],[x(first.right+px),y(first.top-py)],[x(first.right+px),y(first.bottom+py)],[x(first.left-px),y(first.bottom+py)]);
+      } else {
+        const column=get('article').getBoundingClientRect(),firstTurn=(first.bottom+lines[1].top)/2,lastTurn=(lines.at(-2).bottom+last.top)/2;
+        points.push([x(first.left-px),y(first.top-py)],[x(column.right+px),y(first.top-py)],[x(column.right+px),y(lastTurn)],[x(last.right+px),y(lastTurn)],[x(last.right+px),y(last.bottom+py)],[x(column.left-px),y(last.bottom+py)],[x(column.left-px),y(firstTurn)],[x(first.left-px),y(firstTurn)]);
+      }
+      return {d:roundedContour(points),origin:points[0]};
+    }
+    function clearPointVisuals() {
+      layer.querySelectorAll('.point-contour,.point-star,.point-label,.point-bloom').forEach((element)=>element.remove());
+      if(pointFrame){ cancelAnimationFrame(pointFrame); pointFrame=0; }
+    }
+    function queuePointFrame(){ if(!pointFrame) pointFrame=requestAnimationFrame(()=>{ pointFrame=0; renderPoint(); }); }
+    function releasePointHover(point) {
+      requestAnimationFrame(()=>{ const hovered=layer.querySelector('.point-contour .point-hit:hover,.point-star:hover,.point-label:hover'); if(state.point===point&&!hovered){ point.hovered=false; if(performance.now()-point.started>=4400&&!point.releaseStarted) point.releaseStarted=performance.now(); } });
+    }
+    function bindPointTarget(element,point) {
+      element.addEventListener('pointerenter',()=>{ point.hovered=true; point.releaseStarted=0; });
+      element.addEventListener('pointerleave',()=>releasePointHover(point));
+      element.addEventListener('click',(event)=>{ event.stopPropagation(); if(point.received) acknowledgePoint(point.id,'you'); });
+    }
+    function createPointVisual(point) {
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.classList.add('point-contour'); svg.dataset.pointId=point.id;
+      for(const className of ['point-base','point-tail','point-hit']){ const path=document.createElementNS('http://www.w3.org/2000/svg','path'); path.classList.add(className); svg.append(path); }
+      const star=document.createElementNS('http://www.w3.org/2000/svg','svg'); star.classList.add('point-star'); star.dataset.pointId=point.id; star.setAttribute('viewBox','0 0 10 10'); const polygon=document.createElementNS('http://www.w3.org/2000/svg','polygon'); polygon.setAttribute('points','5,0 6.3,3.7 10,5 6.3,6.3 5,10 3.7,6.3 0,5 3.7,3.7'); star.append(polygon);
+      const label=make('span','point-label','@'+point.author); label.dataset.pointId=point.id;
+      bindPointTarget(svg.querySelector('.point-hit'),point); bindPointTarget(star,point); bindPointTarget(label,point);
+      layer.append(svg,star,label);
+      return {svg,star,label};
+    }
+    function renderBloom(point,x,y,progress) {
+      let bloom=layer.querySelector('.point-bloom');
+      if(!bloom){ bloom=document.createElementNS('http://www.w3.org/2000/svg','svg'); bloom.classList.add('point-bloom'); bloom.setAttribute('viewBox','0 0 30 30'); for(let index=0;index<8;index++){ const ray=document.createElementNS('http://www.w3.org/2000/svg','line'); ray.setAttribute('x1','15'); ray.setAttribute('y1','4'); ray.setAttribute('x2','15'); ray.setAttribute('y2','10'); ray.setAttribute('transform','rotate('+(index*45)+' 15 15)'); bloom.append(ray); } layer.append(bloom); }
+      bloom.style.left=(x-15)+'px'; bloom.style.top=(y-15)+'px'; bloom.style.opacity=String(1-progress); bloom.style.transform='scale('+(0.45+progress*.8)+')';
+    }
+    function renderPoint() {
+      get('rail-attention').replaceChildren();
+      const point=state.point;
+      if(!point){ clearPointVisuals(); return; }
+      const bounds=host.getBoundingClientRect(),rects=pointRects(point.range);
+      if(point.received&&rects.length){ const tick=make('button','attention-tick'); tick.type='button'; tick.setAttribute('aria-label',point.pending?'Scroll to pending point':'Replay point'); const first=rects[0],last=rects.at(-1),above=last.bottom<=bounds.top,below=first.top>=bounds.bottom; tick.style.top=(above?8:below?bounds.height-22:clamp(first.top-bounds.top,8,bounds.height-22))+'px'; if(above)tick.dataset.direction='above'; if(below)tick.dataset.direction='below'; tick.addEventListener('click',()=>{ rangeAnchor(point.range)?.scrollIntoView?.({block:'center',behavior:'smooth'}); setTimeout(checkPendingPoint,450); }); get('rail-attention').append(tick); }
+      if(point.pending||!point.started||!rects.length){ clearPointVisuals(); return; }
+      /* Arrival: the contour starts loose and settles onto the passage, which is what locates it. */
+      const settle=point.reduced?1:clamp((performance.now()-point.started)/900,0,1),loose=18*Math.pow(1-settle,3);
+      const geometry=contourGeometry(point.range,bounds,loose); if(!geometry){ clearPointVisuals(); return; }
+      let visual=layer.querySelector('.point-contour[data-point-id="'+point.id+'"]');
+      if(!visual){ clearPointVisuals(); visual=createPointVisual(point).svg; }
+      const star=layer.querySelector('.point-star[data-point-id="'+point.id+'"]'),label=layer.querySelector('.point-label[data-point-id="'+point.id+'"]');
+      visual.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height); visual.querySelectorAll('path').forEach((path)=>path.setAttribute('d',geometry.d));
+      const base=visual.querySelector('.point-base'),tail=visual.querySelector('.point-tail'),hit=visual.querySelector('.point-hit'),length=base.getTotalLength(),now=performance.now(),elapsed=now-point.started;
+      if(!point.hovered&&elapsed>=4400&&!point.releaseStarted) point.releaseStarted=point.started+4400;
+      const fade=point.ackAt?clamp((now-point.ackAt)/300,0,1):point.releaseStarted?clamp((now-point.releaseStarted)/300,0,1):0;
+      if(fade>=1){ if(state.point===point)state.point=null; clearPointVisuals(); get('rail-attention').replaceChildren(); return; }
+      const opacity=Math.min(1,elapsed/500)*(1-fade); visual.style.opacity=String(opacity); star.style.opacity=String(opacity); label.style.opacity=String(Math.min(1,elapsed/300)*(1-fade));
+      const lap=1900,gap=24,travel=Math.max(0,elapsed-200),distance=point.reduced?0:(travel%lap)/lap*length;
+      if(point.reduced||elapsed<200){ base.style.strokeDasharray='none'; base.style.strokeDashoffset='0'; tail.style.opacity='0'; }
+      else { base.style.strokeDasharray=(length-gap)+' '+gap; base.style.strokeDashoffset=String(length-gap/2-distance); tail.style.strokeDasharray=(length*.1)+' '+(length*.9); tail.style.strokeDashoffset=String(-(distance-length*.1)); tail.style.opacity='1'; }
+      const at=base.getPointAtLength(distance); point.starX=at.x; point.starY=at.y; star.style.left=(at.x-7)+'px'; star.style.top=(at.y-7)+'px';
+      const twinkle=point.twinkleAt?clamp((now-point.twinkleAt)/360,0,1):1,breath=point.reduced?1:1+Math.sin(elapsed/260)*.09,scale=(twinkle<1?1+Math.sin(twinkle*Math.PI)*.55:1)*breath*(.6+.4*settle); star.style.transform='rotate('+(point.reduced?0:travel/30)+'deg) scale('+scale+')';
+      label.style.left=geometry.origin[0]+'px'; label.style.top=geometry.origin[1]+'px'; hit.style.pointerEvents='stroke';
+      if(point.ackAt) renderBloom(point,point.starX,point.starY,clamp((now-point.ackAt)/300,0,1));
+      queuePointFrame();
+    }
+    function pointMessage(pointId){ return state.messages.find((message)=>message.pointId===pointId); }
+    function acknowledgePoint(pointId,viewer) {
+      const message=pointMessage(pointId); if(!message)return;
+      message.seenBy=message.seenBy||[]; if(!message.seenBy.includes(viewer))message.seenBy.push(viewer);
+      const point=state.point;
+      if(point?.id===pointId){ if(point.received){ point.ackAt=performance.now(); point.hovered=false; }else point.twinkleAt=performance.now(); }
+      renderChat(); renderPoint(); notify(message.author==='you'?'@'+viewer+' saw your point.':'seen sent to @'+message.author+'.');
+    }
+    function replayPointMessage(message) {
+      rangeAnchor(message.pointRange)?.scrollIntoView?.({block:'center',behavior:'smooth'});
+      clearTimeout(pointTimer);
+      const point={id:message.pointId,range:message.pointRange.cloneRange(),author:message.author,received:message.author!=='you',pending:true,started:0,reduced:document.body.classList.contains('reduce'),hovered:false,releaseStarted:0,ackAt:0,twinkleAt:0}; state.point=point;
+      expirePendingPoint(point); setTimeout(()=>{ if(state.point!==point)return; if(canPlayPoint(point))startPoint(point); renderPoint(); },450); renderPoint();
+    }
+    function checkPendingPoint(){ if(state.point?.pending && canPlayPoint(state.point)) startPoint(state.point); renderPoint(); }
+    get('point-action').addEventListener('click',() => { if (requireJoin()) pointAt(state.selection); });
+    get('composer-point').addEventListener('click',() => { if (requireJoin()) pointAt(state.selection); });
+    get('host-scroll').addEventListener('scroll',() => { get('point-action').hidden = true; checkPendingPoint(); });
+    document.addEventListener('visibilitychange',checkPendingPoint); window.addEventListener('focus',checkPendingPoint); get('simulate-hidden').addEventListener('change',checkPendingPoint);
+    /* E. Bounded parametric FX, rendered with inherited surface ink. */
+    function normaliseDraft() {
+      return {
+        primitive:state.draft.primitive,
+        intensity:clamp(Number(state.draft.intensity),10,100),
+        duration:clamp(Number(state.draft.duration),600,3000),
+        size:clamp(Number(state.draft.size),32,160),
+        origin:state.draft.origin,
+        caption:[...state.draft.caption].slice(0,24).join(''),
+        author:'you',after:state.after
+      };
+    }
+    function fxGeometry(primitive,intensity) {
+      if (primitive === 'edge trail') return '<path class="grow" d="M97 25 81 30 73 42 55 44 42 62 22 65 5 77M95 42l-12 4-7 11M48 68l-7 7-18 4"/>';
+      if (primitive === 'bloom') return '<g class="grow"><path d="m50 10 17 23 23 17-23 17-17 23-17-23-23-17 23-17ZM50 10v80M10 50h80M25 25l50 50M25 75l50-50"/><path d="m50 32 18 18-18 18-18-18Z"/></g>';
+      if (primitive === 'ripple') return '<g class="grow"><path d="m50 10 40 40-40 40-40-40Zm0 16 24 24-24 24-24-24Zm0 14 10 10-10 10-10-10Z"/></g>';
+      let art = '<g class="grow">';
+      const density = 5+Math.round(intensity/12);
+      for (let index=0; index<density; index++) {
+        const positionX = 10+(index*23%76);
+        const positionY = 10+(index*41%76);
+        art += '<path d="m'+positionX+' '+positionY+' 6 -3 -1 5"/>';
+      }
+      return art+'</g>';
+    }
+    function renderEffect(container,effect,author,preview=false) {
+      container.querySelectorAll('.fx-art').forEach((element) => element.remove());
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      const size = preview ? Math.min(effect.size,width*.32,height*.7) : Math.min(effect.size,width*.32,height*.22,Math.sqrt(width*height*.12));
+      let positionX = preview ? width*.53 : Math.max(24,width-410);
+      let positionY = preview ? height*.46 : height*.28;
+      if (effect.origin === 'rail edge') positionX = width-size*.45;
+      if (effect.origin === 'selection' && !preview) {
+        if (!state.selection) return notify('select a passage first to anchor this effect.');
+        const selectionRect = state.selection.getBoundingClientRect();
+        const bounds = host.getBoundingClientRect();
+        positionX = selectionRect.left-bounds.left+selectionRect.width/2;
+        positionY = selectionRect.top-bounds.top+selectionRect.height/2;
+        if (positionY < 0 || positionY > height) return notify('your selected passage is off screen. scroll back to it.');
+      }
+      positionX = clamp(positionX,size/2+5,width-size/2-5);
+      positionY = clamp(positionY,size/2+5,height-size/2-5);
+      const art = make('div','fx-art');
+      art.style.setProperty('--duration',effect.duration+'ms');
+      art.style.setProperty('--effect-ink',(30+effect.intensity*.65)+'%');
+      if (effect.primitive === 'caption') {
+        art.classList.add('fx-caption');
+        art.style.width = Math.min(160,width*.4)+'px';
+        art.append(make('div','',effect.caption || 'a small hello'),make('small','','from @'+author));
+        art.style.left = clamp(positionX-80,8,width-168)+'px';
+        art.style.top = clamp(positionY-22,8,height-55)+'px';
+      } else {
+        const drawing = svg(fxGeometry(effect.primitive,effect.intensity),'0 0 100 100');
+        drawing.style.width = '100%';
+        drawing.style.height = '100%';
+        art.append(drawing);
+        Object.assign(art.style,{left:(positionX-size/2)+'px',top:(positionY-size/2)+'px',width:size+'px',height:size+'px'});
+        if (effect.caption) {
+          const caption = make('div','fx-caption',effect.caption);
+          caption.append(make('small','','from @'+author));
+          caption.style.position = 'absolute';
+          caption.style.width = '160px';
+          caption.style.top = '100%';
+          caption.style.right = '0';
+          art.append(caption);
+        }
+      }
+      container.append(art);
+      setTimeout(() => art.remove(),effect.duration);
+    }
+    function replayEffect(effect) {
+      if (!requireJoin()) return;
+      if (!allowReceived('fx',effect.author)) return notify('fx replay is hidden by your receiver controls.');
+      renderEffect(layer,effect,effect.author);
+    }
+    function previewEffect() {
+      if (get('fx-view').hidden) return;
+      renderEffect(get('fx-stage'),normaliseDraft(),'you',true);
+    }
+    function syncFxControls() {
+      chooseSegment(get('fx-primitives'),'primitive',state.draft.primitive);
+      chooseSegment(get('fx-origins'),'origin',state.draft.origin);
+      get('fx-intensity').value = state.draft.intensity;
+      get('fx-duration').value = state.draft.duration;
+      get('fx-size').value = state.draft.size;
+      get('fx-caption').value = state.draft.caption;
+      get('intensity-output').textContent = state.draft.intensity+'%';
+      get('duration-output').textContent = (state.draft.duration/1000).toFixed(1)+'s';
+      get('size-output').textContent = state.draft.size+'px';
+      get('remix-attribution').hidden = !state.after;
+      get('remix-attribution').textContent = state.after ? 'after @'+state.after : '';
+    }
+    function changeDraft() {
+      state.revision++;
+      state.saved = null;
+      get('saved-ref').hidden = true;
+      syncFxControls();
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(previewEffect,100);
+    }
+    function openFx(effect=null) {
+      if (!requireJoin()) return;
+      if (effect) {
+        state.draft = {primitive:effect.primitive,intensity:effect.intensity,duration:effect.duration,size:effect.size,origin:effect.origin,caption:effect.caption};
+        state.after = effect.author;
+      } else state.after = null;
+      state.saved = null;
+      state.revision++;
+      get('saved-ref').hidden = true;
+      get('companion-view').hidden = true;
+      get('fx-view').hidden = false;
+      get('panel-surface').scrollTop = 0;
+      syncFxControls();
+      previewEffect();
+      get('fx-back').focus({preventScroll:true});
+    }
+    function showCompanion() {
+      get('fx-view').hidden = true;
+      get('companion-view').hidden = false;
+      get('panel-surface').scrollTop = 0;
+      clearTimeout(previewTimer);
+      get('fx-stage').querySelectorAll('.fx-art').forEach((element) => element.remove());
+    }
+    get('composer-fx').addEventListener('click',() => openFx());
+    get('fx-back').addEventListener('click',() => { showCompanion(); get('composer-fx').focus(); });
+    get('fx-primitives').addEventListener('click',(event) => {
+      const button = event.target.closest('[data-primitive]');
+      if (!button) return;
+      state.draft.primitive = button.dataset.primitive;
+      changeDraft();
+    });
+    get('fx-origins').addEventListener('click',(event) => {
+      const button = event.target.closest('[data-origin]');
+      if (!button) return;
+      state.draft.origin = button.dataset.origin;
+      changeDraft();
+    });
+    for (const field of ['intensity','duration','size','caption']) {
+      get('fx-'+field).addEventListener('input',(event) => {
+        state.draft[field] = field === 'caption' ? event.target.value : Number(event.target.value);
+        changeDraft();
+      });
+    }
+    get('preview-page').addEventListener('click',() => { if (requireJoin()) renderEffect(layer,normaliseDraft(),'you'); });
+    get('fx-stage').addEventListener('click',previewEffect);
+    get('save-fx').addEventListener('click',async () => {
+      const effect = Object.freeze(normaliseDraft());
+      const serialised = JSON.stringify(effect);
+      const revision = state.revision;
+      try {
+        const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(serialised));
+        const hash = [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2,'0')).join('');
+        if (revision !== state.revision || !state.joined) return;
+        let length = 6;
+        while (effects.has(hash.slice(0,length)) && JSON.stringify(effects.get(hash.slice(0,length))) !== serialised) length += 2;
+        const id = hash.slice(0,length);
+        effects.set(id,effect);
+        state.saved = id;
+        get('saved-id').textContent = 'fx:'+id;
+        get('saved-ref').hidden = false;
+        notify('effect saved as fx:'+id+'. changes create a different content hash.');
+      } catch { notify('content hashing is unavailable in this browser. try a current browser opening this file directly.'); }
+    });
+    get('copy-fx').addEventListener('click',async () => {
+      if (!state.saved) return;
+      const reference = '[[fx:'+state.saved+']]';
+      try {
+        await navigator.clipboard.writeText(reference);
+        notify('copied '+reference);
+      } catch {
+        get('saved-id').textContent = reference;
+        const range = document.createRange();
+        range.selectNodeContents(get('saved-id'));
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        notify('clipboard access is unavailable. the reference is selected; copy it manually.');
+      }
+    });
+    get('send-fx').addEventListener('click',() => {
+      if (!state.saved || !requireJoin()) return;
+      addMessage({author:'you',text:'[[fx:'+state.saved+']]'});
+      showCompanion();
+      notify('effect reference sent. click the chip to replay it.');
+    });
+    /* F. Mock shared music state: no audio object, iframe or remote request. */
+    let currentTrack = {title:'a window left open',source:'bilibili · BV1xx',duration:222,author:'mira'};
+    const queue = [
+      {title:'late train, early light',source:'youtube',duration:196,author:'rowan'},
+      {title:'reading by the window',source:'netease',duration:248,author:'mira'},
+      {title:'room tone, with rain',source:'direct audio',duration:184,author:'you'}
+    ];
+    const clock = (seconds) => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+    function renderListening() {
+      get('listening-state').textContent = state.listening ? 'joined' : 'not joined';
+      get('listening-invite').hidden = state.listening;
+      get('listening-player').hidden = !state.listening;
+      get('track-title').textContent = currentTrack.title;
+      get('track-source').textContent = currentTrack.source;
+      get('play-pause').textContent = state.paused ? 'play' : 'pause';
+      get('play-pause').setAttribute('aria-label',state.paused ? 'Play mock listening' : 'Pause mock listening');
+      get('progress-fill').style.width = clamp(state.playhead/currentTrack.duration*100,0,100)+'%';
+      get('player-time').textContent = clock(state.playhead)+' / '+clock(currentTrack.duration);
+      get('queue').replaceChildren();
+      queue.forEach((track) => {
+        const item = make('li');
+        item.append(make('span','',track.title),make('span','by','@'+track.author));
+        get('queue').append(item);
+      });
+      get('listening-card').classList.toggle('collapsed',state.chatFocus);
+    }
+    function leaveListening() {
+      state.listening = false;
+      state.paused = false;
+      state.playhead = 0;
+      renderListening();
+    }
+    function skipTrack() {
+      if (!state.listening) return;
+      if (!queue.length) return notify('the queue is empty. add a link to keep listening.');
+      currentTrack = queue.shift();
+      state.playhead = 0;
+      renderListening();
+    }
+    function trackFromLink(value) {
+      let url;
+      try { url = new URL(value); } catch { return null; }
+      if (!['http:','https:'].includes(url.protocol)) return null;
+      const domain = url.hostname.toLowerCase();
+      const belongsTo = (name) => domain === name || domain.endsWith('.'+name);
+      let source;
+      if (belongsTo('bilibili.com') || belongsTo('b23.tv')) source = 'bilibili';
+      else if (belongsTo('youtube.com') || belongsTo('youtu.be')) source = 'youtube';
+      else if (belongsTo('music.163.com')) source = 'netease';
+      else if (/\.mp3$/i.test(url.pathname)) source = 'direct audio';
+      else return null;
+      const name = url.pathname.split('/').filter(Boolean).pop() || url.searchParams.get('v') || 'a shared track';
+      return {title:source === 'direct audio' ? name : source+' · '+name.slice(0,32),source,duration:210,author:'you'};
+    }
+    get('join-listening').addEventListener('click',() => {
+      if (!requireJoin()) return;
+      state.listening = true;
+      state.paused = false;
+      renderListening();
+      notify('listening joined. this lab uses mock progress; no audio plays.');
+    });
+    get('leave-listening').addEventListener('click',() => { leaveListening(); notify('left listening. companion is still here.'); });
+    get('play-pause').addEventListener('click',() => { state.paused = !state.paused; renderListening(); });
+    get('skip-track').addEventListener('click',skipTrack);
+    get('add-track-form').addEventListener('submit',(event) => {
+      event.preventDefault();
+      if (!state.listening) return;
+      const track = trackFromLink(get('track-link').value.trim());
+      if (!track) {
+        get('track-help').textContent = 'use a bilibili, youtube, netease or direct .mp3 link.';
+        return;
+      }
+      queue.push(track);
+      get('track-link').value = '';
+      get('track-help').textContent = 'added locally · the link is never loaded';
+      renderListening();
+    });
+    const playerTimer = setInterval(() => {
+      if (!state.listening || state.paused) return;
+      state.playhead++;
+      if (state.playhead >= currentTrack.duration) {
+        if (queue.length) skipTrack();
+        else { state.playhead = currentTrack.duration; state.paused = true; }
+      }
+      renderListening();
+    },1000);
+    /* Receiver policy, simulated arrivals and reduced-motion handling. */
+    function clearEffects() {
+      clearTimeout(pointTimer);
+      state.point = null;
+      layer.replaceChildren();
+      get('rail-attention').replaceChildren();
+    }
+    get('overflow-trigger').addEventListener('click',() => {
+      get('receiver-menu').hidden = !get('receiver-menu').hidden;
+      get('overflow-trigger').setAttribute('aria-expanded',String(!get('receiver-menu').hidden));
+    });
+    get('effects-policy').addEventListener('change',(event) => {
+      state.policy = event.target.value;
+      clearEffects();
+      notify('receiver effects: '+(state.policy === 'stickers' ? 'stickers only' : state.policy)+'. chat and listening stay separate.');
+    });
+    get('mute-user').addEventListener('click',() => {
+      state.muted = !state.muted;
+      get('mute-user').setAttribute('aria-pressed',String(state.muted));
+      get('mute-user').textContent = state.muted ? 'unmute @mira' : 'mute @mira';
+      clearEffects();
+      notify(state.muted ? '@mira muted. new chat, points, tosses, fx and tracks are hidden.' : '@mira unmuted.');
+    });
+    document.addEventListener('pointerdown',(event) => {
+      if (!event.target.closest('.overflow')) {
+        get('receiver-menu').hidden = true;
+        get('overflow-trigger').setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('keydown',(event) => {
+      if (event.key !== 'Escape') return;
+      get('point-action').hidden = true;
+      if (!get('receiver-menu').hidden) {
+        get('receiver-menu').hidden = true;
+        get('overflow-trigger').setAttribute('aria-expanded','false');
+        get('overflow-trigger').focus();
+      } else if (!get('fx-view').hidden) {
+        showCompanion();
+        get('composer-fx').focus();
+      } else if (!get('panel-dock').hidden) setPanel(false);
+    });
+    document.querySelectorAll('[data-simulate]').forEach((button) => button.addEventListener('click',() => {
+      if (!requireJoin()) return;
+      if (state.muted) return notify('@mira is muted. this simulated arrival is hidden.');
+      if (button.dataset.simulate === 'toss') toss(stickers[4],true);
+      if (button.dataset.simulate === 'point') {
+        if (!allowReceived('point')) return notify('incoming point hidden by your receiver controls.');
+        let range = state.selection;
+        if (!range) {
+          range = document.createRange();
+          range.selectNodeContents(get('offscreen-point-passage'));
+        }
+        pointAt(range,true);
+      }
+      if (button.dataset.simulate === 'seen') {
+        const latest=[...state.messages].reverse().find((message)=>message.author==='you'&&message.pointId);
+        if(!latest) return notify('send a point first, then simulate a seen acknowledgement.');
+        acknowledgePoint(latest.pointId,'rowan');
+      }
+      if (button.dataset.simulate === 'fx') {
+        addMessage({author:'mira',text:'a little bloom for this thought. [[fx:3fa9c1]]'},true);
+        const effect = effects.get('3fa9c1');
+        if (allowReceived('fx')) { renderEffect(layer,effect,'mira'); notify('@mira sent fx:3fa9c1. replay or remix its chip in chat.'); }
+        else notify('fx motion hidden by receiver controls. the reference still arrives in chat.');
+      }
+      if (button.dataset.simulate === 'track') {
+        queue.push({title:'the quiet between pages',source:'youtube',duration:237,author:'mira'});
+        renderListening();
+        notify('@mira added a track. listening remains silent unless you join.');
+      }
+    }));
+    function updateMotion() {
+      document.body.classList.toggle('reduce',get('reduce-motion').checked || motionPreference.matches);
+      clearEffects();
+      previewEffect();
+    }
+    get('reduce-motion').addEventListener('change',updateMotion);
+    motionPreference.addEventListener('change',() => {
+      get('reduce-motion').checked = motionPreference.matches;
+      updateMotion();
+    });
+    get('reduce-motion').checked = motionPreference.matches;
+    document.body.classList.toggle('reduce',motionPreference.matches);
+    window.addEventListener('pagehide',() => {
+      clearInterval(playerTimer);
+      uploadedUrls.forEach((url) => URL.revokeObjectURL(url));
+    });
+    const uploadedUrls = [];
+    populateStickers();
+    renderPresence();
+    renderListening();
+    resizeChrome();
+  </script>
+</body>
+</html>

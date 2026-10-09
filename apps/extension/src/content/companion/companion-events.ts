@@ -8,6 +8,12 @@ function stringList(input: unknown): string[] | null {
     : null;
 }
 
+export function companionOccupancyForEvent(message: WsRoomEvent): boolean | null {
+  return message.type === "companion_status" && typeof message.occupied === "boolean"
+    ? message.occupied
+    : null;
+}
+
 export function companionUsersForEvent(
   current: string[],
   message: WsRoomEvent,

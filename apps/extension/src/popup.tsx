@@ -23,12 +23,6 @@ import { DEFAULT_THEME_ID, LUMEN_THEME_IDS, LUMEN_THEMES, type LumenThemeId } fr
 
 const MODES: ReadingMode[] = ["quiet", "thinking", "full"];
 
-const MODE_DESCRIPTIONS: Record<ReadingMode, string> = {
-  quiet: "Minimal markers for calmer reading.",
-  thinking: "Questions and knowledge stay visible.",
-  full: "Everything on the page is visible.",
-};
-
 function hostForTabUrl(url: string | undefined): string | null {
   if (!url) return null;
   try {
@@ -123,36 +117,36 @@ function Popup() {
           Logged in as <strong>{user.handle}</strong>
         </p>
 
-        <div className="mode-section">
-          <label>Default reading mode</label>
-          <div className="mode-buttons">
+        <div className="popup-setting">
+          <span className="popup-setting-label">Reading mode</span>
+          <div className="mode-buttons" role="group" aria-label="Reading mode">
             {MODES.map((m) => (
               <button
                 key={m}
                 className={`mode-btn ${mode === m ? "active" : ""}`}
                 onClick={() => onModeChange(m)}
+                aria-pressed={mode === m}
               >
                 {m}
               </button>
             ))}
           </div>
-          <p className="mode-desc">{MODE_DESCRIPTIONS[mode]} You can also switch this from the page panel.</p>
         </div>
 
-        <div className="theme-section">
-          <label>UI skin</label>
-          <div className="theme-buttons">
+        <div className="popup-setting">
+          <span className="popup-setting-label">UI skin</span>
+          <div className="theme-buttons" role="group" aria-label="UI skin">
             {LUMEN_THEME_IDS.map((id) => (
               <button
                 key={id}
                 className={`theme-btn ${theme === id ? "active" : ""}`}
                 onClick={() => onThemeChange(id)}
+                aria-pressed={theme === id}
               >
                 <span>{LUMEN_THEMES[id].label}</span>
               </button>
             ))}
           </div>
-          <p className="mode-desc">{LUMEN_THEMES[theme].description}</p>
         </div>
 
         {currentHost && (
@@ -166,11 +160,10 @@ function Popup() {
           </label>
         )}
 
-        <p className="hint">
-          Page controls live in the lumen panel on each webpage.
-        </p>
-        <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">Privacy</a>
-        <button className="secondary" onClick={onLogout}>Log out</button>
+        <div className="popup-footer">
+          <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">Privacy</a>
+          <button className="secondary" onClick={onLogout}>Log out</button>
+        </div>
       </div>
     );
   }

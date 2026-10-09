@@ -81,6 +81,7 @@ Server to client messages:
 - `{ type: "subscribed", roomId, presence: [userId...] }`
 - `{ type: "presence_join", userId }`
 - `{ type: "presence_leave", userId }`
+- `{ type: "companion_status", occupied: boolean }` - page-room snapshot and updates; no participant details
 - `{ type: "companion_presence", users: [userId...] }`
 - `{ type: "companion_joined", userId, users: [userId...] }`
 - `{ type: "companion_left", userId, users: [userId...] }`
@@ -90,6 +91,8 @@ Server to client messages:
 - `{ type: "lens_created", lens }`
 - `{ type: "lens_anchor_updated", lens }`
 - `{ type: "pong", at }`
+
+Companion participant lists, emoji, and chat events are sent only to sockets that explicitly joined Companion. Other page-room subscribers receive only the occupancy flag.
 
 ## Files
 

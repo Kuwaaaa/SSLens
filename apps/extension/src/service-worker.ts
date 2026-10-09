@@ -17,6 +17,9 @@ import {
 } from "./shared/api";
 import { WS_BASE } from "./shared/config";
 import type { LensAnchor, ReactionKind } from "@lumen/schema";
+import { createPendingLensLandingStore, type PendingLensLanding } from "./shared/pending-lens-landings";
+import type { LensLandingRequest } from "./shared/lens-landing-proxy";
+import { hasItem, keepItem, KEPT_STORE_KEY, parseKeptStore, removeItem, type KeptItem } from "./shared/kept-store";
 
 chrome.runtime.onInstalled.addListener((details) => {
   console.log("[lumen] installed:", details.reason);
@@ -34,6 +37,88 @@ type ApiRequest =
 type ApiResponse =
   | { ok: true; value: unknown }
   | { ok: false; error: string };
+
+const landingStorageKey = (tabId: number) => `lumen.pendingLensLanding.${tabId}`;
+const pendingLandings = createPendingLensLandingStore({
+  async openTab(url) {
+    const tab = await chrome.tabs.create({ url });
+    if (tab.id === undefined) throw new Error("source tab has no id");
+    return tab.id;
+  },
+  async load(tabId) {
+    const key = landingStorageKey(tabId);
+    const stored = await chrome.storage.session.get(key);
+    return (stored[key] as PendingLensLanding | undefined) ?? null;
+  },
+  save: (landing) => chrome.storage.session.set({ [landingStorageKey(landing.tabId)]: landing }),
+  remove: (tabId) => chrome.storage.session.remove(landingStorageKey(tabId)),
+});
+
+chrome.runtime.onMessage.addListener((message: LensLandingRequest, sender, sendResponse: (response: ApiResponse) => void) => {
+  if (!message || message.namespace !== "lumen.landing") return false;
+  void (async () => {
+    try {
+      if (sender.tab?.id === undefined || sender.frameId !== 0) throw new Error("landing requests require a top-level tab");
+      if (message.action === "openSourcePage") {
+        if (typeof message.url !== "string" || typeof message.lensId !== "string" || !message.lensId.trim()) {
+          throw new Error("invalid source Lens request");
+        }
+        const protocol = new URL(message.url).protocol;
+        if (protocol !== "http:" && protocol !== "https:") throw new Error("source pages must use HTTP or HTTPS");
+        sendResponse({ ok: true, value: await pendingLandings.open(message.url, message.lensId, message.origin ? { ...message.origin, tabId: sender.tab.id, url: sender.tab.url ?? message.origin.url, title: sender.tab.title ?? message.origin.title } : undefined) });
+      } else if (message.action === "focusOrigin") {
+        if (message.origin.tabId !== undefined) {
+          try {
+            await chrome.tabs.update(message.origin.tabId, { active: true });
+            const tab = await chrome.tabs.get(message.origin.tabId);
+            if (tab.windowId !== undefined) await chrome.windows.update(tab.windowId, { focused: true });
+          } catch {
+            await chrome.tabs.create({ url: message.origin.url });
+          }
+        } else {
+          await chrome.tabs.create({ url: message.origin.url });
+        }
+        sendResponse({ ok: true, value: undefined });
+      } else if (message.action === "takePending") {
+        sendResponse({ ok: true, value: await pendingLandings.take(sender.tab.id) });
+      } else {
+        throw new Error("unknown landing action");
+      }
+    } catch (error) {
+      sendResponse({ ok: false, error: error instanceof Error ? error.message : String(error) });
+    }
+  })();
+  return true;
+});
+
+chrome.tabs.onRemoved.addListener((tabId) => {
+  void pendingLandings.discard(tabId).catch((error) => console.warn("[lumen] landing cleanup failed:", error));
+});
+
+chrome.runtime.onMessage.addListener((message: { namespace?: string; action?: string; item?: KeptItem; lensId?: string }, _sender, sendResponse: (response: ApiResponse) => void) => {
+  if (message?.namespace !== "lumen.shelf") return false;
+  void (async () => {
+    try {
+      const stored = await chrome.storage.local.get(KEPT_STORE_KEY);
+      let shelf = parseKeptStore(stored[KEPT_STORE_KEY]);
+      if (message.action === "list") {
+        sendResponse({ ok: true, value: shelf });
+        return;
+      }
+      if (message.action === "keep" && message.item) shelf = keepItem(shelf, message.item);
+      else if (message.action === "remove" && message.lensId) shelf = removeItem(shelf, message.lensId);
+      else if (message.action === "has" && message.lensId) {
+        sendResponse({ ok: true, value: hasItem(shelf, message.lensId) });
+        return;
+      } else throw new Error("invalid kept shelf request");
+      await chrome.storage.local.set({ [KEPT_STORE_KEY]: shelf });
+      sendResponse({ ok: true, value: shelf });
+    } catch (error) {
+      sendResponse({ ok: false, error: error instanceof Error ? error.message : String(error) });
+    }
+  })();
+  return true;
+});
 
 chrome.runtime.onMessage.addListener((message: ApiRequest, _sender, sendResponse: (response: ApiResponse) => void) => {
   if (!message || message.namespace !== "lumen.api") return false;

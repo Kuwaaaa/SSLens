@@ -6,7 +6,7 @@ This note records the current companion mode implementation after the first usab
 
 ## Product Intent
 
-Companion mode is an explicit opt-in layer for "I want company right now" while reading the current page. Solo reading remains the default. Users who never click `Find companion` do not appear in companion presence, do not receive companion chat, and do not see "people are here" UI.
+Companion mode is an explicit opt-in layer for "I want company right now" while reading the current page. Solo reading remains the default. Users who never click `Find companion` do not appear in companion presence or receive companion chat. As an experiment, the Orb now indicates whether anyone has opted into Companion on this page, even before the viewer joins. It shows neither identities nor a count and never joins on click.
 
 Companion exchanges are intentionally separate from persistent Lens cards:
 
@@ -21,7 +21,7 @@ This keeps Lens cards as the durable social layer and companion mode as a lightw
 
 ### Opt-in Presence
 
-The service worker subscribes to the page room for Lens broadcasts and forwards live events to the content script through a `chrome.runtime.connect()` port. Visible social presence remains companion-only.
+The service worker subscribes to the page room for Lens broadcasts and forwards live events to the content script through a `chrome.runtime.connect()` port. The page room receives only boolean Companion occupancy; participant lists, emoji, and chat are delivered on a separate Companion topic to joined sockets.
 
 Flow:
 
@@ -29,7 +29,7 @@ Flow:
 2. User clicks `Find companion`.
 3. Content script sends `{ type: "companion_join" }` through the extension bridge; the service worker forwards it over the room WebSocket.
 4. Server adds the user to a separate in-memory companion presence map for the subscribed room.
-5. Client shows `N here now` only while companion mode is active.
+5. Orb shows only whether someone opted in; the panel shows `N here now` only while Companion mode is active.
 6. `Leave companion`, tab close, hidden lumen state, or socket close removes the user.
 
 The server tracks per-user connection counts so one user with multiple active tabs is not removed from companion presence until their last companion connection leaves.
@@ -115,6 +115,7 @@ Server to client:
 
 ```ts
 { type: "companion_presence", users }
+{ type: "companion_status", occupied: boolean }
 { type: "companion_joined", userId, users }
 { type: "companion_left", userId, users }
 { type: "companion_emoji", userId, emoji, edge, y, at }
@@ -143,16 +144,18 @@ Manual user verification so far:
 Use two Chrome windows on the same URL. The original seed pages are still useful
 test targets, but companion mode is not limited to an allowlist.
 
-1. Before either user clicks `Find companion`, the Orb should not show online-reader count.
-2. User A clicks `Find companion`; A sees companion mode active.
-3. User B clicks `Find companion`; both windows update `N here now`.
-4. A tosses emoji; both windows see edge emoji animation.
-5. A opens chat and sends a few messages.
-6. B joins after messages exist and receives recent `companion_chat_history`.
-7. Opening chat collapses non-chat InfoPanel sections smoothly.
-8. Closing chat expands the collapsed sections smoothly.
-9. `Leave companion` clears local chat and removes the user from companion presence.
-10. Reduced-motion mode disables keyframe animations.
+1. Before either user clicks `Find companion`, the Orb shows an idle status without a count.
+2. A clicks `Find companion`; A sees Companion mode active.
+3. B sees the occupied Orb without joining or receiving names/chat. B can open the panel without joining.
+4. B joins; both windows update `N here now`.
+5. A tosses emoji; both joined windows see edge emoji animation.
+6. A opens chat and sends a few messages.
+7. B leaves and rejoins, then receives recent `companion_chat_history`.
+8. Opening chat collapses non-chat InfoPanel sections smoothly.
+9. Closing chat expands the collapsed sections smoothly.
+10. Both leave; the Orb returns to idle. Disconnecting B should show an unknown/connecting state, not "no one here".
+11. `Leave companion` clears local chat and removes the user from companion presence.
+12. Reduced-motion mode disables keyframe animations.
 
 ## Watch Items
 

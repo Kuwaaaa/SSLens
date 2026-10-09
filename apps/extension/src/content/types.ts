@@ -7,7 +7,6 @@ export interface SelectionDraft {
 export interface ActiveLensStack {
   rootId: string;
   clusterIds: string[];
-  childIds: string[];
 }
 
 export interface CardPosition {

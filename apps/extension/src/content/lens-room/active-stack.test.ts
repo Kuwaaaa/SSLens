@@ -3,7 +3,7 @@ import type { Lens } from "@lumen/schema";
 
 import {
   activeStackForLens,
-  openReferencedLensStack,
+  lensesForActiveStack,
   preferredLensIdAtPoint,
   rangesOverlap,
 } from "./active-stack";
@@ -74,21 +74,11 @@ describe("active-stack", () => {
     expect(activeStackForLens("a", lenses, lenses, getRange)).toEqual({
       rootId: "a",
       clusterIds: ["c", "b"],
-      childIds: [],
     });
   });
 
-  test("prefers the shortest clicked Lens and preserves reference navigation", () => {
+  test("prefers the shortest clicked Lens and returns only its passage cluster", () => {
     expect(preferredLensIdAtPoint(["a", "c"], lenses, getRange)).toBe("c");
-    expect(openReferencedLensStack({ rootId: "a", clusterIds: ["c"], childIds: [] }, "d", lenses, lenses, getRange)).toEqual({
-      rootId: "a",
-      clusterIds: ["c"],
-      childIds: ["d"],
-    });
-    expect(openReferencedLensStack({ rootId: "a", clusterIds: ["c"], childIds: ["d"] }, "c", lenses, lenses, getRange)).toEqual({
-      rootId: "c",
-      clusterIds: ["b", "a"],
-      childIds: [],
-    });
+    expect(lensesForActiveStack({ rootId: "a", clusterIds: ["c"] }, lenses).map((item) => item.id)).toEqual(["a", "c"]);
   });
 });

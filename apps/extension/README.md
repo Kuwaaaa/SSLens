@@ -168,6 +168,7 @@ Suggested gradual order:
 - Composer insert-reference picker for current-page Lens
 - Client-side overlap clustering for Lens on the same passage, with amber heat on the exact overlapping text segments
 - Companion mode opt-in presence with `Find companion` / `Leave companion`
+- The page Orb indicates only whether someone opted into Companion; opening its panel does not join
 - Companion mode edge emoji toss over WebSocket
 - Companion mode tiny ephemeral chat with short in-memory room history for late joiners
 - In-panel room debug disclosure showing the canonical URL and roomId for diagnosing same-page room mismatches

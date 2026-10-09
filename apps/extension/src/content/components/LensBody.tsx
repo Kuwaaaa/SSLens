@@ -1,17 +1,15 @@
 import { useState } from "react";
-import type { Lens } from "@lumen/schema";
 
 import { RenderBody } from "../../refs";
+import type { ReferenceContext } from "../../reference-token";
 
 const LONG_LENS_PREVIEW_CHARS = 520;
 
-interface LensBodyProps {
+interface LensBodyProps extends ReferenceContext {
   body: string;
-  knownLenses?: Lens[];
-  onLensClick?: (id: string) => void;
 }
 
-export function LensBody({ body, knownLenses, onLensClick }: LensBodyProps) {
+export function LensBody({ body, ...references }: LensBodyProps) {
   const [expanded, setExpanded] = useState(false);
   const isLong = body.length > LONG_LENS_PREVIEW_CHARS || body.split(/\r?\n/).length > 10;
 
@@ -19,7 +17,7 @@ export function LensBody({ body, knownLenses, onLensClick }: LensBodyProps) {
     <>
       <div className={"body" + (isLong ? " long" : "") + (expanded ? " expanded" : "")}>
         <div className="body-scroll">
-          <RenderBody body={body} knownLenses={knownLenses} onLensClick={onLensClick} />
+          <RenderBody body={body} {...references} />
         </div>
         {isLong && !expanded && <div className="body-fade" aria-hidden="true" />}
       </div>

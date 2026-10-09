@@ -152,6 +152,95 @@ Component CSS should then depend on the contract:
 }
 ```
 
+### Lens Reading Surface Adapter (Phase 1, 2026-10-02)
+
+The extension's Lens card and composer now share an editorial reading adapter
+under the existing `data-lumen-theme` / `data-lumen-mode` host contract. This
+does not change reading-mode filtering or the popup, InfoPanel, or page-marker
+palettes.
+
+The adapter owns these surface tokens in `apps/extension/src/styles.css`:
+
+- `--lumen-surface-alpha`: `1`; no translucent variant is shipped.
+- `--lumen-reading-surface` / `--lumen-reading-raised`: light paper at hue 194,
+  including on dark hosts and in Signal.
+- `--lumen-reading-ink`, `--lumen-reading-meta`, `--lumen-reading-muted`,
+  `--lumen-reading-primary`: hue 194 with hierarchy carried by lightness.
+- `--lumen-reading-rule`, `--lumen-reading-rule-strong`,
+  `--lumen-reading-wash`, `--lumen-reading-texture`,
+  `--lumen-reading-shadow`: shared separation and texture semantics.
+- `--lumen-font-prose` / `--lumen-font-ui`,
+  `--lumen-reading-body-size` / `--lumen-reading-meta-size`,
+  `--lumen-reading-leading`, `--lumen-reading-radius`,
+  `--lumen-reading-space`: shared 17px serif prose, 11px UI metadata, 1.65
+  leading, 4px surface radius, and 18px horizontal padding.
+
+These tokens locally map onto the established color, surface, border, and radius
+semantics; they do not override the host-wide chrome tokens. Signal retains
+stronger rules and a stronger shadow, not a dark Lens surface. Its legacy
+night-chrome personality conflicts with the approved always-light Lens paper;
+the reading-surface constraint wins, while its other surfaces remain working.
+Classic's legacy violet/amber page markers also remain outside this phase.
+Generated bloom palettes use hue 194 without changing shape vocabulary or timing.
+
+Muted small text uses 36% lightness rather than the lab's 40%: the solid paper
+contrast rises from approximately 3.96:1 to 4.72:1. No warm accent is added in
+this phase; future unread/open indicators must stay within the small area budget.
+Reduced motion continues to suppress entry/bloom animation and additionally
+disables transitions within the reading surfaces.
+
+`ReferenceToken` owns the shared enclosure/link glyph, readable label, optional
+scope, and unavailable state for prose, editor portals, and picker results.
+Inline tokens wrap with prose and use dotted underlines; refs-only paragraphs
+use compact pills. The editor stores the raw reference syntax on an atomic
+non-editable wrapper, so display metadata never participates in serialization.
+Unavailable lookups stay on the token rather than producing a removed-Lens
+banner. Transient lookup failures are not classified as deleted content.
+
+The phase-1 Chromium fixture and screenshots are in
+`tmp-shots/impl/phase1/`; it mounts the built overlay with a mocked platform
+bridge.
+
+### Passage Thread Adapter (Phase 2, 2026-10-02)
+
+`LensCard` owns positioning and the capped outer shell; `LensThreadView` is
+one replaceable reading view, not a reference-navigation stack. Single and
+clustered cards share the quote header and flat entry surface. The shell caps
+at `min(60vh, 520px)`; the list scrolls beneath the fixed header, with quiet
+edge fades and a position hint. Three entries mount initially; the more row
+appends the remaining entries inside that same scroll region. One thread entry
+may expand at a time; single entries retain their existing Read more toggle.
+
+The shared passage prefers an exact restored range held by a strict majority
+of entries. Otherwise it uses the common intersection, or the union when no
+common range exists. With no restored ranges it uses the most frequent stored
+quote, breaking ties by existing order. Entries with different boundaries show
+one truncated own-anchor line and highlight their exact restored range on
+hover/focus. This temporary highlight uses the existing Custom Highlight API
+material without replacing draft highlights or moving the page.
+
+Cluster order remains intentional: the active root first, then siblings by
+shortest restored range and creation time. References still append below the
+thread, with the existing Back behavior; Peek/Push remains phase 3. Reactions,
+copy ref, locate, report and eligible orphan re-anchoring remain entry actions.
+Actions reveal on hover/focus and stay visible for an expanded entry or a
+touch/no-hover device. No animated height transitions are introduced.
+
+Phase-1 token polish removes the editor tint and border, retaining the glyph,
+dotted underline and atomic keyboard behavior. Hover strengthens the underline;
+keyboard focus outlines the atomic wrapper. Scope suffixes remain unboxed,
+single-line, ellipsized runs attached to the label tail. Full page titles remain
+in accessible names and native title hints; editor grid items allow shrinking
+so long suffixes do not force the composer wider than its paper.
+
+The phase-2 built-overlay Chromium fixture, computed cap/clamping checks and
+screenshots are in `tmp-shots/impl/phase2/`. It covers single/3/7/15-entry
+cards, long expansion, CJK, both themes, dark hosts, a 480px viewport, composer
+tokens, keyboard movement, temporary highlights, touch actions, reduced motion,
+reference append/Back and orphan re-anchor entry points. Live backend and live
+service-worker verification remains separate. Composer simplification and
+expanded token popovers remain phase 4.
+
 ## 5. Theme Profiles
 
 Each theme should override tokens, not component selectors.

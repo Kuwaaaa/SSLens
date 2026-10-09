@@ -1,28 +1,22 @@
 interface OrbProps {
-  count: number;
-  live: boolean;
-  companionActive: boolean;
-  companionCount: number;
-  extraCount?: number;
+  occupied: boolean | null;
+  expanded: boolean;
   onToggle: () => void;
 }
 
-export function Orb({
-  count,
-  live,
-  companionActive,
-  companionCount,
-  extraCount = 0,
-  onToggle,
-}: OrbProps) {
+export function Orb({ occupied, expanded, onToggle }: OrbProps) {
+  const status = occupied === null ? "Connecting" : occupied ? "Someone is here" : "No one here yet";
+
   return (
-    <button className="orb" onClick={onToggle}>
-      <span className={`dot ${live ? "" : "idle"}`} />
-      <span>{count} lens</span>
-      {companionActive && (
-        <span className="orb-meta">{companionCount > 0 ? `Companion ${companionCount}` : "Companion"}</span>
-      )}
-      {extraCount > 0 && <span className="orb-badge">+{extraCount}</span>}
+    <button
+      className={`orb ${occupied === null ? "connecting" : occupied ? "occupied" : ""}`}
+      onClick={onToggle}
+      aria-label={`lumen: ${status}. Open page panel`}
+      aria-expanded={expanded}
+      title={status}
+    >
+      <span className="orb-mark" aria-hidden="true">l</span>
+      <span className="orb-presence" aria-hidden="true" />
     </button>
   );
 }

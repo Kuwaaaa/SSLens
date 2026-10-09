@@ -6,7 +6,7 @@
 <title>lumen Optics Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    lumen OPTICS LAB
@@ -1100,6 +1100,13 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
   --warm:transparent;
   --bh:3px;   /* bottom band height, into the descender zone */
   --bt:2.4px; /* top band height, into the ascender zone */
+  /* TOP inset from the span's content-box top. Measured on the un-banded text
+     (tmp-shots/ink-extent15.mjs, 15.5px, content box 1.226em): Latin ascender
+     ink starts 0.218em down, x-height ink 0.290em; Han ink starts 0.194em down.
+     The old shared 0.13em put the band at 0.13-0.22em, ending exactly where the
+     ink begins, so it abutted rather than touched. 0.165em / 0.16em overlap the
+     first ink by about 1.5px (Latin ascenders) and 0.6px (CJK). */
+  --it:0.165em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 .gb.d1{--gap:17px}
@@ -1119,7 +1126,7 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
    is reported as a flat negative rather than tuned any further, per the
    instruction not to keep shrinking alpha until a number crosses 4.5. */
 .gb.cjk{
-  --bh:1.4px;--bt:1.1px;
+  --bh:1.4px;--bt:1.1px;--it:0.16em;
   --m1:color-mix(in srgb,currentColor 26%,transparent);
   --m2:color-mix(in srgb,currentColor 14%,transparent);
   --m3:color-mix(in srgb,currentColor 36%,transparent);
@@ -1140,7 +1147,7 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
    multipliers than the bottom band, so the two bands cannot beat against
    each other the way three parallel layers beat in section 13's tuning log */
 .gb-top{
-  background-repeat:repeat-x;background-position:0 0.13em;background-size:100% var(--bt);
+  background-repeat:repeat-x;background-position:0 var(--it);background-size:100% var(--bt);
   background-image:
     repeating-linear-gradient(97deg,var(--m1) 0 0.8px,transparent 0.8px calc(var(--gap) * 1.09)),
     repeating-linear-gradient(103deg,var(--m2) 0 0.7px,transparent 0.7px calc(var(--gap) * 1.43)),
@@ -1156,7 +1163,7 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
   background-position:
     0 calc(100% - 0.13em),0 calc(100% - 0.13em),0 calc(100% - 0.13em),
     0 calc(100% - 0.13em),0 calc(100% - 0.13em),0 calc(100% - 0.13em),
-    0 0.13em,0 0.13em,0 0.13em,0 0.13em,0 0.13em,0 0.13em;
+    0 var(--it),0 var(--it),0 var(--it),0 var(--it),0 var(--it),0 var(--it);
   background-size:
     100% var(--bh),100% var(--bh),100% var(--bh),100% var(--bh),100% var(--bh),100% var(--bh),
     100% var(--bt),100% var(--bt),100% var(--bt),100% var(--bt),100% var(--bt),100% var(--bt);
@@ -1306,6 +1313,228 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
    flow under the heading because it only governs this one section's marks */
 .secctl{max-width:1240px;margin:10px auto 0;padding:0 30px;display:flex;align-items:center;gap:10px}
 .secctl label{font:700 9px var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;color:#8a83a0}
+
+/* ===========================================================================
+   SECTION 18 - EDITORIAL PAPER SURFACES
+   A material study for the three author-facing control surfaces. The paper is
+   warm, but the working ink stays cool so this does not collapse into a generic
+   sepia theme. Newsreader is reserved for authored text and prominent titles;
+   controls remain in Inter because they are tools, not prose.
+   ========================================================================== */
+.proof-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)}
+.proof-grid .proof-wide{grid-column:1/-1}
+.proof-stage{
+  --proof-paper:#f5efe3;
+  --proof-sheet:#fffaf0;
+  --proof-ink:#292721;
+  --proof-muted:#746c60;
+  --proof-faint:#a3998a;
+  --proof-rule:rgba(56,99,106,.22);
+  --proof-teal:#38636a;
+  --proof-red:#a44b3f;
+  min-height:100%;
+  padding:30px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#1b1c1a;
+  color:var(--proof-ink);
+}
+.proof-paper{
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:100%;
+  background-color:var(--proof-paper);
+  background-image:
+    repeating-linear-gradient(7deg,rgba(62,55,44,.018) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(93deg,rgba(255,255,255,.2) 0 1px,transparent 1px 13px);
+  border:1px solid rgba(77,68,54,.2);
+  border-radius:4px;
+  box-shadow:0 18px 42px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.7) inset;
+}
+.proof-paper::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(56,99,106,.08);
+}
+.proof-folio{font:600 9px/1 var(--font-mono);color:var(--proof-red);letter-spacing:.08em;text-transform:uppercase}
+.proof-title{margin:0;font:500 23px/1.05 "Newsreader",Georgia,serif;letter-spacing:0;color:var(--proof-ink)}
+.proof-meta{font:500 11px/1.35 var(--font-ui);color:var(--proof-muted)}
+.proof-icon-btn{
+  width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid transparent;
+  border-radius:3px;background:transparent;color:var(--proof-muted);font:600 12px/1 var(--font-ui);cursor:pointer
+}
+.proof-icon-btn:hover,.proof-icon-btn:focus-visible,.proof-icon-btn.active{
+  border-color:var(--proof-rule);background:rgba(56,99,106,.07);color:var(--proof-teal);outline:none
+}
+.proof-primary,.proof-secondary{min-height:32px;padding:0 14px;border-radius:3px;font:600 12px/1 var(--font-ui);cursor:pointer}
+.proof-primary{border:1px solid var(--proof-teal);background:var(--proof-teal);color:#fffaf0}
+.proof-secondary{border:1px solid rgba(77,68,54,.24);background:transparent;color:var(--proof-muted)}
+.proof-primary:hover,.proof-primary:focus-visible{background:#294f54;outline:2px solid rgba(56,99,106,.2);outline-offset:2px}
+.proof-secondary:hover,.proof-secondary:focus-visible{border-color:var(--proof-teal);color:var(--proof-teal);outline:none}
+
+/* Composer: a working proof with the controls living in the bottom margin. */
+.proof-composer{max-width:780px;padding:18px 22px 16px}
+.proof-composer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:13px}
+.proof-composer-head .proof-folio{margin-top:4px}
+.proof-writing{
+  min-height:154px;padding:17px 10px 22px 18px;border-left:2px solid var(--proof-red);
+  background-color:rgba(255,250,240,.62);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 29px,rgba(56,99,106,.1) 29px 30px);
+  font:400 18px/30px "Newsreader",Georgia,serif;letter-spacing:0;color:var(--proof-ink);outline:none
+}
+.proof-writing p{max-width:62ch;margin:0}
+.proof-ref-chip{
+  display:inline-flex;align-items:center;max-width:100%;padding:1px 7px 0;border-bottom:1px solid var(--proof-teal);
+  background:rgba(56,99,106,.08);color:var(--proof-teal);font:600 13px/20px var(--font-ui);vertical-align:2px
+}
+.proof-composer-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:13px}
+.proof-tools,.proof-actions{display:flex;align-items:center;gap:4px}
+.proof-actions{gap:8px}
+.proof-tool-sep{width:1px;height:18px;margin:0 3px;background:var(--proof-rule)}
+.proof-anon{width:auto;padding:0 8px}
+
+/* Popup: compact colophon, not a miniature settings dashboard. */
+.proof-popup{max-width:292px;padding:19px 18px 17px}
+.proof-popup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px}
+.proof-popup .proof-title{font-size:28px}
+.proof-popup-user{margin:4px 0 0;font:500 11px/1.3 var(--font-ui);color:var(--proof-muted)}
+.proof-popup-section{padding:11px 0;border-top:1px solid var(--proof-rule)}
+.proof-label-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.proof-label{font:600 10px/1 var(--font-ui);color:var(--proof-muted);text-transform:uppercase;letter-spacing:.08em}
+.proof-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.proof-setting .proof-label{flex-shrink:0}
+.proof-segments{display:inline-flex;min-width:0;padding:2px;border:1px solid var(--proof-rule);border-radius:4px;background:rgba(255,250,240,.38)}
+.proof-segments button{
+  min-width:0;min-height:24px;padding:4px 7px;border:0;border-radius:2px;
+  background:transparent;color:var(--proof-muted);font:500 10px/1 var(--font-ui);cursor:pointer
+}
+.proof-segments button.active{background:var(--proof-teal);color:#fffaf0}
+.proof-segments button:focus-visible{outline:2px solid var(--proof-teal);outline-offset:2px}
+.proof-toggle{display:flex;align-items:center;gap:9px;font:500 11px/1.3 var(--font-ui);color:var(--proof-ink)}
+.proof-toggle-mark{width:26px;height:14px;padding:2px;border:1px solid rgba(77,68,54,.3);border-radius:7px;background:rgba(255,250,240,.5)}
+.proof-toggle-mark::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--proof-red)}
+.proof-popup-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--proof-rule)}
+.proof-text-link{border:0;background:transparent;padding:0;color:var(--proof-muted);font:500 10px/1 var(--font-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* InfoPanel: page actions appear only when their context exists. */
+.proof-info{max-width:370px;padding:0 20px 18px}
+.proof-info-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 0 15px;border-bottom:2px solid var(--proof-teal)}
+.proof-info-head .proof-title{font-size:27px}
+.proof-close{font-size:17px;color:var(--proof-red)}
+.proof-info-section{padding:12px 0;border-bottom:1px solid var(--proof-rule)}
+.proof-info-section:last-child{border-bottom:0;padding-bottom:0}
+.proof-info-count{color:var(--proof-teal)}
+.proof-companion{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.proof-companion .proof-primary{flex-shrink:0}
+.proof-selected-meta{margin:7px 0 10px;font:400 15px/1.3 "Newsreader",Georgia,serif;color:var(--proof-ink)}
+.proof-selected-actions{display:flex;gap:12px}
+.proof-info-foot{display:flex;justify-content:flex-end;padding-top:10px}
+.proof-demo-toggle{border:0;background:transparent;color:var(--proof-teal);font:600 10px/1 var(--font-ui);cursor:pointer}
+.proof-demo-toggle:focus-visible{outline:2px solid var(--proof-teal);outline-offset:3px}
+
+@media (max-width:760px){
+  .proof-grid{grid-template-columns:1fr}
+  .proof-grid .proof-wide{grid-column:auto}
+  .proof-stage{padding:18px}
+  .proof-composer{padding:16px}
+  .proof-composer-foot{align-items:flex-end;flex-direction:column}
+  .proof-tools,.proof-actions{width:100%}
+  .proof-actions{justify-content:flex-end}
+}
+@media (max-width:390px){.proof-setting{align-items:flex-start;flex-direction:column}}
+
+/* ===========================================================================
+   SECTION 19 - THE COMPANION ENTRY: A SHORT LINE WITH A BLOOM
+   Bottom-right corner of the viewport. A short thin line (the passage mark's
+   shape) plus a large glow. In-page lens marks never glow; the entry always
+   does, and that is the only thing that separates the two. The glow is a
+   pre-rasterised radial-gradient layer, so the only things that change per
+   frame are transform and opacity on two stacked wrappers (state, pulse). No
+   filter:blur() and no box-shadow is ever animated. The line is an SVG path
+   recomputed only while a pluck rings.
+   =========================================================================== */
+.lnctl{max-width:1240px;margin:10px auto 0;padding:0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.lnctl .lng{display:flex;align-items:center;gap:8px}
+.lnctl label{font:700 9px var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;color:#8a83a0}
+.lnctl .pluckbtn{border:1px solid rgba(255,255,255,0.13);border-radius:8px;background:transparent;color:#cac4d8;font:600 12px var(--font-ui);padding:6px 11px;cursor:pointer}
+.lnctl .pluckbtn:hover{background:var(--c-bright);color:#fff}
+.lnw{grid-template-columns:repeat(auto-fit,minmax(540px,1fr))}
+.lnw3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lnw .demo .ln-frame{margin:18px auto}
+.ln-frame{position:relative;width:520px;max-width:100%;height:320px;min-height:0;padding:16px 18px;overflow:hidden;
+  border-radius:8px;font-size:12.5px;line-height:1.62;box-shadow:0 0 0 1px rgba(128,128,128,0.28);text-align:justify;hyphens:auto;
+  --mr:16px;--mb:16px}
+.ln-frame.ln-md{width:300px;height:176px;padding:10px 16px;font-size:10.5px;line-height:1.55;display:block;margin:12px auto}
+.ln-frame.ln-band{width:300px;height:92px;padding:6px 16px;font-size:10.5px;line-height:1.55;display:inline-block;vertical-align:top;margin:0 5px 6px}
+.ln-page h4{margin:0 0 6px;font:700 15px/1.25 var(--font-ui);text-align:left}
+.ln-md .ln-page h4{font-size:12px;margin-bottom:4px}
+.ln-page p{margin:0 0 9px}
+.ln-md .ln-page p,.ln-band .ln-page p{margin:0 0 6px}
+/* simulated host chrome: a cookie banner spanning the bottom, a chat bubble, a back-to-top button */
+.ln-fx{display:none;position:absolute;z-index:2;font:11px var(--font-ui)}
+.ln-cookie{left:0;right:0;bottom:0;height:40px;padding:0 12px;background:rgba(38,42,56,0.96);color:#fff;align-items:center;justify-content:space-between;text-align:left}
+.ln-cookie b{font:600 11px var(--font-ui);background:#fff;color:#21252e;border-radius:4px;padding:4px 10px}
+.ln-chat{right:14px;bottom:54px;width:52px;height:52px;border-radius:50%;background:#2b6cb0;color:#fff;align-items:center;justify-content:center;font:700 18px var(--font-ui);box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.ln-btt{right:20px;bottom:114px;width:40px;height:40px;border-radius:50%;background:#e9edf3;color:#222;align-items:center;justify-content:center;font:700 16px var(--font-ui);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+[data-chrome="collide"] .ln-fx,[data-chrome="avoid"] .ln-fx{display:flex}
+.ln-md .ln-cookie{height:30px;font-size:9px}.ln-md .ln-cookie b{font-size:9px;padding:3px 7px}
+.ln-md .ln-chat{width:38px;height:38px;right:12px;bottom:40px;font-size:14px}
+.ln-md .ln-btt{width:30px;height:30px;right:16px;bottom:86px;font-size:12px}
+
+/* glow and line parameters; per-frame overrides are set inline by the script.
+   --gc is the glow colour as an rgb triplet, --core the line colour, --gbm the
+   blend mode, all chosen per host profile below. */
+#ln{--len:150px;--th:2px;--R:80px;--gi:0.4}
+body[data-host="paper"] #ln .ln-frame[data-gp="auto"],#ln .ln-frame[data-gp="light"]{--gc:7 106 136;--core:#075a72;--gbm:normal}
+body[data-host="dark"] #ln .ln-frame[data-gp="auto"],body[data-host="code"] #ln .ln-frame[data-gp="auto"],#ln .ln-frame[data-gp="dark"]{--gc:40 205 240;--core:#e9fcff;--gbm:normal}
+body[data-host="image"] #ln .ln-frame[data-gp="auto"],#ln .ln-frame[data-gp="image"]{--gc:3 40 52;--core:#f2feff;--gbm:normal}
+#ln .ln-frame[data-gp="image-dual"]{--gc:3 40 52;--core:#f2feff;--gbm:normal;--gc2:120 235 255;--gi2:0.55}
+.ln-hit{position:absolute;z-index:3;cursor:pointer;background:transparent;border:0;padding:0;margin:0;
+  right:var(--mr);bottom:var(--mb);width:calc(var(--len) + 24px);height:18px;--gh:1;--goh:1;--thh:0px}
+.ln-hit:hover,.ln-hit.is-hover{--gh:1.12;--goh:1.22;--thh:0.6px}
+.ln-hit:focus-visible{outline:2px solid var(--core);outline-offset:3px}
+#ln.ln-show-hit .ln-hit,#ln .ln-hit.show-hit{outline:1px dashed #ff4fd8;background:rgba(255,79,216,0.14)}
+/* the glow: outer wrapper = state (reader count), inner = pulse. Both animate only transform/opacity. */
+.ln-glow{position:absolute;left:50%;top:50%;width:calc(var(--len) + var(--R) * 2);height:calc(var(--R) * 2);
+  margin-left:calc((var(--len) + var(--R) * 2) / -2);margin-top:calc(var(--R) * -1);pointer-events:none;
+  mix-blend-mode:var(--gbm);will-change:transform,opacity;
+  transform:scale(calc(var(--gs,1) * var(--gh)));opacity:min(1,calc(var(--go,1) * var(--goh)));
+  transition:transform 600ms var(--ease-optic),opacity 600ms ease}
+.ln-glow-p{position:absolute;inset:0;will-change:transform,opacity;
+  background:radial-gradient(ellipse closest-side at 50% 50%,
+    rgb(var(--gc) / calc(var(--gi) * 1)) 0%,rgb(var(--gc) / calc(var(--gi) * 0.956)) 10%,rgb(var(--gc) / calc(var(--gi) * 0.835)) 20%,
+    rgb(var(--gc) / calc(var(--gi) * 0.667)) 30%,rgb(var(--gc) / calc(var(--gi) * 0.487)) 40%,rgb(var(--gc) / calc(var(--gi) * 0.325)) 50%,
+    rgb(var(--gc) / calc(var(--gi) * 0.198)) 60%,rgb(var(--gc) / calc(var(--gi) * 0.110)) 70%,rgb(var(--gc) / calc(var(--gi) * 0.056)) 80%,
+    rgb(var(--gc) / calc(var(--gi) * 0.020)) 90%,rgb(var(--gc) / 0) 100%)}
+/* optional inner bloom (image profile only): a tight bright layer over the wide dark one; alpha 0 elsewhere */
+.ln-glow-p::after{content:"";position:absolute;left:50%;top:50%;width:52%;height:34%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse closest-side,rgb(var(--gc2,0 0 0) / calc(var(--gi2,0) * 1)) 0%,rgb(var(--gc2,0 0 0) / calc(var(--gi2,0) * 0.6)) 45%,rgb(var(--gc2,0 0 0) / 0) 100%)}
+.ln-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ln-svg path{fill:none;stroke:var(--core);stroke-width:calc(var(--th) + var(--thh));stroke-linecap:round;stroke-linejoin:round;transition:stroke-width 140ms ease}
+.ln-panel{position:absolute;z-index:4;pointer-events:none;overflow:hidden;color:#dff6fb;font:12px/1.4 var(--font-ui);text-align:left;
+  right:var(--mr);bottom:var(--mb);background:rgba(10,26,32,0.985);box-shadow:0 0 0 1px hsl(194 45% 34% / 0.7),0 12px 30px rgba(0,0,0,0.35);
+  width:calc(var(--w0) * 1px + (var(--w1) - var(--w0)) * var(--p) * 1px);
+  height:calc(var(--h0) * 1px + (var(--h1) - var(--h0)) * var(--p) * 1px);
+  border-radius:calc(2px + 16px * var(--p));opacity:min(1,calc(var(--p) * 8))}
+.ln-panel.is-open{pointer-events:auto}
+.ln-pn{padding:12px 14px;opacity:max(0,min(1,calc((var(--p) - 0.3) * 2.5)));min-width:196px}
+.ln-pn-h{display:flex;align-items:center;gap:8px}
+.ln-pn-h b{font:700 12.5px var(--font-ui);flex:1}
+.ln-pn-x{border:0;background:transparent;color:hsl(194 40% 70%);font:600 11px var(--font-ui);cursor:pointer}
+.ln-pn-msg{margin-top:10px;color:hsl(194 30% 82%)}.ln-pn-msg em{font-style:normal;color:hsl(194 70% 66%)}
+.ln-pn-in{margin-top:10px;border:1px solid hsl(194 35% 30%);border-radius:8px;padding:7px 9px;color:hsl(194 18% 60%)}
+.ln-state-label{font:700 9px var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:#8a83a0;margin:0 6px 4px}
+.ln-states{padding:10px 10px 4px;display:flex;flex-wrap:wrap;justify-content:center}
+.ln-states figure{margin:0}
+.ln-cell{padding:0 6px 8px}
+@media (prefers-reduced-motion:reduce){.ln-glow,.ln-svg path{transition:none!important}}
+[data-reduce="on"] .ln-glow,[data-reduce="on"] .ln-svg path{transition:none!important}
+#ln.ln-reduce .ln-glow,#ln.ln-reduce .ln-svg path{transition:none!important}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
 [data-reduce="on"] *,[data-reduce="on"] *::before,[data-reduce="on"] *::after{animation-duration:1ms!important;transition-duration:1ms!important}
@@ -2520,14 +2749,20 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
       up. Two edges plus two caps closes a shape, so the eye gets the boundary in one read, and on
       the image host the closed version is the only one of the three that still reads as a container
       rather than as noise sitting near the text.<br><br>
-      <b>But the top band does not graze.</b> Read off the screenshots, the bottom band sits on the
-      glyph edge as intended while the top band floats clear of the ascenders with a visible gap, so
-      it reads as a detached stripe above the words rather than as the upper edge of a container.
-      That is a difference in kind, not the "slightly larger residual gap" it was first recorded as —
-      three sides are closed and the fourth is merely adjacent. Same cause as the bottom edge's
-      original defect: <em>background-position: 0%</em> resolves against the font's ascent metric,
-      which sits well above where ascender ink actually stops, and the inset applied to fix the
-      bottom edge was not enough at the top. Fix before implementation.</div>
+      <b>The top band did not graze, and now does.</b> The first build left the top band floating
+      just clear of the ascenders, reading as a detached stripe above the words rather than as the
+      upper edge of a container: three sides closed, the fourth merely adjacent. Cause:
+      <em>background-position: 0%</em> resolves against the font's ascent metric, which sits well
+      above where ascender ink stops, and the single shared 0.13em inset was right for the bottom
+      edge but not the top. Fixed with a separate <em>--it</em> top inset, from ink measured on the
+      un-banded text (tmp-shots/ink-extent15.mjs): Latin ascender ink starts 0.218em below the span's
+      content-box top, x-height ink 0.290em, Han ink 0.194em. <b>Latin --it: 0.165em, CJK (.cjk)
+      --it: 0.16em</b>, up from 0.13em, so the band now overlaps the first ink by about 1.5px
+      (Latin ascenders) and 0.6px (Han). The bottom inset is unchanged at 0.13em. Checked at 5x zoom
+      on paper and dark, both scripts (tmp-shots/gbtop-after-*.png). The shift is small, about half
+      a pixel at body size, and at the sparse steps the marks are few enough that the touch is still
+      hard to see; it reads clearly at <em>a lot</em> and <em>packed</em>. x-height letters
+      (e, a, s) sit 0.07em lower than ascenders, so the band does not reach them.</div>
   </div>
 </div>
 
@@ -2586,7 +2821,12 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
       worst case 5.18:1 at dark/Latin/packed.<br><br>
       Excluding glyph ink from the background sample (classifying ink from the band-off render) moves
       every figure by under 0.4 and changes no verdict, which is the check that the differencing
-      result is not itself method-dependent.</div>
+      result is not itself method-dependent.<br><br>
+      <b>Re-run after the top-band fix</b> (top band moved down 0.03em; control-gb.mjs, same method,
+      this machine's fonts, so the no-band baselines also differ slightly from the figures above):
+      paper Latin 15.07 none, 14.59 / 13.09 with band (d1 / d4); paper Chinese 13.99, 13.77 / 13.21;
+      dark Latin 9.61, 8.47 / 5.90; dark Chinese 6.04, 5.90 / 5.60. Nothing below 4.5:1; worst case
+      is still dark/Latin/packed, 5.90:1 (cost 3.71).</div>
   </div>
   <div class="demo">
     <div class="hd"><b>Why Latin and CJK need different numbers</b><i>the 80-90% figure is Latin-only</i></div>
@@ -2938,6 +3178,268 @@ h2.sec small{display:block;margin-top:6px;font:400 13px var(--font-ui);letter-sp
   </div>
 </div>
 
+<!-- =================== EDITORIAL PAPER SURFACES =================== -->
+<h2 class="sec">18 - Editorial paper surfaces
+  <small>A shared material direction for Composer, the extension Popup, and the orb's InfoPanel.
+  Warm stock carries authored words; cool ink keeps controls precise; red appears only where an
+  editor would leave a mark. Popup holds global settings; the orb stays focused on this page.</small></h2>
+
+<div class="grid proof-grid">
+  <div class="demo proof-wide">
+    <div class="hd"><b>Composer</b><i>working proof</i></div>
+    <div class="proof-stage">
+      <section class="proof-paper proof-composer" aria-label="Editorial paper Composer specimen">
+        <header class="proof-composer-head">
+          <div>
+            <h3 class="proof-title">New lens</h3>
+            <div class="proof-meta">Draft saved on this page</div>
+          </div>
+          <span class="proof-folio">Proof 01</span>
+        </header>
+        <div class="proof-writing" contenteditable="true" role="textbox" aria-label="Lens body" spellcheck="true">
+          <p>The formula changes meaning once the boundary term is included. Compare it with
+            <span class="proof-ref-chip">A note on boundary conditions</span> before publishing.</p>
+        </div>
+        <footer class="proof-composer-foot">
+          <div class="proof-tools" aria-label="Composer tools">
+            <button class="proof-icon-btn active" type="button" title="Formatting" aria-label="Formatting">Aa</button>
+            <button class="proof-icon-btn" type="button" title="Reference a Lens" aria-label="Reference a Lens">[[</button>
+            <span class="proof-tool-sep" aria-hidden="true"></span>
+            <button class="proof-icon-btn proof-anon" type="button" title="Post anonymously">Anon</button>
+            <button class="proof-icon-btn" type="button" title="Preview" aria-label="Preview">&#9673;</button>
+          </div>
+          <div class="proof-actions">
+            <button class="proof-secondary" type="button">Cancel</button>
+            <button class="proof-primary" type="button">Publish</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+    <div class="note"><b>The editor is the sheet, not a box placed on a sheet.</b> Ruled baselines
+      support long-form writing without becoming notebook cosplay. The red margin rule holds the
+      editorial character in one place; reference chips and active tools use cool ink.</div>
+  </div>
+
+  <div class="demo">
+    <div class="hd"><b>Extension Popup</b><i>compact colophon</i></div>
+    <div class="proof-stage">
+      <section class="proof-paper proof-popup" aria-label="Editorial paper extension popup specimen">
+        <header class="proof-popup-head">
+          <div>
+            <h3 class="proof-title">lumen</h3>
+            <p class="proof-popup-user">Signed in as <strong>anonymous</strong></p>
+          </div>
+        </header>
+        <div class="proof-popup-section">
+          <div class="proof-setting">
+            <span class="proof-label">Reading mode</span>
+            <div class="proof-segments" role="group" aria-label="Reading mode" data-proof-segments>
+              <button type="button" aria-pressed="false">Quiet</button>
+              <button type="button" class="active" aria-pressed="true">Thinking</button>
+              <button type="button" aria-pressed="false">Full</button>
+            </div>
+          </div>
+        </div>
+        <div class="proof-popup-section">
+          <div class="proof-setting">
+            <span class="proof-label">UI skin</span>
+            <div class="proof-segments" role="group" aria-label="UI skin" data-proof-segments>
+              <button type="button" class="active" aria-pressed="true">Classic</button>
+              <button type="button" aria-pressed="false">Signal</button>
+            </div>
+          </div>
+        </div>
+        <div class="proof-popup-section">
+          <div class="proof-toggle"><span class="proof-toggle-mark" aria-hidden="true"></span><span>Disable lumen on this site</span></div>
+        </div>
+        <footer class="proof-popup-foot">
+          <button class="proof-text-link" type="button">Privacy</button>
+          <button class="proof-secondary" type="button">Log out</button>
+        </footer>
+      </section>
+    </div>
+    <div class="note"><b>Popup becomes the colophon.</b> Reading mode has three choices and
+      UI skin has the two existing choices. Neither needs a duplicate label or explanation.</div>
+  </div>
+
+  <div class="demo">
+    <div class="hd"><b>Orb InfoPanel</b><button class="proof-demo-toggle" type="button" data-proof-lens-toggle aria-expanded="false" aria-controls="proof-selected-lens">Select a lens</button></div>
+    <div class="proof-stage">
+      <section class="proof-paper proof-info" aria-label="Editorial paper InfoPanel specimen">
+        <header class="proof-info-head">
+          <div>
+            <h3 class="proof-title">lumen</h3>
+            <div class="proof-meta"><span class="proof-info-count">17 lenses</span> on this page</div>
+          </div>
+          <button class="proof-icon-btn proof-close" type="button" title="Close" aria-label="Close">&times;</button>
+        </header>
+        <div class="proof-info-section">
+          <div class="proof-companion">
+            <span class="proof-label">Companion</span>
+            <button class="proof-primary" type="button">Find companion</button>
+          </div>
+        </div>
+        <div class="proof-info-section" id="proof-selected-lens" hidden>
+          <span class="proof-label">Current lens</span>
+          <p class="proof-selected-meta">A note on boundary conditions</p>
+          <div class="proof-selected-actions">
+            <button class="proof-text-link" type="button">Copy reference</button>
+            <button class="proof-text-link" type="button">Report</button>
+          </div>
+        </div>
+        <footer class="proof-info-foot"><button class="proof-text-link" type="button">Hide this tab</button></footer>
+      </section>
+    </div>
+    <div class="note"><b>The orb is for this page.</b> The Lens total sits under the title;
+      Companion is opt-in. Lens actions appear only when a Lens is selected, and re-anchoring
+      appears only when an anchor is lost. Global controls live in the Popup.</div>
+  </div>
+</div>
+
+<!-- =================== THE COMPANION ENTRY: A SHORT LINE WITH A BLOOM =================== -->
+<h2 class="sec" id="companion-line">19 · The companion entry: a short line with a bloom
+  <small>The orb is deleted and settings moved to the popup, so the only on-page element left is the way
+  into companion mode. Decision: one short thin line in the bottom-right corner of the viewport, with a
+  large glow around it. The line carries motion (a single damped pluck when someone reacts), the glow
+  carries presence (it grows with the reader count, and cannot be counted). Hard rule: in-page lens marks
+  never glow; the entry always does, and the glow is what separates the two. The toolbar's host and
+  reduced-motion switches drive every frame below. Each frame is the bottom-right 300 to 520px corner of a
+  viewport, not a whole viewport.</small></h2>
+
+<div id="ln" data-chrome="off">
+
+<div class="grid" style="padding-bottom:0"><div class="demo"><div class="hd"><b>What was tried first, and why it was dropped</b><i>record</i></div>
+  <div class="note" id="lnNoteRecord" style="padding:14px 18px 16px;font-size:12.5px;line-height:1.7">
+  The first pass of this section drew three line variants: (A) full-width along the bottom edge, (B) a
+  136px bottom-centre bar, (C) a right-edge rail, each a sum of one windowed sine per reader, with a dual
+  dark-and-light halo for legibility. All three were rejected. <b>One sine per reader makes countable
+  crest packets:</b> one reader gave about nine equal crests in A and about twelve in B. <b>A and B sat over
+  body text and read as an underline</b>, that is as a lens mark, because in-page marks are also strokes; C
+  read as a ragged page edge. <b>Halos could not rescue the image host:</b> the 38%-lightness core measured
+  4.24:1 on paper and 4.34:1 on dark but 1.46:1 median on the image (p10 1.07, min 1.00); a dark halo
+  matched the dark host at 1.01:1 and a light halo matched paper at 1.03:1, so a single halo cannot be
+  host-agnostic, and even the dual halo gave only 2.39:1 median (p10 1.79) between core and ring on the
+  image. A and C also needed reader positions that the companion room does not broadcast. What is kept from
+  that pass: the hit area of at least 16px, hover thickening, the 380ms expansion into a panel, and the rule
+  that companion off renders nothing at all.</div></div></div>
+
+<div class="lnctl">
+  <div class="lng"><label>readers present</label>
+    <div class="seg" id="lnN"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="5" class="on">5</button><button data-v="12">12</button></div></div>
+  <div class="lng"><label>someone reacts</label><button class="pluckbtn" data-pluck="1">pluck</button></div>
+  <div class="lng"><label>length px</label>
+    <div class="seg" id="lnLen"><button data-v="120">120</button><button data-v="150" class="on">150</button></div></div>
+  <div class="lng"><label>thickness px</label>
+    <div class="seg" id="lnTh"><button data-v="1.5">1.5</button><button data-v="2" class="on">2</button><button data-v="2.5">2.5</button></div></div>
+  <div class="lng"><label>glow radius px</label>
+    <div class="seg" id="lnR"><button data-v="40">40</button><button data-v="80" class="on">80</button><button data-v="140">140</button></div></div>
+  <div class="lng"><label>glow intensity</label>
+    <div class="seg" id="lnI"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button></div></div>
+  <div class="lng"><label>glow profile</label>
+    <div class="seg" id="lnGp"><button data-v="auto" class="on">auto (host)</button><button data-v="light">light</button><button data-v="dark">dark</button><button data-v="image">image</button></div></div>
+  <div class="lng"><label>hit area</label>
+    <div class="seg" id="lnHit"><button data-v="off" class="on">off</button><button data-v="on">on</button></div></div>
+  <div class="lng"><label>sim. reduced motion</label>
+    <div class="seg" id="lnReduce"><button data-v="off" class="on">off</button><button data-v="on">on</button></div></div>
+  <div class="lng"><label>host page chrome</label>
+    <div class="seg" id="lnChrome"><button data-v="off" class="on">off</button><button data-v="collide">collide</button><button data-v="avoid">avoid</button></div></div>
+</div>
+
+<div class="grid lnw">
+  <div class="demo">
+    <div class="hd"><b>Live entry</b><i>click opens the panel</i></div>
+    <div class="host ln-frame" data-live="1" id="lnLive"></div>
+    <div class="note" id="lnNoteLive">All controls above drive this frame. The text runs into the corner on
+      purpose; the line sits at a fixed 16px from the right and bottom edges, over whatever the page has there.</div>
+  </div>
+  <div class="demo">
+    <div class="hd"><b>States</b><i>off / nobody else / 2 / 12</i></div>
+    <div class="ln-states">
+      <figure><div class="ln-state-label">companion off</div><div class="host ln-frame ln-md" data-off="1"></div></figure>
+      <figure><div class="ln-state-label">on, nobody else</div><div class="host ln-frame ln-md" data-n="0"></div></figure>
+      <figure><div class="ln-state-label">2 readers</div><div class="host ln-frame ln-md" data-n="2"></div></figure>
+      <figure><div class="ln-state-label">12 readers</div><div class="host ln-frame ln-md" data-n="12"></div></figure>
+    </div>
+    <div class="note" id="lnNoteStates"><b>Companion off renders nothing; nobody else is a bare line.</b> With zero other readers the glow layer is at 0.40 scale and 0.10 opacity, which is no visible glow on any of the three hosts in the counts strips (<em>s19b-counts-*.png</em>), so the entry is a 150 x 2px line alone. One reader: scale 0.56, opacity 0.48, already visible. Two: 0.65 / 0.58. Five: 0.82 / 0.79. Twelve: 0.96 / 0.95. The curve is 1 - exp(-n/4.5), so it saturates: going from 5 to 12 readers changes the glow much less than going from 0 to 2. <b>Limit:</b> one versus two readers is a small step (opacity 0.48 against 0.58) and would not be noticed without a side-by-side; the glow says "someone" and "a lot", not more. The static undulation is one period across the line (two bumps) at 1.3, 1.6, 2.0 and 2.4px for 1, 2, 5 and 12 readers, and 0 at nobody else; the amplitude difference is too small to be read as a count.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Someone reacts: pluck and pulse, ages 0 / 0.1 / 0.4 / 0.9 / 1.6 s</b><i>5 readers, corner crops</i></div>
+    <div class="ln-states">
+      <figure><div class="ln-state-label">age 0.0 s</div><div class="host ln-frame ln-band" data-n="5" data-age="0"></div></figure>
+      <figure><div class="ln-state-label">age 0.1 s</div><div class="host ln-frame ln-band" data-n="5" data-age="0.1"></div></figure>
+      <figure><div class="ln-state-label">age 0.4 s</div><div class="host ln-frame ln-band" data-n="5" data-age="0.4"></div></figure>
+      <figure><div class="ln-state-label">age 0.9 s</div><div class="host ln-frame ln-band" data-n="5" data-age="0.9"></div></figure>
+      <figure><div class="ln-state-label">age 1.6 s</div><div class="host ln-frame ln-band" data-n="5" data-age="1.6"></div></figure>
+    </div>
+    <div class="note" id="lnNotePluck"><b>One pluck, one pulse, then settled.</b> The line is two damped standing modes (one and two half-waves, 1.1 Hz and 2.2 Hz, time constants 0.55s and 0.35s), so it never shows more than two bumps. Maximum displacement from the rest shape, computed from the same formulas the frames use: 7.3px at 0s, 3.8px at 0.1s, 2.8px at 0.4s, 1.2px at 0.9s, 0.04px at 1.6s. The glow pulse is a 100ms attack and a 450ms decay on the pulse wrapper: scale x1.00 / opacity 0.72 at age 0, x1.25 / 1.00 at 0.1s, x1.13 / 0.86 at 0.4s, x1.04 / 0.77 at 0.9s, x1.01 / 0.73 at 1.6s. At age 0 the line is at its maximum bend but the glow has not started, because the pulse has an attack. The pulse brightens the glow by about 39% at its peak (opacity 0.72 to 1.0) and grows it 25%. Under reduced motion the same event holds one frozen frame (line at age 0.04s, glow at its peak) for 1.5s and cuts back with no interpolation (<em>s19b-reduced-*.png</em>). <b>Caveat:</b> the plucked line and the static undulation add, so depending on phase the two can partly cancel; in the first reduced-motion capture (age 0.12s) the line looked almost straight for that reason, which is why the frozen age was moved to 0.04s.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Parameter sweep 1: glow radius (columns 40 / 80 / 140 px) by intensity (rows 1 / 2 / 3)</b><i>line 150 x 2px, 12 readers</i></div>
+    <div class="ln-states" id="lnSweep1"></div>
+    <div class="note" id="lnNoteSweep1"><b>What the grid shows.</b> At intensity 1 the glow is barely there on paper (glow against page 1.14 to 1.22:1); at intensity 3 with 140px it is a large tinted patch that covers several text lines. The 80px, intensity 2 to 3 cells read as a glow rather than a patch. <b>A problem the frames expose:</b> in these 300px frames the line lands exactly on a text line, so on paper a dark teal line through dark text reads as a strikethrough, whatever the glow does. The glow does separate it from a lens mark (it is the only thing with a bloom), but the line itself is still ambiguous when it lands on text. This was not solved.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Parameter sweep 2: length (120 / 150) by thickness (1.5 / 2.5)</b><i>glow 80px, intensity 2, 5 readers</i></div>
+    <div class="ln-states" id="lnSweep2"></div>
+    <div class="note" id="lnNoteSweep2"><b>Length and thickness.</b> 120 against 150px and 1.5 against 2.5px are all legible as a short line in the corner. 2px at 150px was used for all the measurements. No value of length or thickness fixed the strikethrough reading where the line lands on a text line. The fourth cell wraps onto its own row only because of the page column width.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Host-adaptive colour: the three profiles on this host</b><i>12 readers, glow 80px, intensity 2</i></div>
+    <div class="ln-states">
+      <figure><div class="ln-state-label">light profile</div><div class="host ln-frame ln-md" data-n="12" data-gp="light"></div></figure>
+      <figure><div class="ln-state-label">dark profile</div><div class="host ln-frame ln-md" data-n="12" data-gp="dark"></div></figure>
+      <figure><div class="ln-state-label">image profile</div><div class="host ln-frame ln-md" data-n="12" data-gp="image"></div></figure>
+    </div>
+    <div class="note" id="lnNoteProfile"><b>The adaptation rule, and what it cost.</b> Light hosts: a dark saturated teal glow, rgb(7 106 136) (hsl 194 90% 28%), normal blend, line rgb(7 90 114). Dark hosts (dark, code): a bright teal glow, rgb(40 205 240) (about 55% lightness), normal blend, line #e9fcff. Image or unknown hosts: a dark teal bloom, rgb(3 40 52), normal blend, white line. Each profile is the wrong choice on the other hosts: measured with the earlier, darker line colour, the light profile on the dark host gave a line contrast of 1.0 to 1.4:1 and the dark profile on paper 1.0 to 1.2:1 (a near-white line on white). The image profile is the weak one: a dark bloom is not light, and in the frame it reads as a shadow on the sky and amber corner; a dual variant with a bright inner bloom (<em>image-dual</em>, in the measurements) looked more like light but gave a lower line contrast (2.5 to 3.3:1 against 3.2 to 5.2:1 for the plain dark bloom) and lower text contrast at large radii, so it was dropped. Blend modes were tried and gave nothing: at the same colour, screen on dark gave the same worst text contrast as normal blend (4.88 against 4.88 at 80px, intensity 3) and multiply at 40% lightness on paper gave 6.74 against 6.73. How lumen would choose the profile on a real page is not solved: it would have to read the computed background colour behind the corner, and it cannot know the colour behind an image, video or canvas.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Collisions: cookie banner, chat bubble, back-to-top</b><i>no rule / rule applied</i></div>
+    <div class="ln-states">
+      <figure><div class="ln-state-label">no avoidance</div><div class="host ln-frame" data-n="5" data-chrome="collide" style="width:400px;height:280px;margin:0 6px 6px"></div></figure>
+      <figure><div class="ln-state-label">avoidance rule</div><div class="host ln-frame" data-n="5" data-chrome="avoid" style="width:400px;height:280px;margin:0 6px 6px"></div></figure>
+    </div>
+    <div class="note" id="lnNoteCollide"><b>Rule:</b> take the entry box (the 18px-tall hit box, inflated by 10px on every side) and look for fixed or sticky elements that intersect it. If the element is at least half the viewport wide (a cookie banner), lift the entry so its hit box sits 10px above the element. Otherwise (a corner widget such as a chat bubble or a back-to-top button) slide the entry left until its right edge is 22px left of that element. Repeat up to six times. If the entry would end up more than 45% of the viewport height from the bottom or more than 60% of the width from the right, give up and return to the corner (the lab marks this as a yield; in a real build the glow would be turned off there). In the frame on the left nothing is avoided: the line and its hit area sit on the cookie banner and cover the Accept button. On the right the rule moves the entry from 16px / 16px to 88px from the right and 50px from the bottom, above the banner and left of the bubble. <b>What this does not fix:</b> the rule looks only at rectangles, so the glow still overlaps the bubble; the entry has lost its corner position, which is the thing that made it findable; and after moving, the line can land on a text line (it does in this frame). The simulated page chrome is three absolutely positioned boxes inside the frame, not real fixed elements; nothing here was checked on a real page.</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="demo">
+    <div class="hd"><b>Click: the line becomes the panel, anchored bottom-right</b><i>mid-transition, p = 0.5</i></div>
+    <div class="ln-states">
+      <figure><div class="ln-state-label">p = 0.5</div><div class="host ln-frame" data-n="5" data-p="0.5" style="width:400px;height:280px;margin:0 6px 6px"></div></figure>
+      <figure><div class="ln-state-label">p = 1</div><div class="host ln-frame" data-n="5" data-p="1" style="width:400px;height:280px;margin:0 6px 6px"></div></figure>
+    </div>
+    <div class="note" id="lnNotePanel"><b>The Dynamic Island idea survives as a sketch.</b> One --p variable (0 to 1) drives width (174px to 232px), height (18px to 150px), corner radius (2px to 18px), the line fading out and the content fading in after p = 0.3. The panel is anchored by its bottom-right corner to the same right and bottom offsets as the entry, so it grows up and to the left. Live click animates it over 380ms; under reduced motion it jumps to p = 1. The panel animates width, height and border-radius, which are layout-affecting, unlike the entry itself; this is a 380ms one-off, not a per-frame loop at rest. Not solved: the panel covers the passage the reader was looking at, and at p = 0.5 the glow is gone with the line (the wrapper fades with the hit area).</div>
+  </div>
+</div>
+
+<div class="grid g2">
+  <div class="demo">
+    <div class="hd"><b>Measured: text and line under the glow</b><i>differencing, dsf 3</i></div>
+    <div class="note" style="padding:18px 18px 20px;font-size:12.5px;line-height:1.7" id="lnNoteMeasure">Method (<em>tmp-shots/measure-19b.mjs</em>, deviceScaleFactor 3, 520 x 320 frame, 12 readers, line 150 x 2px). Four renders per setting: glow and line both off, the same with page text made transparent, glow on with the line hidden, and everything on. <b>Text:</b> solid glyph pixels are classified from the glow-OFF render (pixels equal to the text colour where the text-transparent render differs). Each 12 x 12 device-pixel cell inside the glow footprint (the ellipse at 90% of its radius) with at least 6 solid glyph pixels gets a text colour, read from the glow-ON render at those same pixels, and a background, the mean of the glow-ON render over non-ink pixels (ink dilated by 2px) in a 25 x 25 window around the cell. Glyph ink is never averaged into the background. Contrast is WCAG 2 on those two colours; the table gives the worst cell (103 to 537 cells per setting, more for larger radii). <b>Line:</b> the core pixels are those that equal the core colour; each column is compared with the mean of non-ink pixels 4 to 9 device px above and below it in the glow-on, line-off render. <b>Glow against page</b> compares that same ring with the glow-off render.<br><br><b>Worst body-text contrast inside the glow (needs 4.5), glow-off baseline in the first column; columns are intensity 1 / 2 / 3.</b><table style="border-collapse:collapse;font:11px var(--font-mono);margin:6px 0 12px;color:#bdb5cc"><tr><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">host (profile)</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">baseline</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 40</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 80</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 140</th></tr><tr><td style="padding:2px 10px 2px 0">paper (light)</td><td style="padding:2px 10px 2px 0">13.98</td><td style="padding:2px 10px 2px 0">13.69 / 12.85 / 11.31</td><td style="padding:2px 10px 2px 0">12.04 / 9.92 / 7.21</td><td style="padding:2px 10px 2px 0">11.23 / 8.78 / 5.94</td></tr><tr><td style="padding:2px 10px 2px 0">dark (dark)</td><td style="padding:2px 10px 2px 0">11.15</td><td style="padding:2px 10px 2px 0">10.33 / 9.40 / 8.16</td><td style="padding:2px 10px 2px 0">9.06 / 7.12 / <b>4.93</b></td><td style="padding:2px 10px 2px 0">8.46 / 6.30 / <b>4.09 fails</b></td></tr><tr><td style="padding:2px 10px 2px 0">image (image)</td><td style="padding:2px 10px 2px 0">2.36 to 2.42</td><td style="padding:2px 10px 2px 0">2.45 / 2.46 / 2.46</td><td style="padding:2px 10px 2px 0">2.37 / 2.36 / 2.35</td><td style="padding:2px 10px 2px 0">2.34 / 2.32 / 2.24</td></tr></table>Paper and dark: the body text stays at or above 4.5:1 everywhere except dark with 140px at intensity 3 (4.09). The largest setting that holds on dark is 80px at intensity 3 (4.93, a thin margin) or 140px at intensity 2 (6.30). Paper has no failing cell. <b>Image: the baseline is already 2.4:1 before any glow</b> (white text on the sky-blue and amber part of the gradient, in the lab host itself), so nothing passes, and the question becomes whether the glow makes it worse: at 80px it is within 0.01 of the baseline, at 140px and intensity 3 it is 0.12 below it (2.24 against 2.36). The 40px columns are slightly above the baseline only because a smaller footprint contains different cells.<br><br><b>Line core against its surroundings, median (p10), glow on; without the glow the same measure is paper 7.74, dark 17.38, image 2.74 (2.48).</b><table style="border-collapse:collapse;font:11px var(--font-mono);margin:6px 0 12px;color:#bdb5cc"><tr><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">host</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 40 (I 1 / 2 / 3)</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 80</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 140</th></tr><tr><td style="padding:2px 10px 2px 0">paper</td><td style="padding:2px 10px 2px 0">6.76 (6.26) / 6.08 (5.21) / 5.17 (3.97)</td><td style="padding:2px 10px 2px 0">6.55 (6.21) / 5.69 (5.14) / 4.61 (3.86)</td><td style="padding:2px 10px 2px 0">6.35 (6.21) / 5.39 (5.13) / 4.21 (3.83)</td></tr><tr><td style="padding:2px 10px 2px 0">dark</td><td style="padding:2px 10px 2px 0">15.09 (13.47) / 12.91 (10.13) / 10.00 (6.62)</td><td style="padding:2px 10px 2px 0">14.43 (13.30) / 11.65 (9.90) / 8.22 (6.35)</td><td style="padding:2px 10px 2px 0">13.88 (13.22) / 10.69 (9.82) / 7.24 (6.26)</td></tr><tr><td style="padding:2px 10px 2px 0">image</td><td style="padding:2px 10px 2px 0">3.15 (2.68) / 3.54 (2.85) / 4.18 (3.10)</td><td style="padding:2px 10px 2px 0">3.30 (2.83) / 3.81 (3.14) / 4.71 (3.61)</td><td style="padding:2px 10px 2px 0">3.37 (2.96) / 4.00 (3.42) / 5.16 (4.25)</td></tr></table>The glow lowers the line contrast on paper and dark (it raises the surroundings toward the line colour) and raises it on image (the dark bloom is what makes the white line stand out: 2.74 without, up to 5.16 with). Every paper and dark cell is above 3.8:1 at p10. The image cells only pass 3:1 at p10 from intensity 2 and 80px upward (3.14), but the worst column is lower (min 2.82 at 80px and intensity 2).<br><br><b>Glow against the page, median at the ring (how visible the bloom itself is).</b><table style="border-collapse:collapse;font:11px var(--font-mono);margin:6px 0 12px;color:#bdb5cc"><tr><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">host</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 40 (I 1 / 2 / 3)</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 80</th><th style="text-align:left;padding:2px 10px 2px 0;color:#8a83a0">R 140</th></tr><tr><td style="padding:2px 10px 2px 0">paper</td><td style="padding:2px 10px 2px 0">1.14 / 1.28 / 1.50</td><td style="padding:2px 10px 2px 0">1.18 / 1.36 / 1.69</td><td style="padding:2px 10px 2px 0">1.22 / 1.44 / 1.84</td></tr><tr><td style="padding:2px 10px 2px 0">dark</td><td style="padding:2px 10px 2px 0">1.15 / 1.35 / 1.74</td><td style="padding:2px 10px 2px 0">1.20 / 1.49 / 2.12</td><td style="padding:2px 10px 2px 0">1.25 / 1.63 / 2.41</td></tr><tr><td style="padding:2px 10px 2px 0">image</td><td style="padding:2px 10px 2px 0">1.16 / 1.30 / 1.54</td><td style="padding:2px 10px 2px 0">1.20 / 1.40 / 1.74</td><td style="padding:2px 10px 2px 0">1.24 / 1.48 / 1.90</td></tr></table>These are low by nature: a bloom is a tint, not an edge. Intensity 1 is not more than 1.25:1 on any host. The same ring is visible to the eye in <em>s19b-sweep1-*.png</em> from intensity 2 upward.<br><br><b>The 50%-lightness rule, retested for a glow over page text.</b> Sweep of the glow colour lightness (saturation 90%, hue 190 to 194) at 80px, 12 readers: worst text contrast at intensity 2 / 3, paper (dark text): L20 10.08 / 7.47, L50 9.11 / 6.30, L80 8.70 / 5.90. Dark: L30 7.61 / 5.67, L50 7.11 / 4.91, L70 6.98 / 4.79, L90 6.78 / 4.55. Image (white text), line contrast median at intensity 3: L10 4.70, L20 3.99, L30 3.41, L40 2.92, L50 2.48. <b>It does not hold as stated, and the number is not the right variable here.</b> On dark, lightness from 30% to 90% moves the worst text contrast by only 1.1 at intensity 3 and 0.8 at intensity 2; 50% is not a threshold. What decides the text contrast is the intensity and the radius, because the glow sits on top of the text and tints the glyphs as well as the background. On paper the direction is inverted: a darker glow is better, both for text (7.47 at 20% against 5.90 at 80%, because a pale glow over dark glyphs lifts them toward the background) and for visibility (1.85 against 1.12); the rule there is a floor, not a cap. On image the glow has to be dark, about 20% or less, to keep the line at 4:1. A rule that does fit the numbers: the composite background under body text must stay inside the band that keeps the text at 4.5:1. For the dark host text (luminance 0.59) that is a background luminance of 0.09 or below; for the paper host text (0.018) it is 0.26 or above. Both are computed from the WCAG formula, not measured as thresholds; the measured settings above are consistent with them.</div>
+  </div>
+  <div class="demo">
+    <div class="hd"><b>Findings</b><i>read me</i></div>
+    <div class="note" style="padding:18px 18px 20px;font-size:12.5px;line-height:1.7" id="lnNoteFindings"><b>Decision as built.</b> Bottom-right, 16px from the right and bottom edges; line 150 x 2px (hit box 174 x 18px, 12px wider each side); glow is a radial-gradient layer with a Gaussian-like stop list, horizontal semi-axis 0.5 x length + R, vertical semi-axis R, so it is an ellipse, not a stadium around the line. <b>Recommended parameters:</b> paper, 80px at intensity 3 (text 7.21, line 4.61, glow against page 1.69); dark, 80px at intensity 2 (text 7.12, line 11.65, glow 1.49) or intensity 3 (text 4.93, glow 2.12); image, 80px at intensity 3 (line 4.71, glow 1.74, text unchanged from its 2.4 baseline). 140px is only acceptable on paper; it is too large on the image host and fails on dark at intensity 3. Hover: glow scale x1.12, opacity x1.22, line +0.6px (2px to 2.6px), with a 140ms transition on the line width; focus draws a 2px outline around the hit box.<br><br><b>Performance, as built.</b> The glow is a static radial-gradient layer; it is never blurred by a filter and has no box-shadow. A reader-count change is a 600ms CSS transition of transform and opacity on one wrapper (will-change set), and the pulse writes transform and opacity on an inner wrapper per frame for about 1.8s. The line is an SVG path of 49 points whose d attribute is rewritten per frame only while a pluck rings (not compositor-only); nothing runs at rest, and the rAF loop stops when the pluck is done. The panel expansion animates width, height and radius for 380ms, which is layout-affecting. Nothing was profiled; these are design choices, not measured frame times.<br><br><b>What worked.</b> Presence carried by the glow is smooth and cannot be read as a number; the pluck is a single damped gesture with no crest train; the glow is the only bloom on the page so the entry and a lens mark are not confused as objects; companion off renders nothing; the reduced-motion path shows a held frame and cuts back; text stays at or above 4.5:1 on paper and dark at the recommended settings.<br><br><b>What did not work, or is uncertain.</b> (1) <b>The line still reads as a strikethrough when it lands on a text line</b> (visible in <em>s19b-sweep1-paper.png</em> and the collision frames). The glow tells the eye it is not a lens mark only if the eye notices the bloom, and at intensity 1 to 2 on paper it is 1.14 to 1.44:1. No line colour, length or thickness tried fixed this; making the line lighter than the near-black text cost contrast (teal core on paper: #0a7d9c 2.83:1, #0891b2 2.19:1, #06a0c4 1.83:1 against the glow, against 9.65:1 for near-black #03242e; the shipped #075a72 is 4.61:1). (2) <b>The image host</b>: the lab text is already 2.4:1 there, a dark bloom is the only thing that works for the line, and it reads as a shadow, not a light; the dual variant looked more like light and measured worse. (3) One reader against two readers is a small step. (4) Profile selection on a real page is unsolved (see the colour note). (5) The collision rule keeps the entry off the chrome but costs it its corner position, and the glow still overlaps the chrome. (6) Measurement limits: one font size and one body text, a single frame geometry, 12 readers for the contrast runs, cells of 4 x 4 CSS px, and only the bottom-right corner of a simulated page, not a real viewport or a real page. (7) The 50% rule result above is for this hue and saturation only. (8) The line and the glow are plain sRGB; wide-gamut or forced-colours modes were not tried. (9) The static undulation and the pluck add, so they can partly cancel depending on phase.<br><br><b>Protocol.</b> The companion room broadcasts presence, which is all this design needs; no reader position is used anywhere in this section.</div>
+  </div>
+</div>
+</div>
+
 <script>
 const body=document.body;
 function wire(id,attr,cb){
@@ -2955,8 +3457,28 @@ wire('particles','data-particles');
 wire('reduce','data-reduce');
 wire('hover',null,v=>{
   const on = v==='on';
-  document.querySelectorAll('.fx-focus-host,.fx-beam,.fx-caustic,.fx-disperse,.mk')
+  document.querySelectorAll('.fx-focus-host,.fx-beam,.fx-caustic,.fx-disperse,.mk,.ln-hit')
     .forEach(el=>el.classList.toggle('is-hover',on));
+});
+
+document.querySelectorAll('[data-proof-segments]').forEach(group=>{
+  group.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    group.querySelectorAll('button').forEach(item=>{
+      item.classList.toggle('active',item===button);
+      item.setAttribute('aria-pressed',item===button?'true':'false');
+    });
+  });
+});
+
+const proofLensToggle=document.querySelector('[data-proof-lens-toggle]');
+proofLensToggle.addEventListener('click',()=>{
+  const selected=document.getElementById('proof-selected-lens');
+  const expanded=selected.hidden;
+  selected.hidden=!expanded;
+  proofLensToggle.setAttribute('aria-expanded',String(expanded));
+  proofLensToggle.textContent=expanded?'Clear selection':'Select a lens';
 });
 
 // bloom replay
@@ -3324,6 +3846,202 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(paintInk);
     paintInk();
   });
 }
+
+/* ---- section 19: the companion entry, a short line with a bloom ----
+   Line = SVG polyline, recomputed only on events (count change, pluck, resize)
+   and every frame only while a pluck is ringing. Glow = one static radial-
+   gradient layer; its state (reader count) is a CSS transition of transform and
+   opacity on .ln-glow, its pulse is transform/opacity written per frame on the
+   inner .ln-glow-p. Nothing animates filter or box-shadow. */
+(()=>{
+const root=document.getElementById('ln'); if(!root) return;
+const NS='http://www.w3.org/2000/svg';
+const TAU=Math.PI*2;
+const LEVEL=[0,0.22,0.40,0.65];          // peak alpha of the glow core for intensity 1..3
+const st={n:5,reduce:false,len:150,th:2,R:80,I:2,chrome:'off'};
+const reduced=()=>st.reduce||body.getAttribute('data-reduce')==='on'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* presence curve: saturating, no steps, so the count cannot be read off it.
+   0 -> faint, 1 -> 0.2, 2 -> 0.36, 5 -> 0.67, 12 -> 0.93 of the way to full. */
+const pres=n=>n<=0?0:1-Math.exp(-n/4.5);
+const glowScale=n=>n<=0?0.40:0.45+0.55*pres(n);
+const glowOpac=n=>n<=0?0.10:0.35+0.65*pres(n);
+/* static undulation with people present: ONE period across the line (two bumps), 1..3px */
+const staticAmp=n=>n<=0?0:Math.min(3,0.9+0.6*Math.log(1+n));
+const PH=0.13;
+/* pluck: two standing modes (1 and 2 half-waves), damped. Line never shows more than two bumps. */
+const MODES=[{m:1,f:1.1,tau:0.55},{m:2,f:2.2,tau:0.35}];
+const PK=6.5, S0=[0.35,0.68,0.42];
+function pluckY(u,age,s0){
+  let y=0;
+  for(const d of MODES){
+    const a=PK*Math.sin(d.m*Math.PI*s0)/d.m;
+    y+=a*Math.exp(-age/d.tau)*Math.cos(TAU*d.f*age)*Math.sin(d.m*Math.PI*u);
+  }
+  return y;
+}
+/* glow pulse: 100ms attack, 450ms decay constant */
+const pulse=age=>age<0?0:age<0.1?age/0.1:Math.exp(-(age-0.1)/0.45);
+const DONE=1.8;
+
+const PAGE='<div class="ln-page"><h4>Why tide pools stay warm</h4>'
+ +'<p>On a still afternoon the water in a shallow pool can be ten degrees warmer than the sea that feeds it. The rock holds the morning sun, and the thin layer of water above it has nowhere to send the heat, so the warmth builds through the long hours before the tide returns.</p>'
+ +'<p>Anemones close up when the pool gets too hot, and small crabs retreat under ledges where the water stays cooler. None of this is dramatic; it is a slow negotiation between sun, stone and tide that repeats twice a day along every rocky coast in the world.</p>'
+ +'<p>When the tide returns, the pool is rinsed in a few minutes. Whatever lived through the heat is now sitting in fresh cold water, and the whole cycle starts again a few hours later with the next low tide, the next bright stretch of afternoon, the next slow warming.</p>'
+ +'<p>Researchers who track these pools wait at the edge with thermometers taped to sticks, and write down numbers that nobody outside the field will ever read, although the long records are starting to matter for other reasons entirely.</p>'
+ +'<p>A single pool can hold a dozen species that would never share a home anywhere else, and each of them has settled on a different answer to the same problem of heat, salt and waiting for the water to come back in.</p></div>'
+ +'<div class="ln-fx ln-cookie"><span>This site uses cookies to remember your choices.</span><b>Accept</b></div>'
+ +'<div class="ln-fx ln-chat">?</div><div class="ln-fx ln-btt">&uarr;</div>';
+
+const insts=[];
+const num=(v,d)=>v!=null&&v!==''?+v:d;
+function mount(el){
+  const d=el.dataset;
+  const inst={el,live:d.live==='1',off:d.off==='1',fixed:{},plucks:[],p:0,open:false,
+    page:d.gp||'auto',age:d.age!=null?+d.age:null,chrome:d.chrome||null};
+  ['n','len','th','r','i'].forEach(k=>{ if(d[k]!=null) inst.fixed[k]=+d[k]; });
+  el.insertAdjacentHTML('afterbegin',PAGE);
+  insts.push(inst);
+  if(inst.off) return;
+  const hit=document.createElement('button');
+  hit.className='ln-hit'; hit.type='button'; hit.setAttribute('aria-label','Open companion mode');
+  hit.innerHTML='<span class="ln-glow"><span class="ln-glow-p"></span></span>';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','ln-svg');
+  inst.path=document.createElementNS(NS,'path'); svg.appendChild(inst.path);
+  hit.appendChild(svg); el.appendChild(hit);
+  inst.hit=hit; inst.glow=hit.firstChild; inst.glowP=inst.glow.firstChild;
+  if(d.hit==='1') hit.classList.add('show-hit');
+  if(d.gp) el.setAttribute('data-gp',d.gp); else el.setAttribute('data-gp','auto');
+  if(d.chrome) el.setAttribute('data-chrome',d.chrome);
+  const pn=document.createElement('div'); pn.className='ln-panel';
+  pn.innerHTML='<div class="ln-pn"><div class="ln-pn-h"><b>Reading together</b><button class="ln-pn-x" type="button">Collapse</button></div>'
+    +'<div class="ln-pn-msg"><em>mira</em> this paragraph is the crux</div><div class="ln-pn-in">Say something…</div></div>';
+  el.appendChild(pn); inst.panel=pn;
+  if(d.p!=null){ inst.p=+d.p; inst.open=inst.p>=1; }
+  hit.addEventListener('click',()=>setOpen(inst,!inst.open));
+  pn.querySelector('.ln-pn-x').addEventListener('click',()=>setOpen(inst,false));
+  if(d.age!=null){ inst.plucks=[{s0:S0[0],frozen:+d.age}]; }
+}
+function resolve(inst){
+  const f=inst.fixed, L=inst.live;
+  return {n:f.n!=null?f.n:st.n,len:f.len!=null?f.len:(L?st.len:150),th:f.th!=null?f.th:(L?st.th:2),
+    R:f.r!=null?f.r:(L?st.R:80),I:f.i!=null?f.i:(L?st.I:2),chrome:inst.chrome||(L?st.chrome:'off')};
+}
+/* collision rule: see the findings note. Returns {right,bottom} margins in px. */
+function placement(inst,P){
+  const el=inst.el, M=(el.classList.contains('ln-md')?12:16);
+  let right=M,bottom=M,yielded=false;
+  if(P.chrome!=='avoid') return {right,bottom,yielded};
+  const W=el.clientWidth,H=el.clientHeight,w=P.len+24,h=18,GAP=10;
+  const fr=el.getBoundingClientRect();
+  const obs=[...el.querySelectorAll('.ln-fx')].filter(o=>getComputedStyle(o).display!=='none').map(o=>{
+    const r=o.getBoundingClientRect(); return {l:r.left-fr.left,r:r.right-fr.left,t:r.top-fr.top,b:r.bottom-fr.top};});
+  for(let i=0;i<6;i++){
+    const E={l:W-right-w-GAP,r:W-right+GAP,t:H-bottom-h-GAP,b:H-bottom+GAP};
+    const o=obs.find(o=>o.l<E.r&&o.r>E.l&&o.t<E.b&&o.b>E.t);
+    if(!o) break;
+    if(o.r-o.l>=0.5*W) bottom=H-o.t+GAP;      // wide bar (cookie banner): ride above it
+    else right=W-o.l+GAP+12;                   // corner widget: slide left of it
+    if(bottom>0.45*H||right>0.6*W){ right=M; bottom=M; yielded=true; break; }
+  }
+  return {right,bottom,yielded};
+}
+function render(inst,now){
+  if(inst.off) return;
+  const P=resolve(inst), el=inst.el;
+  el.style.setProperty('--len',P.len+'px'); el.style.setProperty('--th',P.th+'px');
+  el.style.setProperty('--R',P.R+'px'); el.style.setProperty('--gi',LEVEL[P.I]);
+  el.setAttribute('data-chrome',P.chrome);
+  const pl=placement(inst,P);
+  el.style.setProperty('--mr',pl.right+'px'); el.style.setProperty('--mb',pl.bottom+'px');
+  inst.placed=pl;
+  // glow state
+  el.style.setProperty('--gs',glowScale(P.n)); el.style.setProperty('--go',glowOpac(P.n));
+  inst.glow.style.setProperty('--gs',glowScale(P.n)); inst.glow.style.setProperty('--go',glowOpac(P.n));
+  // panel geometry
+  const hp=inst.panel;
+  hp.style.setProperty('--w0',P.len+24); hp.style.setProperty('--h0',18);
+  hp.style.setProperty('--w1',232); hp.style.setProperty('--h1',el.classList.contains('ln-md')?132:150);
+  hp.style.setProperty('--p',inst.p);
+  inst.hit.style.opacity=inst.p>0.02?Math.max(0,1-inst.p*2.2):1;
+  // line
+  const W=P.len, a=staticAmp(P.n), pk=inst.plucks[0];
+  let age=null;
+  if(pk) age=pk.frozen!=null?pk.frozen:(now-pk.t0)/1000;
+  const N=48, y0=9, x0=12; let dd='';
+  for(let i=0;i<=N;i++){
+    const u=i/N; let y=y0+a*Math.sin(TAU*(u+PH));
+    for(const q of inst.plucks){ const ag=q.frozen!=null?q.frozen:(now-q.t0)/1000; y+=pluckY(u,ag,q.s0); }
+    dd+=(i?'L':'M')+(x0+W*u).toFixed(2)+' '+y.toFixed(2);
+  }
+  inst.path.setAttribute('d',dd);
+  // pulse
+  let pv=0; for(const q of inst.plucks){ const ag=q.frozen!=null?q.frozen:(now-q.t0)/1000; pv=Math.max(pv,q.hold?1:pulse(ag)); }
+  inst.glowP.style.transform='scale('+(1+0.25*pv).toFixed(3)+')';
+  inst.glowP.style.opacity=(0.72+0.28*pv).toFixed(3);
+}
+function setOpen(inst,open){
+  inst.open=open; inst.panel.classList.toggle('is-open',open);
+  const t0=performance.now(), from=inst.p, to=open?1:0;
+  if(reduced()){ inst.p=to; render(inst,performance.now()); return; }
+  (function step(now){
+    const k=Math.min(1,(now-t0)/380), e=1-Math.pow(1-k,3);
+    inst.p=from+(to-from)*e; render(inst,now);
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+let raf=0;
+function tick(now){
+  raf=0; let live=false;
+  insts.forEach(i=>{
+    if(i.off||!i.plucks.length) return;
+    i.plucks=i.plucks.filter(q=>q.frozen!=null||(now-q.t0)/1000<DONE);
+    render(i,now); if(i.plucks.some(q=>q.frozen==null)) live=true;
+  });
+  if(live) raf=requestAnimationFrame(tick);
+}
+function renderAll(){ const now=performance.now(); insts.forEach(i=>render(i,now)); }
+let pk=0;
+function pluck(){
+  const now=performance.now(), s0=S0[pk++%S0.length];
+  insts.filter(i=>i.live&&!i.off).forEach(i=>{
+    if(reduced()){
+      // reduced motion: one frozen frame (line shape at 0.04s, glow held bright), cut back after 1.5s, no interpolation
+      i.plucks=[{s0,frozen:0.04,hold:true}]; render(i,now);
+      clearTimeout(i.rt); i.rt=setTimeout(()=>{i.plucks=[];render(i,performance.now());},1500);
+    } else { i.plucks.push({s0,t0:now}); }
+  });
+  if(!raf&&!reduced()) raf=requestAnimationFrame(tick);
+}
+// sweep grids are generated so each cell is a real instance with its own parameters
+(function buildSweeps(){
+  const s1=document.getElementById('lnSweep1'), s2=document.getElementById('lnSweep2');
+  const cell=(label,attrs)=>'<figure class="ln-cell"><div class="ln-state-label">'+label+'</div><div class="host ln-frame ln-md" '+attrs+'></div></figure>';
+  if(s1){ let h=''; for(const I of [1,2,3]){ h+='<div style="display:flex;flex-wrap:nowrap">'; for(const R of [40,80,140]) h+=cell('R '+R+' / I '+I,'data-n="12" data-len="150" data-th="2" data-r="'+R+'" data-i="'+I+'"'); h+='</div>'; } s1.innerHTML=h; s1.style.flexDirection='column'; s1.style.alignItems='center'; }
+  if(s2){ let h=''; for(const L of [120,150]) for(const T of [1.5,2.5]) h+=cell(L+' x '+T,'data-n="5" data-len="'+L+'" data-th="'+T+'" data-r="80" data-i="2"'); s2.innerHTML=h; }
+})();
+document.querySelectorAll('#ln .ln-frame').forEach(mount);
+renderAll();
+function seg(id,cb){
+  document.getElementById(id).addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));
+    cb(b.dataset.v);
+  });
+}
+seg('lnN',v=>{st.n=+v;renderAll();});
+seg('lnLen',v=>{st.len=+v;renderAll();});
+seg('lnTh',v=>{st.th=+v;renderAll();});
+seg('lnR',v=>{st.R=+v;renderAll();});
+seg('lnI',v=>{st.I=+v;renderAll();});
+seg('lnGp',v=>{insts.filter(i=>i.live).forEach(i=>i.el.setAttribute('data-gp',v));});
+seg('lnHit',v=>root.classList.toggle('ln-show-hit',v==='on'));
+seg('lnChrome',v=>{st.chrome=v;renderAll();});
+seg('lnReduce',v=>{st.reduce=v==='on';root.classList.toggle('ln-reduce',st.reduce);});
+root.querySelectorAll('[data-pluck]').forEach(b=>b.addEventListener('click',()=>pluck()));
+['host','mode','palette'].forEach(id=>{const e=document.getElementById(id); if(e) e.addEventListener('click',()=>requestAnimationFrame(renderAll));});
+let rt=0; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderAll,80);});
+window.lnLab={pluck,renderAll,insts,st,LEVEL};
+})();
 </script>
 </body>
 </html>

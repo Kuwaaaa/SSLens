@@ -1,31 +1,38 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Lens } from "@lumen/schema";
+import { ReferenceToken, referencePresentation } from "../../reference-token";
 
-const LENS_REF_RE = /\[\[lens:([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+const LENS_REF_RE = /\[\[(lens|url):([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
 export interface ReferenceAwareEditorHandle {
   focus: () => void;
   getSelection: () => [number, number];
   replaceSelection: (before: string, after: string, placeholder: string) => void;
   insertReference: (lensId: string) => void;
+  replaceReference: (raw: string, replacement: string) => void;
 }
 
 interface ReferenceAwareEditorProps {
   value: string;
   knownLenses: Lens[];
+  currentRoomId?: string;
+  unavailableLensIds?: ReadonlySet<string>;
   placeholder: string;
   onChange: (value: string, selection: [number, number]) => void;
+  onReferenceOpen?: (raw: string, anchor: HTMLElement) => void;
+  onReferenceReplace?: (raw: string) => void;
 }
 
 interface EditorToken {
-  kind: "text" | "lens";
+  kind: "text" | "lens" | "url";
   value: string;
   raw: string;
   label?: string;
 }
 
 export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, ReferenceAwareEditorProps>(function ReferenceAwareEditor(
-  { value, knownLenses, placeholder, onChange },
+  { value, knownLenses, currentRoomId, unavailableLensIds, placeholder, onChange, onReferenceOpen, onReferenceReplace },
   forwardedRef,
 ) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -34,6 +41,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
   const inputSelectionRef = useRef<{ selection: [number, number]; inputType: string; data: string } | null>(null);
   const composingRef = useRef(false);
   const [revealedReference, setRevealedReference] = useState<string | null>(null);
+  const [referenceMounts, setReferenceMounts] = useState<{ chip: HTMLElement; token: EditorToken }[]>([]);
 
   function commit(nextValue: string, selection: [number, number]) {
     pendingSelectionRef.current = selection;
@@ -66,6 +74,12 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
       const inserted = `${spacerBefore}[[lens:${lensId}]]${spacerAfter}`;
       commit(prefix + inserted + suffix, [start + inserted.length, start + inserted.length]);
     },
+    replaceReference(raw, replacement) {
+      const replaced = replaceReferenceInBody(value, raw, replacement);
+      if (!replaced) return;
+      setRevealedReference(null);
+      commit(replaced.value, [replaced.start + replacement.length, replaced.start + replacement.length]);
+    },
   }), [value, onChange]);
 
   useLayoutEffect(() => {
@@ -76,11 +90,29 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
     const shouldRender = currentValue !== value || containsRawLensReference(editor) || missingSentinel;
     const selection = pendingSelectionRef.current ?? (shouldRender ? readSourceSelection(editor) : null);
     if (shouldRender) {
-      renderEditor(editor, value, knownLenses);
+      setReferenceMounts(renderEditor(editor, value));
     }
     if (selection) setSourceSelection(editor, selection);
     pendingSelectionRef.current = null;
   }, [value, knownLenses]);
+
+  useLayoutEffect(() => {
+    for (const { chip, token } of referenceMounts) {
+      const lens = knownLenses.find((candidate) => candidate.id === token.value);
+      const unavailable = token.kind === "lens" && !!unavailableLensIds?.has(token.value);
+      chip.setAttribute("aria-label", referencePresentation({ kind: token.kind as "lens" | "url", value: token.value, label: token.label, lens, currentRoomId, unavailable }).accessibleName);
+      chip.classList.toggle("unavailable", unavailable);
+      if (unavailable) {
+        chip.setAttribute("aria-disabled", "true");
+        chip.removeAttribute("role");
+        chip.title = "Unavailable reference; press Backspace to remove";
+      } else {
+        chip.removeAttribute("aria-disabled");
+        chip.setAttribute("role", "button");
+        chip.title = "Reference options";
+      }
+    }
+  }, [referenceMounts, knownLenses, currentRoomId, unavailableLensIds]);
 
   useEffect(() => {
     editorRef.current?.focus();
@@ -129,6 +161,15 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
     commit(nextValue, [start, start]);
   }
 
+  function openReference() {
+    const chip = referenceMounts.find(({ token }) => token.raw === revealedReference)?.chip;
+    if (revealedReference && chip) onReferenceOpen?.(revealedReference, chip);
+  }
+
+  const revealedMount = referenceMounts.find(({ token }) => token.raw === revealedReference);
+  const revealedLens = revealedMount?.token.kind === "lens" ? knownLenses.find((candidate) => candidate.id === revealedMount.token.value) : undefined;
+  const detailStyle = revealedMount && editorRef.current ? referenceDetailPosition(revealedMount.chip, editorRef.current.parentElement) : undefined;
+
   return (
     <div className="composer-reference-editor-shell">
       <div
@@ -165,6 +206,12 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         onKeyDown={(event) => {
           // Keys pressed while an IME is composing (including Enter to confirm) belong to the IME.
           if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) return;
+          const chip = (event.target as Element).closest<HTMLElement>(".composer-reference-chip");
+          if (chip && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            setRevealedReference(chip.getAttribute("aria-disabled") === "true" ? null : chip.dataset.referenceRaw ?? null);
+            return;
+          }
           if (event.key === "Enter") {
             event.preventDefault();
             insertPlainText("\n");
@@ -172,6 +219,17 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
           }
           if (event.ctrlKey || event.metaKey || event.altKey) return;
           const selection = readSourceSelection(editorRef.current) ?? lastSelectionRef.current;
+          if (event.key === "Backspace" || event.key === "Delete") {
+            const chipStart = chip && editorRef.current ? sourceOffset(editorRef.current, chip, 0) : null;
+            const deletionSelection: [number, number] = chipStart === null ? selection : [chipStart, chipStart + (chip?.dataset.referenceRaw?.length ?? 0)];
+            const deletion = deleteReferenceAtSelection(value, deletionSelection, event.key === "Backspace" ? "backward" : "forward");
+            if (deletion) {
+              event.preventDefault();
+              setRevealedReference(null);
+              commit(deletion.value, deletion.selection);
+              return;
+            }
+          }
           // Newlines are owned by the source string (see insertPlainText); deleting one natively
           // would remove the trailing-line sentinel instead of the "\n".
           const collapsed = selection[0] === selection[1];
@@ -211,19 +269,38 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         }}
         onClick={(event) => {
           const chip = (event.target as Element).closest<HTMLElement>(".composer-reference-chip");
-          setRevealedReference(chip?.dataset.referenceRaw ?? null);
+          setRevealedReference(chip?.getAttribute("aria-disabled") === "true" ? null : chip?.dataset.referenceRaw ?? null);
         }}
       />
+      {referenceMounts.map(({ chip, token }, index) => {
+        const lens = knownLenses.find((candidate) => candidate.id === token.value);
+        const reference = { kind: token.kind as "lens" | "url", value: token.value, label: token.label, lens, currentRoomId, unavailable: unavailableLensIds?.has(token.value) };
+        return createPortal(<ReferenceToken {...reference} variant="editor" />, chip, index.toString());
+      })}
       {revealedReference && (
-        <div className="composer-reference-detail">
-          <code>{revealedReference.slice(2, -2)}</code>
-          <button type="button" onClick={() => { void navigator.clipboard.writeText(revealedReference); }}>Copy</button>
+        <div className="composer-reference-detail" style={detailStyle}>
+          {revealedMount && <ReferenceToken kind={revealedMount.token.kind as "lens" | "url"} value={revealedMount.token.value} label={revealedMount.token.label} lens={revealedLens} currentRoomId={currentRoomId} variant="picker" />}
+          <button type="button" onClick={openReference}>Open</button>
+          <button type="button" onClick={() => onReferenceReplace?.(revealedReference)}>Replace</button>
           <button type="button" onClick={removeReference}>Remove</button>
         </div>
       )}
     </div>
   );
 });
+
+function referenceDetailPosition(chip: HTMLElement, shell: HTMLElement | null): React.CSSProperties | undefined {
+  if (!shell) return undefined;
+  const chipRect = chip.getBoundingClientRect();
+  const shellRect = shell.getBoundingClientRect();
+  const below = chipRect.bottom + 48 <= window.innerHeight;
+  return {
+    top: below ? chipRect.bottom - shellRect.top + 6 : chipRect.top - shellRect.top - 42,
+    left: Math.max(0, Math.min(shellRect.width - 260, chipRect.left - shellRect.left)),
+    right: "auto",
+    bottom: "auto",
+  };
+}
 
 export function tokenizeComposerBody(body: string): EditorToken[] {
   const tokens: EditorToken[] = [];
@@ -232,28 +309,48 @@ export function tokenizeComposerBody(body: string): EditorToken[] {
   let match: RegExpExecArray | null;
   while ((match = LENS_REF_RE.exec(body)) !== null) {
     if (match.index > lastIndex) tokens.push({ kind: "text", value: body.slice(lastIndex, match.index), raw: body.slice(lastIndex, match.index) });
-    tokens.push({ kind: "lens", value: match[1].trim(), label: match[2]?.trim(), raw: match[0] });
+    tokens.push({ kind: match[1] as "lens" | "url", value: match[2].trim(), label: match[3]?.trim(), raw: match[0] });
     lastIndex = match.index + match[0].length;
   }
   if (lastIndex < body.length) tokens.push({ kind: "text", value: body.slice(lastIndex), raw: body.slice(lastIndex) });
   return tokens;
 }
 
-function renderEditor(editor: HTMLElement, body: string, knownLenses: Lens[]) {
+function renderEditor(editor: HTMLElement, body: string) {
+  const mounts: { chip: HTMLElement; token: EditorToken }[] = [];
+  const tokens = tokenizeComposerBody(body);
+  let consumedTextPrefix = 0;
   editor.replaceChildren();
-  for (const token of tokenizeComposerBody(body)) {
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
     if (token.kind === "text") {
-      editor.append(document.createTextNode(token.value));
+      editor.append(document.createTextNode(token.value.slice(consumedTextPrefix)));
+      consumedTextPrefix = 0;
       continue;
     }
-    const lens = knownLenses.find((candidate) => candidate.id === token.value);
     const chip = document.createElement("span");
     chip.className = "composer-reference-chip";
     chip.contentEditable = "false";
     chip.dataset.referenceRaw = token.raw;
-    chip.textContent = token.label || referenceLabel(lens, token.value);
-    chip.title = "Click to show reference ID";
-    editor.append(chip);
+    chip.tabIndex = 0;
+    chip.setAttribute("role", "button");
+    chip.title = "Reference options";
+    const next = tokens[index + 1];
+    const punctuation = next?.kind === "text" ? next.value.match(/^[.,!?;:)\]}%]+/)?.[0] ?? "" : "";
+    if (punctuation) {
+      const run = document.createElement("span");
+      run.className = "composer-reference-run";
+      run.append(chip);
+      const punctuationNode = document.createElement("span");
+      punctuationNode.className = "composer-reference-punctuation";
+      punctuationNode.textContent = punctuation;
+      run.append(punctuationNode);
+      editor.append(run);
+      consumedTextPrefix = punctuation.length;
+    } else {
+      editor.append(chip);
+    }
+    mounts.push({ chip, token });
   }
   // A trailing "\n" has no visible line under pre-wrap; the sentinel gives the caret somewhere to sit.
   if (body.endsWith("\n")) {
@@ -261,6 +358,32 @@ function renderEditor(editor: HTMLElement, body: string, knownLenses: Lens[]) {
     sentinel.dataset.lumenSentinel = "";
     editor.append(sentinel);
   }
+  return mounts;
+}
+
+export function deleteReferenceAtSelection(body: string, selection: [number, number], direction: "backward" | "forward"): { value: string; selection: [number, number] } | null {
+  let offset = 0;
+  let [start, end] = selection;
+  let matched = false;
+  for (const token of tokenizeComposerBody(body)) {
+    const tokenEnd = offset + token.raw.length;
+    const intersects = start === end
+      ? direction === "backward" ? start > offset && start <= tokenEnd : start >= offset && start < tokenEnd
+      : start < tokenEnd && end > offset;
+    if (token.kind !== "text" && intersects) {
+      start = Math.min(start, offset);
+      end = Math.max(end, tokenEnd);
+      matched = true;
+    }
+    offset = tokenEnd;
+  }
+  return matched ? { value: body.slice(0, start) + body.slice(end), selection: [start, start] } : null;
+}
+
+export function replaceReferenceInBody(body: string, raw: string, replacement: string): { value: string; start: number } | null {
+  const start = body.indexOf(raw);
+  if (start < 0) return null;
+  return { value: body.slice(0, start) + replacement + body.slice(start + raw.length), start };
 }
 
 // Our trailing-line sentinel, or the placeholder <br> Chrome inserts to keep an emptied last line
@@ -270,19 +393,12 @@ function isSentinel(node: Node): boolean {
   return node.dataset.lumenSentinel !== undefined || (node.tagName === "BR" && node.nextSibling === null);
 }
 
-function referenceLabel(lens: Lens | undefined, id: string): string {
-  if (!lens) return `Lens ${id.slice(0, 8)}...`;
-  const author = lens.anonymous ? "Anonymous" : `@${lens.author?.handle ?? "unknown"}`;
-  const summary = lens.body.replace(/\s+/g, " ").trim();
-  return `${author} · ${summary.length > 34 ? summary.slice(0, 34).trimEnd() + "..." : summary}`;
-}
-
-function serializeEditor(editor: HTMLElement): string {
+export function serializeEditor(editor: HTMLElement): string {
   return [...editor.childNodes].map(serializeNode).join("");
 }
 
 function serializeNode(node: Node): string {
-  if (node.nodeType === Node.TEXT_NODE) return node.nodeValue ?? "";
+  if (node.nodeType === Node.TEXT_NODE) return (node.nodeValue ?? "").replace(/\u2060/g, "");
   if (!(node instanceof HTMLElement) || isSentinel(node)) return "";
   if (node.dataset.referenceRaw) return node.dataset.referenceRaw;
   if (node.tagName === "BR") return "\n";
@@ -291,7 +407,7 @@ function serializeNode(node: Node): string {
 }
 
 function containsRawLensReference(editor: HTMLElement): boolean {
-  return [...editor.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && /\[\[lens:[^\]]+\]\]/.test(node.nodeValue ?? ""));
+  return [...editor.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && /\[\[(?:lens|url):[^\]]+\]\]/.test(node.nodeValue ?? ""));
 }
 
 // Derived from serializeNode so DOM offsets and the serialized source can never disagree.

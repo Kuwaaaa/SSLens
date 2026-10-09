@@ -257,6 +257,7 @@ export type CompanionClientMessage =
   | { type: "companion_chat"; body: string };
 
 export type CompanionServerMessage =
+  | { type: "companion_status"; occupied: boolean }
   | { type: "companion_presence"; users: string[] }
   | { type: "companion_joined"; userId: string; users: string[] }
   | { type: "companion_left"; userId: string; users: string[] }

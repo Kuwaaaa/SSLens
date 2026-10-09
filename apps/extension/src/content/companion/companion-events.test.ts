@@ -3,10 +3,18 @@ import { describe, expect, test } from "bun:test";
 import {
   companionEmojiForEvent,
   companionMessagesForEvent,
+  companionOccupancyForEvent,
   companionUsersForEvent,
 } from "./companion-events";
 
 describe("companion events", () => {
+  test("reads only boolean occupancy without participant identities", () => {
+    expect(companionOccupancyForEvent({ type: "companion_status", occupied: true })).toBe(true);
+    expect(companionOccupancyForEvent({ type: "companion_status", occupied: false })).toBe(false);
+    expect(companionOccupancyForEvent({ type: "companion_status", occupied: "yes" })).toBeNull();
+    expect(companionOccupancyForEvent({ type: "companion_presence", users: ["a"] })).toBeNull();
+  });
+
   test("derives presence user lists from room events", () => {
     expect(companionUsersForEvent([], { type: "companion_presence", users: ["a", "b"] })).toEqual(["a", "b"]);
     expect(companionUsersForEvent(["a"], { type: "companion_joined", userId: "b" })).toEqual(["a", "b"]);

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-28",
+  "updatedAt": "2026-10-09",
   "statusOrder": [
     "now",
     "ongoing",
@@ -241,18 +241,18 @@
       "status": "ongoing",
       "phase": "Beta Quality",
       "progress": 88,
-      "currentStage": "Visual QA",
+      "currentStage": "Lens surface phase 2 verified; full theme QA remains",
       "summary": "Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.",
       "why": "lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.",
       "notePath": "./features/theme-system.md",
-      "resumePoint": "Theme switching has a documented specimen/manual QA checklist. Continue by running Classic and Signal through the checklist on real pages, then gradually replace CSS override rules with direct token consumption.",
+      "resumePoint": "Approved Lens surface phases 1 and 2 are complete: opaque hue-194 paper, shared prose reference tokens, and a height-capped flat passage thread. Mocked-bridge Chromium verification covers scrolling position, one-entry expansion, anchor hover/focus, keyboard/touch controls, both themes and viewport clamping. Keep in-card Peek/Push navigation and composer simplification for phases 3 and 4; real-site/live-worker QA remains.",
       "nextActions": [
         "Run the theme QA checklist across Classic and Signal on real pages from both popup and webpage InfoPanel entry points",
         "Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior",
         "Progressively replace the post-hoc CSS override layer with direct token consumption in component styles",
         "Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable"
       ],
-      "lastWorkedAt": "2026-08-09",
+      "lastWorkedAt": "2026-10-09",
       "scope": [
         "Core theme contract",
         "Extension CSS token extraction",
@@ -316,6 +316,18 @@
           "title": "Visual QA",
           "status": "now",
           "updatedAt": "2026-08-09"
+        },
+        {
+          "id": "lens-surface-phase1",
+          "title": "Lens surface foundation and unified reference tokens",
+          "status": "done",
+          "updatedAt": "2026-10-02"
+        },
+        {
+          "id": "passage-thread-phase2",
+          "title": "Height-capped passage thread and reference-token polish",
+          "status": "done",
+          "updatedAt": "2026-10-02"
         }
       ],
       "updates": [
@@ -348,6 +360,21 @@
           "date": "2026-09-25",
           "kind": "priority",
           "text": "Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot."
+        },
+        {
+          "date": "2026-10-02",
+          "kind": "verification",
+          "text": "Completed approved Lens surface phase 1 against lens-surface-lab Proposed variants: shared opaque light paper for Classic/Signal, hue-194 value hierarchy, type-pill removal, shared reference glyph/label/scope states, refs-only pills, atomic editor deletion, and unavailable refs without a removed-Lens banner. Typecheck, unit tests, production build, and a mocked-bridge Chromium fixture passed; screenshots are in tmp-shots/impl/phase1/. Signal night chrome and legacy marker palettes remain outside the reading-surface adapter; no later-phase navigation or composer restructuring was built."
+        },
+        {
+          "date": "2026-10-02",
+          "kind": "verification",
+          "text": "Completed approved Lens surface phase 2: shared majority/intersection/union passage rule, preserved root-first and range-specific cluster order, flat capped thread with initial three/more loading, scroll position hints, one expanded entry, keyboard navigation, exact temporary anchor highlights, hover/focus/touch actions and eligible re-anchoring. Lightened composer references and ellipsized unboxed scope suffixes. Typecheck, full tests (70 extension tests), production build and mocked-bridge Chromium checks passed; 11 screenshots are in tmp-shots/impl/phase2/. Reference append/Back remains unchanged; phases 3 and 4 are not implemented."
+        },
+        {
+          "date": "2026-10-09",
+          "kind": "progress",
+          "text": "Owner approved the lumen style profile at tools/art-director/profiles/lumen/style-profile.md. It defines a closed motion vocabulary (Enter, Bloom, Expand, Toss, plus the new Settle and Handoff), a two-curve rule (functional cubic-bezier(0.2,0.8,0.2,1); expressive cubic-bezier(0.16,1,0.3,1)), intensity tiers mapped to Quiet/Thinking/Full plus an opt-in Companion burst tier, six rules carried over from the linusbio reference system, anti-references and review rubric additions. Known legacy exception: Expand animates max-height/margin/padding. The profile was produced with the general-purpose art-director toolkit (tools/art-director, not part of the lumen runtime)."
         }
       ],
       "links": [
@@ -356,7 +383,7 @@
           "href": "./technical/theme-system-design.md"
         }
       ],
-      "updatedAt": "2026-09-25"
+      "updatedAt": "2026-10-09"
     },
     {
       "id": "operator-console",
@@ -984,6 +1011,11 @@
           "date": "2026-09-28",
           "kind": "progress",
           "text": "Implemented the authoring refresh: non-empty drafts survive outside clicks; the body uses a proportional auto-growing textarea and readable errors; Edit/Preview/Split and Body chrome were replaced by a compact footer with collapsed formatting, reference, anonymous, and preview controls; overlap and restored-draft states were quieted; responsive split preview and existing Markdown/reference/draft behavior were preserved. Added focused behavior and error tests. Typecheck, 26 extension tests, and the HTTPS production build pass; loaded-extension visual smoke remains because no browser instance was available."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "design",
+          "text": "Owner revised two 2026-09-28 decisions as part of Lens Surface Refresh phase 4: footer text buttons (Aa / [[ / Anon / Preview) become icon buttons with tooltips and the Anonymous toggle moves into a \"Posting as @handle / anonymously\" identity line; the passage quote stays hidden while editing but is shown in Preview, which now renders exactly like the published card. All other behaviour from this feature is kept."
         }
       ],
       "links": [
@@ -1000,7 +1032,245 @@
           "href": "./roadmap.md#composer-markdown-preview"
         }
       ],
-      "updatedAt": "2026-09-28"
+      "updatedAt": "2026-10-08",
+      "lastWorkedAt": "2026-10-08"
+    },
+    {
+      "id": "lens-surface-refresh",
+      "title": "Lens Surface Refresh",
+      "status": "now",
+      "phase": "Current Lens Content",
+      "progress": 90,
+      "currentStage": "Loaded-extension smoke and owner visual review",
+      "resumePoint": "All four implementation phases are in the worktree (uncommitted): shared hue-194 paper surface, ReferenceToken, height-capped passage thread, per-card Peek/Push/Leave view stack, and the simplified composer (icon footer, identity line, preview rendered as the card, token Open/Replace/Remove popover). Typecheck, 78 extension tests and the build pass; mocked-bridge harnesses for every phase live under tmp-shots/impl/. Remaining: owner smoke in a loaded extension (reload required because the service worker changed).",
+      "nextActions": [
+        "Owner decides whether the InfoPanel drops its 'Current Lens' block (duplicated by the entry context menu) and moves onto the paper surface",
+        "Owner re-smoke in the loaded extension after reload",
+        "Commit when the owner approves",
+        "Later, separate pass: active-passage highlight and markers still use the legacy amber/violet palette"
+      ],
+      "summary": "Make the published Lens card and the composer read as one quiet object: one hue, a passage thread instead of a reply tree, references that stay in the sentence, and one navigation pattern for every jump.",
+      "why": "A real-browser walkthrough showed multiple Lenses on one passage reading as a nested reply tree with repeated quotes and controls, reference chips that did not say where they lead, two visual languages between card and composer, and multi-hop references appended below the card with an unreliable Back. Future preview views would multiply the jump problem without a single paradigm.",
+      "scope": [
+        "Card and composer on one hue-194 editorial paper surface; no type pill; light paper on dark hosts, surface alpha behind a token",
+        "Unified reference token: glyph + label + scope suffix; inline dotted underline, pills only for refs-only lists; unresolved never shows ids; deleted is inert",
+        "Passage thread card: shared quote once, flat sibling entries, sub-anchor hint and hover highlight, height cap with internal scroll, one expanded entry at a time",
+        "Peek -> Push -> Leave: hover preview, in-card view stack with crumb trail, explicit Open on page with a return line on landing; future url/page previews are new view kinds",
+        "Composer simplification onto the same surface"
+      ],
+      "outOfScope": [
+        "Marker shape and active-passage highlight palette (separate pass)",
+        "URL and page preview views themselves (only the stack seam)",
+        "Schema or server changes",
+        "Translucent card surface (measured in the lab, not shipped)"
+      ],
+      "stages": [
+        {
+          "id": "prototype",
+          "title": "Surface lab prototype and owner review",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "foundation-ref-token",
+          "title": "Design-language foundation and unified reference token",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "passage-thread",
+          "title": "Passage thread card",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "view-stack",
+          "title": "In-card Peek / Push navigation stack",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "composer-simplify",
+          "title": "Composer simplification",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "verification",
+          "title": "Loaded-extension smoke and owner visual review",
+          "status": "now",
+          "updatedAt": "2026-10-08"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-08",
+          "kind": "design",
+          "text": "Owner approved migrating cards to the design language, keeping light paper on dark hosts (translucency measured at 11.1-13.2:1 but reads muddy), and a height-capped passage thread that never pulls the page long."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "progress",
+          "text": "Phase 1 (shared surface, ReferenceToken) and phase 2 (passage thread card) implemented. Typecheck, 70 extension tests and the extension build pass; mocked-bridge Chromium screenshots under tmp-shots/impl/. Live backend and real-site QA not yet run."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "progress",
+          "text": "Phase 3 done: card-local discriminated view stack with a renderer map (future url/page previews are new kinds), delayed/focus Peek popover, same-card Push with crumb trail (collapses past depth 3), scroll and focus restoration, same-page range flash, cross-page read-only view with Open on page, and a landing return line using the origin title. The old append-below + Back path was removed. Card-open bloom kept as one-shot per marker click; push, peek, hover and landing never bloom. Typecheck, 76 extension tests and the build pass; mocked-bridge harness passes. Live service-worker tab handoff still unverified."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "progress",
+          "text": "Phase 4 done after two review rounds: icon footer with tooltips (format / insert reference / preview), identity line replaces Anon with a moderation note in the anonymous state, passage quote hidden while editing but shown in Preview, which renders as the card in a flat split or stacked pane; token popover with Open / Replace / Remove; composer shares the card's opaque paper surface on dark hosts; menus are mutually exclusive; NaN relative time guarded. Harness now asserts each state before capture and records sampled HSL. Typecheck, 78 extension tests and the build pass."
+        },
+        {
+          "date": "2026-10-09",
+          "kind": "progress",
+          "text": "Owner smoke in the real extension found six issues; all fixed and verified with a new real-extension harness (tmp-shots/impl/phase6/real.cjs: headed persistent Chromium, loaded MV3 build, fresh local server and DB, real registration). Root cause of Keep doing nothing: the portaled context menu's document-level outside-click listener saw Shadow DOM-retargeted mousedown as external and unmounted the menu before click; now uses composedPath(). Also: reference control always visible in the composer, thread header shows \"N Lenses\" instead of a position hint, short entries do not change on click and expanded entries reserve no extra space, React shows only on hover or focus-visible, and the Create Lens button moved to the opaque paper style (pixel-measured 6.36:1 on paper and dark hosts, no entrance fade). Typecheck, 81 tests and the build pass."
+        }
+      ],
+      "links": [
+        {
+          "label": "Surface lab prototype",
+          "href": "./lens-surface-lab.html"
+        },
+        {
+          "label": "UI design language",
+          "href": "./product/ui-design-language.md"
+        },
+        {
+          "label": "Related: Cross-page Lens Reference Lookup",
+          "href": "./roadmap.md#cross-page-lens-lookup"
+        }
+      ],
+      "updatedAt": "2026-10-08",
+      "lastWorkedAt": "2026-10-08"
+    },
+    {
+      "id": "reference-shelf",
+      "title": "Reference Shelf",
+      "status": "now",
+      "phase": "Current Lens Content",
+      "progress": 80,
+      "currentStage": "Loaded-extension smoke",
+      "resumePoint": "Agreed with the owner on 2026-10-08. Readers keep Lenses privately from an entry's right-click / long-press menu; kept Lenses appear in a Kept group of the composer reference picker and in an InfoPanel list, so cross-page references no longer need copy/paste. Local-only storage for now.",
+      "nextActions": [
+        "Reload the extension and smoke: Keep via right-click / long-press / ContextMenu key, Kept group in the picker on another page, InfoPanel Kept list, cross-tab sync, deleted Lens shows unavailable",
+        "Decide whether the InfoPanel 'Current Lens' block (Copy reference / Report) is removed now that entries have a context menu"
+      ],
+      "summary": "A private shelf of kept Lenses that follows the reader across pages and feeds the reference picker.",
+      "why": "Cross-page references currently need Copy ref on one page and paste on another. A private shelf turns that into keep-then-pick, and it removes Copy ref from the always-visible per-entry controls that were covering Lens text.",
+      "scope": [
+        "Keep / Remove from shelf in the entry context menu (right-click, long-press, ContextMenu key)",
+        "Local storage in chrome.storage.local via the service worker; item = lens id, label snapshot, page title, url, kept time",
+        "Refresh kept items through the existing Lens lookup; deleted Lenses show as unavailable",
+        "Reference picker groups: This page and Kept, searched together",
+        "InfoPanel Kept list; same-page opens in the card, cross-page uses Open on page landing",
+        "Private: no public counts; the vestigial saveCount field stays unused"
+      ],
+      "outOfScope": [
+        "Server storage and cross-device sync",
+        "Folders, tags, notes on kept items",
+        "Any public signal of how often a Lens is kept"
+      ],
+      "stages": [
+        {
+          "id": "design",
+          "title": "Interaction design with owner",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "implementation",
+          "title": "Local shelf, context menu, and picker integration",
+          "status": "done",
+          "updatedAt": "2026-10-08"
+        },
+        {
+          "id": "verification",
+          "title": "Loaded-extension smoke",
+          "status": "now",
+          "updatedAt": "2026-10-08"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-08",
+          "kind": "design",
+          "text": "Owner decisions: per-entry hover shows only a react button in the meta line; Keep, Copy ref and Report live in a context menu; Locate is removed (the sub-anchor line becomes clickable); the shelf is local-only and private."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "progress",
+          "text": "Implemented after two review rounds: versioned local store { v: 1, items } behind lumen.shelf worker messages with a 500-item cap and cross-tab refresh; entry action row removed in favour of meta-line reaction chips, a hover React button (zero measured body shift), a kept bookmark glyph, and a viewport-positioned context menu (Keep / Remove from Kept, Copy ref, Report, Re-anchor where available); Locate removed and the sub-anchor line made clickable; picker This page / Kept groups with same-page detection by roomId only; InfoPanel Kept list with unavailable state. Typecheck, 81 extension tests, build and the phase-5 harness pass."
+        }
+      ],
+      "links": [
+        {
+          "label": "Related: Lens Surface Refresh",
+          "href": "./roadmap.md#lens-surface-refresh"
+        }
+      ],
+      "updatedAt": "2026-10-08",
+      "lastWorkedAt": "2026-10-08"
+    },
+    {
+      "id": "author-lens-deletion",
+      "title": "Author Lens Deletion",
+      "status": "planned",
+      "phase": "Current Lens Content",
+      "progress": 0,
+      "currentStage": "Agreed design, not started",
+      "resumePoint": "Owner agreed on 2026-10-09 that authors need to delete their own Lens, but deferred implementation. Today only the operator DELETE /api/lenses/:id route exists.",
+      "nextActions": [
+        "Add an author-scoped soft delete on the server (deleted_at, author check) and filter deleted Lenses from room and lookup responses",
+        "Add Delete to the entry context menu for the author, with an inline confirm step in the menu",
+        "Verify that refs to a deleted Lens render as unavailable and that reports on it stay reviewable in the Operator Console"
+      ],
+      "summary": "Let an author remove their own Lens from every reader's view while keeping the record for moderation.",
+      "why": "Authors currently have no way to take back a Lens. Deletion must not erase moderation evidence, so it is a soft delete.",
+      "scope": [
+        "Author-only Delete in the entry context menu with inline confirmation",
+        "Server soft delete: hidden from all readers and from Lens lookup; record, author and reports retained",
+        "References to a deleted Lens show the existing unavailable state; kept items show as unavailable"
+      ],
+      "outOfScope": [
+        "Editing a published Lens",
+        "Undo after confirmation",
+        "Hard deletion of records"
+      ],
+      "stages": [
+        {
+          "id": "design",
+          "title": "Interaction and moderation semantics",
+          "status": "done",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "implementation",
+          "title": "Server soft delete and context-menu Delete",
+          "status": "next",
+          "updatedAt": "2026-10-09"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-09",
+          "kind": "design",
+          "text": "Owner approved the design (context-menu Delete with inline confirm, server soft delete that keeps moderation records) and asked to register it without implementing yet."
+        }
+      ],
+      "links": [
+        {
+          "label": "Related: Reference Shelf",
+          "href": "./roadmap.md#reference-shelf"
+        },
+        {
+          "label": "Related: Operator Console",
+          "href": "./roadmap.md#operator-console"
+        }
+      ],
+      "updatedAt": "2026-10-09"
     },
     {
       "id": "cross-page-lens-lookup",
@@ -1014,7 +1284,7 @@
         "Verify same-page and cross-page navigation, missing/deleted refs, and SPA page changes in the extension",
         "Check anonymous source preview and return behavior with real authenticated Lens data"
       ],
-      "lastWorkedAt": "2026-09-25",
+      "lastWorkedAt": "2026-10-08",
       "summary": "Resolve `[[lens:id]]` references when the referenced Lens is not on the current page.",
       "why": "Lens references are first-class; cross-page lookup makes the reference graph more useful without exposing Atlas UI.",
       "scope": [
@@ -1078,6 +1348,11 @@
           "date": "2026-09-25",
           "kind": "verification",
           "text": "Implemented authenticated, rate-limited Lens-id lookup with source page URL/title and anonymous author redaction, plus extension bridge and cross-page card navigation. Full typecheck and test suite and focused server lookup tests pass. Multi-level and real-page extension smoke checks remain open; image-anchored previews are deferred."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "progress",
+          "text": "Fixed from a real-browser walkthrough: unresolved refs no longer show raw ids (one shared label helper for composer and card); Back now restores real previous-state snapshots instead of reusing appended child ids; cross-page \"Open source page\" now lands on the target Lens. Landing goes through the service worker (new tab with the unchanged source URL plus a one-shot per-tab pending landing in chrome.storage.session) so host URLs and hash routes are never modified. Also fixed an anchoring boundary bug in flatOffsetsToRange. Typecheck and 51 extension tests pass; live service-worker tab handoff still needs a loaded-extension smoke. The append-below + Back pattern is being replaced by an in-card Peek/Push view stack."
         }
       ],
       "links": [
@@ -1094,7 +1369,123 @@
           "href": "./roadmap.md#image-region-lens-annotations"
         }
       ],
-      "updatedAt": "2026-09-25"
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "companion-expression",
+      "title": "Companion Expression",
+      "status": "now",
+      "phase": "Page Companion",
+      "progress": 15,
+      "currentStage": "Interaction prototype review",
+      "resumePoint": "Static prototype docs/companion-lab.html covers the rail entry, quiet deep-field panel, stickers, range-anchored point (marquee contour with a pale star, pending-until-visible delivery, seen acknowledgement), parametric fx composer, and opt-in listening. Owner has steered point visuals and toss behaviour; next is owner sign-off on the prototype, then splitting real implementation into protocol, server, and extension work.",
+      "nextActions": [
+        "Get owner sign-off on the point star, contour settle motion, and paper-host visibility in docs/companion-lab.html",
+        "Write the protocol additions in packages/schema: companion_point, companion_point_seen, sticker toss, fx object and reference, listening state and queue",
+        "Decide implementation order across point, stickers, fx, and listening, then dispatch server and extension work",
+        "Define the sticker upload pipeline (server re-encode to WebP, size limits, no external URLs) and its moderation dependency on Operator Console",
+        "Decide listening playback architecture (offscreen document, platform embeds versus direct audio, server-clock sync)"
+      ],
+      "lastWorkedAt": "2026-10-09",
+      "summary": "Richer live expression inside opt-in Companion: stickers and custom images, a range-anchored point gesture with seen acknowledgement, parametric user-defined effects, and opt-in shared listening, presented through the edge rail and a quiet deep-field panel.",
+      "why": "Companion currently offers six emoji and tiny chat. Expression should grow out of lumen's own vocabulary (edge, enclosure, star) rather than generic chat-room chrome, while staying opt-in, ephemeral, and quiet on the host page.",
+      "scope": [
+        "Rail entry and deep-field Companion panel with chat focus mode",
+        "Official monochrome geometric sticker pack; emoji and user stickers keep their own colours and toss without any backing chip",
+        "Tosses are edge animations only and never post to chat",
+        "Point: a contour around the selected passage with a pale outlined star travelling in a moving gap, settling onto the passage on arrival",
+        "Point delivery: held as pending until the passage is in view and the tab is focused, rail tick for off-screen passages, chat trace line with replay, two-minute expiry, no auto-scroll",
+        "Seen acknowledgement: receiver clicks the star, contour, or handle; sender sees a quiet seen suffix in chat",
+        "Parametric fx: fixed primitives with bounded parameters, immutable content-hash ids, [[fx:id]] references, remix with attribution, no user code or styles",
+        "Receiver controls: effects all / stickers only / off, per-user mute",
+        "Listening: silent until the user explicitly joins; shared queue where any joined user can add or skip; platform embeds and direct audio links",
+        "User-uploaded stickers stored on the lumen server, re-encoded, size-limited"
+      ],
+      "outOfScope": [
+        "Autoplaying audio or any sound before an explicit join",
+        "User-supplied HTML, CSS, or JavaScript in effects",
+        "External image URLs for stickers",
+        "Durable companion history; persistence stays Lens-shaped",
+        "Counts, reputation, or leaderboards for points or seen acknowledgements",
+        "Auto-scrolling or defocusing the host page",
+        "Copyright handling for shared listening (explicitly deferred by the owner)"
+      ],
+      "stages": [
+        {
+          "id": "direction",
+          "title": "Product direction and constraints",
+          "status": "done",
+          "updatedAt": "2026-10-02"
+        },
+        {
+          "id": "prototype",
+          "title": "Interaction prototype review",
+          "status": "now",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "protocol",
+          "title": "Schema and WebSocket protocol",
+          "status": "next",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "panel-and-point",
+          "title": "Rail, panel, and point with seen acknowledgement",
+          "status": "next",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "stickers",
+          "title": "Sticker pack and user uploads",
+          "status": "planned",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "fx",
+          "title": "Parametric effects and references",
+          "status": "planned",
+          "updatedAt": "2026-10-09"
+        },
+        {
+          "id": "listening",
+          "title": "Opt-in shared listening",
+          "status": "planned",
+          "updatedAt": "2026-10-09"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-02",
+          "kind": "design",
+          "text": "Opened the track. Agreed constraints: expression grows from lumen's existing vocabulary, effects are parametric declarations rather than code, stickers are not external URLs, listening requires an explicit join. Owner framed lumen as an anonymous forum for now and deferred copyright concerns for listening, asking for high freedom in sources and queue control."
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "design",
+          "text": "Built docs/companion-lab.html over several review rounds. Decisions from owner review: the panel deep field must be quiet with no bright blob; point is a marquee contour around the passage rather than a per-line box or mark texture; a point is held until the receiver can see it and can be acknowledged as seen; tosses must not post to chat."
+        },
+        {
+          "date": "2026-10-09",
+          "kind": "design",
+          "text": "Owner steered the point star away from a warm filled star with a bright tail: it is now a pale outlined four-point star with a cool halo, no tail, a thinner and fainter contour, plain host-ink handle text, and a settle motion where the contour arrives loose and tightens onto the passage to locate it. Tossed emoji and stickers lost their dark backing chip."
+        }
+      ],
+      "links": [
+        {
+          "label": "Interaction prototype",
+          "href": "./companion-lab.html"
+        },
+        {
+          "label": "Companion mode MVP",
+          "href": "./technical/companion-mode-mvp.md"
+        },
+        {
+          "label": "UI design language",
+          "href": "./product/ui-design-language.md"
+        }
+      ],
+      "updatedAt": "2026-10-09"
     },
     {
       "id": "image-region-lens-annotations",
