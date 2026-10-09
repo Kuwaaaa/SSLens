@@ -1,0 +1,8 @@
+{
+  "capture": {
+    "viewports": ["1440x900", "390x844"],
+    "videoFrames": 16,
+    "ux": "light"
+  },
+  "serve": { "port": 4173 }
+}

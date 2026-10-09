@@ -1,0 +1,213 @@
+{
+  "fonts": [
+    "raw/assets/fonts/suisseintl-light-708ecb8182.woff",
+    "raw/assets/fonts/suisseintl-regular-1d8ba570db.woff"
+  ],
+  "saved": [
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Processing-Selection-hero-compressed.mp4",
+      "file": "processing-selection-hero-compressed-18e92bc234.mp4",
+      "type": "video",
+      "sizeBytes": 2450458,
+      "video": {
+        "durationSec": 7,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "processing-selection-hero-compressed-18e92bc234",
+        "frameCount": 7,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Hair-Slicing-hero-compressed.mp4",
+      "file": "hair-slicing-hero-compressed-48b559ed54.mp4",
+      "type": "video",
+      "sizeBytes": 5502316,
+      "video": {
+        "durationSec": 15,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "hair-slicing-hero-compressed-48b559ed54",
+        "frameCount": 15,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Ablation-Hero-Compressed_2025-02-12-171645_gaqv.mp4",
+      "file": "ablation-hero-compressed-2025-02-12-171645-gaqv-352fe240c0.mp4",
+      "type": "video",
+      "sizeBytes": 10999097,
+      "video": {
+        "durationSec": 19.966667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "ablation-hero-compressed-2025-02-12-171645-gaqv-352fe240c0",
+        "frameCount": 20,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Spectrometry-Hero-Compressed_2025-02-12-171650_ayhy.mp4",
+      "file": "spectrometry-hero-compressed-2025-02-12-171650-ayh-7956fe6210.mp4",
+      "type": "video",
+      "sizeBytes": 6147356,
+      "video": {
+        "durationSec": 3.466667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "spectrometry-hero-compressed-2025-02-12-171650-ayh-7956fe6210",
+        "frameCount": 3,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Mapping-hero-compressed.mp4",
+      "file": "mapping-hero-compressed-9cfb6d2f02.mp4",
+      "type": "video",
+      "sizeBytes": 4722755,
+      "video": {
+        "durationSec": 12.266667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "mapping-hero-compressed-9cfb6d2f02",
+        "frameCount": 12,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Identification-hero-compressed.mp4",
+      "file": "identification-hero-compressed-85ed61b4f7.mp4",
+      "type": "video",
+      "sizeBytes": 4695927,
+      "video": {
+        "durationSec": 11.033333,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "identification-hero-compressed-85ed61b4f7",
+        "frameCount": 11,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Hair-Slicing-section-compressed.mp4",
+      "file": "hair-slicing-section-compressed-833188203e.mp4",
+      "type": "video",
+      "sizeBytes": 4613084,
+      "video": {
+        "durationSec": 15,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "hair-slicing-section-compressed-833188203e",
+        "frameCount": 15,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Ablation-Section-Compressed_2025-02-12-171852_vxrb.mp4",
+      "file": "ablation-section-compressed-2025-02-12-171852-vxrb-7cf3aef85b.mp4",
+      "type": "video",
+      "sizeBytes": 11098367,
+      "video": {
+        "durationSec": 19.966667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "ablation-section-compressed-2025-02-12-171852-vxrb-7cf3aef85b",
+        "frameCount": 20,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Spectrometry-Section-Compressed_2025-02-12-171912_ddye.mp4",
+      "file": "spectrometry-section-compressed-2025-02-12-171912--a1aa1a5bb2.mp4",
+      "type": "video",
+      "sizeBytes": 6078518,
+      "video": {
+        "durationSec": 3.466667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "spectrometry-section-compressed-2025-02-12-171912--a1aa1a5bb2",
+        "frameCount": 3,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Mapping-section-compressed.mp4",
+      "file": "mapping-section-compressed-ad559377f4.mp4",
+      "type": "video",
+      "sizeBytes": 4788625,
+      "video": {
+        "durationSec": 12.266667,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "mapping-section-compressed-ad559377f4",
+        "frameCount": 12,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Identification-section-compressed.mp4",
+      "file": "identification-section-compressed-298f88234c.mp4",
+      "type": "video",
+      "sizeBytes": 3067589,
+      "video": {
+        "durationSec": 11.033333,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "identification-section-compressed-298f88234c",
+        "frameCount": 11,
+        "sampling": "uniform"
+      }
+    },
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Processing-Selection-section-compressed.mp4",
+      "file": "processing-selection-section-compressed-9d8944a538.mp4",
+      "type": "video",
+      "sizeBytes": 2296707,
+      "video": {
+        "durationSec": 7,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "processing-selection-section-compressed-9d8944a538",
+        "frameCount": 7,
+        "sampling": "uniform"
+      }
+    }
+  ],
+  "skipped": []
+}

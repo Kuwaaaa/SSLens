@@ -1,0 +1,651 @@
+{
+  "status": "candidate hints; analyst verification required",
+  "colorEchoes": [
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 0.556
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.556
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.556
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.556
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 0.556
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 0.812
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.812
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.812
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.812
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 0.812
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 1.173
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 1.454
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.485
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.72
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.816
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.866
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.866
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.035
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.035
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 3.163
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.163
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.163
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.163
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.163
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.209
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#f1f6f9",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.247
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.361
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.482
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 3.551
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.551
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.043
+    },
+    {
+      "palette": {
+        "color": "#f1f6f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.043
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 4.175
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.175
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.175
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.175
+    },
+    {
+      "palette": {
+        "color": "#ebf1f4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.175
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 4.234
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.234
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.234
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.234
+    },
+    {
+      "palette": {
+        "color": "#eaeff2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.234
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.569
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.569
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.964
+    },
+    {
+      "palette": {
+        "color": "#fdfefe",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.964
+    },
+    {
+      "palette": {
+        "color": "#fbfcfc",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.847
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 5.926
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.926
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.07)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.926
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.4)",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.926
+    },
+    {
+      "palette": {
+        "color": "#e1e7ea",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 5.926
+    }
+  ],
+  "sharedMotionTokens": [
+    {
+      "duration": 300,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "article.mdw\\:flex-1.group:nth-of-type(1) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].group-hover\\:scale-110",
+        "article.mdw\\:flex-1.group:nth-of-type(2) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].group-hover\\:scale-110",
+        "ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-black.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)"
+      ]
+    },
+    {
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "article.mdw\\:flex-1.group:nth-of-type(1) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].group-hover\\:scale-110",
+        "article.mdw\\:flex-1.group:nth-of-type(2) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].group-hover\\:scale-110",
+        "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "div.flex.items-end:nth-of-type(2) > button.group > div.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > a.link.group > div.pb-\\[24px\\].flex > div.w-\\[24px\\].h-\\[24px\\]:nth-of-type(1)",
+        "div.mdw\\:pl-\\[121px\\]:nth-of-type(2) > div.mt-\\[24px\\].mdw\\:mt-\\[32px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "div.mdw\\:pr-\\[121px\\]:nth-of-type(2) > div.mt-\\[24px\\].mdw\\:mt-\\[32px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "div.mt-\\[24px\\].mdw\\:mt-\\[32px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-black.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(2) > a.text-black.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(3) > a.text-black.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(3)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all"
+      ]
+    },
+    {
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal"
+      ]
+    }
+  ],
+  "repeatedMedia": {
+    "exact": [],
+    "possibleRegrades": []
+  }
+}

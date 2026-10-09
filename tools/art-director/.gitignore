@@ -1,0 +1,15 @@
+node_modules/
+.tmp/
+.browser-profile/
+# agent run logs, reports and task handoffs
+docs/.*
+library/**/raw/
+library/**/frames/
+library/**/*.mp4
+library/**/*.webm
+library/**/*.mhtml
+library/**/*.png
+library/**/*.jpg
+library/**/*.jpeg
+library/**/*.webp
+library/**/*.gif

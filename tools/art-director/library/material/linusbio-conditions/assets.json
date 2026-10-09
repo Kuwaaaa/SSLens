@@ -1,0 +1,26 @@
+{
+  "fonts": [
+    "raw/assets/fonts/suisseintl-light-708ecb8182.woff",
+    "raw/assets/fonts/suisseintl-regular-1d8ba570db.woff"
+  ],
+  "saved": [
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Identification-section-compressed_2025-02-12-121846_ygln.mp4",
+      "file": "identification-section-compressed-2025-02-12-12184-07faa1fd89.mp4",
+      "type": "video",
+      "sizeBytes": 3067589,
+      "video": {
+        "durationSec": 11.033333,
+        "fps": 30,
+        "resolution": {
+          "width": 1920,
+          "height": 1200
+        },
+        "artifactsDir": "identification-section-compressed-2025-02-12-12184-07faa1fd89",
+        "frameCount": 11,
+        "sampling": "uniform"
+      }
+    }
+  ],
+  "skipped": []
+}

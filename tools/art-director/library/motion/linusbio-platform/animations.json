@@ -1,0 +1,1965 @@
+{
+  "runtime": [
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "scale": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "scale": "1.5",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transformOrigin": "720px 450px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transformOrigin": "0px 450px",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "scale": "1.5",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "scale": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transformOrigin": "720px 450px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transformOrigin": "0px 450px",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 1000,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.99548",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.3047",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.00452051",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.6953",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.964073",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0356999",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.flex.justify-between > div > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9794",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > div.bg-\\[--hero-bg\\].transition-colors",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "main > section:nth-of-type(3) > div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.210164",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0222",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0215042",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9737",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9800",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9801",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9802",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(128, 118, 110)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.186953",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0002",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0369811",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0224",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0205459",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9712",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.104274",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0357197",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0322793",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(5)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0189842",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.flex.justify-between > div > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9794",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "body > main > div.bg-\\[--hero-bg\\].transition-colors",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "main > section:nth-of-type(3) > div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0457526",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9499",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(5)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.155288",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0439",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9800",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9801",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "#block-9802",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(207, 94, 35)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgb(49, 126, 166)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0206787",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9672",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0578231",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.028",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(5)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.147958",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0006",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0250452",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.974",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0332037",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0224",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0546286",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0004",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(5)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0275495",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0232486",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9718",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0372579",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0244",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0310743",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0003",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0239068",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0340778",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0369425",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 500,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(0px) rotate(-360deg) skewX(0deg) skewY(0deg) scaleX(1) scaleY(1)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 600,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(0px) rotate(-283.566deg) skewX(0deg) skewY(0deg) scaleX(1) scaleY(1)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "none",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 472.60969224631816,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(0px) rotate(180deg) skewX(0deg) skewY(0deg) scaleX(1) scaleY(1)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\]",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "rgba(255, 255, 255, 0.1)",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    },
+    {
+      "selector": "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+      "type": "CSSTransition",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "duration": 300,
+      "delay": 0,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "iterations": 1,
+      "fill": "backwards"
+    }
+  ],
+  "cssKeyframes": [
+    {
+      "name": "delay-overflow",
+      "cssText": "@keyframes delay-overflow { \n  0% { overflow: hidden auto; }\n}"
+    },
+    {
+      "name": "osano-load-scale",
+      "cssText": "@keyframes osano-load-scale { \n  0% { transform: translate(0px, -50%) scale(0); }\n  100% { transform: translate(0px, -50%) scale(1); opacity: 0; }\n}"
+    },
+    {
+      "name": "swiper-preloader-spin",
+      "cssText": "@keyframes swiper-preloader-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(1turn); }\n}"
+    }
+  ],
+  "transitions": [
+    {
+      "selector": "#fc98c140-f2b8-4f96-b297-8923f18c03b4",
+      "property": "opacity, visibility",
+      "duration": "0.7s, 0s",
+      "easing": "ease",
+      "delay": "0s, 0.7s"
+    },
+    {
+      "selector": "div.osano-cm-window > div.osano-cm-window__dialog.osano-cm-dialog:nth-of-type(2) > div.osano-cm-dialog__content.osano-cm-content:nth-of-type(1) > a.osano-cm-storage-policy.osano-cm-content__link",
+      "property": "color",
+      "duration": "0.2s",
+      "easing": "ease-out",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.osano-cm-window > div.osano-cm-window__dialog.osano-cm-dialog:nth-of-type(2) > div.osano-cm-dialog__buttons.osano-cm-buttons:nth-of-type(2) > button.osano-cm-manage.osano-cm-buttons__button:nth-of-type(1)",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.osano-cm-window > div.osano-cm-window__dialog.osano-cm-dialog:nth-of-type(2) > div.osano-cm-dialog__buttons.osano-cm-buttons:nth-of-type(2) > button.osano-cm-accept-all.osano-cm-buttons__button:nth-of-type(2)",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.osano-cm-window > div.osano-cm-window__dialog.osano-cm-dialog:nth-of-type(2) > div.osano-cm-dialog__buttons.osano-cm-buttons:nth-of-type(2) > button.osano-cm-denyAll.osano-cm-buttons__button:nth-of-type(3)",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out",
+      "delay": "0s"
+    },
+    {
+      "selector": "#\\36 4e249ea-3c6e-4a20-8cb0-18649a70efb1",
+      "property": "transform, opacity, visibility",
+      "duration": "0.1s, 0.2s, 0s",
+      "easing": "linear, linear, linear",
+      "delay": "0s, 0s, 0s"
+    },
+    {
+      "selector": "#\\39 4d9718c-4871-4c60-8792-fc02fd494fef",
+      "property": "opacity, visibility",
+      "duration": "0.2s, 0s",
+      "easing": "ease",
+      "delay": "0s, 0.2s"
+    },
+    {
+      "selector": "body > div.osano-cm-window > div.osano-cm-window__info-dialog.osano-cm-info-dialog:nth-of-type(3) > div.osano-cm-info-dialog__info.osano-cm-info",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.osano-cm-window__info-dialog.osano-cm-info-dialog:nth-of-type(3) > div.osano-cm-info-dialog__info.osano-cm-info > div.osano-cm-info__info-dialog-header.osano-cm-info-dialog-header:nth-of-type(1) > button.osano-cm-info-dialog-header__close.osano-cm-close",
+      "property": "transform, color, background-color, stroke, stroke-width",
+      "duration": "0.2s",
+      "easing": "ease-out",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.osano-cm-window > div.osano-cm-window__info-dialog.osano-cm-info-dialog:nth-of-type(3) > div.osano-cm-info-dialog__info.osano-cm-info > div.osano-cm-info__info-views.osano-cm-info-views:nth-of-type(2)",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+      "property": "all",
+      "duration": "0.6s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(2) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(3)",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(3) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(1)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(2)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(3)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(4)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(5)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > video.w-full.h-full:nth-of-type(6)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.z-\\[10\\]:nth-of-type(1) > div.flex.justify-around > button.flex.flex-col:nth-of-type(2) > div.w-\\[1px\\].h-\\[22px\\]:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.flex.justify-between > div > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > section.relative.z-0:nth-of-type(1) > div.absolute.bottom-0:nth-of-type(3)",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "#block-9794",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "body > main > div.bg-\\[--hero-bg\\].transition-colors",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.site-grid > div.flex.items-end:nth-of-type(2) > a.font-normal > div.group.inline-flex",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.flex.items-end:nth-of-type(2) > a.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mx-\\[-24px\\].mdw\\:mx-0:nth-of-type(3) > div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(1)",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(1) > div.transition-all.duration-500:nth-of-type(1)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(1) > div.transition-all.duration-500:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(1) > div.transition-all.duration-500:nth-of-type(2) > div.mdw\\:pl-\\[16px\\] > svg.transition.duration-300",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mx-\\[-24px\\].mdw\\:mx-0:nth-of-type(3) > div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(2)",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(2) > div.transition-all.duration-500:nth-of-type(1)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(2) > div.transition-all.duration-500:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(2) > div.transition-all.duration-500:nth-of-type(2) > div.mdw\\:pl-\\[16px\\] > svg.transition.duration-300",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mx-\\[-24px\\].mdw\\:mx-0:nth-of-type(3) > div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(3)",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(3) > div.transition-all.duration-500:nth-of-type(1)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.lg\\:overflow-hidden > div.swiper-wrapper > button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(3) > div.transition-all.duration-500:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "button.bg-\\[\\#317EA612\\].max-h-\\[435px\\]:nth-of-type(3) > div.transition-all.duration-500:nth-of-type(2) > div.mdw\\:pl-\\[16px\\] > svg.transition.duration-300",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "main > section:nth-of-type(3) > div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "section:nth-of-type(3) > div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1)",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(1)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(2)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(3)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(4)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(5)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.pin-spacer:nth-of-type(1) > div.hidden.lg\\:flex > div.absolute.top-0:nth-of-type(1) > video.w-full.h-screen:nth-of-type(6)",
+      "property": "all",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mdw\\:pt-\\[110px\\].pt-\\[80px\\]:nth-of-type(2) > div.flex.items-center:nth-of-type(2) > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.hidden.lg\\:flex > div.site-container.relative:nth-of-type(3) > div.site-grid > div.fixed.pt-\\[196px\\]:nth-of-type(1)",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "#block-9800",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.w-full.mdw\\:w-1\\/2 > div.w-full:nth-of-type(2) > a.font-normal > div.group.inline-flex",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.w-full:nth-of-type(2) > a.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "#block-9801",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.ml-auto.backdrop-blur-\\[20px\\] > div.flex.items-end:nth-of-type(3) > a.group > div.group.inline-flex",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.flex.items-end:nth-of-type(3) > a.group > div.group.inline-flex > div.bg-transparent.group-hover\\:bg-white",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "#block-9802",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.group:nth-of-type(1) > div.w-full.h-auto:nth-of-type(1) > picture > img.w-full.h-full",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mdw\\:pr-\\[122px\\]:nth-of-type(2) > div.mt-\\[24px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mt-\\[24px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.relative.group:nth-of-type(2) > div.w-full.h-auto:nth-of-type(1) > picture > img.w-full.h-full",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.mdw\\:pl-\\[60px\\].lg\\:pl-\\[121px\\]:nth-of-type(2) > div.mt-\\[24px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    },
+    {
+      "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "delay": "0s"
+    }
+  ]
+}
