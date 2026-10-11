@@ -1,6 +1,8 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { crx } from "@crxjs/vite-plugin";
+import { resolve } from "node:path";
+import { pdfAssets } from "./src/features/pdf/build-assets";
 import manifest from "./manifest.json" with { type: "json" };
 
 function requireProductionApiBase(mode: string, apiBase: string | undefined) {
@@ -26,10 +28,11 @@ export default defineConfig(({ mode }) => {
   requireProductionApiBase(mode, env.VITE_LUMEN_API_BASE ?? process.env.VITE_LUMEN_API_BASE);
 
   return {
-    plugins: [react(), crx({ manifest })],
+    plugins: [react(), pdfAssets(), crx({ manifest })],
     build: {
       rollupOptions: {
-        // crxjs picks up entries from manifest.json itself
+        // crxjs picks up manifest entries; PDF is an explicit extension page.
+        input: { pdf: resolve(process.cwd(), "pdf.html") },
       },
     },
     server: {

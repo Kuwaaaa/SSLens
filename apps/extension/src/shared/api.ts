@@ -1,4 +1,4 @@
-import type { Lens, LensAnchor, LensType, ReactionKind } from "@lumen/schema";
+import type { Lens, LensAnchor, LensType, PdfDocumentTarget, ReactionKind } from "@lumen/schema";
 import { API_BASE } from "./config";
 
 export interface RedeemResult {
@@ -48,11 +48,13 @@ export async function fetchLensById(lensId: string, token: string): Promise<Lens
 
 export interface CreateLensInput {
   roomId: string;
-  url: string;
+  url?: string;
+  target?: PdfDocumentTarget;
   pageTitle?: string;
   type: LensType;
   body: string;
   anchor: LensAnchor;
+  imageAnnotation?: import("@lumen/schema").ImageAnnotation;
   tags?: string[];
   refs?: unknown[];
   anonymous?: boolean;

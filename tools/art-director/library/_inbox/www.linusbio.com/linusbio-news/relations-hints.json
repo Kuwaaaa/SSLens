@@ -1,0 +1,353 @@
+{
+  "status": "candidate hints; analyst verification required",
+  "colorEchoes": [
+    {
+      "palette": {
+        "color": "#317ea6",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 0
+    },
+    {
+      "palette": {
+        "color": "#317ea6",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0
+    },
+    {
+      "palette": {
+        "color": "#317ea6",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 0
+    },
+    {
+      "palette": {
+        "color": "#307ca4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 0.759
+    },
+    {
+      "palette": {
+        "color": "#307ca4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 0.759
+    },
+    {
+      "palette": {
+        "color": "#307ca4",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 0.759
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.7)",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.6)",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.2)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.1)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.7)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.6)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.3)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.339
+    },
+    {
+      "palette": {
+        "color": "#dfe7ec",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.734
+    },
+    {
+      "palette": {
+        "color": "#d9dfe2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.387
+    },
+    {
+      "palette": {
+        "color": "#d9dfe2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.387
+    },
+    {
+      "palette": {
+        "color": "#dfe7ec",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.876
+    },
+    {
+      "palette": {
+        "color": "#dfe7ec",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.876
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.971
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 3.971
+    },
+    {
+      "palette": {
+        "color": "#d9dfe2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 4.582
+    },
+    {
+      "palette": {
+        "color": "#f8f9f9",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e4f1f7",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.596
+    }
+  ],
+  "sharedMotionTokens": [
+    {
+      "duration": 300,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)"
+      ]
+    },
+    {
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "div.flex-1:nth-of-type(3) > div.mt-\\[16px\\].lg\\:mt-\\[32px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "div.flex.flex-col > a.inline-block.mt-\\[24px\\] > div.group.inline-flex > div.bg-white.rounded-full",
+        "div.flex.gap-y-\\[24px\\]:nth-of-type(6) > div.md\\:order-1:nth-of-type(2) > a > div.inline-flex.leading-\\[\\.9\\]",
+        "div.flex.gap-y-\\[24px\\]:nth-of-type(6) > div.ml-auto.md\\:order-3:nth-of-type(3) > a > div.inline-flex.leading-\\[\\.9\\]",
+        "div.flex.items-end:nth-of-type(2) > a.inline-block > div.group.inline-flex > div.bg-white.rounded-full",
+        "div.hidden.lg\\:inline-block > button.group > div.inline-flex.flex-row > div.w-\\[24px\\].h-\\[24px\\]",
+        "div.lg\\:mt-\\[40px\\].mt-\\[24px\\]:nth-of-type(2) > a.inline-block.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+        "div.lg\\:pt-\\[64px\\].flex-1:nth-of-type(2) > div.lg\\:mt-\\[40px\\].mt-\\[24px\\]:nth-of-type(2) > a.inline-block.font-normal > div.group.inline-flex",
+        "div.md\\:order-1:nth-of-type(2) > a > div.inline-flex.leading-\\[\\.9\\] > div.scale-x-\\[-1\\].border",
+        "div.mdw\\:col-span-6.lg\\:pr-\\[80px\\] > div.flex.flex-col > a.inline-block.mt-\\[24px\\] > div.group.inline-flex",
+        "div.ml-auto.md\\:order-3:nth-of-type(3) > a > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "div.mt-\\[16px\\].lg\\:mt-\\[32px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "div.site-grid.lg\\:pb-\\[80px\\] > div.flex.items-end:nth-of-type(2) > a.inline-block > div.group.inline-flex",
+        "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "section.relative.flex:nth-of-type(3) > div.site-container.absolute:nth-of-type(2) > button.group.flex > span.size-\\[24px\\].rounded-full:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all"
+      ]
+    },
+    {
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "body > main > section.relative.flex:nth-of-type(3)",
+        "div.bg-white.rounded-\\[8px\\] > div.flex.gap-y-\\[24px\\]:nth-of-type(6) > div.md\\:order-2.md\\:w-auto:nth-of-type(1) > a.inline-flex.justify-center:nth-of-type(1)",
+        "div.bg-white.rounded-\\[8px\\] > div.flex.gap-y-\\[24px\\]:nth-of-type(6) > div.md\\:order-2.md\\:w-auto:nth-of-type(1) > a.inline-flex.justify-center:nth-of-type(2)",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal"
+      ]
+    },
+    {
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "body > main > section.relative.flex:nth-of-type(3) > div.absolute.inset-0:nth-of-type(1)",
+        "body > main > section.relative.flex:nth-of-type(3) > video.w-full.h-full"
+      ]
+    }
+  ],
+  "repeatedMedia": {
+    "exact": [],
+    "possibleRegrades": []
+  }
+}

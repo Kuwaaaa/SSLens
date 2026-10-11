@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolveFromProject } from "./paths";
 
 export interface ArtDirectorConfig {
+  language: "zh-CN" | "en";
   capture: {
     viewports: string[];
     videoFrames: number;
@@ -11,12 +12,14 @@ export interface ArtDirectorConfig {
 }
 
 export const DEFAULT_CONFIG: ArtDirectorConfig = {
+  language: "zh-CN",
   capture: { viewports: ["1440x900", "390x844"], videoFrames: 16, ux: "light" },
   serve: { port: 4173 },
 };
 
 export function mergeConfig(value: unknown): ArtDirectorConfig {
   const input = value && typeof value === "object" ? value as Record<string, unknown> : {};
+  const language = input.language === "en" ? "en" : "zh-CN";
   const capture = input.capture && typeof input.capture === "object"
     ? input.capture as Record<string, unknown> : {};
   const serve = input.serve && typeof input.serve === "object"
@@ -29,13 +32,15 @@ export function mergeConfig(value: unknown): ArtDirectorConfig {
   const ux = capture.ux === "deep" ? "deep" : "light";
   const port = Number.isInteger(serve.port) && Number(serve.port) > 0 && Number(serve.port) <= 65_535
     ? Number(serve.port) : DEFAULT_CONFIG.serve.port;
-  return { capture: { viewports: viewports.length ? viewports : DEFAULT_CONFIG.capture.viewports, videoFrames, ux }, serve: { port } };
+  return { language, capture: { viewports: viewports.length ? viewports : DEFAULT_CONFIG.capture.viewports, videoFrames, ux }, serve: { port } };
 }
 
 export async function loadConfig(): Promise<ArtDirectorConfig> {
+  const override = process.env.ART_DIRECTOR_LANG === "en" ? "en" : process.env.ART_DIRECTOR_LANG === "zh-CN" ? "zh-CN" : undefined;
   try {
-    return mergeConfig(JSON.parse(await readFile(resolveFromProject("art-director.config.json"), "utf8")));
+    const config = mergeConfig(JSON.parse(await readFile(resolveFromProject("art-director.config.json"), "utf8")));
+    return override ? { ...config, language: override } : config;
   } catch {
-    return structuredClone(DEFAULT_CONFIG);
+    return override ? { ...structuredClone(DEFAULT_CONFIG), language: override } : structuredClone(DEFAULT_CONFIG);
   }
 }

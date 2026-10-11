@@ -36,9 +36,23 @@ html[data-lumen-theme="paper"] {
   --lumen-border-section: rgba(47, 111, 115, 0.22);
 }
 
+html[data-lumen-theme="linusbio"] {
+  --lumen-color-text: #161616;
+  --lumen-color-muted: rgba(23, 23, 23, 0.62);
+  --lumen-color-subtle: rgba(23, 23, 23, 0.48);
+  --lumen-color-primary: #317ea6;
+  --lumen-color-primary-soft: #ecf4f7;
+  --lumen-color-primary-hover: #ecf4f7;
+  --lumen-color-danger: #a54e32;
+  --lumen-popup-bg: #317ea6;
+  --lumen-surface-control: #ffffff;
+  --lumen-border-control: rgba(22, 22, 22, 0.22);
+  --lumen-border-section: rgba(22, 22, 22, 0.18);
+}
+
 body {
   width: 292px;
-  background-image: repeating-linear-gradient(7deg, rgba(62, 55, 44, 0.018) 0 1px, transparent 1px 8px);
+  background-image: none;
 }
 
 .popup {
@@ -101,6 +115,28 @@ body {
 .popup button.secondary {
   background: transparent;
   color: var(--lumen-color-primary);
+}
+
+.popup-hero {
+  display: contents;
+}
+
+.popup-linusbio .popup-hero {
+  display: block;
+  margin: -18px -18px 8px;
+  padding: 16px 18px 15px;
+  background: var(--lumen-popup-bg);
+  color: #fff;
+}
+
+.popup-linusbio .popup-hero h1 {
+  color: inherit;
+}
+
+.popup-linusbio .popup-hero p {
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
 }
 
 .popup button:focus-visible,
@@ -185,6 +221,25 @@ body {
   color: #fffaf0;
 }
 
+.popup .theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-swatch {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lumen-color-primary);
+}
+
+.theme-swatch[data-theme="classic"] { background: #6b21a8; }
+.theme-swatch[data-theme="signal"] { background: #22d3ee; }
+.theme-swatch[data-theme="paper"] { background: #2f6f73; }
+.theme-swatch[data-theme="linusbio"] { background: #cf6b3c; }
+
 .popup .mode-btn:disabled,
 .popup .theme-btn:disabled {
   opacity: 0.5;
@@ -220,4 +275,74 @@ body {
 
 .popup .popup-footer button {
   margin: 0;
+}
+
+.popup-linusbio {
+  padding: 18px;
+  gap: 10px;
+  background: #ffffff;
+  font-family: SuisseIntl, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.popup-linusbio h1 {
+  font: 300 27px/1 SuisseIntl, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.popup-linusbio .popup-setting {
+  padding-top: 12px;
+  border-top-color: rgba(22, 22, 22, 0.18);
+}
+
+.popup-linusbio .popup-setting-label {
+  color: rgba(23, 23, 23, 0.6);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.popup-linusbio .mode-buttons,
+.popup-linusbio .theme-buttons {
+  border: 1px solid rgba(22, 22, 22, 0.2);
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.popup-linusbio .mode-btn,
+.popup-linusbio .theme-btn {
+  border-radius: 0;
+  color: #317ea6;
+  font-weight: 400;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.popup-linusbio .mode-btn.active,
+.popup-linusbio .theme-btn.active {
+  background: #317ea6;
+  color: #ffffff;
+}
+
+.popup-linusbio input {
+  border-radius: 0;
+  border-color: rgba(22, 22, 22, 0.22);
+  background: #ffffff;
+}
+
+.popup-linusbio button {
+  border-radius: 0;
+  font-weight: 400;
+}
+
+.popup-linusbio .site-toggle,
+.popup-linusbio .popup-footer {
+  border-top-color: rgba(22, 22, 22, 0.18);
+}
+
+.popup-linusbio .site-toggle {
+  font-weight: 400;
+}
+
+.popup-linusbio .theme-swatch[data-theme="linusbio"] {
+  background: #cf5e23;
 }

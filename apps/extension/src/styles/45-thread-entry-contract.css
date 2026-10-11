@@ -1,0 +1,44 @@
+/* Phase 5 entry controls stay in the meta line; bodies never reserve an action row. */
+:host([data-lumen-theme]) .thread-shared-quote {
+  display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--lumen-reading-meta);
+  text-align: left; cursor: pointer;
+}
+:host([data-lumen-theme]) .entry-meta { position: relative; min-height: 28px; padding-right: 32px; align-items: center; }
+:host([data-lumen-theme]) .entry-meta .entry-toggle { flex: 0 1 auto; text-align: left; }
+:host([data-lumen-theme]) .entry-reaction-count,
+:host([data-lumen-theme]) .entry-react-button { border: 0; background: transparent; color: var(--lumen-reading-muted); cursor: pointer; }
+:host([data-lumen-theme]) .entry-reaction-count { padding: 1px 4px; border-radius: 3px; font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .entry-reaction-count.is-selected { background: color-mix(in srgb, var(--lumen-reading-primary) 10%, transparent); color: var(--lumen-reading-primary); }
+:host([data-lumen-theme]) .entry-react-button { position: absolute; top: 2px; right: 0; display: inline-flex; visibility: hidden; width: 24px; height: 24px; margin: 0; padding: 4px; border-radius: 3px; align-items: center; justify-content: center; }
+:host([data-lumen-theme]) .thread-entry:hover .entry-react-button,
+:host([data-lumen-theme]) .thread-entry:has(:focus-visible) .entry-react-button,
+:host([data-lumen-theme]) .thread-entry.is-expanded .entry-react-button { visibility: visible; }
+:host([data-lumen-theme]) .entry-react-icon { width: 16px; height: 16px; }
+:host([data-lumen-theme]) .entry-reaction-picker { position: fixed; z-index: 2147483647; display: grid; grid-template-columns: repeat(8, 28px); gap: 2px; width: 234px; padding: 5px; box-sizing: border-box; border: 1px solid var(--lumen-reading-rule); border-radius: 4px; background: var(--lumen-reading-raised); box-shadow: var(--lumen-reading-shadow); }
+:host([data-lumen-theme]) .entry-reaction-picker > span { display: contents; }
+:host([data-lumen-theme]) .entry-reaction-picker button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
+:host([data-lumen-theme]) .entry-reaction-picker button:hover,
+:host([data-lumen-theme]) .entry-reaction-picker button:focus-visible { background: var(--lumen-reading-wash); outline: none; }
+:host([data-lumen-theme]) .entry-reaction-picker .reaction-picker-rule { display: contents; }
+:host([data-lumen-theme]) .entry-reaction-picker .reaction-picker-rule i { grid-column: 1 / -1; height: 1px; background: var(--lumen-reading-rule); }
+:host([data-lumen-theme]) .kept-glyph { width: 11px; height: 13px; flex: none; color: var(--lumen-reading-muted); vertical-align: -2px; }
+:host([data-lumen-theme]) .entry-own-anchor { display: block; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+:host([data-lumen-theme]) .entry-context-menu { position: fixed; z-index: 2147483647; display: grid; min-width: 150px; padding: 4px; border: 1px solid var(--lumen-reading-rule); border-radius: 4px; background: var(--lumen-reading-raised); box-shadow: var(--lumen-reading-shadow); }
+:host([data-lumen-theme]) .entry-context-menu button { padding: 6px 8px; border: 0; background: transparent; color: var(--lumen-reading-ink); text-align: left; font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); cursor: pointer; }
+:host([data-lumen-theme]) .entry-context-menu button:hover,
+:host([data-lumen-theme]) .entry-context-menu button:focus-visible { background: var(--lumen-reading-wash); outline: none; }
+:host([data-lumen-theme]) .context-separator { height: 1px; margin: 3px 4px; background: var(--lumen-reading-rule); }
+:host([data-lumen-theme]) .entry-copy-feedback { position: absolute; right: var(--lumen-reading-space); top: 8px; color: var(--lumen-reading-muted); font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .kept-row { display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--lumen-reading-rule); }
+:host([data-lumen-theme]) .kept-row-main { display: grid; min-width: 0; flex: 1; padding: 8px 0; border: 0; background: transparent; color: var(--lumen-reading-ink); text-align: left; cursor: pointer; }
+:host([data-lumen-theme]) .kept-row-label, :host([data-lumen-theme]) .kept-row-page { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:host([data-lumen-theme]) .kept-row-page { color: var(--lumen-reading-muted); font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .kept-row.is-unavailable .kept-row-label,
+:host([data-lumen-theme]) .kept-row.is-unavailable .kept-row-page { color: var(--lumen-reading-muted); text-decoration: line-through; }
+:host([data-lumen-theme]) .kept-row-remove { padding: 4px; border: 0; background: transparent; color: var(--lumen-reading-muted); cursor: pointer; }
+:host([data-lumen-theme]) .ref-insert-group-label { padding: 8px 0 3px; color: var(--lumen-reading-muted); font: 600 var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+
+@media (hover: none), (pointer: coarse) {
+  :host([data-lumen-theme]) .thread-entry:not(.is-expanded) .entry-react-button { visibility: hidden; }
+  :host([data-lumen-theme]) .thread-entry.is-expanded .entry-react-button { visibility: visible; }
+}

@@ -9,6 +9,7 @@ export interface CardFrontmatter {
   id: string;
   kind: "element" | "system";
   title: string;
+  lang?: "zh-CN" | "en";
   category?: string;
   tags?: string[];
   medium?: "page" | "video" | "image" | "gallery";

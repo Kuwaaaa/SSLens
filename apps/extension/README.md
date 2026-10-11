@@ -72,12 +72,52 @@ extension bridge, while the worker owns the backend connection.
 When a real domain + HTTPS/WSS is available, this bridge can stay in place or be
 simplified; keeping it is still useful for future cross-tab signal aggregation.
 
+## PDF Lens Surface
+
+Open **Open PDF reader** from the popup. This is an explicit extension page, not
+an injected native-viewer replacement. Local files and public HTTP(S) URLs are
+supported without fixed size/page gates. Local files use slice-based range reads;
+remote hosts use HTTP ranges or an explicitly disclosed complete-download fallback.
+Only a viewport window of page components is mounted. Text-based PDFs use
+PDF.js's own text layer;
+scanned text has no Lens anchoring without OCR, which is out of scope.
+
+Reading is local by default. Joining the public Lens room requires explicit
+consent. Posting shares selected text, context, page location and comment, never
+PDF bytes, local filenames/paths or source URLs. Room identity uses a versioned
+file-size plus head/middle/tail sample fingerprint.
+Unsampled changes in equally sized files can share a room; this is not an integrity
+check. Earlier experimental full-byte-hash rooms are not automatically migrated.
+Public room fingerprints do not provide access control.
+
+Ownership is at `src/features/pdf/`: reader/document lifecycle, page renderer,
+PDF anchoring/geometry and room orchestration. Existing Companion/webpage module
+layout is unchanged. Shared Composer/LensCard add optional `AnchorGeometry` while
+preserving existing Range callers; there is no new generic media framework.
+PDF.js legacy runtime/worker and support assets are bundled locally for MV3 and
+older-Chromium compatibility, only in the PDF entry.
+
+After this manifest CSP change, reload the unpacked extension once. Continue the
+normal `bun run dev:extension` loop afterward; production builds are not required
+for regular iteration.
+
+Verification:
+
+- `bun run test:pdf`: PDF unit/backend tests.
+- `bun run test:pdf:browser`: optional isolated MV3 smoke; needs Playwright and
+  Chromium installed externally. `LUMEN_PLAYWRIGHT_MODULE` can point to its
+  `index.mjs`; `LUMEN_CHROMIUM_EXECUTABLE` can select a Chromium executable.
+  Builds, fixtures, profile and screenshots stay in a new temp directory;
+  networking targets only its random-port mock backend.
+- Real corpus and multi-user acceptance are still pending. See
+  `../../docs/features/pdf-lens-surface.md` for the verification record.
+
 ## Architecture watch: content runtime boundaries
 
 `src/content.tsx` is currently the MVP aggregation point for most page-runtime
-behavior. That was useful for getting the first Lens loop working, but future
-work should treat it as a candidate for gradual boundary extraction before
-adding PDF, ebook, video, or non-extension surfaces.
+behavior. The notes below are a longer-term extraction direction, not a
+prerequisite for the independent PDF module above. PDF intentionally leaves the
+existing Companion and webpage directory structure in place.
 
 Current coupling to watch:
 
@@ -143,6 +183,7 @@ Suggested gradual order:
 
 ## Files
 
+- `pdf.html` + `src/features/pdf/` - independent PDF reader and surface
 - `manifest.json` - MV3 manifest
 - `popup.html` + `src/popup.tsx` - popup UI (redeem invite, show identity)
 - `src/content.tsx` - content script: overlay, live-event bridge, anchoring, marker rendering

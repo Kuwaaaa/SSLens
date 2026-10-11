@@ -187,16 +187,20 @@ export function refreshMarkerDecorations(): void {
 
   markerOverlay.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
   markerOverlay.replaceChildren();
+  const decoratedRects = new Set<string>();
   let triangleIndex = 0;
   for (const range of lensRanges.values()) {
     for (const rect of Array.from(range.getClientRects())) {
       if (rect.width < 2 || rect.height < 2) continue;
+      // Deduplicate decorations only; each Lens keeps its own interactive Range.
+      const rectKey = `${rect.left}:${rect.top}:${rect.right}:${rect.bottom}`;
+      if (decoratedRects.has(rectKey)) continue;
+      decoratedRects.add(rectKey);
       const y = Math.round(rect.bottom + 4) + 0.5;
       const left = Math.round(rect.left - 3) + 0.5;
       const right = Math.round(rect.right + 3) - 0.5;
       appendSvgLine(markerOverlay, left, rect.top, left, rect.bottom, markerThemeColor, 0.5);
       appendSvgLine(markerOverlay, right, rect.top, right, rect.bottom, markerThemeColor, 0.5);
-      appendSvgLine(markerOverlay, left, y, right, y, markerThemeColor, 0.2);
 
       let x = left + 18;
       while (x < right - 8) {

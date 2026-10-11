@@ -141,6 +141,14 @@ runMigration(3, "lens source page title", () => {
   addColumnIfMissing("lenses", "page_title", "TEXT");
 });
 
+runMigration(4, "PDF Lens target", () => {
+  addColumnIfMissing("lenses", "target", "TEXT");
+});
+
+runMigration(5, "image annotation vector content", () => {
+  addColumnIfMissing("lenses", "image_annotation", "TEXT");
+});
+
 if (import.meta.main) {
   console.log(`DB ready at ${DB_PATH}`);
 }

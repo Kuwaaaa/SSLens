@@ -1,0 +1,6590 @@
+[
+  {
+    "index": 0,
+    "scrollY": 0,
+    "screenshot": "0000.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 3960.39
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 610.39
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.top-\\[0px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 366.23
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.opacity-\\[\\.08\\]:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 660.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.opacity-\\[\\.08\\]:nth-of-type(2) > picture",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 660.39
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.opacity-\\[\\.08\\]:nth-of-type(2) > picture > img.h-full.w-full",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 660.39
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 0,
+          "y": 268,
+          "width": 1440,
+          "height": 278.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > a.link.group",
+        "rect": {
+          "x": 48,
+          "y": 268,
+          "width": 154.95,
+          "height": 48
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Back to all posts"
+      },
+      {
+        "selector": "section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > a.link.group > div.pb-\\[24px\\].flex",
+        "rect": {
+          "x": 48,
+          "y": 268,
+          "width": 154.95,
+          "height": 48
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Back to all posts"
+      },
+      {
+        "selector": "div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > a.link.group > div.pb-\\[24px\\].flex > div.w-\\[24px\\].h-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 268,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.link.group > div.pb-\\[24px\\].flex > div.w-\\[24px\\].h-\\[24px\\]:nth-of-type(1) > svg",
+        "rect": {
+          "x": 52,
+          "y": 272,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.pb-\\[24px\\].flex > div.w-\\[24px\\].h-\\[24px\\]:nth-of-type(1) > svg > path",
+        "rect": {
+          "x": 55.33,
+          "y": 275.34,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > a.link.group > div.pb-\\[24px\\].flex > div.nav:nth-of-type(2)",
+        "rect": {
+          "x": 88,
+          "y": 272,
+          "width": 114.95,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Back to all posts"
+      },
+      {
+        "selector": "main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > div.site-grid",
+        "rect": {
+          "x": 48,
+          "y": 316,
+          "width": 1344,
+          "height": 230.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Launches Traced™, the First Consumer Wellness Test to Track Environment"
+      },
+      {
+        "selector": "section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > div.site-grid > div.col-span-10:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 316,
+          "width": 1117.33,
+          "height": 230.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Launches Traced™, the First Consumer Wellness Test to Track Environment"
+      },
+      {
+        "selector": "div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > div.site-grid > div.col-span-10:nth-of-type(1) > h1.h2",
+        "rect": {
+          "x": 48,
+          "y": 316,
+          "width": 1117.33,
+          "height": 230.39
+        },
+        "role": "",
+        "tag": "h1",
+        "text": "LinusBio Launches Traced™, the First Consumer Wellness Test to Track Environment"
+      },
+      {
+        "selector": "section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > div.site-grid > div.flex.items-end:nth-of-type(2)",
+        "rect": {
+          "x": 1181.33,
+          "y": 316,
+          "width": 210.67,
+          "height": 230.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.md\\:site-container.px-\\[24px\\]:nth-of-type(3) > div.site-grid > div.flex.items-end:nth-of-type(2) > button.group",
+        "rect": {
+          "x": 1319.84,
+          "y": 522.39,
+          "width": 72.16,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.site-grid > div.flex.items-end:nth-of-type(2) > button.group > div.inline-flex.gap-x-\\[9px\\]",
+        "rect": {
+          "x": 1319.84,
+          "y": 522.39,
+          "width": 72.16,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.flex.items-end:nth-of-type(2) > button.group > div.inline-flex.gap-x-\\[9px\\] > span.hidden.nav",
+        "rect": {
+          "x": 1319.84,
+          "y": 526.39,
+          "width": 39.16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.flex.items-end:nth-of-type(2) > button.group > div.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1368,
+          "y": 522.39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "button.group > div.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg",
+        "rect": {
+          "x": 1372,
+          "y": 526.39,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg > path",
+        "rect": {
+          "x": 1375.34,
+          "y": 529.72,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[268px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.bottom-\\[-10\\%\\]:nth-of-type(4)",
+        "rect": {
+          "x": 0,
+          "y": 305.19,
+          "width": 1440,
+          "height": 366.23
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": 610.39,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "section",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": 610.39,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "main > section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\]",
+        "rect": {
+          "x": 48,
+          "y": 610.39,
+          "width": 1344,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative",
+        "rect": {
+          "x": 49,
+          "y": 643.39,
+          "width": 1342,
+          "height": 3316
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 166,
+          "y": 675.39,
+          "width": 240,
+          "height": 86.56
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 News"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 166,
+          "y": 675.39,
+          "width": 240,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team"
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.text-blue:nth-of-type(1)",
+        "rect": {
+          "x": 166,
+          "y": 675.39,
+          "width": 16,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.text-blue:nth-of-type(1) > svg",
+        "rect": {
+          "x": 166,
+          "y": 675.39,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.text-blue:nth-of-type(1) > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 169.68,
+          "y": 686.06,
+          "width": 8.64,
+          "height": 2
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.text-blue:nth-of-type(1) > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 172,
+          "y": 680.06,
+          "width": 4,
+          "height": 4
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.text-blue:nth-of-type(1) > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 167.33,
+          "y": 676.72,
+          "width": 13.33,
+          "height": 13.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(1) > div.caption-light.text-black\\/60:nth-of-type(2)",
+        "rect": {
+          "x": 190,
+          "y": 675.39,
+          "width": 90.44,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 166,
+          "y": 709.58,
+          "width": 240,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "July 07, 2026"
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(2) > div.text-blue:nth-of-type(1)",
+        "rect": {
+          "x": 166,
+          "y": 709.58,
+          "width": 16,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(2) > div.text-blue:nth-of-type(1) > svg",
+        "rect": {
+          "x": 166,
+          "y": 709.58,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[8px\\]:nth-of-type(2) > div.text-blue:nth-of-type(1) > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 168,
+          "y": 712.24,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(2) > div.caption-light.text-black\\/60:nth-of-type(2)",
+        "rect": {
+          "x": 190,
+          "y": 709.58,
+          "width": 82.13,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "July 07, 2026"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 166,
+          "y": 743.77,
+          "width": 240,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News"
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(3) > div.text-blue:nth-of-type(1)",
+        "rect": {
+          "x": 166,
+          "y": 743.77,
+          "width": 16,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(3) > div.text-blue:nth-of-type(1) > svg",
+        "rect": {
+          "x": 166,
+          "y": 743.77,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[8px\\]:nth-of-type(3) > div.text-blue:nth-of-type(1) > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 167.33,
+          "y": 745.1,
+          "width": 12.78,
+          "height": 12.78
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.absolute.top-\\[32px\\]:nth-of-type(2) > div.flex.gap-x-\\[8px\\]:nth-of-type(3) > div.caption-light.text-black\\/60:nth-of-type(2)",
+        "rect": {
+          "x": 190,
+          "y": 743.77,
+          "width": 35.33,
+          "height": 18.19
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": 643.39,
+          "width": 1342,
+          "height": 2388.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(1)",
+        "rect": {
+          "x": 388.5,
+          "y": 675.39,
+          "width": 663,
+          "height": 156.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(1) > div.h5.lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": 675.39,
+          "width": 663,
+          "height": 124.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(1) > div.h5.lg\\:px-0 > p",
+        "rect": {
+          "x": 388.5,
+          "y": 675.39,
+          "width": 663,
+          "height": 124.75
+        },
+        "role": "",
+        "tag": "p",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(1) > div.h5.lg\\:px-0 > p > em",
+        "rect": {
+          "x": 388.5,
+          "y": 678.39,
+          "width": 622.13,
+          "height": 117.56
+        },
+        "role": "",
+        "tag": "em",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2)",
+        "rect": {
+          "x": 388.5,
+          "y": 832.14,
+          "width": 663,
+          "height": 1392
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": 832.14,
+          "width": 663,
+          "height": 1368
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(1)",
+        "rect": {
+          "x": 388.5,
+          "y": 832.14,
+          "width": 663,
+          "height": 160
+        },
+        "role": "",
+        "tag": "p",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(1) > strong",
+        "rect": {
+          "x": 388.5,
+          "y": 836.14,
+          "width": 311.22,
+          "height": 16
+        },
+        "role": "",
+        "tag": "strong",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 –"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(1) > a:nth-of-type(1)",
+        "rect": {
+          "x": 699.72,
+          "y": 836.14,
+          "width": 63.56,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "LinusBio"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(1) > a:nth-of-type(2)",
+        "rect": {
+          "x": 619.09,
+          "y": 860.14,
+          "width": 50.2,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Traced"
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 1,
+    "scrollY": 900,
+    "screenshot": "0001.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -900,
+          "width": 1440,
+          "height": 3960.39
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -289.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "section",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -289.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "main > section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\]",
+        "rect": {
+          "x": 48,
+          "y": -289.61,
+          "width": 1344,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative",
+        "rect": {
+          "x": 49,
+          "y": -256.61,
+          "width": 1342,
+          "height": 3316
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": -256.61,
+          "width": 1342,
+          "height": 2388.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2)",
+        "rect": {
+          "x": 388.5,
+          "y": -67.86,
+          "width": 663,
+          "height": 1392
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": -67.86,
+          "width": 663,
+          "height": 1368
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(1)",
+        "rect": {
+          "x": 388.5,
+          "y": -67.86,
+          "width": 663,
+          "height": 160
+        },
+        "role": "",
+        "tag": "p",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(2)",
+        "rect": {
+          "x": 388.5,
+          "y": 92.14,
+          "width": 663,
+          "height": 208
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Traced measures 15 elements, including essential nutrients like zinc, calcium, a"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(2) > a",
+        "rect": {
+          "x": 388.5,
+          "y": 96.14,
+          "width": 50.2,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Traced"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(3)",
+        "rect": {
+          "x": 388.5,
+          "y": 300.14,
+          "width": 663,
+          "height": 64
+        },
+        "role": "",
+        "tag": "p",
+        "text": "\"You can't change your genes, but you can change your environment,\" said Dr. Man"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(4)",
+        "rect": {
+          "x": 388.5,
+          "y": 364.14,
+          "width": 663,
+          "height": 184
+        },
+        "role": "",
+        "tag": "p",
+        "text": "\"We're surrounded by environmental exposures, yet most of us measure almost none"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(5)",
+        "rect": {
+          "x": 388.5,
+          "y": 548.14,
+          "width": 663,
+          "height": 160
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Traced uses LinusBio's proprietary platform, combining advanced robotics, laser "
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(6)",
+        "rect": {
+          "x": 388.5,
+          "y": 708.14,
+          "width": 663,
+          "height": 40
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Supporting wildfire-affected communities in CA"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(6) > strong",
+        "rect": {
+          "x": 388.5,
+          "y": 712.14,
+          "width": 348.25,
+          "height": 16
+        },
+        "role": "",
+        "tag": "strong",
+        "text": "Supporting wildfire-affected communities in CA"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(7)",
+        "rect": {
+          "x": 388.5,
+          "y": 748.14,
+          "width": 663,
+          "height": 208
+        },
+        "role": "",
+        "tag": "p",
+        "text": "The value of this kind of insight became clear through LinusBio’s work with comm"
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 2,
+    "scrollY": 1800,
+    "screenshot": "0002.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -1800,
+          "width": 1440,
+          "height": 3960.39
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -1189.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "section",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -1189.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "main > section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\]",
+        "rect": {
+          "x": 48,
+          "y": -1189.61,
+          "width": 1344,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative",
+        "rect": {
+          "x": 49,
+          "y": -1156.61,
+          "width": 1342,
+          "height": 3316
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": -1156.61,
+          "width": 1342,
+          "height": 2388.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2)",
+        "rect": {
+          "x": 388.5,
+          "y": -967.86,
+          "width": 663,
+          "height": 1392
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": -967.86,
+          "width": 663,
+          "height": 1368
+        },
+        "role": "",
+        "tag": "div",
+        "text": "NORTH BRUNSWICK, N.J. – July 7, 2026 – LinusBio, a leader in exposomic sequencin"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(7)",
+        "rect": {
+          "x": 388.5,
+          "y": -151.86,
+          "width": 663,
+          "height": 208
+        },
+        "role": "",
+        "tag": "p",
+        "text": "The value of this kind of insight became clear through LinusBio’s work with comm"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(8)",
+        "rect": {
+          "x": 388.5,
+          "y": 56.14,
+          "width": 663,
+          "height": 184
+        },
+        "role": "",
+        "tag": "p",
+        "text": "“Large-scale urban wildfires are a relatively new phenomenon, and the residentia"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(9)",
+        "rect": {
+          "x": 388.5,
+          "y": 240.14,
+          "width": 663,
+          "height": 88
+        },
+        "role": "",
+        "tag": "p",
+        "text": "“Prolonged exposure to certain elements is associated with a host of overlapping"
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(10)",
+        "rect": {
+          "x": 388.5,
+          "y": 328.14,
+          "width": 663,
+          "height": 72
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Traced will retail for $299 in the U.S., with discounts available for family pur"
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(2) > div.body-s.lg\\:px-0 > p:nth-of-type(10) > a",
+        "rect": {
+          "x": 815.95,
+          "y": 380.14,
+          "width": 110.02,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "www.traced.life"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3)",
+        "rect": {
+          "x": 388.5,
+          "y": 424.14,
+          "width": 663,
+          "height": 760
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\]",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\]",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\] > div.absolute.inset-0",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\] > div.absolute.inset-0 > picture",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "div.relative.h-\\[203px\\] > div.absolute.inset-0 > picture > img.h-full.w-full",
+        "rect": {
+          "x": 388.5,
+          "y": 472.14,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 3,
+    "scrollY": 2700,
+    "screenshot": "0003.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -2700,
+          "width": 1440,
+          "height": 3960.39
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -2089.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "section",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -2089.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "main > section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\]",
+        "rect": {
+          "x": 48,
+          "y": -2089.61,
+          "width": 1344,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative",
+        "rect": {
+          "x": 49,
+          "y": -2056.61,
+          "width": 1342,
+          "height": 3316
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": -2056.61,
+          "width": 1342,
+          "height": 2388.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "From a single strand of hair, Traced maps day-by-day exposure to 15 elements ove"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3)",
+        "rect": {
+          "x": 388.5,
+          "y": -475.86,
+          "width": 663,
+          "height": 760
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.pt-\\[32px\\].lg\\:pb-\\[48px\\]:nth-of-type(3) > div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\]",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.mdw\\:col-span-6.mdw\\:col-start-4:nth-of-type(3) > div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\]",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 664
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.my-\\[48px\\].lg\\:px-0 > div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\] > div.absolute.inset-0",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-\\[16px\\] > div.relative.h-\\[203px\\] > div.absolute.inset-0 > picture",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "div.relative.h-\\[203px\\] > div.absolute.inset-0 > picture > img.h-full.w-full",
+        "rect": {
+          "x": 388.5,
+          "y": -427.86,
+          "width": 663,
+          "height": 714
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.md\\:site-grid:nth-of-type(4)",
+        "rect": {
+          "x": 49,
+          "y": 332.14,
+          "width": 1342,
+          "height": 97
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Do you find this article interesting? Share it: Share it:"
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t",
+        "rect": {
+          "x": 388.5,
+          "y": 332.14,
+          "width": 663,
+          "height": 97
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Do you find this article interesting? Share it: Share it:"
+      },
+      {
+        "selector": "div.relative > div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > h2.pb-\\[16px\\].lg\\:pb-0",
+        "rect": {
+          "x": 388.5,
+          "y": 401.14,
+          "width": 239.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Do you find this article interesting? Share it:"
+      },
+      {
+        "selector": "div.relative > div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\]",
+        "rect": {
+          "x": 824.05,
+          "y": 397.14,
+          "width": 227.45,
+          "height": 32
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Share it:"
+      },
+      {
+        "selector": "div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > div.hidden.pr-\\[7px\\]",
+        "rect": {
+          "x": 824.05,
+          "y": 401.14,
+          "width": 63.45,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Share it:"
+      },
+      {
+        "selector": "div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(1)",
+        "rect": {
+          "x": 896.5,
+          "y": 397.14,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(1) > svg",
+        "rect": {
+          "x": 904.5,
+          "y": 403.14,
+          "width": 16,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(1) > svg > path",
+        "rect": {
+          "x": 908.21,
+          "y": 405.14,
+          "width": 8.57,
+          "height": 16
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(2)",
+        "rect": {
+          "x": 937.5,
+          "y": 397.14,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(2) > svg",
+        "rect": {
+          "x": 945.5,
+          "y": 403.14,
+          "width": 16,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(2) > svg > path",
+        "rect": {
+          "x": 946.17,
+          "y": 406.41,
+          "width": 14.67,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(3)",
+        "rect": {
+          "x": 978.5,
+          "y": 397.14,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(3) > svg",
+        "rect": {
+          "x": 986.5,
+          "y": 403.14,
+          "width": 16,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[9px\\] > a.flex.justify-center:nth-of-type(3) > svg > g",
+        "rect": {
+          "x": 987.17,
+          "y": 405.81,
+          "width": 14.67,
+          "height": 14.67
+        },
+        "role": "",
+        "tag": "g",
+        "text": ""
+      },
+      {
+        "selector": "a.flex.justify-center:nth-of-type(3) > svg > g > path",
+        "rect": {
+          "x": 987.17,
+          "y": 405.81,
+          "width": 14.67,
+          "height": 14.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-grid:nth-of-type(4) > div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.relative.flex:nth-of-type(4)",
+        "rect": {
+          "x": 1019.5,
+          "y": 397.14,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pt-\\[64px\\].border-t > div.flex.gap-x-\\[9px\\] > a.relative.flex:nth-of-type(4) > svg",
+        "rect": {
+          "x": 1027.5,
+          "y": 403.14,
+          "width": 16,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.gap-x-\\[9px\\] > a.relative.flex:nth-of-type(4) > svg > g",
+        "rect": {
+          "x": 1029.33,
+          "y": 406.49,
+          "width": 12.56,
+          "height": 12.56
+        },
+        "role": "",
+        "tag": "g",
+        "text": ""
+      },
+      {
+        "selector": "a.relative.flex:nth-of-type(4) > svg > g > path:nth-of-type(1)",
+        "rect": {
+          "x": 1033.46,
+          "y": 410.61,
+          "width": 4.31,
+          "height": 4.31
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "a.relative.flex:nth-of-type(4) > svg > g > path:nth-of-type(2)",
+        "rect": {
+          "x": 1029.33,
+          "y": 412.23,
+          "width": 6.82,
+          "height": 6.82
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "a.relative.flex:nth-of-type(4) > svg > g > path:nth-of-type(3)",
+        "rect": {
+          "x": 1035.08,
+          "y": 406.49,
+          "width": 6.82,
+          "height": 6.82
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.lg\\:site-grid:nth-of-type(5)",
+        "rect": {
+          "x": 49,
+          "y": 429.14,
+          "width": 1342,
+          "height": 830.25
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2",
+        "rect": {
+          "x": 162.16,
+          "y": 429.14,
+          "width": 1115.67,
+          "height": 830.25
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 549.14,
+          "width": 557.33,
+          "height": 710.25
+        },
+        "role": "",
+        "tag": "article",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 549.14,
+          "width": 557.33,
+          "height": 313.48
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture",
+        "rect": {
+          "x": 162.16,
+          "y": 549.14,
+          "width": 557.33,
+          "height": 313.48
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(1) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].lg\\:aspect-\\[560\\/315\\]",
+        "rect": {
+          "x": 162.16,
+          "y": 549.14,
+          "width": 557.33,
+          "height": 313.48
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      },
+      {
+        "selector": "div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2)",
+        "rect": {
+          "x": 719.48,
+          "y": 549.14,
+          "width": 558.34,
+          "height": 710.25
+        },
+        "role": "",
+        "tag": "article",
+        "text": "News Sep 09, 2025 Breakthrough Study by LinusBio Suggests Path to First Biochemi"
+      },
+      {
+        "selector": "div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 720.48,
+          "y": 549.14,
+          "width": 557.34,
+          "height": 313.5
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture",
+        "rect": {
+          "x": 720.48,
+          "y": 549.14,
+          "width": 557.34,
+          "height": 313.5
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(2) > div.col-span-full.rounded-\\[8px\\]:nth-of-type(1) > picture > img.aspect-\\[327\\/216\\].lg\\:aspect-\\[560\\/315\\]",
+        "rect": {
+          "x": 720.48,
+          "y": 549.14,
+          "width": 557.34,
+          "height": 313.5
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 4,
+    "scrollY": 3600,
+    "screenshot": "0004.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -3600,
+          "width": 1440,
+          "height": 3960.39
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Back to all posts LinusBio Launches Traced™, the First Consumer Wellness Test to"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -2989.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "section",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "body > main > section.bg-white:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -2989.61,
+          "width": 1440,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "main > section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\]",
+        "rect": {
+          "x": 48,
+          "y": -2989.61,
+          "width": 1344,
+          "height": 3350
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "section.bg-white:nth-of-type(2) > div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative",
+        "rect": {
+          "x": 49,
+          "y": -2956.61,
+          "width": 1342,
+          "height": 3316
+        },
+        "role": "",
+        "tag": "div",
+        "text": "LinusBio Team July 07, 2026 LinusBio Team July 07, 2026 News From a single stran"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.lg\\:site-grid:nth-of-type(5)",
+        "rect": {
+          "x": 49,
+          "y": -470.86,
+          "width": 1342,
+          "height": 830.25
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.bg-\\[\\#F1F6F9\\].lg\\:pb-\\[0\\] > div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2",
+        "rect": {
+          "x": 162.16,
+          "y": -470.86,
+          "width": 1115.67,
+          "height": 830.25
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": -350.86,
+          "width": 557.33,
+          "height": 710.25
+        },
+        "role": "",
+        "tag": "article",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 162.16,
+          "y": 10.63,
+          "width": 557.33,
+          "height": 228.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026 ClearStrand-ASD Expands Age Range to Children Up to 10 Years, "
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60",
+        "rect": {
+          "x": 162.16,
+          "y": 10.63,
+          "width": 436.33,
+          "height": 40
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Mar 19, 2026"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 10.63,
+          "width": 40.36,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(2)",
+        "rect": {
+          "x": 218.52,
+          "y": 16.63,
+          "width": 3,
+          "height": 4
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pr-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(2) > svg",
+        "rect": {
+          "x": 218.52,
+          "y": 16.63,
+          "width": 3,
+          "height": 4
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.nav.text-black\\/60 > div:nth-of-type(2) > svg > circle",
+        "rect": {
+          "x": 218.52,
+          "y": 17.13,
+          "width": 3,
+          "height": 3
+        },
+        "role": "",
+        "tag": "circle",
+        "text": ""
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(3)",
+        "rect": {
+          "x": 237.52,
+          "y": 10.63,
+          "width": 90.55,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Mar 19, 2026"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > h3.lg\\:h5.h4",
+        "rect": {
+          "x": 162.16,
+          "y": 50.63,
+          "width": 436.33,
+          "height": 124.75
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "ClearStrand-ASD Expands Age Range to Children Up to 10 Years, Bringing Objective"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\]",
+        "rect": {
+          "x": 162.16,
+          "y": 207.38,
+          "width": 121.02,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Read more"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(1) > div.lg\\:pr-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 162.16,
+          "y": 207.38,
+          "width": 121.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Read more"
+      },
+      {
+        "selector": "div.lg\\:pr-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 162.16,
+          "y": 207.38,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 168.16,
+          "y": 213.38,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 169.49,
+          "y": 214.71,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pr-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 202.16,
+          "y": 212.17,
+          "width": 81.02,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Read more"
+      },
+      {
+        "selector": "div.relative > div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2)",
+        "rect": {
+          "x": 719.48,
+          "y": -350.86,
+          "width": 558.34,
+          "height": 710.25
+        },
+        "role": "",
+        "tag": "article",
+        "text": "News Sep 09, 2025 Breakthrough Study by LinusBio Suggests Path to First Biochemi"
+      },
+      {
+        "selector": "div.lg\\:site-grid:nth-of-type(5) > div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 720.48,
+          "y": 10.64,
+          "width": 557.34,
+          "height": 228.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Sep 09, 2025 Breakthrough Study by LinusBio Suggests Path to First Biochemi"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60",
+        "rect": {
+          "x": 841.48,
+          "y": 10.64,
+          "width": 436.34,
+          "height": 40
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News Sep 09, 2025"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(1)",
+        "rect": {
+          "x": 841.48,
+          "y": 10.64,
+          "width": 40.36,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "News"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(2)",
+        "rect": {
+          "x": 897.84,
+          "y": 16.64,
+          "width": 3,
+          "height": 4
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pl-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(2) > svg",
+        "rect": {
+          "x": 897.84,
+          "y": 16.64,
+          "width": 3,
+          "height": 4
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.nav.text-black\\/60 > div:nth-of-type(2) > svg > circle",
+        "rect": {
+          "x": 897.84,
+          "y": 17.14,
+          "width": 3,
+          "height": 3
+        },
+        "role": "",
+        "tag": "circle",
+        "text": ""
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > div.nav.text-black\\/60 > div:nth-of-type(3)",
+        "rect": {
+          "x": 916.84,
+          "y": 10.64,
+          "width": 96.81,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Sep 09, 2025"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > h3.lg\\:h5.h4",
+        "rect": {
+          "x": 841.48,
+          "y": 50.64,
+          "width": 436.34,
+          "height": 124.75
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Breakthrough Study by LinusBio Suggests Path to First Biochemical Biomarker for "
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2 > article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\]",
+        "rect": {
+          "x": 841.48,
+          "y": 207.39,
+          "width": 121.02,
+          "height": 32
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Read more"
+      },
+      {
+        "selector": "article.relative.lg\\:pt-0:nth-of-type(2) > div.lg\\:pl-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 841.48,
+          "y": 207.39,
+          "width": 121.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Read more"
+      },
+      {
+        "selector": "div.lg\\:pl-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 841.48,
+          "y": 207.39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 847.48,
+          "y": 213.39,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 848.82,
+          "y": 214.72,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:pl-\\[121px\\]:nth-of-type(2) > a.box-link.mt-\\[24px\\] > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 881.48,
+          "y": 212.19,
+          "width": 81.02,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Read more"
+      },
+      {
+        "selector": "body > footer.text-black.bg-white",
+        "rect": {
+          "x": 0,
+          "y": 360.39,
+          "width": 1440,
+          "height": 1392.39
+        },
+        "role": "",
+        "tag": "footer",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-black.bg-white > div.md\\:site-container.relative",
+        "rect": {
+          "x": 0,
+          "y": 480.39,
+          "width": 1440,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\]",
+        "rect": {
+          "x": 48,
+          "y": 480.39,
+          "width": 1344,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 480.39,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1) > h2.text-black.h2",
+        "rect": {
+          "x": 48,
+          "y": 480.39,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": 480.39,
+          "width": 664,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": 479.39,
+          "width": 664,
+          "height": 433
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 528.39,
+          "width": 78.91,
+          "height": 335
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Contact Us"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 496.39,
+          "width": 324,
+          "height": 367
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, North Brunswi"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 496.39,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "hello@linusbio.com"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 532.39,
+          "width": 172.61,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "hello@linusbio.com"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 589.39,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "+1 877 546 8724"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 625.39,
+          "width": 151.13,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "+1 877 546 8724"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3)",
+        "rect": {
+          "x": 1068,
+          "y": 682.39,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Reach out on LinkedIn"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 718.39,
+          "width": 199.02,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Reach out on LinkedIn"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": 775.39,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "li",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 811.39,
+          "width": 236.03,
+          "height": 48
+        },
+        "role": "",
+        "tag": "a",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 5,
+    "scrollY": 4453,
+    "screenshot": "0005.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-black > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1269.67,
+          "y": 16,
+          "width": 134.33,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1269.67,
+          "y": 30,
+          "width": 134.33,
+          "height": 42
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1286.67,
+          "y": 39,
+          "width": 76.33,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1371,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\]",
+        "rect": {
+          "x": 1375,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#ffffff12\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-white.w-\\[16px\\] > path",
+        "rect": {
+          "x": 1377.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > footer.text-black.bg-white",
+        "rect": {
+          "x": 0,
+          "y": -492.61,
+          "width": 1440,
+          "height": 1392.39
+        },
+        "role": "",
+        "tag": "footer",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-black.bg-white > div.md\\:site-container.relative",
+        "rect": {
+          "x": 0,
+          "y": -372.61,
+          "width": 1440,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\]",
+        "rect": {
+          "x": 48,
+          "y": -372.61,
+          "width": 1344,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 84,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1) > h2.text-black.h2",
+        "rect": {
+          "x": 48,
+          "y": 84,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "footer.text-black.bg-white > div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": -372.61,
+          "width": 664,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": -373.61,
+          "width": 664,
+          "height": 433
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": -324.61,
+          "width": 78.91,
+          "height": 335
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Contact Us"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": -356.61,
+          "width": 324,
+          "height": 367
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, North Brunswi"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": -77.61,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "li",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": -41.61,
+          "width": 236.03,
+          "height": 48
+        },
+        "role": "",
+        "tag": "a",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": 58.39,
+          "width": 664,
+          "height": 546
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Sitemap Homepage Platform Pipeline Our Science Conditions Publications Partnersh"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 107.39,
+          "width": 58.55,
+          "height": 448
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Sitemap"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 107.39,
+          "width": 324,
+          "height": 448
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Homepage Platform Pipeline Our Science Conditions Publications Partnerships Cont"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 107.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 111.39,
+          "width": 100.69,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 167.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 171.39,
+          "width": 75.08,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Platform"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3)",
+        "rect": {
+          "x": 1068,
+          "y": 227.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 231.39,
+          "width": 71.75,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": 287.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Our Science"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 291.39,
+          "width": 110.56,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Our Science"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5)",
+        "rect": {
+          "x": 1068,
+          "y": 347.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 351.39,
+          "width": 96.75,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6)",
+        "rect": {
+          "x": 1068,
+          "y": 407.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Publications"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 411.39,
+          "width": 109.64,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Publications"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7)",
+        "rect": {
+          "x": 1068,
+          "y": 467.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 471.39,
+          "width": 113.36,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8)",
+        "rect": {
+          "x": 1068,
+          "y": 527.39,
+          "width": 324,
+          "height": 28
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 531.39,
+          "width": 70.77,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 728,
+          "y": 603.39,
+          "width": 664,
+          "height": 186
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Legal Terms and Conditions Privacy Policy"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 652.39,
+          "width": 38.45,
+          "height": 88
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Legal"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 652.39,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Terms and Conditions Privacy Policy"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 652.39,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Terms and Conditions"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 656.39,
+          "width": 196.23,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Terms and Conditions"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 712.39,
+          "width": 324,
+          "height": 28
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Privacy Policy"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 716.39,
+          "width": 121.38,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Privacy Policy"
+      },
+      {
+        "selector": "div.md\\:site-container.relative > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4)",
+        "rect": {
+          "x": 728,
+          "y": 789.39,
+          "width": 664,
+          "height": 62.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "© 2026 Linus Biotechnology, Inc. Site by Series Eight"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div.w-auto:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": 837.39,
+          "width": 237.13,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "© 2026 Linus Biotechnology, Inc."
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div:nth-of-type(2)",
+        "rect": {
+          "x": 1253.67,
+          "y": 837.39,
+          "width": 138.33,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Site by Series Eight"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div:nth-of-type(2) > a",
+        "rect": {
+          "x": 1306.02,
+          "y": 836.39,
+          "width": 85.98,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Series Eight"
+      }
+    ],
+    "animationsStarted": []
+  }
+]

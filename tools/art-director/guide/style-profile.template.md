@@ -1,41 +1,47 @@
-# Project Style Profile
+﻿# Style Profile（样式配置）
 
-## Visual Temperament
+`FACT` 表示来自测量文件的事实；`PROPOSED:` 表示需要 owner approval 的提案。所有基础值都是 closed vocabulary；代码中的 off-ladder 值必须被 reviewer 标记，并映射到现有阶梯或升级为 `PROPOSED:`。
 
-Describe the intended visual character in three to five sentences.
+每个表使用：`取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径)`。
 
-## Hard Constraints
+## 颜色角色
 
-- TODO
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | surface / text primary / text secondary / accent / status | 对应角色 | |
 
-## Signature Elements
+## 字号阶梯
 
-- TODO
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | size / line-height / weight / tracking | 对应层级 | |
 
-## Token Source Of Truth
+## 间距阶梯
 
-`TODO: path or URL`
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | spacing token | layout、组件 | |
 
-## Motion Vocabulary
+## 圆角阶梯
 
-| Verb | Meaning | Duration Range | Easing | Where Allowed |
-| --- | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO | TODO |
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | radius token | surface、control | |
 
-## Intensity Tiers
+## 阴影/层级
 
-| Tier | Intended Context | Limits |
-| --- | --- | --- |
-| TODO | TODO | TODO |
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | elevation token | overlay、card | |
+
+## 动效词汇
+
+| 取值 | 角色/语义 | 允许位置 | 来源 (FACT 文件路径) |
+| --- | --- | --- | --- |
+| FACT | duration / easing / trigger / interruptible-reversible / frequency / reduced-motion substitute | 对应状态 | |
 
 ## Positive References
 
-- TODO: link into `library/`
-
 ## Anti-References
 
-- TODO: link and rejection reason
-
-## Review Rubric Additions
-
-- TODO
+## Rubric Additions

@@ -8,7 +8,7 @@ import {
 import { db } from "./db.ts";
 import { ulid } from "./ulid.ts";
 import { revokeTokensForUser, signToken, type TokenPayload } from "./auth.ts";
-import { roomIdFor } from "@lumen/url";
+import { pdfRoomIdFor, roomIdFor } from "@lumen/url";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -86,6 +86,7 @@ interface LensRow {
   room_id: string;
   url: string;
   page_title: string | null;
+  target: string | null;
   author_id: string;
   anonymous: number;
   type: string;
@@ -93,6 +94,7 @@ interface LensRow {
   body: string;
   refs: string;
   anchor: string;
+  image_annotation: string | null;
   created_at: number;
   handle: string;
   github_login: string | null;
@@ -197,13 +199,14 @@ function rowToLens(
     tags: JSON.parse(r.tags),
     refs: JSON.parse(r.refs),
     anchor: JSON.parse(r.anchor),
+    ...(r.image_annotation ? { imageAnnotation: JSON.parse(r.image_annotation) } : {}),
     body: r.body,
     anonymous: isAnon,
     author: isAnon
       ? { id: "anonymous", handle: "Anonymous" }
       : { id: r.author_id, handle: r.handle, githubLogin: r.github_login },
-    url: r.url,
-    pageTitle: r.page_title ?? new URL(r.url).hostname,
+    ...(r.target ? { target: JSON.parse(r.target) } : { url: r.url }),
+    pageTitle: r.page_title ?? (r.target ? "PDF document" : new URL(r.url).hostname),
     roomId: r.room_id,
     createdAt: r.created_at,
     reactions,
@@ -211,7 +214,7 @@ function rowToLens(
     replyCount: 0,
     saveCount: 0,
     viewerIsAuthor: viewerId ? r.author_id === viewerId : false,
-    canEditAnchor: viewerId ? r.author_id === viewerId || viewerIsOperator : false,
+    canEditAnchor: !r.image_annotation && (viewerId ? r.author_id === viewerId || viewerIsOperator : false),
   };
 }
 
@@ -630,10 +633,10 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
 
 const insertLens = db.query<
   unknown,
-  [string, string, string, string | null, string, number, string, string, string, string, string, number]
+  [string, string, string, string | null, string, number, string, string, string, string, string, number, string | null, string | null]
 >(`
-  INSERT INTO lenses (id, room_id, url, page_title, author_id, anonymous, type, tags, body, refs, anchor, created_at)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO lenses (id, room_id, url, page_title, author_id, anonymous, type, tags, body, refs, anchor, created_at, target, image_annotation)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 export async function handleCreateLens(
@@ -647,18 +650,18 @@ export async function handleCreateLens(
 
   let expectedRoomId: string;
   try {
-    expectedRoomId = await roomIdFor(body.url);
+    expectedRoomId = body.target ? await pdfRoomIdFor(body.target.documentId) : await roomIdFor(body.url!);
   } catch {
     return json({ error: "invalid url" }, 400);
   }
-  if (expectedRoomId !== body.roomId) return json({ error: "roomId does not match url" }, 400);
+  if (expectedRoomId !== body.roomId) return json({ error: "roomId does not match target" }, 400);
 
   const id = ulid();
   const now = Date.now();
   insertLens.run(
     id,
     body.roomId,
-    body.url,
+    body.url ?? "",
     body.pageTitle ?? null,
     user.sub,
     body.anonymous ? 1 : 0,
@@ -668,6 +671,8 @@ export async function handleCreateLens(
     JSON.stringify(body.refs ?? []),
     JSON.stringify(body.anchor),
     now,
+    body.target ? JSON.stringify(body.target) : null,
+    body.imageAnnotation ? JSON.stringify(body.imageAnnotation) : null,
   );
 
   const row = fetchLensById.get(id);
@@ -698,6 +703,11 @@ export async function handleUpdateLensAnchor(
   const row = fetchLensById.get(lensId);
   if (!row) return json({ error: "lens not found" }, 404);
   if (!canEditLensAnchor(row, user.sub)) return json({ error: "forbidden" }, 403);
+  if (row.image_annotation || anchor.kind === "image-annotation") return json({ error: "published image annotations are immutable" }, 400);
+  const target = row.target ? JSON.parse(row.target) : null;
+  if (target ? anchor.kind !== "pdf-document" || !anchor.pdf || anchor.pdf.pageIndex >= target.pageCount : anchor.kind !== undefined) {
+    return json({ error: "anchor does not match target" }, 400);
+  }
 
   updateLensAnchor.run(JSON.stringify(anchor), lensId);
 

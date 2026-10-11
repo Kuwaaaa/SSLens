@@ -32,6 +32,10 @@ function hostForTabUrl(url: string | undefined): string | null {
   }
 }
 
+function openPdfReader() {
+  void chrome.tabs.create({ url: chrome.runtime.getURL("pdf.html") });
+}
+
 function Popup() {
   const [token, setTok] = useState<string | null>(null);
   const [user, setU] = useState<StoredUser | null>(null);
@@ -111,11 +115,11 @@ function Popup() {
 
   if (token && user) {
     return (
-      <div className="popup">
-        <h1>lumen</h1>
-        <p>
-          Logged in as <strong>{user.handle}</strong>
-        </p>
+      <div className={`popup popup-${theme}`}>
+        <div className="popup-hero">
+          <h1>lumen</h1>
+          <p>Logged in as <strong>{user.handle}</strong></p>
+        </div>
 
         <div className="popup-setting">
           <span className="popup-setting-label">Reading mode</span>
@@ -143,6 +147,7 @@ function Popup() {
                 onClick={() => onThemeChange(id)}
                 aria-pressed={theme === id}
               >
+                <span className="theme-swatch" aria-hidden="true" data-theme={id} />
                 <span>{LUMEN_THEMES[id].label}</span>
               </button>
             ))}
@@ -160,6 +165,8 @@ function Popup() {
           </label>
         )}
 
+        <button className="secondary" onClick={openPdfReader}>Open PDF reader</button>
+
         <div className="popup-footer">
           <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">Privacy</a>
           <button className="secondary" onClick={onLogout}>Log out</button>
@@ -169,8 +176,12 @@ function Popup() {
   }
 
   return (
-    <div className="popup">
-      <h1>lumen</h1>
+    <div className={`popup popup-${theme}`}>
+      <div className="popup-hero">
+        <h1>lumen</h1>
+        <p>Leave a lens on the page.</p>
+      </div>
+      <button className="secondary" onClick={openPdfReader}>Open PDF reader</button>
       <p className="hint">Choose a handle to start.</p>
       <label>Handle</label>
       <input value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="e.g. alice" />

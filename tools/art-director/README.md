@@ -1,42 +1,17 @@
-# art-director
+﻿# art-director
 
-`art-director` is a standalone toolkit for harvesting visual references,
-extracting measurable design data, and filing references into a shared library.
-It is project-agnostic and does not depend on the surrounding repository.
+`art-director` 用于采集视觉参考、提取可测量数据，并把证据整理成可审核的 element/system cards。
 
-## Install
+## 使用
 
 ```sh
 bun install
-bunx playwright install chromium
-```
-
-## Commands
-
-```sh
-bun run ad doctor
-bun run ad login https://example.com
-bun run ad capture https://example.com --crawl --depth 1 --max-pages 20
-bun run ad capture https://example.com --headed --viewports 1440x900,390x844
-bun run ad capture https://example.com --browser chrome --no-video-frames
-bun run ad capture https://example.com --ux deep
-bun run ad video ./reference.mp4
-bun run ad gallery https://example.com/gallery --cookies cookies.txt
-bun run ad file library/_inbox/example.com/home motion --tags scroll,quiet
-bun run ad cards migrate
+bun run ad capture https://example.com
 bun run ad system www.example.com
 bun run ad serve --port 4173
+bun run ad --lang en system www.example.com
 ```
 
-Defaults for capture viewports, sampled video frames, UX depth, and the server
-port live in `art-director.config.json`. Command-line flags override them.
+`art-director.config.json` 顶层的 `language` 支持 `zh-CN`（默认）和 `en`；CLI 的 `--lang <zh-CN|en>` 会覆盖配置。生成卡包含 `lang`、inline Figures、Agent Opinion 和待人工填写的 Human Review。
 
-`capture --ux deep` records safe accordion, tab, menu, and carousel interaction
-probes. `cards migrate` adds structured YAML frontmatter and globally unique
-site-prefixed IDs. `system` creates a site-level analysis skeleton. `serve`
-opens the local library browser with overview, element, system, review, and
-range-enabled media routes.
-
-See the [agent playbook](guide/playbook.md) for the full reference workflow and
-the [style profile template](guide/style-profile.template.md) for project
-integration.
+推荐流程：`Brief → Harvest → System Analysis → Decompose → File → Map → Prototype → Port → Review`。Brief 模板位于 `guide/brief.template.md`，完整约束见 `guide/playbook.md`，样式 profile 模板见 `guide/style-profile.template.md`。

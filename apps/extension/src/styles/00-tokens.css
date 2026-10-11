@@ -1,0 +1,164 @@
+/* Styles inside the Shadow DOM that hosts the React overlay. */
+/* `all: initial` already applied at the host level so the page can't bleed in. */
+
+:host {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1a1a1a;
+  --lumen-color-text: #1a1a1a;
+  --lumen-color-heading: #2b153d;
+  --lumen-color-muted: #777;
+  --lumen-color-subtle: #888;
+  --lumen-color-primary: #4a1a7a;
+  --lumen-color-primary-hover: rgba(139, 92, 246, 0.08);
+  --lumen-color-primary-soft: #f1e8ff;
+  --lumen-color-primary-wash: #faf6ff;
+  --lumen-color-accent: #f59e0b;
+  --lumen-color-accent-text: #92400e;
+  --lumen-color-accent-soft: #fffbeb;
+  --lumen-color-danger: #b91c1c;
+  --lumen-color-success: #15803d;
+  --lumen-surface-panel: rgba(255, 255, 255, 0.98);
+  --lumen-surface-solid: #fff;
+  --lumen-surface-control: #fff;
+  --lumen-surface-code: #171321;
+  --lumen-text-code: #f6f0ff;
+  --lumen-border-subtle: rgba(107, 33, 168, 0.18);
+  --lumen-border-strong: rgba(107, 33, 168, 0.3);
+  --lumen-border-control: #d4c4ea;
+  --lumen-border-accent: rgba(245, 158, 11, 0.32);
+  --lumen-radius-control: 6px;
+  --lumen-radius-panel: 14px;
+  --lumen-radius-inner: 8px;
+  --lumen-radius-pill: 999px;
+  --lumen-shadow-control: 0 6px 20px rgba(80, 60, 130, 0.2);
+  --lumen-shadow-panel: 0 20px 50px rgba(80, 60, 130, 0.22);
+  --lumen-shadow-picker: 0 10px 24px rgba(80, 60, 130, 0.16);
+  --lumen-orb-bg: linear-gradient(135deg, #fff, #f1e8ff);
+  --lumen-body-fade: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.98) 78%);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(241, 232, 255, 0.42), rgba(255, 255, 255, 0));
+  --lumen-tooltip-bg: #1f1630;
+  --lumen-live-dot: #16a34a;
+  --lumen-idle-dot: #aaa;
+  --lumen-motion-enter-duration: 180ms;
+  --lumen-motion-bloom-duration: 720ms;
+}
+
+:host([data-lumen-theme="signal"]) {
+  color: #e5eef3;
+  --lumen-color-text: #dbeafe;
+  --lumen-color-heading: #ecfeff;
+  --lumen-color-muted: #8aa7b5;
+  --lumen-color-subtle: #7f9bad;
+  --lumen-color-primary: #22d3ee;
+  --lumen-color-primary-hover: rgba(34, 211, 238, 0.12);
+  --lumen-color-primary-soft: rgba(34, 211, 238, 0.12);
+  --lumen-color-primary-wash: rgba(8, 47, 73, 0.72);
+  --lumen-color-accent: #f97316;
+  --lumen-color-accent-text: #fed7aa;
+  --lumen-color-accent-soft: rgba(154, 52, 18, 0.48);
+  --lumen-color-danger: #fca5a5;
+  --lumen-color-success: #86efac;
+  --lumen-surface-panel: rgba(8, 18, 28, 0.96);
+  --lumen-surface-solid: #0b1622;
+  --lumen-surface-control: #0f2232;
+  --lumen-surface-code: #050b12;
+  --lumen-text-code: #cffafe;
+  --lumen-border-subtle: rgba(34, 211, 238, 0.22);
+  --lumen-border-strong: rgba(34, 211, 238, 0.42);
+  --lumen-border-control: rgba(125, 211, 252, 0.34);
+  --lumen-border-accent: rgba(249, 115, 22, 0.45);
+  --lumen-shadow-control: 0 8px 24px rgba(3, 12, 22, 0.42), 0 0 0 1px rgba(34, 211, 238, 0.06);
+  --lumen-shadow-panel: 0 22px 58px rgba(2, 6, 23, 0.58), 0 0 36px rgba(34, 211, 238, 0.12);
+  --lumen-shadow-picker: 0 14px 30px rgba(2, 6, 23, 0.48);
+  --lumen-orb-bg: linear-gradient(135deg, rgba(8, 18, 28, 0.98), rgba(12, 74, 110, 0.92));
+  --lumen-body-fade: linear-gradient(to bottom, rgba(8, 18, 28, 0), rgba(8, 18, 28, 0.98) 78%);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(12, 74, 110, 0.35), rgba(8, 18, 28, 0));
+  --lumen-tooltip-bg: #e0f2fe;
+  --lumen-live-dot: #22c55e;
+  --lumen-idle-dot: #486272;
+}
+
+:host([data-lumen-theme="paper"]) {
+  color: #292721;
+  --lumen-color-text: #292721;
+  --lumen-color-heading: #234b50;
+  --lumen-color-muted: #6b6a61;
+  --lumen-color-subtle: #77776e;
+  --lumen-color-primary: #2f6f73;
+  --lumen-color-primary-hover: rgba(47, 111, 115, 0.1);
+  --lumen-color-primary-soft: #e8efeb;
+  --lumen-color-primary-wash: #f4f7f1;
+  --lumen-color-accent: #a66a2c;
+  --lumen-color-accent-text: #7a4d24;
+  --lumen-color-accent-soft: #f6eadc;
+  --lumen-color-danger: #a44b3f;
+  --lumen-color-success: #3f735a;
+  --lumen-surface-panel: #fffaf0;
+  --lumen-surface-solid: #fffdf8;
+  --lumen-surface-control: #fffdf8;
+  --lumen-surface-code: #253535;
+  --lumen-text-code: #f8f3e9;
+  --lumen-border-subtle: rgba(47, 111, 115, 0.2);
+  --lumen-border-strong: rgba(47, 111, 115, 0.34);
+  --lumen-border-control: rgba(47, 111, 115, 0.32);
+  --lumen-border-accent: rgba(166, 106, 44, 0.34);
+  --lumen-shadow-control: 0 5px 16px rgba(70, 58, 40, 0.16);
+  --lumen-shadow-panel: 0 16px 38px rgba(70, 58, 40, 0.18);
+  --lumen-shadow-picker: 0 10px 22px rgba(70, 58, 40, 0.14);
+  --lumen-orb-bg: linear-gradient(135deg, #fffdf8, #e8efeb);
+  --lumen-body-fade: linear-gradient(to bottom, transparent, #fffaf0 78%);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(232, 239, 235, 0.5), transparent);
+  --lumen-tooltip-bg: #234b50;
+  --lumen-live-dot: #3f735a;
+  --lumen-idle-dot: #9b9a8d;
+  --lumen-motion-bloom-duration: 720ms;
+}
+
+:host([data-lumen-theme="linusbio"]) {
+  color: #161616;
+  --lumen-color-text: #161616;
+  --lumen-color-heading: #161616;
+  --lumen-color-muted: rgba(23, 23, 23, 0.62);
+  --lumen-color-subtle: rgba(23, 23, 23, 0.48);
+  --lumen-color-primary: #317ea6;
+  --lumen-color-primary-hover: rgba(49, 126, 166, 0.1);
+  --lumen-color-primary-soft: #e8f2f6;
+  --lumen-color-primary-wash: #f4f9fb;
+  --lumen-color-accent: #cf6b3c;
+  --lumen-color-accent-text: #9b4c2f;
+  --lumen-color-accent-soft: #faeee8;
+  --lumen-color-danger: #a54e32;
+  --lumen-color-success: #2f7a63;
+  --lumen-surface-panel: rgba(255, 255, 255, 0.97);
+  --lumen-surface-solid: #fbfcfc;
+  --lumen-surface-control: #fbfcfc;
+  --lumen-surface-code: #173746;
+  --lumen-text-code: #e8f2f6;
+  --lumen-border-subtle: rgba(49, 126, 166, 0.18);
+  --lumen-border-strong: rgba(49, 126, 166, 0.34);
+  --lumen-border-control: rgba(49, 126, 166, 0.34);
+  --lumen-border-accent: rgba(207, 107, 60, 0.3);
+  --lumen-radius-control: 4px;
+  --lumen-radius-panel: 8px;
+  --lumen-shadow-control: 0 6px 20px rgba(22, 55, 70, 0.14);
+  --lumen-shadow-panel: 0 18px 42px rgba(22, 55, 70, 0.18);
+  --lumen-shadow-picker: 0 10px 24px rgba(22, 55, 70, 0.14);
+  --lumen-orb-bg: linear-gradient(135deg, #fbfcfc, #e8f2f6);
+  --lumen-body-fade: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.97) 78%);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(232, 242, 246, 0.6), transparent);
+  --lumen-tooltip-bg: #173746;
+  --lumen-live-dot: #2f7a63;
+  --lumen-idle-dot: #94aeb9;
+  --lumen-motion-enter-duration: 180ms;
+  --lumen-motion-bloom-duration: 500ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+

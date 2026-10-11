@@ -96,12 +96,12 @@ export function useLensRoom({
   }, [token, roomId, lumenHidden, onAuthRejected, clearRanges, restoreLensBatch]);
 
   const visibleLenses = useMemo(
-    () => lumenHidden ? [] : lenses.filter((lens) => !orphanIds.has(lens.id) && shouldShowInMode(lens, readingMode)),
+    () => lumenHidden ? [] : lenses.filter((lens) => lens.anchor.kind !== "image-annotation" && !orphanIds.has(lens.id) && shouldShowInMode(lens, readingMode)),
     [lenses, lumenHidden, orphanIds, readingMode],
   );
 
   const clusterableLenses = useMemo(
-    () => lumenHidden ? [] : lenses.filter((lens) => !orphanIds.has(lens.id)),
+    () => lumenHidden ? [] : lenses.filter((lens) => lens.anchor.kind !== "image-annotation" && !orphanIds.has(lens.id)),
     [lenses, lumenHidden, orphanIds],
   );
 

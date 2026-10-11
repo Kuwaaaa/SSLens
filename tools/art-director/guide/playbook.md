@@ -1,219 +1,73 @@
-# Art Director Playbook
+﻿# Art Director 工作手册
 
-## 1. Pipeline Overview
+## 工作流
 
-| Step | Input | Output Artifact | Acceptance Check |
-| --- | --- | --- | --- |
-| Harvest | URLs, videos, galleries, or local media | An inbox item with raw evidence and measured data | The source is reproducible and required artifacts exist |
-| Decompose | A complete inbox batch | Completed reference cards | Claims name a dimension and cite measured or visible evidence |
-| File | Reviewed reference cards | Stable categories and `library/index.md` rows | Primary category and secondary tags are distinct and useful |
-| Map | Filed references and a project style profile | Candidate token or primitive mappings | Every mapping preserves the project's visual temperament |
-| Prototype | Approved mappings | Standalone HTML prototype | The prototype can be captured and compared side by side |
-| Port | Reviewed prototype | Product implementation | Existing public behavior and project constraints are preserved |
-| Review | Product implementation and reference evidence | Review decision and follow-up notes | The rubric below passes or exceptions are documented |
+`Brief → Harvest → System Analysis → Decompose → File → Map → Prototype → Port → Review`
 
-## 2. Harvest
+### Brief（参考简报）
+先写清要回答的问题、目标产品上下文（任意网页 overlay 或自有 full-bleed 页面）、来源为何 context-fit，以及预期输出。保存到 `library/_briefs/<date>-<slug>.md`，模板见 `guide/brief.template.md`。
 
-Harvest the full batch before judging it. Useful sources include interactive
-sites, product UI galleries, film and motion, scientific and natural phenomena,
-and print. Use `capture` for pages where layout, computed styles, interaction,
-or browser motion matters. Use `video` for temporal references and local media.
-Use `gallery` for image collections supported by gallery-dl.
+### Harvest 与 System Analysis
+使用 `capture`、`video`、`gallery` 生成可复现证据。System Analysis 是一等步骤：Transferable Rules 是主要产品，element cards 只是证据，不填写 Candidate Mappings；映射只进入 project style profile。
 
-Run `login <url>` once for sources that require an account. The persistent
-browser profile stores the site's session, not credentials collected by this
-tool. Bulk scraping logged-in platforms can trigger account restrictions; work
-in deliberate batches appropriate to the source.
+### Decompose
+每个优点与 Transferable Rule 都按“感知效果 → 实现机制 → 证据”书写。证据要紧跟主张，可引用 `![图1](relative/path.png)` 或 `[图1]`。Measured Data Highlights 只保留支撑主张的数字，原始计数留在 JSON。
 
-## 3. Decompose
+维度包括：Color and light、Material、Shape and geometry、Typography、Density and layout、Motion、Interaction-state（hover、focus、pressed、disabled、empty、loading、error、feedback latency）。Color 必须报告主要文本对的 computed contrast ratio。
 
-Decompose at three levels. **Element** analysis describes an individual visual
-or interaction. **Relationship** analysis explains echoes, contrasts, handoffs,
-synchronization, and hierarchy between elements. **Experience** analysis
-describes the visitor's sequence, pacing, focus, and information beats. A useful
-system analysis needs evidence at all three levels.
+Strength 只能使用：`strong`（至少两份独立来源或同一系统至少两个 distinct contexts，并有测量证据）、`local`（单一来源/上下文）、`weak`（只观察未测量或被部分反驳）。单一来源构建的库对跨系统结论最多只能是 `local`。
 
-Describe every reference through the same dimensions:
+### Motion 与 Review
+Motion 表格增加 `interruptible/reversible`、出现频率和 reduced-motion substitute。Prototype 与 Review 对 transferred rules 而非像素进行判断。每项审美测试用一句话加一张图回答：模糊后层级、3 秒首个注视点、无色相灰度、删除一个元素是否更糟、与 anti-reference 并排是否明显不同。
 
-- **Color and light:** palette, contrast, illumination, glow, and hierarchy.
-- **Material:** surface, depth, translucency, texture, and edge treatment.
-- **Shape and geometry:** silhouette, repetition, proportion, and alignment.
-- **Typography:** family, scale, weight, rhythm, and voice.
-- **Density and layout:** whitespace, grouping, scanning order, and information load.
-- **Motion:** trigger, animated properties, duration, easing, choreography or
-  stagger, and semantics.
+## 语言与审核
+配置文件顶层使用 `language: zh-CN|en`，CLI 可用 `--lang <zh-CN|en>` 覆盖。生成卡包含 `lang` 和 Agent Opinion；Human Review 必须由人填写，包含 reviewer、date、decision（`approve|revise|reject`）和 notes。Agent 不得填写审核结论。
 
-Prefer `animations.json` and `tokens.json` measurements over estimates from a
-screen recording. Use video evidence when runtime behavior cannot be measured.
+`raw/`、frames 与 media 是 gitignored 的本地缓存，可用 `capture` / `video` 重建。Agent Opinion 或 Transferable Rules 引用的 contact sheet 与 figures 必须注明重建命令。
 
-## 4. Card Format
-
-Every `card.md` uses this exact structure:
+## 卡片格式
 
 ```md
 ---
 id: site-reference
 kind: element
 title: Reference title
+lang: zh-CN
 category: motion
-tags: [material]
-medium: page
 source: https://example.com
 captured: 2026-01-01
-palette: []
-type: []
-motion: []
 media: []
 related: []
 ---
-# <title>
+# Reference title
 
-## Summary
+<!-- 正文语言：简体中文；术语、数值、选择器、色值保持原文。 -->
 
-TODO: one-line summary
+## 摘要
+TODO：用一句话总结
 
-## Source
+## Agent 意见
+- 结论: TODO (adopt / adopt-with-limits / reference-only / reject)
+- 理由: TODO
+- 置信度: TODO (high / medium / low)
+- 需要人类决定的问题：TODO
 
-- URL or file: <source>
-- Captured: <ISO date>
-- Detected: <auto-detected facts or none>
+## 来源
+- URL 或文件: <source>
+- 采集时间: <ISO date>
+- 检测到: <facts or none>
 
-## Primary Dimension
+## 优点
+感知效果 → 实现机制 → 证据（含图引用）
 
-TODO
+## 插图
+- 图1：![caption](relative/path.png)
 
-## Secondary Tags
-
-TODO
-
-## What Is Good
-
-TODO: describe concrete strengths by dimension
-
-## What Not To Take
-
-TODO
-
-## Measured Data Highlights
-
-TODO: cite tokens, animation values, timing, or frame evidence
-
-## Candidate Mappings
-
-TODO: fill only when applying this reference through a project profile
-
-## Anti-Reference Notes
-
-TODO: record rejection reasons when applicable
+## 人工审核
+- 审核人:
+- 日期:
+- 决定: TODO (approve / revise / reject)
+- 备注:
 ```
 
-## 5. Filing
-
-Read the whole inbox batch before proposing categories. File each item under its
-primary dimension and record secondary dimensions as tags in `index.md`. A
-human reviews the first batch's category list; keep the approved list stable.
-Justify any new category by showing why existing categories cannot express the
-reference's primary value.
-
-File a reference that spans dimensions under the dimension that would be lost
-if the reference disappeared from the library; record the other dimensions as
-tags. Video references use one item-level card with media treatments under
-`variants/`. Delete harvest noise rather than filing it as an anti-reference.
-Anti-references are deliberate rejections with reusable boundary value, not
-failed captures or irrelevant assets.
-
-## 6. Unify Style
-
-References influence shared tokens and primitives; never copy a reference into
-one component in isolation. A mapping has one of three outcomes: adjust an
-existing token, use an existing primitive, or request a new primitive. Escalate
-the third outcome for a project decision.
-
-Each project owns a closed motion vocabulary. Every motion verb has a semantic
-definition and parameter range. Map new motion to an existing verb or escalate
-it rather than silently expanding the vocabulary.
-
-Translate system rules and relationships before selecting individual elements.
-This preserves the logic that makes a source coherent instead of assembling a
-collage of isolated details.
-
-## 7. Translate Dynamic Content
-
-Use this motion specification table:
-
-| Trigger | Properties | Duration | Easing | Stagger | Semantics |
-| --- | --- | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO | TODO | TODO |
-
-No semantics, no ship. Honor `prefers-reduced-motion`. Animate transform and
-opacity unless another property is justified. Use the lowest implementation
-rung that works: CSS transition, then WAAPI, then canvas or WebGL. Reserve heavy
-rungs for signature elements named in the style profile. Use intensity tiers
-when the project defines them.
-
-## 8. Prototype Before Port
-
-Build a standalone HTML prototype before modifying the product. Capture the
-prototype with this tool and compare its screens or contact sheet side by side
-with the reference. Resolve structural, token, and motion differences before
-porting the result.
-
-## 9. Review Rubric
-
-- Fits the project's style profile.
-- Uses only the approved motion vocabulary or documents an approved addition.
-- Passes side-by-side fidelity review against the intended reference qualities.
-- Provides a useful `prefers-reduced-motion` experience.
-- Meets the project's performance budget.
-- Does not overpower host content when the product is an overlay.
-
-## 10. Anti-References
-
-Keep rejected references and record the reason in the card. Anti-references
-make boundaries explicit and are as valuable as positive references.
-
-## 11. System Cards
-
-One system card represents a site-level visual and experiential system. It is
-stored at `library/systems/<site-slug>/card.md` and uses this structure:
-
-```md
-## Summary
-
-One line.
-
-## Sources
-
-Captured pages and dates.
-
-## Transferable Rules
-
-| Rule | Evidence | Strength (strong/weak) |
-| --- | --- | --- |
-
-## Relationships
-
-| From | To | Type | Evidence |
-| --- | --- | --- | --- |
-
-Type is one of: echo, contrast, handoff, sync, hierarchy.
-
-## Scroll Narrative
-
-| Step | Screenshot | Focal element | Motion state | Information beat | Pacing |
-| --- | --- | --- | --- | --- | --- |
-
-## Interactions
-
-| Element | Feedback | Motion | Notes |
-| --- | --- | --- | --- |
-
-## What Not To Take
-
-## Element Items
-```
-
-The generator prefills sources, measured relationship candidates, storyboard
-evidence, and element links. An analyst verifies candidates and writes the
-judgment sections. Transferable Rules are the primary output because they map
-directly into project style profiles.
+System card 同样包含摘要、Agent 意见、可迁移规则、插图与人工审核；关系类型仍使用英文机器值 `echo|contrast|handoff|sync|hierarchy`。

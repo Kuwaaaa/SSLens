@@ -49,4 +49,39 @@ assert(validateCreateLensInput({ ...create, url: "ftp://example.com/file" }) ===
 assert(validateCreateLensInput({ ...create, type: "unknown" }) === null, "unknown type rejected");
 assert(validateCreateLensInput({ ...create, body: "" }) === null, "empty body rejected");
 
+const pdfAnchor = {
+  kind: "pdf-document",
+  quote: { exact: "hello", prefix: "before ", suffix: " after" },
+  pdf: { version: 1, normalizationVersion: 1, coordinateSpace: "pdf-user-space", pageIndex: 0,
+    textPosition: { start: 7, end: 12 }, rects: [{ x: -20, y: 42, width: 100, height: 12 }] },
+};
+const pdfInput = { roomId: "b".repeat(64), target: { kind: "pdf-document", documentId: "a".repeat(64), pageCount: 2 },
+  type: "quick", body: "A public comment", anchor: pdfAnchor };
+const pdfCreate = validateCreateLensInput(pdfInput);
+assert(pdfCreate?.target?.documentId === "a".repeat(64) && pdfCreate.url === undefined, "PDF target needs no fabricated URL");
+assert(pdfCreate.anchor.quote.prefix === "before " && pdfCreate.anchor.quote.suffix === " after", "PDF context whitespace survives validation");
+assert(validAnchor.quote.prefix === "before" && validAnchor.quote.suffix === "after", "webpage context behavior preserved");
+assert(validateCreateLensInput({ ...pdfInput, url: "https://example.com" }) === null, "mixed targets rejected");
+assert(validateCreateLensInput({ ...pdfInput, target: { ...pdfInput.target, documentId: "not-a-hash" } }) === null, "invalid identity rejected");
+for (const pageCount of [0, Number.MAX_SAFE_INTEGER + 1, 1.5]) {
+  assert(validateCreateLensInput({ ...pdfInput, target: { ...pdfInput.target, pageCount } }) === null, "invalid page count rejected");
+}
+assert(validateCreateLensInput({ ...pdfInput, target: { ...pdfInput.target, pageCount: 2000 } }) !== null, "long PDFs are not rejected by an arbitrary page cap");
+for (const sourceUrl of ["file:///private.pdf", "https://user:password@example.com/a.pdf", "https://example.com/a?secret=x", "https://example.com/a#secret"]) {
+  assert(validateCreateLensInput({ ...pdfInput, target: { ...pdfInput.target, sourceUrl } }) === null, "sensitive provenance rejected");
+}
+assert(validateCreateLensInput({ ...pdfInput, target: { ...pdfInput.target, sourceUrl: "https://example.com/public.pdf" } }) !== null, "optional safe public provenance accepted");
+for (const pdf of [
+  { ...pdfAnchor.pdf, version: 2 }, { ...pdfAnchor.pdf, normalizationVersion: 2 },
+  { ...pdfAnchor.pdf, coordinateSpace: "viewport" }, { ...pdfAnchor.pdf, pageIndex: 2 },
+  { ...pdfAnchor.pdf, textPosition: { start: 7, end: 7 } },
+  { ...pdfAnchor.pdf, textPosition: { start: 7, end: 13 } },
+  { ...pdfAnchor.pdf, rects: [] },
+  { ...pdfAnchor.pdf, rects: [{ x: Infinity, y: 1, width: 1, height: 1 }] },
+  { ...pdfAnchor.pdf, rects: [{ x: 1, y: 1, width: 0, height: 1 }] },
+]) assert(validateCreateLensInput({ ...pdfInput, anchor: { ...pdfAnchor, pdf } }) === null, "invalid PDF anchor rejected");
+assert(validateLensAnchor({ ...pdfAnchor, quote: { exact: " hello", prefix: "" } }) === null, "PDF exact quote is already normalized");
+assert(validateLensAnchor({ ...pdfAnchor, quote: { ...pdfAnchor.quote, prefix: "x".repeat(513) } }) === null, "oversized PDF context rejected");
+assert(validateCreateLensInput({ ...create, anchor: pdfAnchor }) === null, "webpage target cannot use PDF anchor");
+assert(validateCreateLensInput({ ...pdfInput, anchor: { quote: { exact: "hello" } } }) === null, "PDF target cannot use webpage anchor");
 console.log("schema validation tests passed");

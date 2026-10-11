@@ -1,0 +1,230 @@
+/* --- Paper authoring and page controls --- */
+
+:host([data-lumen-theme]) .composer,
+:host([data-lumen-theme]) .info-panel {
+  box-sizing: border-box;
+  --paper-ink: #292721;
+  --paper-muted: #746c60;
+  --paper-teal: #38636a;
+  --paper-rule: rgba(56, 99, 106, 0.22);
+  --lumen-color-text: var(--paper-ink);
+  --lumen-color-heading: var(--paper-ink);
+  --lumen-color-muted: var(--paper-muted);
+  --lumen-color-primary: var(--paper-teal);
+  --lumen-color-primary-soft: #e8efeb;
+  --lumen-color-primary-hover: #e8efeb;
+  --lumen-color-accent-text: #805642;
+  --lumen-color-accent-soft: #f0e5d2;
+  --lumen-surface-control: #fffaf0;
+  --lumen-surface-solid: #fffaf0;
+  --lumen-border-subtle: var(--paper-rule);
+  --lumen-border-accent: rgba(164, 75, 63, 0.25);
+  --lumen-chat-bg: linear-gradient(180deg, rgba(255, 250, 240, 0.8), rgba(245, 239, 227, 0));
+  border: 1px solid rgba(77, 68, 54, 0.2);
+  border-radius: 4px;
+  background-color: #f5efe3;
+  background-image: repeating-linear-gradient(7deg, rgba(62, 55, 44, 0.018) 0 1px, transparent 1px 8px);
+  color: var(--paper-ink);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+:host([data-lumen-theme]) .composer {
+  padding: 16px 18px;
+  gap: 12px;
+}
+
+.composer-heading {
+  font: 500 23px/1.1 Georgia, serif;
+}
+
+:host([data-lumen-theme]) .composer-reference-editor {
+  min-height: 138px;
+  padding: 15px 12px 18px 16px;
+  border: 0;
+  border-left: 2px solid #a44b3f;
+  border-radius: 0;
+  background-color: rgba(255, 250, 240, 0.62);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 29px, rgba(56, 99, 106, 0.1) 29px 30px);
+  color: var(--paper-ink);
+  font: 400 17px/30px Georgia, serif;
+}
+
+:host([data-lumen-theme]) .composer-reference-editor:empty::before {
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .composer-reference-editor:focus-visible {
+  outline: 2px solid var(--paper-teal);
+  outline-offset: 2px;
+}
+
+:host([data-lumen-theme]) .composer-reference-chip {
+  border-color: var(--paper-rule);
+  border-radius: 2px;
+  background: rgba(56, 99, 106, 0.08);
+  color: var(--paper-teal);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+:host([data-lumen-theme]) .composer-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--paper-rule);
+}
+
+:host([data-lumen-theme]) .composer .tool-toggle,
+:host([data-lumen-theme]) .composer .composer-actions button,
+:host([data-lumen-theme]) .composer .composer-markdown-actions button {
+  border-radius: 3px;
+}
+
+:host([data-lumen-theme]) .composer .tool-toggle {
+  border-color: transparent;
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .composer .tool-toggle:hover,
+:host([data-lumen-theme]) .composer .tool-toggle:focus-visible,
+:host([data-lumen-theme]) .composer .tool-toggle.selected {
+  border-color: var(--paper-rule);
+  background: rgba(56, 99, 106, 0.08);
+  color: var(--paper-teal);
+}
+
+:host([data-lumen-theme]) .composer .composer-actions button {
+  border-color: var(--paper-teal);
+  background: var(--paper-teal);
+  color: #fffaf0;
+}
+
+:host([data-lumen-theme]) .composer .composer-actions button.cancel {
+  border-color: var(--paper-rule);
+  background: transparent;
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .composer .overlap-hint,
+:host([data-lumen-theme]) .composer-draft-note {
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .composer .ref-insert-list,
+:host([data-lumen-theme]) .composer-markdown-actions,
+:host([data-lumen-theme]) .composer-reference-detail {
+  border-color: var(--paper-rule);
+  border-radius: 3px;
+  background: #fffaf0;
+}
+
+:host([data-lumen-theme]) .info-panel {
+  padding: 16px 18px 12px;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-header {
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--paper-teal);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-header strong {
+  font: 500 27px/1 Georgia, serif;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-header-meta,
+:host([data-lumen-theme]) .info-panel .ip-label,
+:host([data-lumen-theme]) .info-panel .ip-hint {
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-header-meta {
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-section {
+  padding-bottom: 10px;
+  border-bottom-color: var(--paper-rule);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-section.soft-collapsed {
+  padding-bottom: 0;
+  border-bottom-color: transparent;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-debug-section {
+  padding-bottom: 0;
+}
+
+:host([data-lumen-theme]) .info-panel .companion-head {
+  min-height: 32px;
+  margin: 0;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-action.companion {
+  border-color: var(--paper-teal);
+  border-radius: 3px;
+  background: var(--paper-teal);
+  color: #fffaf0;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-action.companion:hover {
+  border-color: var(--paper-teal);
+  background: #294f54;
+  color: #fffaf0;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-action.companion:disabled {
+  border-color: var(--paper-rule);
+  background: #e9e4da;
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-action.companion:disabled:hover {
+  border-color: var(--paper-rule);
+  background: #e9e4da;
+  color: var(--paper-muted);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-link-action,
+:host([data-lumen-theme]) .info-panel .ip-debug-toggle {
+  color: var(--paper-teal);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-actions button {
+  border-color: var(--paper-rule);
+  border-radius: 3px;
+  background: #fffaf0;
+  color: var(--paper-teal);
+}
+
+:host([data-lumen-theme]) .info-panel .ip-actions .report,
+:host([data-lumen-theme]) .info-panel .ip-actions .danger {
+  color: #a44b3f;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-actions .success {
+  color: #386a49;
+}
+
+:host([data-lumen-theme]) .info-panel .ip-footer {
+  border-top: 1px solid var(--paper-rule);
+}
+
+:host([data-lumen-theme="signal"]) .orb {
+  border-color: rgba(125, 211, 252, 0.34);
+  background: #0f2232;
+  color: #cffafe;
+}
+
+:host([data-lumen-theme="signal"]) .orb .orb-presence {
+  border-color: #0f2232;
+  background: #486272;
+}
+
+:host([data-lumen-theme="signal"]) .orb.occupied .orb-presence {
+  background: #86efac;
+}
+
+:host([data-lumen-theme="signal"]) .orb.connecting .orb-presence {
+  background: transparent;
+}
+

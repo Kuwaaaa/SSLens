@@ -49,6 +49,7 @@ export function useAnchorRegistry() {
   }, []);
 
   const restoreLensAnchor = useCallback((lens: Lens): Range | null => {
+    if (lens.anchor.kind === "image-annotation") return null;
     const range = restoreAnchor(lens.anchor);
     if (range) {
       setRestoredRange(lens.id, range);
@@ -71,6 +72,7 @@ export function useAnchorRegistry() {
   const restoreLensBatch = useCallback((lenses: Lens[]) => {
     const orphans = new Set<string>();
     for (const lens of lenses) {
+      if (lens.anchor.kind === "image-annotation") { rangesRef.current.delete(lens.id); continue; }
       const range = restoreAnchor(lens.anchor);
       if (range) rangesRef.current.set(lens.id, range);
       else {

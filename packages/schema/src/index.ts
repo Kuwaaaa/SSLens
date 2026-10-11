@@ -1,3 +1,6 @@
+import { validateImageAnnotation, validateImageIdentity, type ImageAnnotation, type ImageIdentity } from "./image-annotation";
+export * from "./image-annotation";
+
 export type LensType = "quick" | "fun" | "question" | "poll" | "knowledge" | "challenge" | "spoiler";
 export const LENS_TYPES = ["quick", "fun", "question", "poll", "knowledge", "challenge", "spoiler"] as const;
 
@@ -35,7 +38,26 @@ export interface LensRef {
   label?: string;       // optional display override
 }
 
+export interface PdfDocumentTarget {
+  kind: "pdf-document";
+  documentId: string;
+  pageCount: number;
+  sourceUrl?: string;
+}
+
+export interface PdfPageAnchor {
+  version: 1;
+  normalizationVersion: 1;
+  coordinateSpace: "pdf-user-space";
+  pageIndex: number;
+  textPosition: { start: number; end: number };
+  rects: Array<{ x: number; y: number; width: number; height: number }>;
+}
+
 export interface LensAnchor {
+  kind?: "pdf-document" | "image-annotation";
+  image?: ImageIdentity;
+  pdf?: PdfPageAnchor;
   quote: {
     exact: string;
     prefix?: string;
@@ -50,11 +72,13 @@ export interface LensAnchor {
 
 export interface CreateLensInput {
   roomId: string;
-  url: string;
+  url?: string;
+  target?: PdfDocumentTarget;
   pageTitle?: string;
   type: LensType;
   body: string;
   anchor: LensAnchor;
+  imageAnnotation?: ImageAnnotation;
   tags?: string[];
   refs?: LensRef[];
   anonymous?: boolean;
@@ -101,7 +125,43 @@ function validatePosition(input: unknown): LensAnchor["position"] | undefined {
   return { start, end };
 }
 
+export function validatePdfTarget(input: unknown): PdfDocumentTarget | null {
+  if (!isObject(input) || input.kind !== "pdf-document") return null;
+  if (typeof input.documentId !== "string" || !/^[a-f0-9]{64}$/.test(input.documentId)) return null;
+  if (!Number.isSafeInteger(input.pageCount) || (input.pageCount as number) < 1) return null;
+  let sourceUrl: string | undefined;
+  if (input.sourceUrl !== undefined) {
+    if (typeof input.sourceUrl !== "string" || input.sourceUrl.length > 2048 || !isHttpUrl(input.sourceUrl)) return null;
+    const url = new URL(input.sourceUrl);
+    if (url.username || url.password || url.search || url.hash) return null;
+    sourceUrl = url.href;
+  }
+  return { kind: "pdf-document", documentId: input.documentId, pageCount: input.pageCount as number, ...(sourceUrl ? { sourceUrl } : {}) };
+}
+
+function validatePdfPageAnchor(input: unknown): PdfPageAnchor | null {
+  if (!isObject(input) || input.version !== 1 || input.normalizationVersion !== 1 || input.coordinateSpace !== "pdf-user-space") return null;
+  if (!Number.isSafeInteger(input.pageIndex) || (input.pageIndex as number) < 0) return null;
+  const textPosition = validatePosition(input.textPosition);
+  if (!textPosition || textPosition.end <= textPosition.start || textPosition.end > 10_000_000) return null;
+  if (!Array.isArray(input.rects) || !input.rects.length || input.rects.length > 256) return null;
+  const rects: PdfPageAnchor["rects"] = [];
+  for (const rect of input.rects) {
+    if (!isObject(rect)) return null;
+    if (![rect.x, rect.y, rect.width, rect.height].every(v => typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 1_000_000)) return null;
+    if ((rect.width as number) <= 0 || (rect.height as number) <= 0) return null;
+    rects.push({ x: rect.x as number, y: rect.y as number, width: rect.width as number, height: rect.height as number });
+  }
+  return { version: 1, normalizationVersion: 1, coordinateSpace: "pdf-user-space", pageIndex: input.pageIndex as number, textPosition, rects };
+}
+
 export function validateLensAnchor(input: unknown): LensAnchor | null {
+  if (isObject(input) && input.kind === "image-annotation") {
+    const image = validateImageIdentity(input.image);
+    if (!image || input.pdf !== undefined || input.position !== undefined) return null;
+    // quote is a backwards-compatible display label, never a text selector.
+    return { kind: "image-annotation", image, quote: { exact: image.alt || "Image annotation" } };
+  }
   if (!isObject(input) || !isObject(input.quote)) return null;
   const exact = cleanOptionalString(input.quote.exact, MAX_QUOTE_LENGTH);
   if (!exact) return null;
@@ -109,10 +169,23 @@ export function validateLensAnchor(input: unknown): LensAnchor | null {
   const anchor: LensAnchor = {
     quote: { exact },
   };
-  const prefix = cleanOptionalString(input.quote.prefix, 512);
-  const suffix = cleanOptionalString(input.quote.suffix, 512);
+  // PDF context is an exact normalized-text slice, including boundary spaces.
+  // Keep the legacy webpage cleaner unchanged.
+  if (input.kind === "pdf-document" && [input.quote.prefix, input.quote.suffix].some(
+    value => value !== undefined && (typeof value !== "string" || value.length > 512),
+  )) return null;
+  const prefix = input.kind === "pdf-document" ? input.quote.prefix as string | undefined : cleanOptionalString(input.quote.prefix, 512);
+  const suffix = input.kind === "pdf-document" ? input.quote.suffix as string | undefined : cleanOptionalString(input.quote.suffix, 512);
   if (prefix) anchor.quote.prefix = prefix;
   if (suffix) anchor.quote.suffix = suffix;
+
+  if (input.kind !== undefined && input.kind !== "pdf-document") return null;
+  if (input.kind === "pdf-document") {
+    const pdf = validatePdfPageAnchor(input.pdf);
+    if (!pdf || pdf.textPosition.end - pdf.textPosition.start !== exact.length || input.quote.exact !== exact) return null;
+    anchor.kind = "pdf-document";
+    anchor.pdf = pdf;
+  } else if (input.pdf !== undefined) return null;
 
   const position = validatePosition(input.position);
   if (position) anchor.position = position;
@@ -151,15 +224,23 @@ export function validateLensRefs(input: unknown): LensRef[] {
 export function validateCreateLensInput(input: unknown): CreateLensInput | null {
   if (!isObject(input)) return null;
   if (typeof input.roomId !== "string" || !/^[a-f0-9]{64}$/.test(input.roomId)) return null;
-  if (typeof input.url !== "string" || !isHttpUrl(input.url)) return null;
+  const target = input.target === undefined ? undefined : validatePdfTarget(input.target);
+  if (target === null) return null;
+  if (!target && (typeof input.url !== "string" || !isHttpUrl(input.url))) return null;
+  if (target && input.url !== undefined) return null;
   if (!isLensType(input.type)) return null;
   if (typeof input.body !== "string" || !input.body.trim() || input.body.length > 4096) return null;
   const anchor = validateLensAnchor(input.anchor);
   if (!anchor) return null;
+  if (target ? anchor.kind !== "pdf-document" || !anchor.pdf || anchor.pdf.pageIndex >= target.pageCount : anchor.kind !== undefined && anchor.kind !== "image-annotation") return null;
+
+  const imageAnnotation = input.imageAnnotation === undefined ? undefined : validateImageAnnotation(input.imageAnnotation);
+  if (anchor.kind === "image-annotation" ? !imageAnnotation : imageAnnotation !== undefined) return null;
 
   return {
+    ...(imageAnnotation ? { imageAnnotation } : {}),
     roomId: input.roomId,
-    url: input.url,
+    ...(target ? { target } : { url: input.url as string }),
     ...(cleanOptionalString(input.pageTitle, 256) ? { pageTitle: cleanOptionalString(input.pageTitle, 256) } : {}),
     type: input.type,
     body: input.body,
@@ -199,6 +280,7 @@ export interface LensAuthor {
 
 export interface Lens {
   id: string;
+  target?: PdfDocumentTarget;
   url?: string;
   pageTitle?: string;
   roomId?: string;
@@ -206,6 +288,7 @@ export interface Lens {
   tags: LensTag[];
   refs?: LensRef[];
   anchor: LensAnchor;
+  imageAnnotation?: ImageAnnotation;
   body: string;                 // Markdown; supports [[lens:id]] / [[url:...]]
   content?: LensContent;        // Reserved for richer content types (poll options, challenge prompts); currently unused
   author: LensAuthor;

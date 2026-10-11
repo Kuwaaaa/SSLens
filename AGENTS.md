@@ -57,6 +57,8 @@ North star:
 - Original Chinese conception and ecosystem vision: `docs/Chat.md`.
 - Architecture or cross-cutting technical decisions: `docs/ARCHITECTURE.md`.
 - Lens rich content / long reading: `docs/product/lens-reading-design.md`.
+- Visual design and art direction: read the Project Art Direction index below
+  before designing or restyling UI.
 - Roadmap or feature-stage coordination:
   `docs/technical/agent-roadmap-design.md`, then
   `docs/technical/roadmap-studio-design.md`, then `docs/roadmap.md` for
@@ -75,6 +77,29 @@ North star:
 
 Deployment drafts are currently archived and should not be treated as mainline
 project plan until the user asks to revisit deployment.
+
+## Project Art Direction
+
+All visual design and UI restyling must follow the project's indexed art
+direction, not an agent's default aesthetic. Read the reference cards, tokens,
+screenshots, and interaction evidence before implementation. Adapt them to
+lumen's quiet overlay, accessibility, and existing theme contracts; do not copy
+third-party branding or unlicensed assets. If a reference conflicts with product
+behavior or reading-mode control, preserve those constraints and explain the
+visual tradeoff.
+
+### Art Direction Index
+
+- **lumen current reference:** `tools/art-director/library/_inbox/www.linusbio.com/`.
+- Start with `linusbio-home/card.md`, `linusbio-home/tokens.json`, and
+  `linusbio-home/raw/screens/`; inspect other page captures for relevant layouts.
+- Motion and interaction evidence: each capture's `animations.json`,
+  `interactions.json`, and `raw/` recordings/screenshots.
+- Existing adaptation and theme contract:
+  `docs/superpowers/specs/2026-10-10-linusbio-theme-design.md`.
+- Reference cards may contain unfinished analysis. Treat captured tokens and
+  screenshots as evidence, not TODO text as an approved design decision.
+- Keep this index updated when the owner changes the project's art direction.
 
 ## Current Stack Snapshot
 

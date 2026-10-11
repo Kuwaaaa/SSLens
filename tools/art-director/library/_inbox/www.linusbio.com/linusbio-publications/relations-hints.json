@@ -1,0 +1,303 @@
+{
+  "status": "candidate hints; analyst verification required",
+  "colorEchoes": [
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 1.12
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 1.12
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.12
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.2)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.12
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.1)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 1.12
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.657
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.657
+    },
+    {
+      "palette": {
+        "color": "#dfe5e7",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.825
+    },
+    {
+      "palette": {
+        "color": "#dfe5e7",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.825
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 2.897
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 2.897
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#ffffff",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.897
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.2)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.897
+    },
+    {
+      "palette": {
+        "color": "#f0f2f2",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(255, 255, 255, 0.1)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 2.897
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#e6e6e6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.232
+    },
+    {
+      "palette": {
+        "color": "#fafafb",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "rgba(230, 230, 230, 0.15)",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 4.232
+    },
+    {
+      "palette": {
+        "color": "#448bb1",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 5.007
+    },
+    {
+      "palette": {
+        "color": "#448bb1",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.007
+    },
+    {
+      "palette": {
+        "color": "#448bb1",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 5.007
+    },
+    {
+      "palette": {
+        "color": "#478db3",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:colors"
+      },
+      "deltaE": 5.752
+    },
+    {
+      "palette": {
+        "color": "#478db3",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:backgroundColors"
+      },
+      "deltaE": 5.752
+    },
+    {
+      "palette": {
+        "color": "#478db3",
+        "where": "raw/screens/palette.json"
+      },
+      "token": {
+        "color": "#317ea6",
+        "where": "tokens.json:borderColors"
+      },
+      "deltaE": 5.752
+    }
+  ],
+  "sharedMotionTokens": [
+    {
+      "duration": 300,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1) > a.text-white.flex > span.ml-\\[12px\\].opacity-0:nth-of-type(2)",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > ul.bg-\\[\\#0E3D5580\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]:nth-of-type(1)"
+      ]
+    },
+    {
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "div.flex-1.w-full:nth-of-type(2) > div.hidden.md\\:block:nth-of-type(3) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "div.flex.mdw\\:justify-end:nth-of-type(2) > a.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+        "div.hidden.md\\:block:nth-of-type(3) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "div.mb-\\[6px\\].lg\\:mb-\\[10px\\] > button.group > div.inline-flex.flex-row > div.w-\\[24px\\].h-\\[24px\\]",
+        "div.site-grid.gap-y-\\[32px\\] > div.flex.mdw\\:justify-end:nth-of-type(2) > a.font-normal > div.group.inline-flex",
+        "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all"
+      ]
+    },
+    {
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "components": [
+        "#block-13881",
+        "#block-13882",
+        "#block-13884",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal"
+      ]
+    }
+  ],
+  "repeatedMedia": {
+    "exact": [],
+    "possibleRegrades": []
+  }
+}

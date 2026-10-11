@@ -89,9 +89,17 @@ function sameOriginOrHost(current: string, candidate: string): boolean {
 
 export async function roomIdFor(url: string, documentCanonical?: string | null): Promise<string> {
   const canonical = canonicalizeUrl(url, documentCanonical);
-  const input = new TextEncoder().encode(canonical);
+  return hashBytes(new TextEncoder().encode(canonical));
+}
+
+export async function pdfRoomIdFor(documentId: string): Promise<string> {
+  if (!/^[a-f0-9]{64}$/.test(documentId)) throw new Error("invalid PDF document ID");
+  return hashBytes(new TextEncoder().encode("pdf-document:" + documentId));
+}
+
+export async function hashBytes(input: Uint8Array): Promise<string> {
   if (globalThis.crypto?.subtle) {
-    const hash = await globalThis.crypto.subtle.digest("SHA-256", input);
+    const hash = await globalThis.crypto.subtle.digest("SHA-256", input as Uint8Array<ArrayBuffer>);
     return bytesToHex(new Uint8Array(hash));
   }
   return sha256Hex(input);

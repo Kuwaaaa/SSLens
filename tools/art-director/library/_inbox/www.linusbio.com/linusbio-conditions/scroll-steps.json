@@ -1,0 +1,6518 @@
+[
+  {
+    "index": 0,
+    "scrollY": 0,
+    "screenshot": "0000.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 3833.81
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Pause Conditions Scroll Conditions Bringing precision exposome medicine for comp"
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 624.59
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Pause Conditions Scroll"
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.hidden.lg\\:pt-\\[110px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 134
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Pause"
+      },
+      {
+        "selector": "main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.hidden.lg\\:pt-\\[110px\\]:nth-of-type(1) > div.flex.items-center",
+        "rect": {
+          "x": 1314.95,
+          "y": 110,
+          "width": 77.05,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Pause"
+      },
+      {
+        "selector": "section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.hidden.lg\\:pt-\\[110px\\]:nth-of-type(1) > div.flex.items-center > button.inline-flex.gap-x-\\[9px\\]",
+        "rect": {
+          "x": 1314.95,
+          "y": 110,
+          "width": 77.05,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Pause"
+      },
+      {
+        "selector": "div.hidden.lg\\:pt-\\[110px\\]:nth-of-type(1) > div.flex.items-center > button.inline-flex.gap-x-\\[9px\\] > span.nav",
+        "rect": {
+          "x": 1314.95,
+          "y": 114,
+          "width": 44.05,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pause"
+      },
+      {
+        "selector": "div.hidden.lg\\:pt-\\[110px\\]:nth-of-type(1) > div.flex.items-center > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1368,
+          "y": 110,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.inline-flex.gap-x-\\[9px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg:nth-of-type(2)",
+        "rect": {
+          "x": 1372,
+          "y": 114,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.top-\\[0px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 374.75
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > video.w-full.h-full",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 624.59
+        },
+        "role": "",
+        "tag": "video",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.relative.site-container:nth-of-type(3)",
+        "rect": {
+          "x": 0,
+          "y": 455,
+          "width": 1440,
+          "height": 105.59
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Scroll"
+      },
+      {
+        "selector": "main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.relative.site-container:nth-of-type(3) > h1.h1",
+        "rect": {
+          "x": 48,
+          "y": 455,
+          "width": 408.05,
+          "height": 105.59
+        },
+        "role": "",
+        "tag": "h1",
+        "text": "Conditions"
+      },
+      {
+        "selector": "main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.relative.site-container:nth-of-type(3) > div.mb-\\[6px\\].lg\\:mb-\\[10px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 1319.84,
+          "y": 526.59,
+          "width": 72.16,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Scroll"
+      },
+      {
+        "selector": "section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.relative.site-container:nth-of-type(3) > div.mb-\\[6px\\].lg\\:mb-\\[10px\\]:nth-of-type(1) > button.group",
+        "rect": {
+          "x": 1319.84,
+          "y": 526.59,
+          "width": 72.16,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.relative.site-container:nth-of-type(3) > div.mb-\\[6px\\].lg\\:mb-\\[10px\\]:nth-of-type(1) > button.group > div.inline-flex.flex-row",
+        "rect": {
+          "x": 1319.84,
+          "y": 526.59,
+          "width": 72.16,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.mb-\\[6px\\].lg\\:mb-\\[10px\\]:nth-of-type(1) > button.group > div.inline-flex.flex-row > span.nav.hidden",
+        "rect": {
+          "x": 1319.84,
+          "y": 530.59,
+          "width": 39.16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Scroll"
+      },
+      {
+        "selector": "div.mb-\\[6px\\].lg\\:mb-\\[10px\\]:nth-of-type(1) > button.group > div.inline-flex.flex-row > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1368,
+          "y": 526.59,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "button.group > div.inline-flex.flex-row > div.w-\\[24px\\].h-\\[24px\\] > svg",
+        "rect": {
+          "x": 1372,
+          "y": 530.59,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.flex-row > div.w-\\[24px\\].h-\\[24px\\] > svg > path",
+        "rect": {
+          "x": 1375.34,
+          "y": 533.93,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.lg\\:bottom-\\[-65\\%\\]:nth-of-type(4)",
+        "rect": {
+          "x": 0,
+          "y": 518.42,
+          "width": 1440,
+          "height": 512.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": 624.59,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": 624.59,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "main > section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\]",
+        "rect": {
+          "x": 48,
+          "y": 624.59,
+          "width": 1344,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\]",
+        "rect": {
+          "x": 49,
+          "y": 713.59,
+          "width": 1342,
+          "height": 3119.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 745.59,
+          "width": 1115.67,
+          "height": 241.56
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.nav.text-black\\/60:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 745.59,
+          "width": 1115.67,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2)",
+        "rect": {
+          "x": 162.16,
+          "y": 785.59,
+          "width": 1115.67,
+          "height": 201.56
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Bringing precision exposome medicine for complex conditions lacking biomarkers w"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2) > p",
+        "rect": {
+          "x": 162.16,
+          "y": 785.59,
+          "width": 1115.67,
+          "height": 201.56
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Bringing precision exposome medicine for complex conditions lacking biomarkers w"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2) > p > strong",
+        "rect": {
+          "x": 162.16,
+          "y": 857.78,
+          "width": 491.61,
+          "height": 56
+        },
+        "role": "",
+        "tag": "strong",
+        "text": "complex conditions"
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 1,
+    "scrollY": 900,
+    "screenshot": "0001.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -900,
+          "width": 1440,
+          "height": 3833.81
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Pause Conditions Scroll Conditions Bringing precision exposome medicine for comp"
+      },
+      {
+        "selector": "body > main > section.pt-\\[455px\\].lg\\:pb-\\[64px\\]:nth-of-type(1) > div.absolute.lg\\:bottom-\\[-65\\%\\]:nth-of-type(4)",
+        "rect": {
+          "x": 0,
+          "y": -381.58,
+          "width": 1440,
+          "height": 512.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -275.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -275.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "main > section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\]",
+        "rect": {
+          "x": 48,
+          "y": -275.41,
+          "width": 1344,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\]",
+        "rect": {
+          "x": 49,
+          "y": -186.41,
+          "width": 1342,
+          "height": 3119.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": -154.41,
+          "width": 1115.67,
+          "height": 241.56
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2)",
+        "rect": {
+          "x": 162.16,
+          "y": -114.41,
+          "width": 1115.67,
+          "height": 201.56
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Bringing precision exposome medicine for complex conditions lacking biomarkers w"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2) > p",
+        "rect": {
+          "x": 162.16,
+          "y": -114.41,
+          "width": 1115.67,
+          "height": 201.56
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Bringing precision exposome medicine for complex conditions lacking biomarkers w"
+      },
+      {
+        "selector": "div.lg\\:col-span-10.lg\\:col-start-2:nth-of-type(1) > div.h3.styled-heading:nth-of-type(2) > p > strong",
+        "rect": {
+          "x": 162.16,
+          "y": -42.22,
+          "width": 491.61,
+          "height": 56
+        },
+        "role": "",
+        "tag": "strong",
+        "text": "complex conditions"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2)",
+        "rect": {
+          "x": 162.16,
+          "y": 239.16,
+          "width": 436.67,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "div",
+        "text": "A substantial need exists for new biomarkers, especially for CNS conditions and "
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2) > div.body-m.richtext",
+        "rect": {
+          "x": 162.16,
+          "y": 239.16,
+          "width": 436.67,
+          "height": 246.34
+        },
+        "role": "",
+        "tag": "div",
+        "text": "A substantial need exists for new biomarkers, especially for CNS conditions and "
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2) > div.body-m.richtext > p:nth-of-type(1)",
+        "rect": {
+          "x": 162.16,
+          "y": 239.16,
+          "width": 436.67,
+          "height": 143.97
+        },
+        "role": "",
+        "tag": "p",
+        "text": "A substantial need exists for new biomarkers, especially for CNS conditions and "
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2) > div.body-m.richtext > p:nth-of-type(2)",
+        "rect": {
+          "x": 162.16,
+          "y": 383.13,
+          "width": 436.67,
+          "height": 102.38
+        },
+        "role": "",
+        "tag": "p",
+        "text": "Our goal is to bring precision exposome medicine to patients with autism, ADHD, "
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2) > a.font-normal",
+        "rect": {
+          "x": 162.16,
+          "y": 534.3,
+          "width": 212.84,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Explore conditions"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.hidden.lg\\:block:nth-of-type(2) > a.font-normal > div.group.inline-flex",
+        "rect": {
+          "x": 162.16,
+          "y": 517.5,
+          "width": 212.84,
+          "height": 50
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Explore conditions"
+      },
+      {
+        "selector": "div.hidden.lg\\:block:nth-of-type(2) > a.font-normal > div.group.inline-flex > span",
+        "rect": {
+          "x": 181.16,
+          "y": 535.3,
+          "width": 136.84,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Explore conditions"
+      },
+      {
+        "selector": "div.hidden.lg\\:block:nth-of-type(2) > a.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+        "rect": {
+          "x": 334,
+          "y": 526.5,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.font-normal > div.group.inline-flex > div.bg-white.rounded-full > svg",
+        "rect": {
+          "x": 340,
+          "y": 532.5,
+          "width": 20,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.group.inline-flex > div.bg-white.rounded-full > svg > path",
+        "rect": {
+          "x": 343.33,
+          "y": 535.84,
+          "width": 13.33,
+          "height": 13.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-5.lg\\:col-start-7:nth-of-type(3)",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-5.lg\\:col-start-7:nth-of-type(3) > div.lg\\:px-0.px-\\[24px\\]",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.lg\\:col-span-5.lg\\:col-start-7:nth-of-type(3) > div.lg\\:px-0.px-\\[24px\\] > div.relative.rounded-\\[8px\\]",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:col-span-5.lg\\:col-start-7:nth-of-type(3) > div.lg\\:px-0.px-\\[24px\\] > div.relative.rounded-\\[8px\\] > div.absolute.inset-0",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.relative.rounded-\\[8px\\] > div.absolute.inset-0 > picture",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "div.relative.rounded-\\[8px\\] > div.absolute.inset-0 > picture > img.h-full.w-full",
+        "rect": {
+          "x": 727.98,
+          "y": 239.16,
+          "width": 549.84,
+          "height": 549.84
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 2,
+    "scrollY": 1800,
+    "screenshot": "0002.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -1800,
+          "width": 1440,
+          "height": 3833.81
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Pause Conditions Scroll Conditions Bringing precision exposome medicine for comp"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -1175.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -1175.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "main > section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\]",
+        "rect": {
+          "x": 48,
+          "y": -1175.41,
+          "width": 1344,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\]",
+        "rect": {
+          "x": 49,
+          "y": -1086.41,
+          "width": 1342,
+          "height": 3119.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "#conditions-section",
+        "rect": {
+          "x": 49,
+          "y": 73,
+          "width": 1341.98,
+          "height": 1208.66
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Autism Spectrum Disorder ASD is a neurobiological condition that affects the way"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 49,
+          "y": 74,
+          "width": 662.98,
+          "height": 652.47
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Autism Spectrum Disorder ASD is a neurobiological condition that affects the way"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > h3.h4.lg\\:text-\\[27px\\]",
+        "rect": {
+          "x": 165,
+          "y": 138,
+          "width": 430.98,
+          "height": 59.09
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Autism Spectrum Disorder"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.pb-\\[16px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 165,
+          "y": 197.09,
+          "width": 430.98,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 165,
+          "y": 213.09,
+          "width": 430.98,
+          "height": 251
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > picture",
+        "rect": {
+          "x": 226.77,
+          "y": 252.09,
+          "width": 307.45,
+          "height": 173
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > picture > img.h-\\[128px\\].lg\\:h-\\[173px\\]",
+        "rect": {
+          "x": 226.77,
+          "y": 252.09,
+          "width": 307.45,
+          "height": 173
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.body-m.text-black\\/60:nth-of-type(3)",
+        "rect": {
+          "x": 165,
+          "y": 496.09,
+          "width": 430.98,
+          "height": 102.38
+        },
+        "role": "",
+        "tag": "div",
+        "text": "ASD is a neurobiological condition that affects the ways people communicate, beh"
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > div.body-m.text-black\\/60:nth-of-type(3) > p",
+        "rect": {
+          "x": 165,
+          "y": 496.09,
+          "width": 430.98,
+          "height": 102.38
+        },
+        "role": "",
+        "tag": "p",
+        "text": "ASD is a neurobiological condition that affects the ways people communicate, beh"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > a.box-link",
+        "rect": {
+          "x": 165,
+          "y": 642.47,
+          "width": 121.02,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Read more"
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 165,
+          "y": 630.47,
+          "width": 121.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Read more"
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 165,
+          "y": 630.47,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 171,
+          "y": 636.47,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 172.34,
+          "y": 637.8,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(1) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 205,
+          "y": 635.27,
+          "width": 81.02,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Read more"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 727.98,
+          "y": 74,
+          "width": 663,
+          "height": 652.47
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Amyotrophic Lateral Sclerosis (ALS) Coming soon"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > h3.h4.lg\\:text-\\[27px\\]",
+        "rect": {
+          "x": 843.98,
+          "y": 138,
+          "width": 431,
+          "height": 59.09
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Amyotrophic Lateral Sclerosis (ALS)"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > div.pb-\\[16px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 843.98,
+          "y": 197.09,
+          "width": 431,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 843.98,
+          "y": 213.09,
+          "width": 431,
+          "height": 251
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg",
+        "rect": {
+          "x": 993.98,
+          "y": 276.09,
+          "width": 131,
+          "height": 125
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g",
+        "rect": {
+          "x": 993.98,
+          "y": 276.12,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "g",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(1)",
+        "rect": {
+          "x": 1052.39,
+          "y": 331.53,
+          "width": 13.65,
+          "height": 13.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(2)",
+        "rect": {
+          "x": 993.98,
+          "y": 276.12,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > a.box-link",
+        "rect": {
+          "x": 843.98,
+          "y": 508.09,
+          "width": 138.56,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 843.98,
+          "y": 496.09,
+          "width": 138.56,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 843.98,
+          "y": 496.09,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 849.98,
+          "y": 502.09,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 851.32,
+          "y": 503.43,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(2) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 883.98,
+          "y": 500.89,
+          "width": 98.56,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > div.border-b.col-span-full:nth-of-type(1)",
+        "rect": {
+          "x": 49,
+          "y": 726.47,
+          "width": 1341.98,
+          "height": 1
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": 727.47,
+          "width": 662.98,
+          "height": 553.19
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Attention Deficit Hyperactive Disorder Coming soon"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > h3.h4.lg\\:text-\\[27px\\]",
+        "rect": {
+          "x": 165,
+          "y": 791.47,
+          "width": 430.98,
+          "height": 94.19
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Attention Deficit Hyperactive Disorder"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > div.pb-\\[16px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 165,
+          "y": 885.66,
+          "width": 430.98,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4)",
+        "rect": {
+          "x": 727.98,
+          "y": 727.47,
+          "width": 663,
+          "height": 553.19
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Schizophrenia & Psychosis Coming soon"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > h3.h4.lg\\:text-\\[27px\\]",
+        "rect": {
+          "x": 843.98,
+          "y": 791.47,
+          "width": 431,
+          "height": 59.09
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Schizophrenia & Psychosis"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > div.pb-\\[16px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 843.98,
+          "y": 850.56,
+          "width": 431,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 843.98,
+          "y": 866.56,
+          "width": 431,
+          "height": 251
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > div.hidden.lg\\:inline-block:nth-of-type(3)",
+        "rect": {
+          "x": 719.48,
+          "y": 74,
+          "width": 1,
+          "height": 1207.66
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 3,
+    "scrollY": 2700,
+    "screenshot": "0003.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -2700,
+          "width": 1440,
+          "height": 3833.81
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Pause Conditions Scroll Conditions Bringing precision exposome medicine for comp"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -2075.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -2075.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "main > section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\]",
+        "rect": {
+          "x": 48,
+          "y": -2075.41,
+          "width": 1344,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\]",
+        "rect": {
+          "x": 49,
+          "y": -1986.41,
+          "width": 1342,
+          "height": 3119.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "#conditions-section",
+        "rect": {
+          "x": 49,
+          "y": -827,
+          "width": 1341.98,
+          "height": 1208.66
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Autism Spectrum Disorder ASD is a neurobiological condition that affects the way"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 49,
+          "y": -172.53,
+          "width": 662.98,
+          "height": 553.19
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Attention Deficit Hyperactive Disorder Coming soon"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > div.pb-\\[16px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 165,
+          "y": -14.34,
+          "width": 430.98,
+          "height": 16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 165,
+          "y": 1.66,
+          "width": 430.98,
+          "height": 251
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg",
+        "rect": {
+          "x": 314.98,
+          "y": 64.66,
+          "width": 131,
+          "height": 125
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g",
+        "rect": {
+          "x": 314.98,
+          "y": 64.69,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "g",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(1)",
+        "rect": {
+          "x": 373.39,
+          "y": 120.09,
+          "width": 13.65,
+          "height": 13.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(2)",
+        "rect": {
+          "x": 314.98,
+          "y": 64.69,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > a.box-link",
+        "rect": {
+          "x": 165,
+          "y": 296.66,
+          "width": 138.56,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 165,
+          "y": 284.66,
+          "width": 138.56,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 165,
+          "y": 284.66,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 171,
+          "y": 290.66,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 172.34,
+          "y": 291.99,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(3) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 205,
+          "y": 289.45,
+          "width": 98.56,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4)",
+        "rect": {
+          "x": 727.98,
+          "y": -172.53,
+          "width": 663,
+          "height": 553.19
+        },
+        "role": "",
+        "tag": "article",
+        "text": "Schizophrenia & Psychosis Coming soon"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 843.98,
+          "y": -33.44,
+          "width": 431,
+          "height": 251
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg",
+        "rect": {
+          "x": 993.98,
+          "y": 29.56,
+          "width": 131,
+          "height": 125
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g",
+        "rect": {
+          "x": 993.98,
+          "y": 29.59,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "g",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(1)",
+        "rect": {
+          "x": 1052.39,
+          "y": 85,
+          "width": 13.65,
+          "height": 13.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.h-\\[184px\\].lg\\:h-\\[251px\\]:nth-of-type(2) > svg > g > path:nth-of-type(2)",
+        "rect": {
+          "x": 993.98,
+          "y": 29.59,
+          "width": 130.46,
+          "height": 124.47
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > a.box-link",
+        "rect": {
+          "x": 843.98,
+          "y": 261.56,
+          "width": 138.56,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.border-t.col-span-full:nth-of-type(5) > article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > a.box-link > div.inline-flex.leading-\\[\\.9\\]",
+        "rect": {
+          "x": 843.98,
+          "y": 249.56,
+          "width": 138.56,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey",
+        "rect": {
+          "x": 843.98,
+          "y": 249.56,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.box-link > div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute",
+        "rect": {
+          "x": 849.98,
+          "y": 255.56,
+          "width": 12,
+          "height": 12
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.inline-flex.leading-\\[\\.9\\] > div.border.border-grey > svg.absolute > path",
+        "rect": {
+          "x": 851.32,
+          "y": 256.9,
+          "width": 9.33,
+          "height": 9.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "article.px-\\[24px\\].py-\\[64px\\]:nth-of-type(4) > a.box-link > div.inline-flex.leading-\\[\\.9\\] > span.font-normal",
+        "rect": {
+          "x": 883.98,
+          "y": 254.36,
+          "width": 98.56,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Coming soon"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > div.border-b.col-span-full:nth-of-type(2)",
+        "rect": {
+          "x": 49,
+          "y": 380.66,
+          "width": 1341.98,
+          "height": 1
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.border-t.col-span-full:nth-of-type(5) > div.hidden.lg\\:inline-block:nth-of-type(3)",
+        "rect": {
+          "x": 719.48,
+          "y": -826,
+          "width": 1,
+          "height": 1207.66
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6)",
+        "rect": {
+          "x": 162.16,
+          "y": 565.66,
+          "width": 1115.67,
+          "height": 439.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden",
+        "rect": {
+          "x": 162.16,
+          "y": 565.66,
+          "width": 1115.67,
+          "height": 439.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.relative.flex:nth-of-type(1)",
+        "rect": {
+          "x": 211.16,
+          "y": 614.66,
+          "width": 1017.67,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2",
+        "rect": {
+          "x": 211.16,
+          "y": 614.66,
+          "width": 508.83,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.border.overflow-hidden > div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full",
+        "rect": {
+          "x": 211.16,
+          "y": 614.66,
+          "width": 508.83,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full > div.body-m",
+        "rect": {
+          "x": 211.16,
+          "y": 614.66,
+          "width": 508.83,
+          "height": 25.59
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us"
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full > h2.h4.mdw\\:h3",
+        "rect": {
+          "x": 211.16,
+          "y": 672.25,
+          "width": 508.83,
+          "height": 233.56
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Our platform has achieved significant outcomes."
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2)",
+        "rect": {
+          "x": 789.3,
+          "y": 566.66,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2) > picture",
+        "rect": {
+          "x": 789.3,
+          "y": 566.66,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2) > picture > img.mdw\\:h-full.mdw\\:w-auto",
+        "rect": {
+          "x": 789.3,
+          "y": 566.66,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 4,
+    "scrollY": 3600,
+    "screenshot": "0004.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "#main",
+        "rect": {
+          "x": 0,
+          "y": -3600,
+          "width": 1440,
+          "height": 3833.81
+        },
+        "role": "",
+        "tag": "main",
+        "text": "Pause Conditions Scroll Conditions Bringing precision exposome medicine for comp"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -2975.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "section",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "body > main > section.bg-blue:nth-of-type(2) > div.md\\:site-container",
+        "rect": {
+          "x": 0,
+          "y": -2975.41,
+          "width": 1440,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "main > section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\]",
+        "rect": {
+          "x": 48,
+          "y": -2975.41,
+          "width": 1344,
+          "height": 3209.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "section.bg-blue:nth-of-type(2) > div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\]",
+        "rect": {
+          "x": 49,
+          "y": -2886.41,
+          "width": 1342,
+          "height": 3119.22
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions Bringing precision exposome medicine for complex conditions lacking b"
+      },
+      {
+        "selector": "div.md\\:site-container > div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6)",
+        "rect": {
+          "x": 162.16,
+          "y": -334.34,
+          "width": 1115.67,
+          "height": 439.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.bg-white.mdw\\:pt-\\[88px\\] > div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden",
+        "rect": {
+          "x": 162.16,
+          "y": -334.34,
+          "width": 1115.67,
+          "height": 439.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.relative.flex:nth-of-type(1)",
+        "rect": {
+          "x": 211.16,
+          "y": -285.34,
+          "width": 1017.67,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2",
+        "rect": {
+          "x": 211.16,
+          "y": -285.34,
+          "width": 508.83,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.border.overflow-hidden > div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full",
+        "rect": {
+          "x": 211.16,
+          "y": -285.34,
+          "width": 508.83,
+          "height": 341.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Work with us Our platform has achieved significant outcomes. Know more"
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full > h2.h4.mdw\\:h3",
+        "rect": {
+          "x": 211.16,
+          "y": -227.75,
+          "width": 508.83,
+          "height": 233.56
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Our platform has achieved significant outcomes."
+      },
+      {
+        "selector": "div.relative.flex:nth-of-type(1) > div.w-full.mdw\\:w-1\\/2 > div.w-full > a.font-normal",
+        "rect": {
+          "x": 211.16,
+          "y": 22.61,
+          "width": 159.14,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Know more"
+      },
+      {
+        "selector": "div.w-full.mdw\\:w-1\\/2 > div.w-full > a.font-normal > div.group.inline-flex",
+        "rect": {
+          "x": 211.16,
+          "y": 5.81,
+          "width": 159.14,
+          "height": 50
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Know more"
+      },
+      {
+        "selector": "div.w-full > a.font-normal > div.group.inline-flex > span",
+        "rect": {
+          "x": 230.16,
+          "y": 23.61,
+          "width": 83.14,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Know more"
+      },
+      {
+        "selector": "div.w-full > a.font-normal > div.group.inline-flex > div.bg-white.rounded-full",
+        "rect": {
+          "x": 329.3,
+          "y": 14.81,
+          "width": 32,
+          "height": 32
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "a.font-normal > div.group.inline-flex > div.bg-white.rounded-full > svg",
+        "rect": {
+          "x": 335.3,
+          "y": 20.81,
+          "width": 20,
+          "height": 20
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.group.inline-flex > div.bg-white.rounded-full > svg > path",
+        "rect": {
+          "x": 338.63,
+          "y": 24.15,
+          "width": 13.33,
+          "height": 13.33
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "div.lg\\:site-grid.mdw\\:gap-y-\\[120px\\] > div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2)",
+        "rect": {
+          "x": 789.3,
+          "y": -333.34,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "div.mdw\\:col-span-10.mdw\\:col-start-2:nth-of-type(6) > div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2) > picture",
+        "rect": {
+          "x": 789.3,
+          "y": -333.34,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "picture",
+        "text": ""
+      },
+      {
+        "selector": "div.border.overflow-hidden > div.absolute.inset-0:nth-of-type(2) > picture > img.mdw\\:h-full.mdw\\:w-auto",
+        "rect": {
+          "x": 789.3,
+          "y": -333.34,
+          "width": 487.53,
+          "height": 437.16
+        },
+        "role": "",
+        "tag": "img",
+        "text": ""
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\]",
+        "rect": {
+          "x": 0,
+          "y": 233.81,
+          "width": 1440,
+          "height": 1392.39
+        },
+        "role": "",
+        "tag": "footer",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\] > div.lg\\:h-\\[400px\\].h-\\[120px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 0,
+          "y": 233.81,
+          "width": 1440,
+          "height": 400
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": 353.81,
+          "width": 1440,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\]",
+        "rect": {
+          "x": 48,
+          "y": 353.81,
+          "width": 1344,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 353.81,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1) > h2.text-white.h2",
+        "rect": {
+          "x": 48,
+          "y": 353.81,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": 353.81,
+          "width": 664,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": 352.81,
+          "width": 664,
+          "height": 433
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 401.81,
+          "width": 78.91,
+          "height": 335
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Contact Us"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 369.81,
+          "width": 324,
+          "height": 367
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, North Brunswi"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 369.81,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "hello@linusbio.com"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 405.81,
+          "width": 172.61,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "hello@linusbio.com"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 462.81,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "+1 877 546 8724"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 498.81,
+          "width": 151.13,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "+1 877 546 8724"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3)",
+        "rect": {
+          "x": 1068,
+          "y": 555.81,
+          "width": 324,
+          "height": 93
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Reach out on LinkedIn"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 591.81,
+          "width": 199.02,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Reach out on LinkedIn"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": 648.81,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "li",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 684.81,
+          "width": 236.03,
+          "height": 48
+        },
+        "role": "",
+        "tag": "a",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": 784.81,
+          "width": 664,
+          "height": 546
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Sitemap Homepage Platform Pipeline Our Science Conditions Publications Partnersh"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 833.81,
+          "width": 58.55,
+          "height": 448
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Sitemap"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 833.81,
+          "width": 324,
+          "height": 448
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Homepage Platform Pipeline Our Science Conditions Publications Partnerships Cont"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 833.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 837.81,
+          "width": 100.69,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 893.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 897.81,
+          "width": 75.08,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Platform"
+      }
+    ],
+    "animationsStarted": []
+  },
+  {
+    "index": 5,
+    "scrollY": 4326,
+    "screenshot": "0005.png",
+    "elementsInView": [
+      {
+        "selector": "body > header.fixed.z-20",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 102
+        },
+        "role": "",
+        "tag": "header",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap",
+        "rect": {
+          "x": 12,
+          "y": 16,
+          "width": 1416,
+          "height": 70
+        },
+        "role": "",
+        "tag": "nav",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\]",
+        "rect": {
+          "x": 36,
+          "y": 16,
+          "width": 161,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": ""
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "a",
+        "text": ""
+      },
+      {
+        "selector": "ul.lg\\:px-0.pl-\\[24px\\]:nth-of-type(1) > li.py-\\[16px\\] > a.flex.items-center > svg",
+        "rect": {
+          "x": 36,
+          "y": 32,
+          "width": 161,
+          "height": 38
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(1)",
+        "rect": {
+          "x": 85.18,
+          "y": 44.64,
+          "width": 8.07,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(2)",
+        "rect": {
+          "x": 99.75,
+          "y": 44.64,
+          "width": 2.25,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(3)",
+        "rect": {
+          "x": 109.53,
+          "y": 44.64,
+          "width": 9.74,
+          "height": 12.65
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(4)",
+        "rect": {
+          "x": 126.47,
+          "y": 44.64,
+          "width": 10.07,
+          "height": 12.95
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(5)",
+        "rect": {
+          "x": 142.95,
+          "y": 44.33,
+          "width": 10.08,
+          "height": 13.26
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(6)",
+        "rect": {
+          "x": 160.05,
+          "y": 44.64,
+          "width": 9.26,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(7)",
+        "rect": {
+          "x": 176.37,
+          "y": 44.64,
+          "width": 1.04,
+          "height": 12.76
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(8)",
+        "rect": {
+          "x": 184.82,
+          "y": 44.37,
+          "width": 10.75,
+          "height": 13.3
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(9)",
+        "rect": {
+          "x": 189.48,
+          "y": 50.3,
+          "width": 1.44,
+          "height": 1.44
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path:nth-of-type(10)",
+        "rect": {
+          "x": 53.42,
+          "y": 49.08,
+          "width": 3.84,
+          "height": 3.84
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "li.py-\\[16px\\] > a.flex.items-center > svg > path.group-hover\\:rotate-\\[-360deg\\].transition-all:nth-of-type(11)",
+        "rect": {
+          "x": 37,
+          "y": 33.5,
+          "width": 36.68,
+          "height": 35
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2)",
+        "rect": {
+          "x": 197,
+          "y": 16,
+          "width": 1207,
+          "height": 70
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Platform Our Platform Our Science Publications Pipeline Conditions Autism Spectr"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1)",
+        "rect": {
+          "x": 261,
+          "y": 16,
+          "width": 80.78,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform Our Platform Our Science Publications"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center",
+        "rect": {
+          "x": 261,
+          "y": 39,
+          "width": 80.78,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Platform"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(1) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 325.78,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 329.12,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2)",
+        "rect": {
+          "x": 373.78,
+          "y": 16,
+          "width": 56.11,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a",
+        "rect": {
+          "x": 373.78,
+          "y": 39,
+          "width": 56.11,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(2) > a > span",
+        "rect": {
+          "x": 373.78,
+          "y": 43,
+          "width": 56.11,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3)",
+        "rect": {
+          "x": 461.89,
+          "y": 16,
+          "width": 97.8,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions Autism Spectrum Disorder"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 97.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white",
+        "rect": {
+          "x": 461.89,
+          "y": 39,
+          "width": 75.8,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > a.inline-block.text-white > span",
+        "rect": {
+          "x": 461.89,
+          "y": 43,
+          "width": 75.8,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Conditions"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "button",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(3) > div.flex.items-center > button.flex.items-center > svg",
+        "rect": {
+          "x": 543.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "div.flex.items-center > button.flex.items-center > svg > path",
+        "rect": {
+          "x": 547.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4)",
+        "rect": {
+          "x": 591.69,
+          "y": 16,
+          "width": 90.02,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Company About News & Events Careers"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center",
+        "rect": {
+          "x": 591.69,
+          "y": 39,
+          "width": 90.02,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Company"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(4) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 665.7,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 669.04,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5)",
+        "rect": {
+          "x": 713.7,
+          "y": 16,
+          "width": 88.77,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a",
+        "rect": {
+          "x": 713.7,
+          "y": 39,
+          "width": 88.77,
+          "height": 24
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.items-center.hidden:nth-of-type(5) > a > span",
+        "rect": {
+          "x": 713.7,
+          "y": 43,
+          "width": 88.77,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6)",
+        "rect": {
+          "x": 834.47,
+          "y": 16,
+          "width": 85.22,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Products ClearStrand™ASD Traced™ Environmental Exposure Test"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center",
+        "rect": {
+          "x": 834.47,
+          "y": 39,
+          "width": 85.22,
+          "height": 24
+        },
+        "role": "",
+        "tag": "button",
+        "text": "Products"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "span",
+        "text": ""
+      },
+      {
+        "selector": "li.hidden.lg\\:flex:nth-of-type(6) > button.flex.items-center > span.text-\\[12px\\].transition-all > svg",
+        "rect": {
+          "x": 903.69,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "button.flex.items-center > span.text-\\[12px\\].transition-all > svg > path",
+        "rect": {
+          "x": 907.02,
+          "y": 49,
+          "width": 9.33,
+          "height": 4.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7)",
+        "rect": {
+          "x": 1268.05,
+          "y": 16,
+          "width": 135.95,
+          "height": 70
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact us"
+      },
+      {
+        "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\]",
+        "rect": {
+          "x": 1268.05,
+          "y": 31,
+          "width": 135.95,
+          "height": 40
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > span",
+        "rect": {
+          "x": 1284.05,
+          "y": 39,
+          "width": 79.95,
+          "height": 24
+        },
+        "role": "",
+        "tag": "span",
+        "text": "Contact us"
+      },
+      {
+        "selector": "ul.w-auto.lg\\:flex-1:nth-of-type(2) > li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\]",
+        "rect": {
+          "x": 1372,
+          "y": 39,
+          "width": 24,
+          "height": 24
+        },
+        "role": "",
+        "tag": "div",
+        "text": ""
+      },
+      {
+        "selector": "li.flex.items-center:nth-of-type(7) > a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\]",
+        "rect": {
+          "x": 1376,
+          "y": 43,
+          "width": 16,
+          "height": 16
+        },
+        "role": "",
+        "tag": "svg",
+        "text": ""
+      },
+      {
+        "selector": "a.bg-\\[\\#16425866\\].backdrop-blur-\\[20px\\] > div.w-\\[24px\\].h-\\[24px\\] > svg.text-\\[--hero-bg\\].w-\\[16px\\] > path",
+        "rect": {
+          "x": 1378.67,
+          "y": 45.67,
+          "width": 10.67,
+          "height": 10.67
+        },
+        "role": "",
+        "tag": "path",
+        "text": ""
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\]",
+        "rect": {
+          "x": 0,
+          "y": -492.19,
+          "width": 1440,
+          "height": 1392.39
+        },
+        "role": "",
+        "tag": "footer",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2)",
+        "rect": {
+          "x": 0,
+          "y": -372.19,
+          "width": 1440,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "body > footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\]",
+        "rect": {
+          "x": 48,
+          "y": -372.19,
+          "width": 1344,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated Contact"
+      },
+      {
+        "selector": "footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 48,
+          "y": 84,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-5.xl\\:pr-\\[24px\\]:nth-of-type(1) > h2.text-white.h2",
+        "rect": {
+          "x": 48,
+          "y": 84,
+          "width": 550.66,
+          "height": 423.98
+        },
+        "role": "",
+        "tag": "h2",
+        "text": "Transforming the way complex health conditions are diagnosed and treated"
+      },
+      {
+        "selector": "footer.text-white.bg-\\[--hero-bg\\] > div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": -372.19,
+          "width": 664,
+          "height": 1224.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": -373.19,
+          "width": 664,
+          "height": 433
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Contact Us hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, No"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": -324.19,
+          "width": 78.91,
+          "height": 335
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Contact Us"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": -356.19,
+          "width": 324,
+          "height": 367
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "hello@linusbio.com +1 877 546 8724 Reach out on LinkedIn 675 US-1, North Brunswi"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": -77.19,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "li",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(1) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": -41.19,
+          "width": 236.03,
+          "height": 48
+        },
+        "role": "",
+        "tag": "a",
+        "text": "675 US-1, North Brunswick Township, NJ 08902"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2)",
+        "rect": {
+          "x": 728,
+          "y": 58.81,
+          "width": 664,
+          "height": 546
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Sitemap Homepage Platform Pipeline Our Science Conditions Publications Partnersh"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 107.81,
+          "width": 58.55,
+          "height": 448
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Sitemap"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 107.81,
+          "width": 324,
+          "height": 448
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Homepage Platform Pipeline Our Science Conditions Publications Partnerships Cont"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 107.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 111.81,
+          "width": 100.69,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Homepage"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 167.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Platform"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 171.81,
+          "width": 75.08,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Platform"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3)",
+        "rect": {
+          "x": 1068,
+          "y": 227.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(3) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 231.81,
+          "width": 71.75,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Pipeline"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4)",
+        "rect": {
+          "x": 1068,
+          "y": 287.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Our Science"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(4) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 291.81,
+          "width": 110.56,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Our Science"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5)",
+        "rect": {
+          "x": 1068,
+          "y": 347.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Conditions"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(5) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 351.81,
+          "width": 96.75,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Conditions"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6)",
+        "rect": {
+          "x": 1068,
+          "y": 407.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Publications"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(6) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 411.81,
+          "width": 109.64,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Publications"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7)",
+        "rect": {
+          "x": 1068,
+          "y": 467.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(7) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 471.81,
+          "width": 113.36,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Partnerships"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8)",
+        "rect": {
+          "x": 1068,
+          "y": 527.81,
+          "width": 324,
+          "height": 28
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Contact"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(2) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(8) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 531.81,
+          "width": 70.77,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Contact"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3)",
+        "rect": {
+          "x": 728,
+          "y": 603.81,
+          "width": 664,
+          "height": 186
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Legal Terms and Conditions Privacy Policy"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > h3.nav.opacity-80",
+        "rect": {
+          "x": 728,
+          "y": 652.81,
+          "width": 38.45,
+          "height": 88
+        },
+        "role": "",
+        "tag": "h3",
+        "text": "Legal"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\]",
+        "rect": {
+          "x": 1068,
+          "y": 652.81,
+          "width": 324,
+          "height": 88
+        },
+        "role": "",
+        "tag": "ul",
+        "text": "Terms and Conditions Privacy Policy"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1)",
+        "rect": {
+          "x": 1068,
+          "y": 652.81,
+          "width": 324,
+          "height": 60
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Terms and Conditions"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(1) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 656.81,
+          "width": 196.23,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Terms and Conditions"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2)",
+        "rect": {
+          "x": 1068,
+          "y": 712.81,
+          "width": 324,
+          "height": 28
+        },
+        "role": "",
+        "tag": "li",
+        "text": "Privacy Policy"
+      },
+      {
+        "selector": "div.py-\\[40px\\].mt-\\[-1px\\]:nth-of-type(3) > ul.para-1.w-\\[70\\%\\] > li.text-right.lg\\:text-left:nth-of-type(2) > a.transition.hover\\:text-teal",
+        "rect": {
+          "x": 1068,
+          "y": 716.81,
+          "width": 121.38,
+          "height": 20
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Privacy Policy"
+      },
+      {
+        "selector": "div.md\\:site-container.relative:nth-of-type(2) > div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4)",
+        "rect": {
+          "x": 728,
+          "y": 789.81,
+          "width": 664,
+          "height": 62.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "© 2026 Linus Biotechnology, Inc. Site by Series Eight"
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div.w-auto:nth-of-type(1)",
+        "rect": {
+          "x": 728,
+          "y": 837.81,
+          "width": 237.13,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "© 2026 Linus Biotechnology, Inc."
+      },
+      {
+        "selector": "div.lg\\:px-0.px-\\[24px\\] > div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div:nth-of-type(2)",
+        "rect": {
+          "x": 1253.67,
+          "y": 837.81,
+          "width": 138.33,
+          "height": 14.39
+        },
+        "role": "",
+        "tag": "div",
+        "text": "Site by Series Eight"
+      },
+      {
+        "selector": "div.lg\\:col-span-6.lg\\:col-end-13:nth-of-type(2) > div.flex.flex-wrap:nth-of-type(4) > div:nth-of-type(2) > a",
+        "rect": {
+          "x": 1306.02,
+          "y": 836.81,
+          "width": 85.98,
+          "height": 16
+        },
+        "role": "",
+        "tag": "a",
+        "text": "Series Eight"
+      }
+    ],
+    "animationsStarted": []
+  }
+]

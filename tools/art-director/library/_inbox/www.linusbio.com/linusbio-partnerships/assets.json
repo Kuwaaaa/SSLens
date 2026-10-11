@@ -1,0 +1,15 @@
+{
+  "fonts": [
+    "raw/assets/fonts/suisseintl-light-708ecb8182.woff",
+    "raw/assets/fonts/suisseintl-regular-1d8ba570db.woff"
+  ],
+  "saved": [],
+  "skipped": [],
+  "duplicates": [
+    {
+      "url": "https://servd-linusbio-cs.b-cdn.net/production/videos/Processing-Selection-hero-compressed.mp4",
+      "duplicateOf": "www.linusbio.com/linusbio-home/raw/assets/processing-selection-hero-compressed-18e92bc234.mp4",
+      "sha256": "72fde5f56f6ef8d71bfdf60f8c39887c45deff5ed491bdf2ac30c996e9fe5ef6"
+    }
+  ]
+}

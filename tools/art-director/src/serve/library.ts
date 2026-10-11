@@ -1,4 +1,4 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+﻿import { readdir, readFile, stat } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { readCardSummary } from "../lib/card";
 import { parseCard, type CardFrontmatter } from "../lib/frontmatter";
@@ -12,6 +12,7 @@ export interface LibraryCard {
   directory: string;
   libraryPath: string;
   variants: LibraryCard[];
+  reviewStatus: "pending" | "approved" | "revise" | "rejected";
 }
 
 export interface LibraryState {
@@ -42,8 +43,14 @@ async function loadCard(path: string): Promise<LibraryCard | null> {
       directory,
       libraryPath: relative(libraryRoot, directory).replace(/\\/g, "/"),
       variants,
+      reviewStatus: reviewStatus(parsed.body),
     };
   } catch { return null; }
+}
+
+function reviewStatus(body: string): LibraryCard["reviewStatus"] {
+  const match = body.match(/^- (?:Decision|决定):\s*(approve|revise|reject)/mi);
+  return match?.[1] === "approve" ? "approved" : match?.[1] === "revise" ? "revise" : match?.[1] === "reject" ? "rejected" : "pending";
 }
 
 export async function readLibrary(): Promise<LibraryState> {
@@ -64,3 +71,4 @@ export async function readLibrary(): Promise<LibraryState> {
 export async function isFile(path: string): Promise<boolean> {
   return Boolean((await stat(path).catch(() => null))?.isFile());
 }
+

@@ -1,6 +1,6 @@
 # lumen Project Status
 
-Date: 2026-05-06
+Date: 2026-10-11 (PDF surface update; other verification records unchanged)
 Status: pre-release beta stabilization
 
 This is the current project snapshot for humans and AI assistants. It is the
@@ -106,6 +106,41 @@ Not implemented yet:
 - Cross-page Lens lookup for references to Lens not on the current page.
 - Composer Markdown preview.
 - Persistent Lounge.
+
+### PDF Lens Surface (2026-10-11)
+
+An independent extension-owned PDF reader MVP is implemented at
+`apps/extension/src/features/pdf/`, opened explicitly from the popup. It is a
+parallel feature boundary: existing Companion and webpage directories are not
+migrated. Composer and LensCard retain Range support and additionally accept a
+small geometry interface for PDF placement.
+
+- Local and public HTTP(S) PDFs; byte-range loading and virtual pages; no OCR.
+- Versioned sampled identity and namespaced PDF rooms; webpage room hashes
+  and URL requests are unchanged.
+- Single-page versioned quote/context, text-offset and PDF-user-space rectangle
+  anchors; lazy pages are pending rather than orphaned.
+- Local reading without Lens networking until explicit public consent. Quotes,
+  context and comments are public after posting; files, paths and source URLs
+  are not uploaded. A hash is not access control.
+- Additive SQLite target migration and existing Lens/reaction/report APIs.
+- Typecheck, regression/backend tests, development bundling and isolated Chromium
+  MV3 smoke passed. Real-document corpus, cancellation/memory stress and live
+  two-user backend acceptance remain pending; this is not a release declaration.
+
+Loading update on 2026-10-11: local/HTTP byte-range transport and sampled
+head/middle/tail identity replace complete-file input/hashing. Removed fixed
+50 MiB/500-page gates; virtualized page components, indexed Lens by page and
+replaced room-event full refetches with personalized single-item updates.
+A synthetic 54,763,368-byte / 600-page MV3 fixture fetched 434,024 bytes to open
+and seek the last page, with fewer than 10 page components mounted. No-range
+hosts explicitly fall back to complete download. First/reconnect room snapshots
+still fetch all Lens; summary/body pagination and real-corpus memory acceptance
+remain follow-ups. Older full-byte-hash experimental rooms are not auto-migrated.
+
+Implementation plan and remaining acceptance:
+`docs/features/pdf-lens-surface.md`. Reload the unpacked extension once for the
+manifest CSP change, then continue the normal `bun run dev:extension` loop.
 
 ## 3. Recent Important Changes
 
@@ -223,6 +258,38 @@ Manual smoke tests:
 - Content script WebSocket bridge reconnects after worker/port disconnect.
 - HTTPS pages do not show Mixed Content failures for API or WebSocket calls.
 - A production build uses HTTPS unless `LUMEN_ALLOW_HTTP_BETA=1` is set.
+
+### Image annotations (2026-10-11 implementation update)
+
+- Webpage image Lens authoring supports vector pointer strokes and freely placed
+  text objects; individual draft objects can be moved, rotated, resized, deleted,
+  and undone/redone. Published image Lens annotations cannot be edited.
+- Image identity and normalized vector content are stored separately. SQLite
+  migration 5 adds nullable `image_annotation`; no bitmap or image copy is uploaded.
+- One fixed-size corner entrance groups author messages for each image. Each
+  annotation layer is independently opt-in, can overlap other enabled layers,
+  and starts hidden, including immediately after publishing. Visibility is not
+  persisted across page reloads. Reading-mode filters still apply.
+- Text anchor restoration does not search image Lens labels. Missing image
+  targets keep their messages accessible without offering text re-anchoring.
+- First-pass targets are HTTP(S) HTML images, with source/occurrence matching and
+  fill/contain/cover geometry. CSS backgrounds, canvas, inline SVG, transformed
+  images with rotation/skew, and images smaller than 48px are not supported.
+  Reordered repeated sources and changed crops remain recovery limitations.
+- Image annotation UI follows the LinusBio art-direction index in `AGENTS.md`: light
+  typography, near-white sheets, blue hairline rules, and a restrained glass entry.
+  Existing theme selection and vector persistence contracts are unchanged.
+- Typechecking, schema/vector/geometry tests, and server storage/immutability
+  integration tests pass. `bun run test:image:browser` adds isolated Chromium
+  component acceptance using locally installed art-director Playwright and Vite:
+  fixed-size entrances, independent default-off layers, pointer authoring/movement,
+  rotation, undo/redo, immutable publish output, mobile layout, and Escape.
+  Desktop/mobile screenshots were visually reviewed; live extension real-page
+  and operator moderation acceptance remain pending.
+- Before release, verify small/large image entrances, independent overlapping
+  toggles, reload-to-hidden behavior, drawing/moving/rotation, responsive crops,
+  keyboard focus, and existing text/PDF Lens flows on real pages. Operator visual
+  review of reported annotation geometry also remains a release follow-up.
 
 ## 5. Near-Term Plan
 

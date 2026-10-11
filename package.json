@@ -25,9 +25,12 @@
     "typecheck": "bun x tsc -p packages/schema/tsconfig.json --noEmit && bun x tsc -p packages/url/tsconfig.json --noEmit && bun x tsc -p packages/anchoring/tsconfig.json --noEmit && bun x tsc -p apps/extension/tsconfig.json --noEmit && bun x tsc -p apps/server/tsconfig.json --noEmit",
     "test:canonicalize": "bun scripts/canonicalize-url.test.ts",
     "test:anchoring": "bun packages/anchoring/src/anchoring.test.ts",
-    "test:schema": "bun packages/schema/src/validation.test.ts",
+    "test:schema": "bun packages/schema/src/validation.test.ts && bun test packages/schema/src/image-annotation.test.ts",
     "test:extension": "bun test ./apps/extension/src/**/*.test.ts",
-    "test": "bun run test:canonicalize && bun run test:anchoring && bun run test:schema && bun run test:extension"
+    "test": "bun run test:canonicalize && bun run test:anchoring && bun run test:schema && bun run test:extension",
+    "test:pdf": "bun test ./apps/extension/src/features/pdf/anchors.test.ts ./apps/extension/src/features/pdf/ranges.test.ts && bun test ./apps/server/src/pdf-lens.test.ts",
+    "test:pdf:browser": "node scripts/test-pdf-surface.mjs",
+    "test:image:browser": "node scripts/test-image-annotations.mjs"
   },
   "engines": {
     "bun": ">=1.1.0"

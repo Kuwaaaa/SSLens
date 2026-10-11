@@ -1,10 +1,12 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+﻿import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { errorMessage } from "../lib/fs";
 import { parseCard, serializeCard, type CardFrontmatter, type MediaEntry } from "../lib/frontmatter";
 import { parseIndex } from "../lib/index";
 import { resolveFromProject } from "../lib/paths";
 import { siteKey } from "../lib/url";
+import { heading, t, type Language } from "../lib/i18n";
+import { loadConfig } from "../lib/config";
 
 interface PageSource {
   slug: string;
@@ -29,6 +31,7 @@ function mdCell(value: unknown): string {
 }
 
 export async function systemCommand(args: string[]): Promise<number> {
+  const language: Language = (await loadConfig()).language;
   const host = args[0];
   if (!host || args.length > 1) {
     console.error("Usage: bun run ad system <site-host>");
@@ -101,13 +104,14 @@ export async function systemCommand(args: string[]): Promise<number> {
     }).join("\n") || "| 0 | TODO | TODO | TODO | TODO | TODO |";
     const interactionRows = interactions.slice(0, 30).map((entry) => `| ${mdCell(entry.text || entry.selector)} | ${mdCell(JSON.stringify(entry.change ?? {}))} | ${Array.isArray(entry.animationsStarted) ? entry.animationsStarted.length : 0} started | Candidate; verify |`).join("\n");
     const elementRows = sources.map((source) => `- [${source.slug}](../../${source.category}/${source.slug}/card.md): ${source.summary}`).join("\n");
-    const body = `# ${slug} system\n\n## Summary\n\nTODO: one-line system summary\n\n## Sources\n\n${sourceRows}\n\n## Transferable Rules\n\n| Rule | Evidence | Strength (strong/weak) |\n| --- | --- | --- |\n| TODO | TODO | TODO |\n\n## Relationships\n\n| From | To | Type | Evidence |\n| --- | --- | --- | --- |\n${relationshipRows}\n\n## Scroll Narrative\n\n| Step | Screenshot | Focal element | Motion state | Information beat | Pacing |\n| --- | --- | --- | --- | --- | --- |\n${storyboardRows}\n${interactionRows ? `\n## Interactions\n\n| Element | Feedback | Motion | Notes |\n| --- | --- | --- | --- |\n${interactionRows}\n` : ""}\n## What Not To Take\n\nTODO\n\n## Element Items\n\n${elementRows}\n`;
+    const h = (key: Parameters<typeof heading>[1]) => heading(language, key);
+    const body = `# ${slug} system\n\n## ${h("summary")}\n\nTODO: one-line system summary\n\n## Sources\n\n${sourceRows}\n\n## ${h("transferableRules")}\n\n| Rule | Evidence | Strength (strong/weak) |\n| --- | --- | --- |\n| TODO | TODO | TODO |\n\n## ${h("relationships")}\n\n| From | To | Type | Evidence |\n| --- | --- | --- | --- |\n${relationshipRows}\n\n## ${h("scrollNarrative")}\n\n| Step | Screenshot | Focal element | Motion state | Information beat | Pacing |\n| --- | --- | --- | --- | --- | --- |\n${storyboardRows}\n${interactionRows ? `\n## ${h("interactions")}\n\n| Element | Feedback | Motion | Notes |\n| --- | --- | --- | --- |\n${interactionRows}\n` : ""}\n## ${h("whatNotToTake")}\n\nTODO\n\n## ${h("elementItems")}\n\n${elementRows}\n`;
     const media: MediaEntry[] = (steps ?? []).slice(0, 20).flatMap((step, index) => {
       const screenshot = typeof step.screenshot === "string" ? step.screenshot : `${String(index).padStart(4, "0")}.png`;
       const sourcePath = typeof step.path === "string" ? step.path : join("raw", "scroll-steps", screenshot);
       return [{ path: relative(systemDir, join(home.directory, sourcePath)).replace(/\\/g, "/"), kind: "scroll-step", caption: `Step ${index}` }];
     });
-    const data: CardFrontmatter = { id: slug, kind: "system", title: `${slug} system`, source: sourceUrl, captured: new Date().toISOString().slice(0, 10), ...(media.length ? { media } : {}), related: sources.map((source) => source.slug) };
+    const data: CardFrontmatter = { id: slug, kind: "system", lang: language, title: `${slug} system`, source: sourceUrl, captured: new Date().toISOString().slice(0, 10), ...(media.length ? { media } : {}), related: sources.map((source) => source.slug) };
     await writeFile(join(systemDir, "card.md"), serializeCard(data, body), "utf8");
     console.log(`Generated system card -> library/systems/${slug}/card.md`);
     return 0;
@@ -116,3 +120,5 @@ export async function systemCommand(args: string[]): Promise<number> {
     return 1;
   }
 }
+
+

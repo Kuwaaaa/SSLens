@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+﻿import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { fileCommand } from "./commands/file";
@@ -26,9 +26,18 @@ Commands:
   cards migrate [path]                Add structured data and global IDs
   system <site-host>                  Generate a system card skeleton
   serve [--port N]                    Browse the local reference library
+  --lang <zh-CN|en>                  Select generated card and UI language
 `;
 
-const [command, ...args] = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const languageIndex = rawArgs.indexOf("--lang");
+if (languageIndex >= 0) {
+  const language = rawArgs[languageIndex + 1];
+  if (language !== "zh-CN" && language !== "en") { console.error("--lang must be zh-CN or en"); process.exit(1); }
+  process.env.ART_DIRECTOR_LANG = language;
+}
+const command = rawArgs[0];
+const args = rawArgs.slice(1).filter((_, index) => index !== languageIndex - 1 && index !== languageIndex);
 let exitCode: number;
 await loadConfig();
 
@@ -86,3 +95,4 @@ switch (command) {
 }
 
 process.exitCode = exitCode;
+

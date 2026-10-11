@@ -1,0 +1,41 @@
+{
+  "url": "https://www.linusbio.com/privacy-policy",
+  "finalUrl": "https://linusbio-host.s3.us-east-1.amazonaws.com/LinusBio+Privacy+Policy+-+Corporate+and+Product+01-09-25.pdf",
+  "title": "linusbio-privacy-policy-corporate-and-product-01-09-25.pdf",
+  "capturedAt": "2026-10-10T16:06:10.295Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "toolVersions": {
+    "artDirector": "0.1.0",
+    "bun": "1.3.14",
+    "ffmpeg": "ffmpeg version 8.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.0.1-essentials_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+    "browserChannel": "chrome",
+    "browserVersion": "154.0.8037.99"
+  },
+  "flags": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "pinSpacer": false,
+    "lenis": false,
+    "locomotive": false,
+    "lottie": false,
+    "rive": false,
+    "webgl": false,
+    "three": false
+  },
+  "blocked": false,
+  "kind": "download",
+  "download": {
+    "file": "linusbio-privacy-policy-corporate-and-product-01-09-25.pdf",
+    "saved": true
+  }
+}

@@ -3,7 +3,7 @@ import type { Lens } from "@lumen/schema";
 
 import { writeClipboardText } from "../browser/clipboard";
 import type { CompanionChatMessage } from "../types";
-import { CompanionChat } from "./CompanionChat";
+import { CompanionPanel } from "./CompanionPanel";
 import type { KeptItem } from "../../shared/kept-store";
 
 interface InfoPanelProps {
@@ -114,66 +114,27 @@ export function InfoPanel({
     : reportState === "failed"
       ? "Report failed"
       : "Report";
-  const chatFocused = companionActive && chatOpen;
-
   return (
-    <section className={`info-panel ${chatFocused ? "chat-focus" : ""}`} data-lumen-overlay="">
-      <div className="ip-header">
-        <div>
-          <strong>lumen</strong>
-          <div className="ip-header-meta">{total} {total === 1 ? "Lens" : "Lenses"} on this page</div>
-        </div>
-        <button className="close" onClick={onClose} aria-label="Close">&times;</button>
-      </div>
-
-      <div className="ip-section companion-dock">
-        <div className="ip-section-head companion-head">
-          <span className="ip-label">Companion</span>
-          {companionActive && (
-            <span className="ip-companion-controls">
-              <span className={`pill ${companionConnected ? "" : "muted"}`}>
-                {companionConnected ? (companionCount <= 1 ? "Only you here" : `${companionCount} here now`) : "offline"}
-              </span>
-              <button className="ip-link-action" onClick={onLeaveCompanion}>Leave</button>
-            </span>
-          )}
-          {!companionActive && (
-            <button className="ip-action companion" onClick={onFindCompanion} disabled={!companionConnected}>
-              {companionConnected ? "Find companion" : "Connecting..."}
-            </button>
-          )}
-        </div>
-        {companionActive ? (
-          <>
-            <div className="companion-toss-row" aria-label="Toss emoji">
-              {companionEmojiChoices.map((emoji) => (
-                <button
-                  key={emoji}
-                  className="companion-emoji-button"
-                  onClick={() => onTossCompanionEmoji(emoji)}
-                  disabled={!companionConnected}
-                  aria-label="Toss emoji"
-                >
-                  {emoji}
-                </button>
-              ))}
-            </div>
-            <button className="ip-action companion-chat-toggle" onClick={onToggleChat} aria-expanded={chatOpen}>
-              {chatOpen ? "Hide tiny chat" : companionMessages.length > 0 ? `Open tiny chat (${companionMessages.length})` : "Open tiny chat"}
-            </button>
-            <CompanionChat
-              open={chatOpen}
-              messages={companionMessages}
-              currentUserId={currentUserId}
-              disabled={!companionConnected || !chatOpen}
-              onSend={onSendCompanionChat}
-            />
-          </>
-        ) : null}
-      </div>
+    <>
+      <CompanionPanel
+        active={companionActive}
+        connected={companionConnected}
+        count={companionCount}
+        emojiChoices={companionEmojiChoices}
+        chatOpen={chatOpen}
+        messages={companionMessages}
+        currentUserId={currentUserId}
+        onClose={onClose}
+        onJoin={onFindCompanion}
+        onLeave={onLeaveCompanion}
+        onToss={onTossCompanionEmoji}
+        onToggleChat={onToggleChat}
+        onSend={onSendCompanionChat}
+      >
+      <div className="companion-extra-sections">
 
       {currentLens && (
-        <div className={`ip-section ${chatFocused ? "soft-collapsed" : ""}`}>
+        <div className="ip-section">
             <div className="ip-section-head">
               <span className="ip-label">Current lens</span>
             </div>
@@ -213,7 +174,7 @@ export function InfoPanel({
       </div>
 
       {orphanLenses.length > 0 && (
-        <div className={`ip-section ${chatFocused ? "soft-collapsed" : ""}`}>
+        <div className="ip-section">
             <div className="ip-section-head">
               <span className="ip-label">Orphan lens</span>
             </div>
@@ -251,7 +212,7 @@ export function InfoPanel({
         </div>
       )}
 
-      <div className={`ip-section ip-debug-section ${chatFocused ? "soft-collapsed" : ""}`}>
+      <div className="ip-section ip-debug-section">
         <button className="ip-debug-toggle" onClick={() => setDebugOpen((open) => !open)} aria-expanded={debugOpen}>
           Room debug
         </button>
@@ -271,6 +232,8 @@ export function InfoPanel({
       <div className="ip-footer">
         <button className="ip-link-action" onClick={onHideTab}>Hide this tab</button>
       </div>
-    </section>
+      </div>
+      </CompanionPanel>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { LensPeek } from "./LensPeek";
 import { LensPanel } from "./LensPanel";
 import { LensThreadView } from "./LensThreadView";
 import { createViewStack, hiddenCrumbs, reduceViewStack, stackCrumbs, truncateCrumbLabel, type LensCardViewKind } from "../lens-room/view-stack";
+import type { AnchorGeometry } from "../surface/geometry";
 import type { CardPosition } from "../types";
 import { focusLandingOrigin } from "../../shared/lens-landing-proxy";
 
@@ -18,7 +19,8 @@ interface LensCardProps {
   lenses: Lens[];
   clusterCount: number;
   currentRoomId: string;
-  rootAnchorRange: Range | null;
+  rootAnchorRange?: Range | null;
+  anchorGeometry?: AnchorGeometry;
   hasAnchor: (id: string) => boolean;
   onJumpToAnchor: (id: string) => void;
   knownLenses?: Lens[];
@@ -57,15 +59,15 @@ function positionCardNear(anchorRect: DOMRect | null | undefined, cardRect?: DOM
 }
 
 export function LensCard({
-  lenses, clusterCount, currentRoomId, rootAnchorRange, hasAnchor, onJumpToAnchor,
+  lenses, clusterCount, currentRoomId, rootAnchorRange, anchorGeometry, hasAnchor, onJumpToAnchor,
   knownLenses = lenses, unavailableLensIds, onReact, getRange = () => null,
   onHighlight, onReport, onReanchor, resolveReference, onFlashLens, origin, landingOrigin, onMount, keptIds, onKeepToggle,
 }: LensCardProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [stack, dispatch] = useReducer(reduceViewStack, createViewStack(lenses[0]?.anchor?.quote?.exact ?? "Passage"));
-  const [position, setPosition] = useState<CardPosition>(() => positionCardNear(rootAnchorRange?.getBoundingClientRect()));
-  const [anchorVisible, setAnchorVisible] = useState(() => rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : true);
+  const [position, setPosition] = useState<CardPosition>(() => positionCardNear(anchorGeometry ? anchorGeometry.getRect() : rootAnchorRange?.getBoundingClientRect()));
+  const [anchorVisible, setAnchorVisible] = useState(() => anchorGeometry ? anchorGeometry.isVisible() : rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : true);
   const [crumbMenuOpen, setCrumbMenuOpen] = useState(false);
   const [threadShowAll, setThreadShowAll] = useState(false);
   const [peek, setPeek] = useState<{ lensId: string; anchor: HTMLElement; lens: Lens | null; loading: boolean } | null>(null);
@@ -91,9 +93,9 @@ export function LensCard({
     let frame: number | null = null;
     const update = () => {
       frame = null;
-      const visible = rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : true;
+      const visible = anchorGeometry ? anchorGeometry.isVisible() : rootAnchorRange ? rangeIntersectsViewport(rootAnchorRange) : true;
       setAnchorVisible((previous) => previous === visible ? previous : visible);
-      const next = positionCardNear(rootAnchorRange?.getBoundingClientRect(), sectionRef.current?.getBoundingClientRect());
+      const next = positionCardNear(anchorGeometry ? anchorGeometry.getRect() : rootAnchorRange?.getBoundingClientRect(), sectionRef.current?.getBoundingClientRect());
       setPosition((previous) => previous.top === next.top && previous.left === next.left ? previous : next);
     };
     const schedule = () => { if (frame === null) frame = window.requestAnimationFrame(update); };
@@ -101,7 +103,7 @@ export function LensCard({
     window.addEventListener("resize", schedule);
     window.addEventListener("scroll", schedule, true);
     return () => { if (frame !== null) window.cancelAnimationFrame(frame); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule, true); };
-  }, [rootAnchorRange, stack.views.length]);
+  }, [rootAnchorRange, anchorGeometry, stack.views.length]);
   useEffect(() => {
     const element = scrollRef.current;
     if (!element) return;

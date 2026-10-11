@@ -57,6 +57,7 @@ import type {
   ActiveLensStack,
   SelectionDraft,
 } from "./types";
+import { ImageAnnotationSurface } from "./image-annotation/ImageAnnotationSurface";
 import { useOverlaySettings } from "./settings/useOverlaySettings";
 
 const COMPANION_EMOJI_CHOICES = [
@@ -110,6 +111,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   } = useAnchorRegistry();
   const [activeLens, setActiveLens] = useState<ActiveLensStack | null>(null);
   const [draft, setDraft] = useState<SelectionDraft | null>(null);
+  const [imageEditorOpen, setImageEditorOpen] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
   const [composerHasContent, setComposerHasContent] = useState(false);
   const [composerReferenceBody, setComposerReferenceBody] = useState("");
@@ -357,12 +359,12 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   }, []);
 
   usePageSelection({
-    disabled: lumenHidden,
+    disabled: lumenHidden || imageEditorOpen,
     onDraft: handleSelectionDraft,
     onClearDraft: clearDraft,
   });
   useMarkerClicks({
-    disabled: lumenHidden,
+    disabled: lumenHidden || imageEditorOpen,
     onMarkerLensIds: openMarkerLensIds,
     onEmptyClick: clearActiveLens,
   });
@@ -457,6 +459,22 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
         onToggle={() => setPanelOpen((v) => !v)}
       />
       <ClusterHeatOverlay rects={clusterHeatRects} />
+      <ImageAnnotationSurface
+        key={roomId}
+        lenses={lenses}
+        token={token}
+        roomId={roomId}
+        canonical={canonical}
+        readingMode={readingMode}
+        layoutTick={layoutTick}
+        disabled={composerOpen || !!reanchorTargetId}
+        onCreated={handleLensCreated}
+        onAuthRejected={handleAuthRejected}
+        onEditing={setImageEditorOpen}
+        onReact={reactToLens}
+        onReport={reportLensById}
+        onOpenLens={(id) => setActiveLens(activeStackForLens(id, lenses, clusterableLenses, getRange))}
+      />
       {panelOpen && (
         <InfoPanel
           total={lenses.length}

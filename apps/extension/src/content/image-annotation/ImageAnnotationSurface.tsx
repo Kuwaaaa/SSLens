@@ -1,0 +1,109 @@
+import { useEffect, useRef, useState } from "react";
+import type { ImageAnnotation, ImageIdentity, Lens, ReactionKind, ReadingMode } from "@lumen/schema";
+import { createLens } from "../../shared/api-proxy";
+import { LensPanel } from "../components/LensPanel";
+import { refsFromBody, shouldShowInMode } from "../lens-model";
+import { AnnotationArtwork } from "./AnnotationArtwork";
+import { ImageAnnotationEditor } from "./ImageAnnotationEditor";
+import { captureImageIdentity, imageGeometry, intersectsViewport, resolveImageIdentity } from "./image-target";
+import { usePageImages } from "./usePageImages";
+
+interface Props {
+  lenses: Lens[];
+  token: string;
+  roomId: string;
+  canonical: string;
+  readingMode: ReadingMode;
+  layoutTick: number;
+  disabled?: boolean;
+  onCreated: (lens: Lens) => unknown;
+  onAuthRejected: () => void | Promise<void>;
+  onEditing: (editing: boolean) => void;
+  onReact: (id: string, kind: ReactionKind) => void | Promise<void>;
+  onReport: (id: string) => void | Promise<void>;
+  onOpenLens: (id: string) => void;
+}
+
+export function ImageAnnotationSurface({ lenses, token, roomId, canonical, readingMode, layoutTick, disabled, onCreated, onAuthRejected, onEditing, onReact, onReport, onOpenLens }: Props) {
+  const images = usePageImages();
+  const [hovered, setHovered] = useState<HTMLImageElement | null>(null);
+  const [activeImage, setActiveImage] = useState<HTMLImageElement | "missing" | null>(null);
+  const [enabled, setEnabled] = useState<Set<string>>(new Set());
+  const [editor, setEditor] = useState<ImageIdentity | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const entryRef = useRef<HTMLButtonElement | null>(null);
+  const visible = lenses.filter((lens) => (!lens.roomId || lens.roomId === roomId) && lens.anchor.kind === "image-annotation" && lens.imageAnnotation && shouldShowInMode(lens, readingMode)).sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id));
+  const groups = new Map<HTMLImageElement, Lens[]>();
+  const missing: Lens[] = [];
+  for (const lens of visible) {
+    const image = lens.anchor.image && resolveImageIdentity(lens.anchor.image, images);
+    if (!image) { missing.push(lens); continue; }
+    groups.set(image, [...(groups.get(image) ?? []), lens]);
+  }
+  // layoutTick intentionally reprojects every rect after nested scrolling.
+  void layoutTick;
+  useEffect(() => {
+    const hover = (event: PointerEvent) => { const target = event.target; if (target instanceof HTMLImageElement) setHovered(target); else if (target instanceof Element && !target.closest("#lumen-root")) setHovered(null); };
+    document.addEventListener("pointerover", hover);
+    return () => document.removeEventListener("pointerover", hover);
+  }, []);
+  useEffect(() => {
+    onEditing(!!editor);
+    return () => onEditing(false);
+  }, [editor, onEditing]);
+  useEffect(() => {
+    if (!activeImage || editor) return;
+    panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const close = (event: MouseEvent) => {
+      const path = event.composedPath();
+      if (panelRef.current && !path.includes(panelRef.current) && !path.some((node) => node instanceof Element && node.hasAttribute("data-image-entry"))) setActiveImage(null);
+    };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); setActiveImage(null); entryRef.current?.focus(); } };
+    document.addEventListener("mousedown", close, true);
+    document.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("mousedown", close, true); document.removeEventListener("keydown", key, true); };
+  }, [activeImage, editor]);
+
+  async function publish(annotation: ImageAnnotation, body: string, anonymous: boolean) {
+    if (!editor) return;
+    try {
+      const lens = await createLens({ roomId, url: canonical, pageTitle: document.title, type: "quick", body, tags: [], refs: refsFromBody(body), anonymous, anchor: { kind: "image-annotation", image: editor, quote: { exact: editor.alt || "Image annotation" } }, imageAnnotation: annotation }, token);
+      onCreated(lens); setEditor(null);
+      // Even the author's newly published layer stays off until explicitly enabled.
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("createLens 401")) await onAuthRejected();
+      throw err;
+    }
+  }
+  const activeLenses = activeImage === "missing" ? missing : activeImage ? groups.get(activeImage) ?? [] : [];
+  const activeGeometry = activeImage instanceof HTMLImageElement ? imageGeometry(activeImage) : null;
+  const panelLeft = Math.max(8, Math.min(window.innerWidth - Math.min(380, window.innerWidth - 16) - 8, activeGeometry?.clip.left ?? 16));
+  const panelTop = Math.max(8, Math.min(window.innerHeight - 280, activeGeometry ? activeGeometry.clip.top + 40 : 64));
+  return <>
+    {!disabled && images.map((image, index) => {
+      const geometry = imageGeometry(image);
+      if (!geometry || !intersectsViewport(geometry.clip, window.innerWidth, window.innerHeight)) return null;
+      const imageLenses = groups.get(image) ?? [];
+      const shown = imageLenses.filter((lens) => enabled.has(lens.id));
+      const { clip, image: full } = geometry;
+      return <div key={index}>
+        {shown.length > 0 && <div className="image-annotation-clip" style={{ position: "fixed", left: clip.left, top: clip.top, width: clip.width, height: clip.height }}><svg aria-hidden="true" viewBox={`0 0 1000 ${1000 * image.naturalHeight / image.naturalWidth}`} preserveAspectRatio="none" style={{ position: "absolute", left: full.left - clip.left, top: full.top - clip.top, width: full.width, height: full.height }}>{shown.map((lens) => <AnnotationArtwork key={lens.id} objects={lens.imageAnnotation!.objects} ratio={image.naturalWidth / image.naturalHeight} />)}</svg></div>}
+        <button type="button" data-image-entry="" className={`image-lens-entry ${imageLenses.length || image === hovered || image === activeImage ? "is-visible" : ""}`} style={{ left: Math.max(8, Math.min(window.innerWidth - 40, clip.left + clip.width - 36)), top: Math.max(8, Math.min(window.innerHeight - 40, clip.top + 4)) }} aria-label={imageLenses.length ? `Open ${imageLenses.length} image Lens` : "Create an image Lens"} title={imageLenses.length ? "Image Lens" : "Annotate image"} aria-expanded={image === activeImage} onClick={(event) => { entryRef.current = event.currentTarget; setActiveImage(image === activeImage ? null : image); }}>
+          <LensGlyph />
+        </button>
+      </div>;
+    })}
+    {!disabled && missing.length > 0 && <button type="button" className="image-lens-missing" onClick={() => setActiveImage("missing")}>Unplaced image Lens ({missing.length})</button>}
+    {!disabled && activeImage && !editor && <div ref={panelRef} className="image-lens-panel" role="dialog" aria-label="Image Lens messages" style={{ left: panelLeft, top: panelTop }}>
+      <header><div><span className="image-annotation-eyebrow">LUMEN / IMAGE</span><strong>People left a mark.</strong><small>{activeLenses.length} {activeLenses.length === 1 ? "Lens" : "Lenses"} on this image</small></div><button className="image-annotation-dismiss" type="button" aria-label="Close image Lens" onClick={() => { setActiveImage(null); entryRef.current?.focus(); }}>Close</button></header>
+      <p className="image-lens-hint">{activeImage === "missing" ? "The original image could not be matched. Your Lens messages are preserved." : "Choose which annotations to show. Layers start off."}</p>
+      <div className="image-lens-list">{activeLenses.map((lens) => <section key={lens.id} className={`image-lens-row ${enabled.has(lens.id) ? "is-enabled" : ""}`}>
+        <label className="image-layer-toggle"><input type="checkbox" checked={enabled.has(lens.id)} disabled={activeImage === "missing"} onChange={(event) => { const checked = event.target.checked; setEnabled((current) => { const next = new Set(current); if (checked) next.add(lens.id); else next.delete(lens.id); return next; }); }} /><span className="image-toggle-track" aria-hidden="true" /><span>Show annotation</span></label>
+        <LensPanel lens={lens} depth={0} stackLabel="Image Lens" hasAnchor={activeImage !== "missing"} knownLenses={lenses} currentRoomId={roomId} onReact={onReact} onReport={onReport} onLensClick={onOpenLens} onJumpToAnchor={() => { if (activeImage instanceof HTMLImageElement) activeImage.scrollIntoView({ block: "center", behavior: "smooth" }); }} />
+      </section>)}{!activeLenses.length && <p className="image-lens-hint">No Lens on this image yet.</p>}</div>
+      {activeImage instanceof HTMLImageElement && <button type="button" className="image-lens-create" disabled={!images.includes(activeImage)} onClick={() => { setEditor(captureImageIdentity(activeImage, images)); }}>Create image Lens<span className="image-action-arrow" aria-hidden="true">{"\u2197"}</span></button>}
+    </div>}
+    {editor && <ImageAnnotationEditor image={editor} onCancel={() => setEditor(null)} onPublish={publish} />}
+  </>;
+}
+function LensGlyph() { return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>; }

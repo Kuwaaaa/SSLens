@@ -2,9 +2,9 @@
 
 # lumen Roadmap For Agents
 
-Generated: 2026-10-09
+Generated: 2026-10-11
 Source: docs/roadmap.json
-Roadmap updated: 2026-10-09
+Roadmap updated: 2026-10-11
 
 ## Agent Rules
 
@@ -444,6 +444,118 @@ Links:
 - [UI design language](./product/ui-design-language.md)
 
 
+### Image-Region Lens Annotations
+
+Feature ID: `image-region-lens-annotations`
+Status: `now`
+Phase: Current Lens Content
+Progress: 75
+Current stage: Recovery, accessibility, and real-page verification
+Last worked: 2026-10-11
+
+Resume point:
+Vector authoring, immutable storage, grouped entrances, and independent initially hidden layers are implemented. Image UI now follows the indexed LinusBio art direction. Full automated tests, typechecking, and isolated Chromium desktop/mobile component acceptance pass; live-extension real-page verification and operator visual moderation remain before release.
+
+Summary:
+Attach text and author-drawn annotations to image content without obscuring the image by default.
+
+Why:
+Multiple readers may explain different parts of an image-based formula while keeping the original article readable.
+
+Next actions:
+- Run live-extension real-page smoke checks for pointer gestures, keyboard focus, small/large image entrances, and independent overlapping layers
+- Verify responsive/cropped/repeated image targets and reload-to-hidden behavior on real pages
+- Add operator visual review of reported image annotations before release
+
+Scope:
+- One fixed-size restrained corner entrance per HTML image groups author messages
+- Pointer-trajectory strokes and freely placed text with per-object draft movement and rotation
+- Published image annotations are immutable; no bitmap copy is stored
+- Newest-first messages with stable id tie-breaking
+- Independently enabled layers can overlap; all layers start hidden and toggles are session-only
+- Explicit source/occurrence identity, normalized vectors, and missing-target message recovery
+
+Out of scope:
+- Automatically showing any annotation or persisting layer toggle state
+- Editing published annotations
+- Personal Lens collections or formal Lens relationship types
+- CSS-background, canvas, inline SVG, rotated/skewed, and sub-48px image surfaces
+
+Stages:
+- now: Image feasibility spike (2026-10-11)
+- done: Image target and drawing contract (2026-10-11)
+- done: Image drawing and Lens authoring (2026-10-11)
+- done: Grouped marker and text-first candidate reader (2026-10-11)
+- now: Recovery, accessibility, and real-page verification (2026-10-11)
+
+Recent updates:
+- 2026-10-11 verification: Added mandatory project art-direction routing/index to AGENTS.md and its Chinese mirror; restyled only image entrances, authoring editor, and grouped messages using the captured LinusBio evidence and existing theme contracts. Full tests (106 extension and 4 image-schema tests plus canonicalization/anchoring/validation checks) and typechecking pass. Isolated Chromium acceptance covers fixed-size small/large entrances, independently enabled overlapping layers, pointer drawing/text movement, rotation, undo/redo, immutable vector publishing, reload-to-hidden, mobile fit, and Escape; desktop/mobile screenshots reviewed. Live-extension real-page QA and operator visual moderation still remain; this is not release completion.
+- 2026-10-11 implementation: Implemented the user-approved simplified phase: pointer vectors plus free text, editable draft transforms, immutable published annotations, one image entry with author messages, independent overlapping layer toggles all off by default. Typechecking and automated schema, geometry, vector, and server tests pass. No browser connection was available; real-page verification and operator visual moderation remain pending. This supersedes the earlier single-visible-candidate scope and deferred state.
+- 2026-09-25 priority: Deferred at owner request. Keep the agreed design and implementation checklist, but do not start the image feasibility spike or implementation now. Composer preview and cross-page Lens lookup proceed independently of image support.
+- 2026-09-25 decision: Supersedes the previous ordering decision: show image annotation candidates by publication time, newest first, with stable id tie-breaking. The candidate-reader stage is planned rather than blocked; drawings remain hidden until the reader selects a candidate.
+- 2026-09-25 decision: Candidate ordering stays deliberately open. Support or popularity-based ordering is ruled out by the no-reputation principle, so ordering cannot be settled by borrowing a ranking signal. The grouped candidate reader is therefore blocked: candidate rendering cannot start until an ordering rule is chosen.
+
+Links:
+- [Lens content experience plan](./features/lens-content-experience.md)
+- [Lens anchoring design](./technical/lens-anchoring.md)
+- [Related: Composer Markdown Preview (drawing-layer preview is future work)](./roadmap.md#composer-markdown-preview)
+- [Related: Cross-page Lens Reference Lookup (image-anchored preview is future work)](./roadmap.md#cross-page-lens-reference-lookup)
+
+
+### PDF Lens Surface
+
+Feature ID: `pdf-lens-surface`
+Status: `now`
+Phase: Future Surface
+Progress: 85
+Current stage: MVP implemented; real-document and multi-user acceptance
+Last worked: 2026-10-11
+
+Resume point:
+Range loading, sampled fingerprint v1, page windowing and incremental Lens events are implemented and isolated MV3 smoke passes. Initial/reconnect Lens snapshots still load the whole room. Continue with paginated summaries/page bodies, real corpus/memory/cancellation and live multi-user acceptance.
+
+Summary:
+Independent PDF.js reader with sampled document identity, local/HTTP byte-range loading, virtualized pages and explicitly opted-in public Lens. Existing webpage/Companion layout is unchanged.
+
+Why:
+PDFs are a natural reading surface for papers, manuals, and exported books, but they need a surface adapter instead of PDF branches throughout the webpage content script.
+
+Next actions:
+- Separate paginated document-wide Lens summaries from page-scoped Lens bodies; initial snapshots are still full-room
+- Dogfood real CJK, embedded-font and double-column PDFs; verify long-scroll memory and range/cancellation failures
+- Verify two-user live Lens sync, repair and moderation against a disposable backend
+
+Scope:
+- Document-level identity first
+- Text quote and page rectangle anchors
+- PDF.js reader direction
+- Surface adapter boundary
+
+Out of scope:
+- OCR for scanned PDFs
+- Automatic cross-PDF merging
+- EPUB support
+- Book graph UI
+
+Stages:
+- done: Design notes (2026-05-06)
+- done: Independent PDF surface and narrow shared UI geometry boundary (2026-10-11)
+- done: Document identity, target schema and additive backend persistence (2026-10-11)
+- done: Extension-owned reader and explicitly opted-in public Lens loop (2026-10-11)
+- now: Real-document corpus and multi-user acceptance; isolated MV3 smoke passed (2026-10-11)
+
+Recent updates:
+- 2026-10-11 performance: Replaced full-file input/hash with File.slice / HTTP Range PDFDataRangeTransport and sampled fingerprint v1 (length + canonical sample intervals + head/middle/tail 64 KiB). Removed fixed 50 MiB/500-page gates, virtualized page components and indexed Lens by page. Initial room fetch is single-flight; publish/events no longer refetch the full room, personalized single-item lookup and stale-delete guards pass MV3 tests. Synthetic 54,763,368-byte / 600-page fixture opened and sought last page with 434,024 bytes fetched and <10 page components. No-range hosts explicitly fall back to full download. Initial/reconnect room snapshots remain full-room; summary/body pagination is still pending. Experimental old full-byte-hash rooms are not automatically migrated. Typecheck, regressions, PDF unit/backend and isolated mock-WS MV3 tests pass; real corpus/live acceptance stays pending.
+- 2026-10-11 implementation: Implemented features/pdf with its own HTML entry, document lifecycle, PDF surface and public-room orchestration; reused Composer/LensCard through optional geometry callbacks without relocating existing Companion/webpage modules. Added byte-hash room identity, strict versioned PDF anchors and additive SQLite target migration. Typecheck, regression/unit/backend tests and isolated Chromium MV3 smoke passed (local/URL load, privacy gating, multiline/cross-page selection, publish/marker/card, zoom/rotation/CropBox, pending/remount and consent reset). Browser suite uses a disposable profile plus mock API/WS; real-document corpus and live multi-user acceptance remain pending.
+- 2026-10-11 architecture: User confirmed PDF as an orthogonal parallel feature module. Implement under apps/extension/src/features/pdf with its own entry/lifecycle/surface/room integration; leave existing Companion and webpage directory structure unchanged.
+- 2026-05-06 design: PDF Lens direction captured in the Lens product design and extension runtime boundary notes.
+
+Links:
+- [Feature note](docs/features/pdf-lens-surface.md)
+- [Lens product design](./product/lens-design.md)
+- [Extension runtime notes](https://github.com/Kuwaaaa/SSLens/blob/main/apps/extension/README.md)
+
+
 ## ongoing
 
 ### Beta Stabilization
@@ -567,11 +679,11 @@ Feature ID: `theme-system`
 Status: `ongoing`
 Phase: Beta Quality
 Progress: 92
-Current stage: Paper skin implementation and theme QA
-Last worked: 2026-10-09
+Current stage: CSS architecture cleanup
+Last worked: 2026-10-11
 
 Resume point:
-Approved Lens surface phases 1 and 2 are complete: opaque hue-194 paper, shared prose reference tokens, and a height-capped flat passage thread. Mocked-bridge Chromium verification covers scrolling position, one-entry expansion, anchor hover/focus, keyboard/touch controls, both themes and viewport clamping. Keep in-card Peek/Push navigation and composer simplification for phases 3 and 4; real-site/live-worker QA remains.
+The extension stylesheet has grown into a 4,373-line, 125 KB cascade with repeated Composer overrides, a large Companion modifier layer, late LinusBio patches, and 93 !important declarations. Refactor in behavior-preserving phases: split by visual responsibility, consolidate cascade debt, then move component surfaces onto semantic tokens. Keep Shadow DOM injection, dynamic class names, and existing visual behavior stable.
 
 Summary:
 Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.
@@ -580,11 +692,11 @@ Why:
 lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.
 
 Next actions:
-- Run the theme QA checklist across Classic, Signal, and Paper on real pages from both popup and webpage InfoPanel entry points
-- Record any contrast, marker readability, bloom, reduced-motion, or density issues before changing more theme runtime behavior
-- Progressively replace the post-hoc CSS override layer with direct token consumption in component styles
-- Keep richer social or chat-room theme customization deferred until the page-bound Lens layer is stable
-- Verify Paper marker palette, restrained bloom counts, and popup token contrast on unknown hosts
+- Create a CSS architecture baseline and capture Classic, Signal, Paper, and LinusBio smoke states
+- Split styles.css into responsibility-based CSS modules without changing selectors or declaration order
+- Consolidate Composer, Companion, and LinusBio post-hoc override layers
+- Move repeated component values behind semantic panel, composer, companion, and reading tokens
+- Run typecheck, extension tests, production build, and loaded-extension visual QA before removing further !important rules
 
 Scope:
 - Core theme contract
@@ -613,13 +725,14 @@ Stages:
 - now: Visual QA (2026-08-09)
 - done: Lens surface foundation and unified reference tokens (2026-10-02)
 - done: Height-capped passage thread and reference-token polish (2026-10-02)
+- now: CSS architecture cleanup (2026-10-11)
 
 Recent updates:
-- 2026-10-09 implementation: Started the approved Paper skin as an independent third theme: warm opaque reading tokens, deep teal and ochre semantic accents, theme-aware marker decoration colors, and restrained bloom generation. Classic remains the default and Signal remains available.
-- 2026-10-09 progress: Owner approved the lumen style profile at tools/art-director/profiles/lumen/style-profile.md. It defines a closed motion vocabulary (Enter, Bloom, Expand, Toss, plus the new Settle and Handoff), a two-curve rule (functional cubic-bezier(0.2,0.8,0.2,1); expressive cubic-bezier(0.16,1,0.3,1)), intensity tiers mapped to Quiet/Thinking/Full plus an opt-in Companion burst tier, six rules carried over from the linusbio reference system, anti-references and review rubric additions. Known legacy exception: Expand animates max-height/margin/padding. The profile was produced with the general-purpose art-director toolkit (tools/art-director, not part of the lumen runtime).
-- 2026-10-02 verification: Completed approved Lens surface phase 2: shared majority/intersection/union passage rule, preserved root-first and range-specific cluster order, flat capped thread with initial three/more loading, scroll position hints, one expanded entry, keyboard navigation, exact temporary anchor highlights, hover/focus/touch actions and eligible re-anchoring. Lightened composer references and ellipsized unboxed scope suffixes. Typecheck, full tests (70 extension tests), production build and mocked-bridge Chromium checks passed; 11 screenshots are in tmp-shots/impl/phase2/. Reference append/Back remains unchanged; phases 3 and 4 are not implemented.
-- 2026-10-02 verification: Completed approved Lens surface phase 1 against lens-surface-lab Proposed variants: shared opaque light paper for Classic/Signal, hue-194 value hierarchy, type-pill removal, shared reference glyph/label/scope states, refs-only pills, atomic editor deletion, and unavailable refs without a removed-Lens banner. Typecheck, unit tests, production build, and a mocked-bridge Chromium fixture passed; screenshots are in tmp-shots/impl/phase1/. Signal night chrome and legacy marker palettes remain outside the reading-surface adapter; no later-phase navigation or composer restructuring was built.
-- 2026-09-25 priority: Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot.
+- 2026-10-11 implementation: Continued the CSS boundary cleanup by adding `apps/extension/src/styles/45-thread-entry-contract.css` and moving the Thread/Entry interaction, kept-shelf, and reference-insert group-label contract out of `50-composer-refresh.css`. `50` now contains Composer authoring/interaction rules only; import order remains 40 → 45 → 50 → 55 → 58 → 60. No selectors or declaration intent changed. Validation passed again: typecheck, 86 tests, extension build, and custom-property self-reference scan. `git diff --check` reports only pre-existing unrelated blank-line warnings outside this CSS change.
+- 2026-10-11 implementation: Completed the Composer final-contract split: added `apps/extension/src/styles/58-composer-final-contract.css`, moved the final/paper Composer overrides out of `50-composer-refresh.css`, and preserved the import cascade with 58 after 55 and before 60. `50` now ends at the Composer authoring/interaction and still-unmigrated Thread/Entry rules; selectors, declaration intent, and runtime behavior were preserved. Validation passed: typecheck, 86 tests, extension build, legacy token scan, and custom-property self-reference scan. Thread/Entry extraction remains the next CSS boundary cleanup.
+- 2026-10-11 plan: 下一阶段详细计划：1）建立 CSS 级联基线，记录 10 个模块的 selector/规则数、93 个 `!important`、Classic/Signal/Paper/LinusBio 的 Composer 与 Companion 关键状态，后续每次迁移都保持 import 顺序和渲染行为；2）从 `50-composer-refresh.css` 提取 359 行之后的 Composer final/paper contract 到新增的 `58-composer-final-contract.css`，让 `50` 聚焦 authoring layout/interaction，同时保持其位于 `60-paper-authoring.css` 之前的级联位置；3）将 `50` 中 314-358 行的 thread/entry/reaction 规则迁移到合适的 Lens/thread 样式边界，避免 Composer 文件继续承载非 Composer 职责；4）统一 Composer semantic tokens，检查 `--paper-*` 是否应保留为 Paper 局部 token，避免在 Classic/Signal 中出现未定义继承；5）按 selector 分组审查 `40`、`50`、`58`、`60`、`80` 的重复声明，先合并等值规则，再逐条验证并减少 `!important`，不做无基线的全量删除；6）补充静态检查（旧 token、自引用变量、重复 final selector、import 顺序）并执行 typecheck、86+ tests、build 和四主题手动视觉 QA。完成条件：Composer 责任集中、thread 规则归位、行为基线无变化、`!important` 有可解释清单而非盲目追求数量下降。
+- 2026-10-11 implementation: 继续 Composer 边界清理：将 Paper authoring 阶段内部使用的通用 `--composer-*` token 重命名为带命名空间的 `--lumen-composer-*`（ink、muted、primary、rule），避免与组件 class/外部变量产生歧义；未改变 token 值、selector、级联顺序或视觉行为。当前 Composer 的历史覆盖层仍按原顺序保留，避免在没有视觉回归基线时贸然移除 `!important`。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`。
+- 2026-10-11 implementation: 继续收拢 Companion CSS：将 `40-references-and-theme-contract.css` 中原有的 live `.info-panel.companion-open` 规则整体迁移到 `55-companion-panel.css`，并统一旧的 `--companion-*` 引用为 `--lumen-companion-*` 语义 token；`40` 已不再包含 Companion 专属规则，`80` 仅保留最终兼容层覆盖。保留 mine-message 等独立语义颜色，未改变 class、selector 或运行时主题行为。检查确认无自引用 custom property、无旧 Companion token 残留。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`。
 
 Links:
 - [Feature note](./features/theme-system.md)
@@ -671,109 +784,6 @@ Recent updates:
 Links:
 - [Related: Reference Shelf](./roadmap.md#reference-shelf)
 - [Related: Operator Console](./roadmap.md#operator-console)
-
-
-### Image-Region Lens Annotations
-
-Feature ID: `image-region-lens-annotations`
-Status: `planned`
-Phase: Current Lens Content
-Progress: 0
-Current stage: Deferred; feasibility spike when resumed
-Last worked: 2026-09-25
-
-Resume point:
-Deferred at user request. Keep the image feasibility spike, target contract, and candidate design as future work; do not block composer preview or cross-page Lens lookup on image support.
-
-Summary:
-Attach text and author-drawn annotations to image content without obscuring the image by default.
-
-Why:
-Multiple readers may explain different parts of an image-based formula while keeping the original article readable.
-
-Next actions:
-- Resume only after the user re-prioritizes image-region annotations
-- Start with image identity and image-side marker feasibility before authoring or candidate rendering
-
-Scope:
-- One restrained marker beside an image groups multiple user-authored Lens candidates
-- Text-first candidate card with no drawing layer visible by default
-- Order candidates by publication time, newest first, with stable id tie-breaking
-- Selecting a candidate shows only its arrows/highlighter drawing layer on the original image
-- Explicit image identity, relative drawing geometry, and safe orphan recovery
-
-Out of scope:
-- Showing the most-supported candidate automatically
-- Simultaneously stacking every candidate's drawings
-- Personal Lens collections or formal Lens relationship types
-- Unverified SVG, CSS-background, and canvas-rendered surfaces in the first pass
-
-Stages:
-- planned: Image feasibility spike (2026-09-25)
-- planned: Image target and drawing contract (2026-09-25)
-- planned: Image drawing and Lens authoring
-- planned: Grouped marker and text-first candidate reader (2026-09-25)
-- planned: Recovery, accessibility, and real-page verification
-
-Recent updates:
-- 2026-09-25 priority: Deferred at owner request. Keep the agreed design and implementation checklist, but do not start the image feasibility spike or implementation now. Composer preview and cross-page Lens lookup proceed independently of image support.
-- 2026-09-25 decision: Supersedes the previous ordering decision: show image annotation candidates by publication time, newest first, with stable id tie-breaking. The candidate-reader stage is planned rather than blocked; drawings remain hidden until the reader selects a candidate.
-- 2026-09-25 decision: Candidate ordering stays deliberately open. Support or popularity-based ordering is ruled out by the no-reputation principle, so ordering cannot be settled by borrowing a ranking signal. The grouped candidate reader is therefore blocked: candidate rendering cannot start until an ordering rule is chosen.
-- 2026-09-25 priority: Promoted to now at user request. Image target and drawing contract is the first active stage; implementation progress remains zero.
-- 2026-09-25 design: Agreed on a single image-side marker, text-first candidates, and user-selected drawing overlays hidden by default. Tool details, candidate ordering, and exact image support remain open design decisions.
-
-Links:
-- [Lens content experience plan](./features/lens-content-experience.md)
-- [Lens anchoring design](./technical/lens-anchoring.md)
-- [Related: Composer Markdown Preview (drawing-layer preview is future work)](./roadmap.md#composer-markdown-preview)
-- [Related: Cross-page Lens Reference Lookup (image-anchored preview is future work)](./roadmap.md#cross-page-lens-reference-lookup)
-
-
-## exploring
-
-### PDF Lens Surface
-
-Feature ID: `pdf-lens-surface`
-Status: `exploring`
-Phase: Future Surface
-Progress: 5
-Current stage: Product and runtime boundary notes
-Last worked: Unknown
-
-Resume point:
-None recorded.
-
-Summary:
-Explore a PDF.js-based Lens surface for text-based PDFs using document identity and page-rectangle anchors.
-
-Why:
-PDFs are a natural reading surface for papers, manuals, and exported books, but they need a surface adapter instead of PDF branches throughout the webpage content script.
-
-Next actions:
-- None listed.
-
-Scope:
-- Document-level identity first
-- Text quote and page rectangle anchors
-- PDF.js reader direction
-- Surface adapter boundary
-
-Out of scope:
-- OCR for scanned PDFs
-- Automatic cross-PDF merging
-- EPUB support
-- Book graph UI
-
-Stages:
-- done: Design notes (2026-05-06)
-- planned: Surface boundary extraction
-
-Recent updates:
-- 2026-05-06 design: PDF Lens direction captured in the Lens product design and extension runtime boundary notes.
-
-Links:
-- [Lens product design](./product/lens-design.md)
-- [Extension runtime notes](https://github.com/Kuwaaaa/SSLens/blob/main/apps/extension/README.md)
 
 
 ## deferred

@@ -1,0 +1,87 @@
+[
+  {
+    "index": 0,
+    "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > div.flex.items-center > a.inline-block.text-black",
+    "text": "Conditions",
+    "kind": "hover",
+    "before": "000-before.png",
+    "after": "000-after.png",
+    "change": {
+      "appeared": [
+        {
+          "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\]",
+          "text": "Autism Spectrum Disorder"
+        },
+        {
+          "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.p-\\[16px\\].border-b",
+          "text": "Autism Spectrum Disorder"
+        },
+        {
+          "selector": "ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.p-\\[16px\\].border-b > a.inline-block.text-black",
+          "text": "Autism Spectrum Disorder"
+        },
+        {
+          "selector": "li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.p-\\[16px\\].border-b > a.inline-block.text-black > span",
+          "text": "Autism Spectrum Disorder"
+        }
+      ],
+      "disappeared": [
+        {
+          "selector": "header.fixed.z-20 > nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\]",
+          "text": "Our Platform Our Science Publications"
+        },
+        {
+          "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]",
+          "text": "Our Platform"
+        },
+        {
+          "selector": "ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex",
+          "text": "Our Platform"
+        },
+        {
+          "selector": "li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex > span",
+          "text": "Our Platform"
+        },
+        {
+          "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]",
+          "text": "Our Science"
+        },
+        {
+          "selector": "ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex",
+          "text": "Our Science"
+        },
+        {
+          "selector": "li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex > span",
+          "text": "Our Science"
+        },
+        {
+          "selector": "nav.z-0.flex-wrap > ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\]",
+          "text": "Publications"
+        },
+        {
+          "selector": "ul.w-auto.lg\\:flex-1 > li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex",
+          "text": "Publications"
+        },
+        {
+          "selector": "li.hidden.lg\\:flex > ul.bg-\\[\\#ffffff12\\].backdrop-blur-\\[80px\\] > li.group.p-\\[16px\\] > a.text-black.flex > span",
+          "text": "Publications"
+        }
+      ]
+    },
+    "animationsStarted": []
+  },
+  {
+    "index": 1,
+    "selector": "div.w-full > ul.px-\\[24px\\].pt-\\[16px\\] > li.flex.flex-wrap > div.w-full.justify-between > a.inline-block.text-black",
+    "text": "Conditions",
+    "kind": "hover",
+    "before": "001-before.png",
+    "after": "001-after.png",
+    "change": {
+      "appeared": [],
+      "disappeared": []
+    },
+    "animationsStarted": [],
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 1995.3580000000075ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying scroll into view action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+  }
+]

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+﻿import { describe, expect, test } from "bun:test";
 import { motionFromAnimations, paletteFromMeasurements, readCardSource, readCardSummary, renderCard, typeFromTokens } from "./card";
 import { parseCard } from "./frontmatter";
 
@@ -10,10 +10,10 @@ describe("card helpers", () => {
       capturedAt: "2026-01-01T00:00:00.000Z",
       detected: ["webgl", "three"],
     });
-    expect(card).toContain("## Candidate Mappings");
-    expect(card).toContain("- Detected: webgl, three");
+    expect(card).toContain("## 插图");
+    expect(card).toContain("- 检测到: webgl, three");
     expect(readCardSource(card)).toBe("https://example.com/");
-    expect(readCardSummary(card)).toBe("TODO: one-line summary");
+    expect(readCardSummary(card)).toBe("TODO：用一句话总结");
     expect(parseCard(card).data).toMatchObject({ id: "example", kind: "element", source: "https://example.com/" });
   });
 
@@ -26,3 +26,6 @@ describe("card helpers", () => {
       .toEqual([{ name: "element motion", duration: 300, easing: "ease", count: 2, examples: [".hero"], trigger: "load" }]);
   });
 });
+
+
+

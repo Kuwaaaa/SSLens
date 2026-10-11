@@ -41,6 +41,7 @@ export function createAnchor(range: Range, root: Element = document.body): LensA
 }
 
 export function restoreAnchor(anchor: LensAnchor, root: Element = document.body): Range | null {
+  if (anchor.kind === "image-annotation") return null;
   const index = buildTextIndex(root);
   return restoreAgainstIndex(anchor, index);
 }

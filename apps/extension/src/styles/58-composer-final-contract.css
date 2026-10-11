@@ -1,0 +1,222 @@
+/* Composer and card are one paper surface; keep this after all legacy theme rules. */
+:host([data-lumen-theme]) .composer {
+  --lumen-surface-alpha: 1;
+  background-color: var(--lumen-reading-surface) !important;
+  background-image: var(--lumen-reading-texture) !important;
+  border: 1px solid var(--lumen-reading-rule) !important;
+  border-radius: var(--lumen-reading-radius) !important;
+  box-shadow: var(--lumen-reading-shadow) !important;
+  opacity: 1 !important;
+}
+:host([data-lumen-theme]) .composer-reference-editor {
+  min-height: 3.2em !important;
+  padding: 10px 0 9px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--lumen-reading-rule) !important;
+  background: transparent !important;
+  background-image: none !important;
+  font: var(--lumen-reading-body-size)/var(--lumen-reading-leading) var(--lumen-font-prose) !important;
+}
+:host([data-lumen-theme]) .composer-reference-editor:focus-visible { border-bottom-color: var(--lumen-reading-rule-strong) !important; outline: 0 !important; }
+:host([data-lumen-theme]) .composer .composer-reference-chip { background: transparent !important; border: 0 !important; color: var(--lumen-reading-primary); }
+:host([data-lumen-theme]) .composer .composer-reference-chip:hover,
+:host([data-lumen-theme]) .composer .composer-reference-chip:focus-visible { background: var(--lumen-reading-wash) !important; outline: 0 !important; }
+:host([data-lumen-theme]) .composer-identity { padding: 0 !important; border: 0 !important; background: transparent !important; color: var(--lumen-reading-meta); font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .composer-identity:hover { color: var(--lumen-reading-ink); text-decoration: none; }
+:host([data-lumen-theme]) .composer-identity:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+:host([data-lumen-theme]) .composer-identity small { display: block; color: var(--lumen-reading-muted); font-size: 10px; text-decoration: none !important; }
+:host([data-lumen-theme]) .composer-footer { flex-wrap: nowrap !important; border-top: 1px solid var(--lumen-reading-rule) !important; }
+:host([data-lumen-theme]) .composer .tool-toggle { width: 28px; min-width: 28px; height: 28px; padding: 0; border: 0; background: transparent; color: var(--lumen-reading-muted); }
+:host([data-lumen-theme]) .composer .tool-toggle:hover,
+:host([data-lumen-theme]) .composer .tool-toggle:focus-visible,
+:host([data-lumen-theme]) .composer .tool-toggle.selected { border: 0; background: var(--lumen-reading-wash); color: var(--lumen-reading-primary); }
+:host([data-lumen-theme]) .composer .tool-toggle { position: relative; }
+:host([data-lumen-theme]) .composer .tool-toggle::after { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 5; padding: 4px 6px; border-radius: 3px; background: var(--lumen-reading-ink); color: var(--lumen-reading-raised); content: attr(data-tooltip); font: 10px/1.2 var(--lumen-font-ui); opacity: 0; pointer-events: none; transform: translateX(-50%); white-space: nowrap; }
+:host([data-lumen-theme]) .composer .tool-toggle:is(:hover, :focus-visible)::after { opacity: 1; }
+:host([data-lumen-theme]) .composer .composer-reference-detail button { padding: 3px 5px; border: 0; background: transparent; color: var(--lumen-reading-primary); }
+:host([data-lumen-theme]) .composer .composer-reference-detail button:hover { background: var(--lumen-reading-wash); }
+:host([data-lumen-theme]) .composer-preview-pane { min-width: 0; padding: 0 var(--lumen-reading-space); background: transparent; }
+:host([data-lumen-theme]) .composer-preview-pane .thread-header { padding: 14px 0 10px; border-bottom: 1px solid var(--lumen-reading-rule); }
+:host([data-lumen-theme]) .composer-preview-pane .lens-panel { padding: 12px 0; }
+:host([data-lumen-theme]) .composer-preview-pane .entry-actions { display: none !important; }
+:host([data-lumen-theme]) .composer.is-split .composer-preview-pane { border-left: 1px solid var(--lumen-reading-rule); }
+@media (max-width: 679px) { :host([data-lumen-theme]) .composer-preview-pane { border-top: 1px solid var(--lumen-reading-rule); padding: 12px 0 0; } :host([data-lumen-theme]) .composer:has(.composer-preview-pane):not(.is-split) .composer-reference-editor { border-bottom-color: transparent !important; } }
+
+/* Final Phase 4 overrides: legacy paper rules above must not reintroduce editor decoration. */
+:host([data-lumen-theme]) .composer {
+  border-radius: 4px;
+  background: #fffaf0 !important;
+  background-image: none !important;
+}
+:host([data-lumen-theme]) .composer-reference-editor {
+  min-height: 3.2em !important;
+  padding: 10px 0 9px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(56, 99, 106, 0.22) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  font: 400 16px/1.55 Georgia, serif !important;
+}
+:host([data-lumen-theme]) .composer-reference-editor:focus-visible { outline: 0 !important; border-bottom-color: #38636a !important; }
+:host([data-lumen-theme]) .composer-identity { border: 0; background: transparent; }
+:host([data-lumen-theme]) .composer-footer { flex-wrap: nowrap !important; border-top: 1px solid rgba(56, 99, 106, 0.22) !important; }
+
+/* Phase 4 composer: keep authoring on the same paper sheet as Lens cards. */
+:host([data-lumen-theme]) .composer {
+  --lumen-composer-ink: var(--paper-ink);
+  --lumen-composer-muted: var(--paper-muted);
+  --lumen-composer-primary: var(--paper-teal);
+  --lumen-composer-rule: var(--paper-rule);
+  border: 1px solid var(--lumen-composer-rule);
+  border-radius: 4px;
+  background: #fffaf0;
+  background-image: none;
+  color: var(--lumen-composer-ink);
+}
+
+:host([data-lumen-theme]) .composer-reference-editor {
+  min-height: 3.2em;
+  padding: 10px 0 9px;
+  border: 0;
+  border-bottom: 1px solid var(--lumen-composer-rule);
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  color: var(--lumen-composer-ink);
+  font: 400 16px/1.55 Georgia, serif;
+}
+
+:host([data-lumen-theme]) .composer-reference-editor:focus-within,
+:host([data-lumen-theme]) .composer-reference-editor:focus-visible {
+  border-bottom-color: var(--lumen-composer-primary);
+  outline: 0;
+}
+
+:host([data-lumen-theme]) .composer-reference-chip {
+  border: 0;
+  border-radius: 2px;
+  background: rgba(56, 99, 106, 0.035);
+  color: var(--lumen-composer-primary);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+:host([data-lumen-theme]) .composer-reference-chip:hover,
+:host([data-lumen-theme]) .composer-reference-chip:focus-visible {
+  background: rgba(56, 99, 106, 0.11);
+  outline: 1px solid var(--lumen-composer-rule);
+}
+
+:host([data-lumen-theme]) .composer-reference-detail {
+  position: absolute;
+  z-index: 3;
+  right: 10px;
+  bottom: 42px;
+  margin: 0;
+  border: 1px solid var(--lumen-composer-rule);
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow: 0 8px 24px rgba(41, 39, 33, 0.14);
+}
+
+:host([data-lumen-theme]) .composer-reference-detail button {
+  border: 0;
+  color: var(--lumen-composer-primary);
+}
+
+:host([data-lumen-theme]) .composer-identity {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lumen-composer-muted);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+}
+
+:host([data-lumen-theme]) .composer-identity small {
+  color: var(--lumen-composer-muted);
+  font-size: 10px;
+}
+
+:host([data-lumen-theme]) .composer-footer {
+  flex-wrap: nowrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--lumen-composer-rule);
+}
+
+:host([data-lumen-theme]) .composer-tools,
+:host([data-lumen-theme]) .composer-actions {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+:host([data-lumen-theme]) .composer .tool-toggle {
+  display: inline-grid;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 3px;
+  color: var(--lumen-composer-muted);
+}
+
+:host([data-lumen-theme]) .composer .tool-toggle:hover,
+:host([data-lumen-theme]) .composer .tool-toggle:focus-visible,
+:host([data-lumen-theme]) .composer .tool-toggle.selected {
+  border: 0;
+  background: rgba(56, 99, 106, 0.08);
+  color: var(--lumen-composer-primary);
+}
+
+.composer-icon { width: 16px; height: 16px; display: block; }
+
+:host([data-lumen-theme]) .composer .composer-actions button {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  :host([data-lumen-theme]) .composer-footer { gap: 5px; }
+  :host([data-lumen-theme]) .composer-tools { gap: 1px; }
+  :host([data-lumen-theme]) .composer .tool-toggle { width: 27px; min-width: 27px; }
+  :host([data-lumen-theme]) .composer .composer-actions { gap: 3px; }
+  :host([data-lumen-theme]) .composer .composer-actions button { padding-left: 7px; padding-right: 7px; }
+}
+
+/* Keep these final authoring rules after the legacy paper specimen rules. */
+.composer {
+  border: 1px solid rgba(56, 99, 106, 0.22);
+  border-radius: 4px;
+  background: #fffaf0;
+  background-image: none;
+  color: #292721;
+}
+.composer-reference-editor {
+  min-height: 3.2em !important;
+  padding: 10px 0 9px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(56, 99, 106, 0.22) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #292721;
+  font: 400 16px/1.55 Georgia, serif !important;
+}
+.composer-reference-editor:focus-visible { outline: 0 !important; border-bottom-color: #38636a !important; }
+.composer-reference-chip { border: 0 !important; border-radius: 2px; background: rgba(56, 99, 106, 0.035) !important; color: #38636a; text-decoration: underline dotted; text-underline-offset: 3px; }
+.composer-reference-chip:hover, .composer-reference-chip:focus-visible { background: rgba(56, 99, 106, 0.11) !important; outline: 1px solid rgba(56, 99, 106, 0.22); }
+.composer-identity { display: flex; align-items: baseline; gap: 7px; width: fit-content; padding: 0; border: 0; background: transparent; color: #746c60; font: inherit; font-size: 11px; text-align: left; }
+.composer-identity small { color: #746c60; font-size: 10px; }
+.composer-footer { flex-wrap: nowrap !important; padding-top: 8px !important; border-top: 1px solid rgba(56, 99, 106, 0.22) !important; }
+.composer-tools, .composer-actions { flex-wrap: nowrap; min-width: 0; }
+.composer .tool-toggle { display: inline-grid; width: 30px; min-width: 30px; height: 30px; padding: 0; place-items: center; border: 0; border-radius: 3px; color: #746c60; }
+.composer .tool-toggle:hover, .composer .tool-toggle:focus-visible, .composer .tool-toggle.selected { border: 0; background: rgba(56, 99, 106, 0.08); color: #38636a; }
+.composer-icon { width: 16px; height: 16px; display: block; }
+@media (max-width: 520px) { .composer-footer { gap: 5px; } .composer-tools { gap: 1px; } .composer .tool-toggle { width: 27px; min-width: 27px; } .composer .composer-actions { gap: 3px; } .composer .composer-actions button { padding-left: 7px; padding-right: 7px; } }

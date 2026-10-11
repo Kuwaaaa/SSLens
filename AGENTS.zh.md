@@ -39,6 +39,7 @@ lumen 通过持久、上下文相关的 Lens 卡片，让网页变得像有人�
 - 原始中文设想和生态愿景：`docs/Chat.md`。
 - 架构或跨模块技术决策：`docs/ARCHITECTURE.md`。
 - Lens 富内容和长文本阅读：`docs/product/lens-reading-design.md`。
+- 视觉设计与美术指导：设计或重构 UI 前，先阅读下方「项目美术指导」索引。
 - 生态、Atlas、学习路径、toy project：`docs/product/ecosystem-roadmap.md`。
 - Companion mode：`docs/technical/companion-mode-mvp.md`。
 - Persistent Lounge：`docs/product/persistent-lounge-design.md`。
@@ -48,6 +49,19 @@ lumen 通过持久、上下文相关的 Lens 卡片，让网页变得像有人�
 - Server API 和本地开发：`apps/server/README.md`。
 
 部署草案目前应视为归档内容，不要把它纳入主项目计划，除非用户要求重新讨论部署。
+
+## 项目美术指导
+
+所有美术设计和 UI 样式重构都必须遵循索引中的项目美术指导，不使用 agent 自己默认的审美。实现前先阅读参考卡片、设计 token、截图及交互证据，再适配 lumen 的安静 overlay、无障碍要求和现有主题契约。不要复制第三方品牌或未经授权的资源。参考与产品行为、阅读模式控制冲突时，保留这些约束并说明视觉取舍。
+
+### 美术指导索引
+
+- **lumen 当前参考：** `tools/art-director/library/_inbox/www.linusbio.com/`。
+- 从 `linusbio-home/card.md`、`linusbio-home/tokens.json` 和 `linusbio-home/raw/screens/` 开始，按布局需要查看其他页面采集。
+- 动效与交互证据：各采集目录的 `animations.json`、`interactions.json` 和 `raw/` 中的录屏、截图。
+- 现有适配方案与主题契约：`docs/superpowers/specs/2026-10-10-linusbio-theme-design.md`。
+- 参考卡片可能包含未完成分析；以采集的 token 和截图为证据，不把 TODO 当作已批准的设计结论。
+- 用户更换项目美术指导时，同步更新此索引。
 
 ## 当前技术栈快照
 

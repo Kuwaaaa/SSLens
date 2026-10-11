@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lens } from "@lumen/schema";
 
+import type { AnchorGeometry } from "../surface/geometry";
 import type { SelectionDraft } from "../types";
 import { rangeIntersectsViewport } from "../surface/viewport";
 import { LensPanel } from "./LensPanel";
@@ -12,7 +13,9 @@ import type { KeptItem } from "../../shared/kept-store";
 type LensPanelMode = "closed" | "peek" | "reference";
 
 interface ComposerProps {
-  draft: SelectionDraft;
+  draft: Pick<SelectionDraft, "text" | "rect"> & { range?: Range };
+  anchorGeometry?: AnchorGeometry;
+  draftScope?: string;
   referenceLenses: Lens[];
   knownLenses?: Lens[];
   currentRoomId?: string;
@@ -27,6 +30,8 @@ interface ComposerProps {
 
 export function Composer({
   draft,
+  anchorGeometry,
+  draftScope,
   referenceLenses,
   knownLenses = referenceLenses,
   currentRoomId,
@@ -58,14 +63,14 @@ export function Composer({
   const split = previewOpen && window.innerWidth >= 680;
   const width = split ? 760 : 390;
   const [position, setPosition] = useState(() => positionComposerNear(draft.rect, width));
-  const [anchorVisible, setAnchorVisible] = useState(() => rangeIntersectsViewport(draft.range));
+  const [anchorVisible, setAnchorVisible] = useState(() => (anchorGeometry ? anchorGeometry.isVisible() : draft.range ? rangeIntersectsViewport(draft.range) : true));
   const draftKey = useMemo(() => {
     let hash = 2166136261;
-    for (const character of window.location.href + "|" + draft.text) {
+    for (const character of (draftScope ?? window.location.href) + "|" + draft.text) {
       hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
     }
     return "lumen.composerDraft." + (hash >>> 0).toString(36);
-  }, [draft.text]);
+  }, [draft.text, draftScope]);
   const panelLenses = lensPanelMode === "peek" ? overlapLenses : referenceLenses;
   const filterLens = (lens: Lens) => {
     const query = refQuery.trim().toLowerCase();
@@ -189,10 +194,10 @@ export function Composer({
     let frame: number | null = null;
     const update = () => {
       frame = null;
-      const nextVisible = rangeIntersectsViewport(draft.range);
+      const nextVisible = (anchorGeometry ? anchorGeometry.isVisible() : draft.range ? rangeIntersectsViewport(draft.range) : true);
       setAnchorVisible((previous) => previous === nextVisible ? previous : nextVisible);
       const nextPosition = positionComposerNear(
-        draft.range.getBoundingClientRect(),
+        (anchorGeometry ? anchorGeometry.getRect() : draft.range?.getBoundingClientRect()) ?? draft.rect,
         width,
         composerRef.current?.getBoundingClientRect(),
       );
@@ -213,7 +218,7 @@ export function Composer({
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule, true);
     };
-  }, [draft.range, width]);
+  }, [draft.range, draft.rect, anchorGeometry, width]);
 
   return (
     <div

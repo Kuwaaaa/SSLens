@@ -1,0 +1,284 @@
+/* --- Reference chips and links inside Lens body --- */
+
+.ref-lens {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 1px;
+  padding: 1px 7px;
+  border: 1px solid rgba(107, 33, 168, 0.25);
+  border-radius: 4px;
+  background: rgba(241, 232, 255, 0.6);
+  color: #4a1a7a;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+  line-height: 1.2;
+}
+
+.ref-lens:hover:not(:disabled) {
+  background: rgba(107, 33, 168, 0.12);
+}
+
+.ref-lens.unknown {
+  background: #f3f3f3;
+  color: #888;
+  border-color: #ddd;
+  cursor: not-allowed;
+  font-style: italic;
+}
+
+.ref-lens:disabled {
+  cursor: not-allowed;
+}
+
+.ref-url {
+  color: #4a1a7a;
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 33, 168, 0.4);
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.ref-url:hover {
+  text-decoration-color: #4a1a7a;
+}
+
+.ref-url.unknown {
+  color: #888;
+  text-decoration: none;
+  font-style: italic;
+  cursor: not-allowed;
+}
+
+/* --- Theme contract overrides ---
+   Keep old selectors as the Classic baseline, then make the active skin
+   visible across the core overlay surfaces through shared tokens. */
+
+:host([data-lumen-theme]) .create-button,
+:host([data-lumen-theme]) .restore-tab {
+  border: 1px solid var(--lumen-reading-rule);
+  border-radius: var(--lumen-reading-radius);
+  background: var(--lumen-reading-surface);
+  color: var(--lumen-reading-ink);
+  box-shadow: var(--lumen-reading-shadow);
+  font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui);
+}
+
+:host([data-lumen-theme]) .create-button { padding: 5px 10px; }
+:host([data-lumen-theme]) .create-button-icon { width: 14px; height: 10px; flex: none; }
+:host([data-lumen-theme]) .create-button {
+  opacity: 1 !important;
+  animation: none !important;
+  background-color: var(--lumen-reading-surface) !important;
+  background-image: var(--lumen-reading-texture) !important;
+}
+
+:host([data-lumen-theme]) .meta,
+:host([data-lumen-theme]) .ip-header-meta,
+:host([data-lumen-theme]) .ip-label,
+:host([data-lumen-theme]) .ip-hint,
+:host([data-lumen-theme]) .ip-theme-desc,
+:host([data-lumen-theme]) .companion-chat-empty,
+:host([data-lumen-theme]) .companion-chat-meta,
+:host([data-lumen-theme]) .orphan-meta,
+:host([data-lumen-theme]) .orphan-quote {
+  color: var(--lumen-color-muted);
+}
+
+:host([data-lumen-theme]) .cluster-note,
+:host([data-lumen-theme]) .stack-label,
+:host([data-lumen-theme]) .show-more-lens,
+:host([data-lumen-theme]) .jump-anchor,
+:host([data-lumen-theme]) .orphan-action,
+:host([data-lumen-theme]) .reanchor-hint,
+:host([data-lumen-theme]) .ip-action.companion {
+  color: var(--lumen-color-accent-text);
+}
+
+:host([data-lumen-theme]) .cluster-note,
+:host([data-lumen-theme]) .companion-chat-message.mine .companion-chat-body,
+:host([data-lumen-theme]) .orphan-row,
+:host([data-lumen-theme]) .ip-action.companion {
+  border-color: var(--lumen-border-accent);
+  background: var(--lumen-color-accent-soft);
+}
+
+:host([data-lumen-theme]) .card,
+:host([data-lumen-theme]) .composer,
+:host([data-lumen-theme]) .reanchor-confirm,
+:host([data-lumen-theme]) .info-panel,
+:host([data-lumen-theme]) .no-token-hint {
+  border-color: var(--lumen-border-subtle);
+  border-radius: var(--lumen-radius-panel);
+  background: var(--lumen-surface-panel);
+  color: var(--lumen-color-text);
+  box-shadow: var(--lumen-shadow-panel);
+}
+
+:host([data-lumen-theme]) .card .quote,
+:host([data-lumen-theme]) .composer .quote-preview,
+:host([data-lumen-theme]) .reanchor-confirm .quote-preview,
+:host([data-lumen-theme]) .card .lens-markdown blockquote {
+  border-color: var(--lumen-border-strong);
+  background: var(--lumen-color-primary-wash);
+  color: var(--lumen-color-muted);
+}
+
+:host([data-lumen-theme]) .card .body-fade {
+  background: var(--lumen-body-fade);
+}
+
+:host([data-lumen-theme]) .card .body-read-more,
+:host([data-lumen-theme]) .card .lens-markdown a,
+:host([data-lumen-theme]) .ref-url,
+:host([data-lumen-theme]) .ref-lens,
+:host([data-lumen-theme]) .ip-link-action,
+:host([data-lumen-theme]) .composer .overlap-hint button,
+:host([data-lumen-theme]) .info-panel .ip-action,
+:host([data-lumen-theme]) .info-panel .ip-actions button,
+:host([data-lumen-theme]) .companion-chat-form button,
+:host([data-lumen-theme]) .icon-action {
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .pill,
+:host([data-lumen-theme]) .ref-lens {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-color-primary-soft);
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .card .lens-markdown h3,
+:host([data-lumen-theme]) .card .lens-markdown h4,
+:host([data-lumen-theme]) .card .lens-markdown h5 {
+  color: var(--lumen-color-heading);
+}
+
+:host([data-lumen-theme]) .reaction-chip,
+:host([data-lumen-theme]) .reaction-add,
+:host([data-lumen-theme]) .reaction-choice,
+:host([data-lumen-theme]) .reaction-picker,
+:host([data-lumen-theme]) .collapsed-lens,
+:host([data-lumen-theme]) .icon-action,
+:host([data-lumen-theme]) .composer select,
+:host([data-lumen-theme]) .composer textarea,
+:host([data-lumen-theme]) .composer input[type="text"],
+:host([data-lumen-theme]) .composer .ref-insert-list,
+:host([data-lumen-theme]) .composer .ref-insert-item,
+:host([data-lumen-theme]) .info-panel .ip-action,
+:host([data-lumen-theme]) .info-panel .ip-actions button,
+:host([data-lumen-theme]) .companion-emoji-button,
+:host([data-lumen-theme]) .companion-chat,
+:host([data-lumen-theme]) .companion-chat-body,
+:host([data-lumen-theme]) .companion-chat-form,
+:host([data-lumen-theme]) .companion-chat-form input,
+:host([data-lumen-theme]) .companion-chat-form button,
+:host([data-lumen-theme]) .ip-debug-body {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-surface-control);
+  color: var(--lumen-color-text);
+}
+
+:host([data-lumen-theme]) .reaction-chip:hover:not(:disabled),
+:host([data-lumen-theme]) .reaction-add:hover,
+:host([data-lumen-theme]) .reaction-choice:hover:not(:disabled),
+:host([data-lumen-theme]) .composer .ref-insert-item:hover,
+:host([data-lumen-theme]) .restore-tab:hover,
+:host([data-lumen-theme]) .icon-action:hover,
+:host([data-lumen-theme]) .info-panel .ip-action:hover,
+:host([data-lumen-theme]) .info-panel .ip-actions button:hover {
+  background: var(--lumen-color-primary-hover);
+}
+
+:host([data-lumen-theme]) .reaction-chip.selected,
+:host([data-lumen-theme]) .show-more-lens:hover,
+:host([data-lumen-theme]) .collapsed-lens:hover,
+:host([data-lumen-theme]) .jump-anchor:hover,
+:host([data-lumen-theme]) .orphan-action:hover:not(:disabled),
+:host([data-lumen-theme]) .info-panel .ip-action.companion:hover {
+  border-color: var(--lumen-border-accent);
+  background: var(--lumen-color-accent-soft);
+  color: var(--lumen-color-accent-text);
+}
+
+:host([data-lumen-theme]) .composer button,
+:host([data-lumen-theme]) .reanchor-confirm button {
+  border-color: var(--lumen-color-primary);
+  background: var(--lumen-color-primary);
+  color: var(--lumen-surface-solid);
+}
+
+.ref-lens.unknown.lookup {
+  cursor: pointer;
+}
+
+.ref-lens.unknown.lookup:hover {
+  border-color: rgba(107, 33, 168, 0.35);
+  background: #faf6ff;
+  color: #4a1a7a;
+}
+
+:host([data-lumen-theme]) .composer .composer-markdown-actions button {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-surface-control);
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .composer .composer-preview-card .ref-lens {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-color-primary-soft);
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .composer .composer-preview-card .body-read-more {
+  border: 0;
+  background: transparent;
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .composer button.cancel,
+:host([data-lumen-theme]) .reanchor-confirm button.cancel {
+  background: var(--lumen-surface-control);
+  color: var(--lumen-color-primary);
+}
+
+:host([data-lumen-theme]) .md-inline-code {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-color-primary-wash);
+  color: var(--lumen-color-heading);
+}
+
+:host([data-lumen-theme]) .md-code-block {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-surface-code);
+  color: var(--lumen-text-code);
+}
+
+:host([data-lumen-theme]) .companion-emoji-burst {
+  border-color: var(--lumen-border-subtle);
+  background: var(--lumen-surface-panel);
+  box-shadow: var(--lumen-shadow-control);
+}
+
+:host([data-lumen-theme]) .info-panel .companion-chat-messages {
+  background: var(--lumen-chat-bg);
+}
+
+:host([data-lumen-theme]) .card .icon-action::after {
+  background: var(--lumen-tooltip-bg);
+  color: var(--lumen-surface-solid);
+}
+
+:host([data-lumen-theme]) .err,
+:host([data-lumen-theme]) .ip-actions .danger,
+:host([data-lumen-theme]) .ip-actions .report {
+  color: var(--lumen-color-danger);
+}
+
+:host([data-lumen-theme]) .ip-actions .success {
+  color: var(--lumen-color-success);
+}
+

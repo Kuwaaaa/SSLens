@@ -1,0 +1,754 @@
+/* --- Universal entrance for popovers --- */
+
+@keyframes lumen-appear {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card,
+.composer,
+.reanchor-confirm,
+.info-panel,
+.create-button {
+  animation: lumen-appear 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* --- Geometric shape blooms (shapes.tsx) ---
+   Z-index sits one below popovers (which are at int max). Shapes are
+   positioned in viewport space and emit from along a card's outline (or
+   from the top edge of a marker). The flow staggers clockwise from the
+   top edge so the burst feels like it "rolls" around the perimeter. */
+
+.bloom-layer-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+}
+
+.bloom-shape {
+  position: absolute;
+  display: inline-flex;
+  transform-origin: center center;
+  animation: lumen-bloom 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+  will-change: transform, opacity;
+}
+
+@keyframes lumen-bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0);
+    opacity: 0;
+  }
+  18% {
+    transform:
+      translate(calc(-50% + var(--dx) * 0.3), calc(-50% + var(--dy) * 0.3))
+      scale(1.15)
+      rotate(calc(var(--rot) * 0.4));
+    opacity: 1;
+  }
+  55% {
+    transform:
+      translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(1)
+      rotate(var(--rot));
+    opacity: 1;
+  }
+  100% {
+    transform:
+      translate(calc(-50% + var(--dx) * 1.15), calc(-50% + var(--dy) * 1.15))
+      scale(0.5)
+      rotate(calc(var(--rot) * 1.2));
+    opacity: 0;
+  }
+}
+
+:host {
+  --lumen-surface-alpha: 1;
+  --lumen-font-prose: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --lumen-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --lumen-reading-surface: hsl(194 6% 96% / var(--lumen-surface-alpha));
+  --lumen-reading-raised: hsl(194 6% 98% / var(--lumen-surface-alpha));
+  --lumen-reading-ink: hsl(194 54% 13%);
+  --lumen-reading-meta: hsl(194 54% 32%);
+  --lumen-reading-muted: hsl(194 54% 36%);
+  --lumen-reading-primary: hsl(194 54% 24%);
+  --lumen-reading-rule: hsl(194 54% 24% / 0.17);
+  --lumen-reading-rule-strong: hsl(194 54% 24% / 0.32);
+  --lumen-reading-wash: hsl(194 54% 40% / 0.055);
+  --lumen-reading-texture: repeating-linear-gradient(7deg, hsl(194 54% 13% / 0.017) 0 1px, transparent 1px 8px), repeating-linear-gradient(93deg, hsl(194 16% 100% / 0.35) 0 1px, transparent 1px 13px);
+  --lumen-reading-shadow: 0 5px 16px hsl(194 54% 13% / 0.12), 0 1px 0 hsl(194 16% 100% / 0.65) inset;
+  --lumen-reading-radius: 4px;
+  --lumen-reading-body-size: 16px;
+  --lumen-reading-meta-size: 11px;
+  --lumen-reading-leading: 1.5;
+  --lumen-reading-space: 16px;
+}
+
+:host([data-lumen-theme="signal"]) {
+  --lumen-reading-rule: hsl(194 54% 24% / 0.27);
+  --lumen-reading-shadow: 0 7px 20px hsl(194 54% 13% / 0.18), 0 1px 0 hsl(194 16% 100% / 0.65) inset;
+}
+
+:host([data-lumen-theme="paper"]) {
+  --lumen-reading-surface: hsl(39 36% 97% / var(--lumen-surface-alpha));
+  --lumen-reading-raised: hsl(39 42% 99% / var(--lumen-surface-alpha));
+  --lumen-reading-ink: hsl(36 23% 17%);
+  --lumen-reading-meta: hsl(190 28% 34%);
+  --lumen-reading-muted: hsl(36 15% 40%);
+  --lumen-reading-primary: hsl(190 38% 27%);
+  --lumen-reading-rule: hsl(190 38% 27% / 0.2);
+  --lumen-reading-rule-strong: hsl(190 38% 27% / 0.34);
+  --lumen-reading-wash: hsl(190 38% 34% / 0.06);
+  --lumen-reading-texture: repeating-linear-gradient(7deg, hsl(36 23% 17% / 0.016) 0 1px, transparent 1px 9px), repeating-linear-gradient(93deg, hsl(39 42% 100% / 0.42) 0 1px, transparent 1px 14px);
+  --lumen-reading-shadow: 0 5px 16px hsl(36 23% 17% / 0.12), 0 1px 0 hsl(39 42% 100% / 0.8) inset;
+}
+
+:host([data-lumen-theme="linusbio"]) {
+  --lumen-font-prose: SuisseIntl, Arial, Helvetica, sans-serif;
+  --lumen-font-ui: SuisseIntl, Arial, Helvetica, sans-serif;
+  --lumen-reading-surface: #ffffff;
+  --lumen-reading-raised: #fbfcfb;
+  --lumen-reading-ink: #161616;
+  --lumen-reading-meta: rgba(23, 23, 23, 0.62);
+  --lumen-reading-muted: rgba(23, 23, 23, 0.48);
+  --lumen-reading-primary: #317ea6;
+  --lumen-reading-rule: rgba(49, 126, 166, 0.24);
+  --lumen-reading-rule-strong: rgba(49, 126, 166, 0.55);
+  --lumen-reading-wash: rgba(49, 126, 166, 0.07);
+  --lumen-reading-texture: none;
+  --lumen-reading-shadow: 0 18px 42px rgba(22, 55, 70, 0.14);
+  --lumen-reading-radius: 0px;
+  --lumen-reading-body-size: 16px;
+  --lumen-reading-meta-size: 11px;
+  --lumen-reading-leading: 1.5;
+  --lumen-reading-space: 16px;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer) {
+  --lumen-color-text: var(--lumen-reading-ink);
+  --lumen-color-heading: var(--lumen-reading-ink);
+  --lumen-color-muted: var(--lumen-reading-meta);
+  --lumen-color-subtle: var(--lumen-reading-muted);
+  --lumen-color-primary: var(--lumen-reading-primary);
+  --lumen-color-primary-hover: var(--lumen-reading-wash);
+  --lumen-color-primary-soft: var(--lumen-reading-wash);
+  --lumen-color-primary-wash: var(--lumen-reading-wash);
+  --lumen-color-accent-text: var(--lumen-reading-primary);
+  --lumen-color-accent-soft: var(--lumen-reading-wash);
+  --lumen-color-danger: var(--lumen-reading-ink);
+  --lumen-color-success: var(--lumen-reading-primary);
+  --lumen-surface-panel: var(--lumen-reading-surface);
+  --lumen-surface-solid: var(--lumen-reading-raised);
+  --lumen-surface-control: var(--lumen-reading-raised);
+  --lumen-surface-code: var(--lumen-reading-wash);
+  --lumen-text-code: var(--lumen-reading-ink);
+  --lumen-border-subtle: var(--lumen-reading-rule);
+  --lumen-border-strong: var(--lumen-reading-rule-strong);
+  --lumen-border-control: var(--lumen-reading-rule);
+  --lumen-border-accent: var(--lumen-reading-rule);
+  --lumen-tooltip-bg: var(--lumen-reading-ink);
+  --lumen-radius-panel: var(--lumen-reading-radius);
+  --lumen-radius-inner: var(--lumen-reading-radius);
+  --lumen-radius-control: 3px;
+  --lumen-body-fade: linear-gradient(to bottom, transparent, var(--lumen-reading-surface) 78%);
+  --paper-ink: var(--lumen-reading-ink);
+  --paper-muted: var(--lumen-reading-meta);
+  --paper-rule: var(--lumen-reading-rule);
+  --paper-teal: var(--lumen-reading-primary);
+  padding: 16px var(--lumen-reading-space);
+  border: 1px solid var(--lumen-reading-rule);
+  border-radius: var(--lumen-reading-radius);
+  background-color: var(--lumen-reading-surface);
+  background-image: var(--lumen-reading-texture);
+  backdrop-filter: none;
+  color: var(--lumen-reading-ink);
+  box-shadow: var(--lumen-reading-shadow);
+  font: var(--lumen-reading-body-size)/var(--lumen-reading-leading) var(--lumen-font-prose);
+}
+
+:host([data-lumen-theme]) .composer-reference-editor-shell {
+  min-width: 0;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer) :is(.meta, .stack-label, .cluster-note, .reaction-bar, .reference-back, .reference-status, .composer-footer, .ref-insert-list, .overlap-hint, .composer-draft-note, .composer-reference-detail) {
+  font-family: var(--lumen-font-ui);
+  font-size: var(--lumen-reading-meta-size);
+  color: var(--lumen-reading-meta);
+}
+
+:host([data-lumen-theme]) .card :is(.stack-label, .cluster-note) {
+  color: var(--lumen-reading-muted);
+  background: none;
+  border-color: var(--lumen-reading-rule);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:host([data-lumen-theme]) .card .ref-panel {
+  border-color: var(--lumen-reading-rule);
+}
+
+:host([data-lumen-theme]) :is(.card, .composer) .quote {
+  background: transparent;
+  border-left: 0;
+  border-bottom: 1px solid var(--lumen-reading-rule);
+  padding: 0 0 10px;
+  margin: 0 0 12px;
+  color: var(--lumen-reading-meta);
+  font: 14px/1.5 var(--lumen-font-prose);
+}
+
+:host([data-lumen-theme]) .card .body {
+  font: inherit;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer) :is(.hash-copy, .icon-action, .reaction-chip, .reaction-add, .reaction-choice, .show-more-lens, .body-read-more, .lens-source-link) {
+  color: var(--lumen-reading-primary);
+  border-color: var(--lumen-reading-rule);
+  font-family: var(--lumen-font-ui);
+}
+
+:host([data-lumen-theme]) .card .pill {
+  color: var(--lumen-reading-meta);
+  background: var(--lumen-reading-wash);
+}
+
+:host([data-lumen-theme]) .composer-heading {
+  font: 500 20px/1.2 var(--lumen-font-prose);
+  color: var(--lumen-reading-ink);
+}
+
+:host([data-lumen-theme]) .composer-reference-editor {
+  min-height: 138px;
+  padding: 8px 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lumen-reading-ink);
+  font: var(--lumen-reading-body-size)/var(--lumen-reading-leading) var(--lumen-font-prose);
+}
+
+:host([data-lumen-theme]) .composer-reference-editor:focus-visible {
+  outline: none;
+  border-bottom: 1px solid var(--lumen-reading-primary);
+}
+
+:host([data-lumen-theme]) .composer .composer-reference-chip {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lumen-reading-primary);
+  font: inherit;
+  white-space: normal;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+  vertical-align: baseline;
+  overflow: visible;
+}
+
+:host([data-lumen-theme]) .composer-reference-run {
+  white-space: nowrap;
+}
+
+:host([data-lumen-theme]) .composer-reference-run .composer-reference-chip {
+  white-space: normal;
+}
+
+:host([data-lumen-theme]) .composer-reference-punctuation {
+  white-space: nowrap;
+}
+
+:host([data-lumen-theme]) .composer .composer-actions button {
+  border-color: var(--lumen-reading-primary);
+  background: var(--lumen-reading-primary);
+  color: var(--lumen-reading-raised);
+}
+
+:host([data-lumen-theme]) .composer .composer-actions button.cancel {
+  border-color: var(--lumen-reading-rule);
+  background: transparent;
+  color: var(--lumen-reading-meta);
+}
+
+:host([data-lumen-theme]) .composer :is(.ref-insert-list, .composer-markdown-actions, .composer-reference-detail) {
+  background: var(--lumen-reading-raised);
+  border-color: var(--lumen-reading-rule);
+}
+
+:host([data-lumen-theme]) .composer .ref-insert-item {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--lumen-reading-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lumen-reading-primary);
+  padding: 8px 4px;
+  text-align: left;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer, .lens-peek) .reference-token.ref-lens,
+:host([data-lumen-theme]) :is(.card, .composer, .lens-peek) .reference-token.ref-url {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--lumen-reading-primary);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+}
+
+:host([data-lumen-theme]) .reference-label {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--lumen-reading-muted);
+  text-underline-offset: 3px;
+}
+
+:host([data-lumen-theme]) .reference-token:hover .reference-label {
+  text-decoration-style: solid;
+}
+
+:host([data-lumen-theme]) .reference-glyph {
+  display: inline-block;
+  width: 0.92em;
+  height: 0.72em;
+  margin: 0 0.24em 0 0.06em;
+  vertical-align: 0.02em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+:host([data-lumen-theme]) .ref-url .reference-glyph {
+  height: 0.92em;
+  vertical-align: -0.08em;
+}
+
+:host([data-lumen-theme]) .reference-scope {
+  display: inline-block;
+  max-width: min(20ch, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: var(--lumen-reading-muted);
+  font-family: var(--lumen-font-ui);
+  font-size: var(--lumen-reading-meta-size);
+  line-height: inherit;
+}
+
+:host([data-lumen-theme]) .composer .reference-scope {
+  display: inline;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  vertical-align: baseline;
+  font: inherit;
+}
+
+:host([data-lumen-theme]) .composer .reference-tail {
+  display: inline;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+:host([data-lumen-theme]) .reference-tail {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+:host([data-lumen-theme]) .reference-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer, .lens-peek) .reference-token.reference-pill {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid var(--lumen-reading-rule);
+  border-radius: 3px;
+  background: var(--lumen-reading-wash);
+  font: 12px/1.65 var(--lumen-font-ui);
+}
+
+:host([data-lumen-theme]) :is(.reference-pill, .reference-picker) .reference-label {
+  text-decoration: none;
+}
+
+:host([data-lumen-theme]) .composer-reference-chip:is(:hover, :focus-visible) .reference-label {
+  text-decoration-style: solid;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer, .lens-peek) .reference-token.unavailable {
+  color: var(--lumen-reading-muted);
+  cursor: default;
+}
+
+:host([data-lumen-theme]) .reference-token.unavailable .reference-label {
+  text-decoration: line-through;
+}
+
+:host([data-lumen-theme]) .composer .composer-reference-chip.unavailable {
+  cursor: default;
+}
+
+:host([data-lumen-theme]) :is(.card, .composer) :is(button, a, [role="button"], .composer-reference-chip):focus-visible {
+  outline: 2px solid var(--lumen-reading-primary);
+  outline-offset: 3px;
+}
+
+:host([data-lumen-theme]) .card.passage-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: min(60vh, 520px);
+  padding: 0;
+  overflow: hidden;
+}
+
+:host([data-lumen-theme]) .view-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--lumen-reading-space);
+  border-bottom: 1px solid var(--lumen-reading-rule);
+}
+
+:host([data-lumen-theme]) .view-header.is-lens {
+  border-left: 3px solid var(--lumen-color-accent);
+}
+
+:host([data-lumen-theme]) .view-back,
+:host([data-lumen-theme]) .view-crumb,
+:host([data-lumen-theme]) .view-crumb-menu button {
+  border: 0;
+  background: transparent;
+  color: var(--lumen-reading-meta);
+  font: var(--lumen-reading-meta-size)/1.5 var(--lumen-font-ui);
+  cursor: pointer;
+}
+
+:host([data-lumen-theme]) .view-back {
+  width: 24px;
+  padding: 0;
+  font-size: 18px;
+}
+
+:host([data-lumen-theme]) .view-back:disabled { visibility: hidden; }
+:host([data-lumen-theme]) .view-crumbs { display: flex; min-width: 0; gap: 3px; overflow: hidden; }
+:host([data-lumen-theme]) .view-crumb { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:host([data-lumen-theme]) .view-crumb-collapse { flex: none; min-width: 22px; max-width: none; padding: 0 4px; overflow: visible; text-overflow: clip; font-size: 15px; letter-spacing: 0; }
+:host([data-lumen-theme]) .view-crumb.active { color: var(--lumen-reading-primary); font-weight: 600; }
+:host([data-lumen-theme]) .view-crumb-menu { position: absolute; z-index: 5; top: calc(100% + 4px); left: 38px; display: grid; min-width: 150px; padding: 4px; border: 1px solid var(--lumen-reading-rule); background: var(--lumen-reading-raised); box-shadow: var(--lumen-reading-shadow); }
+:host([data-lumen-theme]) .view-crumb-menu button { display: flex; align-items: center; gap: 5px; max-width: 240px; min-width: 0; padding: 6px 8px; text-align: left; }
+:host([data-lumen-theme]) .view-crumb-menu button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:host([data-lumen-theme]) .view-crumb-menu .reference-glyph { flex: none; }
+:host([data-lumen-theme]) .view-crumb-menu button:hover { background: var(--lumen-reading-wash); }
+:host([data-lumen-theme]) .view-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+:host([data-lumen-theme]) .card-view { display: flex; flex: 1 1 auto; min-height: 0; animation: lumen-view-enter 160ms ease-out; }
+:host([data-lumen-theme]) .card-view > :is(.lens-thread-view, .view-scroll, .view-loading) { flex: 1 1 auto; min-width: 0; }
+@keyframes lumen-view-enter { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+:host([data-lumen-theme]) .view-loading { padding: 20px var(--lumen-reading-space); color: var(--lumen-reading-muted); font: var(--lumen-reading-meta-size)/1.6 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .landing-origin { display: block; max-width: 100%; overflow: hidden; margin: 0 0 4px; padding: 0; border: 0; background: transparent; color: var(--lumen-reading-muted); text-align: left; text-overflow: ellipsis; white-space: nowrap; font: var(--lumen-reading-meta-size)/1.5 var(--lumen-font-ui); cursor: pointer; }
+
+:host([data-lumen-theme]) .lens-peek {
+  position: fixed;
+  z-index: 2147483647;
+  width: min(320px, calc(100vw - 16px));
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid var(--lumen-reading-rule);
+  border-radius: var(--lumen-reading-radius);
+  background: var(--lumen-reading-raised);
+  color: var(--lumen-reading-ink);
+  box-shadow: var(--lumen-reading-shadow);
+}
+:host([data-lumen-theme]) .lens-peek-label { color: var(--lumen-reading-primary); font: 600 13px/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .lens-peek-meta,
+:host([data-lumen-theme]) .lens-peek-loading { margin-top: 5px; color: var(--lumen-reading-muted); font: var(--lumen-reading-meta-size)/1.5 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .lens-peek-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-top: 7px; font: 14px/1.5 var(--lumen-font-prose); }
+:host([data-lumen-theme]) .lens-peek-open { margin-top: 8px; padding: 0; border: 0; background: transparent; color: var(--lumen-reading-primary); font: var(--lumen-reading-meta-size)/1.5 var(--lumen-font-ui); cursor: pointer; }
+
+:host([data-lumen-theme]) .passage-card :is(.reference-back, .reference-status) {
+  flex: none;
+  margin: 0;
+  padding: 6px var(--lumen-reading-space);
+}
+
+:host([data-lumen-theme]) .lens-thread-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:host([data-lumen-theme]) .thread-header {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  flex: none;
+  padding: 14px var(--lumen-reading-space) 12px;
+  border-bottom: 1px solid var(--lumen-reading-rule);
+}
+
+:host([data-lumen-theme]) .thread-header-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+:host([data-lumen-theme]) .thread-shared-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  color: var(--lumen-reading-meta);
+  font: 14px/1.55 var(--lumen-font-prose);
+}
+
+:host([data-lumen-theme]) .lens-source-context {
+  overflow: hidden;
+  margin: -2px 0 7px;
+  color: var(--lumen-reading-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--lumen-reading-meta-size)/1.5 var(--lumen-font-ui);
+}
+
+:host([data-lumen-theme]) .thread-position {
+  flex: none;
+  color: var(--lumen-reading-muted);
+  font: var(--lumen-reading-meta-size)/1.6 var(--lumen-font-ui);
+  white-space: nowrap;
+}
+
+:host([data-lumen-theme]) .thread-scroll-shell {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:host([data-lumen-theme]) .thread-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lumen-reading-rule) transparent;
+}
+
+:host([data-lumen-theme]) .thread-scroll-shell::before,
+:host([data-lumen-theme]) .thread-scroll-shell::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+:host([data-lumen-theme]) .thread-scroll-shell::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--lumen-reading-surface), transparent);
+}
+
+:host([data-lumen-theme]) .thread-scroll-shell::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--lumen-reading-surface), transparent);
+}
+
+:host([data-lumen-theme]) .has-scroll-top .thread-scroll-shell::before,
+:host([data-lumen-theme]) .has-scroll-bottom .thread-scroll-shell::after {
+  opacity: 0.85;
+}
+
+:host([data-lumen-theme]) .card .thread-entry {
+  position: relative;
+  margin: 0;
+  padding: 14px var(--lumen-reading-space) 12px;
+  border: 0;
+  border-bottom: 1px solid var(--lumen-reading-rule);
+  cursor: pointer;
+}
+
+:host([data-lumen-theme]) .thread-entry.single-entry {
+  cursor: default;
+}
+
+:host([data-lumen-theme]) .entry-meta {
+  margin: 0 0 6px;
+  gap: 8px;
+}
+
+:host([data-lumen-theme]) .entry-toggle,
+:host([data-lumen-theme]) .entry-action {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lumen-reading-meta);
+  font: var(--lumen-reading-meta-size)/1.6 var(--lumen-font-ui);
+  cursor: pointer;
+}
+
+:host([data-lumen-theme]) .entry-own-anchor {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+  color: var(--lumen-reading-muted);
+  font: var(--lumen-reading-meta-size)/1.6 var(--lumen-font-ui);
+}
+
+:host([data-lumen-theme]) .entry-reaction-count {
+  color: var(--lumen-reading-muted);
+  font-weight: 400;
+}
+
+:host([data-lumen-theme]) .thread-entry:not(.single-entry) .entry-body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  max-height: calc(3 * var(--lumen-reading-leading) * 1em);
+  overflow: hidden;
+}
+
+:host([data-lumen-theme]) .thread-entry.is-expanded .entry-body {
+  display: block;
+  max-height: none;
+  overflow: visible;
+}
+
+:host([data-lumen-theme]) .thread-entry.is-expanded { padding-bottom: 12px; }
+
+:host([data-lumen-theme]) .passage-card .body {
+  transition: none;
+}
+
+:host([data-lumen-theme]) .single-entry .body.long.expanded,
+:host([data-lumen-theme]) .single-entry .body.long.expanded .body-scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+:host([data-lumen-theme]) .entry-actions {
+  position: absolute;
+  left: var(--lumen-reading-space);
+  right: var(--lumen-reading-space);
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  padding: 3px 0;
+  background: var(--lumen-reading-surface);
+  visibility: hidden;
+}
+
+:host([data-lumen-theme]) .thread-entry:is(:hover, :focus-within, .is-expanded) .entry-actions,
+:host([data-lumen-theme]) .entry-actions.is-active,
+:host([data-lumen-theme]) .ref-panel .entry-actions {
+  visibility: visible;
+}
+
+:host([data-lumen-theme]) .entry-actions .reaction-bar {
+  margin: 0;
+}
+
+:host([data-lumen-theme]) .entry-actions .reaction-add {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+:host([data-lumen-theme]) .entry-actions .reaction-picker {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  top: auto;
+  bottom: auto;
+  background: var(--lumen-reading-raised);
+  border-color: var(--lumen-reading-rule);
+  box-shadow: none;
+}
+
+:host([data-lumen-theme]) .entry-actions.is-active .reaction-bar {
+  flex-basis: 100%;
+}
+
+:host([data-lumen-theme]) .entry-action.jump-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+:host([data-lumen-theme]) .entry-action.jump-anchor svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+:host([data-lumen-theme]) .thread-more {
+  display: block;
+  width: 100%;
+  padding: 10px var(--lumen-reading-space);
+  border: 0;
+  background: transparent;
+  color: var(--lumen-reading-muted);
+  text-align: left;
+  font: var(--lumen-reading-meta-size)/1.6 var(--lumen-font-ui);
+  cursor: pointer;
+}
+
+:host([data-lumen-theme]) .thread-more:hover {
+  background: var(--lumen-reading-wash);
+}
+
+:host([data-lumen-theme]) .passage-card .ref-panel {
+  margin: 0;
+  padding: 14px var(--lumen-reading-space);
+  border: 0;
+  border-top: 1px solid var(--lumen-reading-rule);
+}
+
+:host([data-lumen-theme]) :is(.thread-entry, .thread-scroll):focus-visible {
+  outline: 1px solid var(--lumen-reading-primary);
+  outline-offset: -3px;
+}
+

@@ -1,4 +1,5 @@
 {
+  "language": "zh-CN",
   "capture": {
     "viewports": ["1440x900", "390x844"],
     "videoFrames": 16,

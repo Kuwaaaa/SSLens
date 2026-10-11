@@ -1,5 +1,6 @@
-import { serializeCard, type CardFrontmatter, type PaletteEntry, type TypeEntry, type MotionEntry } from "./frontmatter";
+﻿import { serializeCard, type CardFrontmatter, type PaletteEntry, type TypeEntry, type MotionEntry } from "./frontmatter";
 import { globalSlug, slugify } from "./url";
+import { heading, sectionPattern, t, type Language } from "./i18n";
 
 export interface CardInput {
   title: string;
@@ -17,17 +18,20 @@ export interface CardInput {
   motion?: MotionEntry[];
   media?: CardFrontmatter["media"];
   related?: string[];
+  language?: Language;
 }
 
 export function renderCard(input: CardInput): string {
+  const language: Language = input.language ?? (process.env.ART_DIRECTOR_LANG === "en" ? "en" : "zh-CN");
   const detected = input.detected?.length ? input.detected.join(", ") : "none";
-  const body = `# ${input.title}\n\n## Summary\n\nTODO: one-line summary\n\n## Source\n\n- URL or file: ${input.source}\n- Captured: ${input.capturedAt}\n- Detected: ${detected}\n\n## Primary Dimension\n\nTODO\n\n## Secondary Tags\n\nTODO\n\n## What Is Good\n\nTODO: describe concrete strengths by dimension\n\n## What Not To Take\n\nTODO\n\n## Measured Data Highlights\n\nTODO: cite tokens, animation values, timing, or frame evidence\n\n## Candidate Mappings\n\nTODO: fill only when applying this reference through a project profile\n\n## Anti-Reference Notes\n\nTODO: record rejection reasons when applicable\n`;
+  const body = `# ${input.title}\n\n<!-- ${t(language, "agentInstruction")} -->\n\n## ${heading(language, "summary")}\n\n${t(language, "todoSummary")}\n\n## ${heading(language, "agentOpinion")}\n\n- ${t(language, "conclusion")}: TODO (adopt / adopt-with-limits / reference-only / reject)\n- ${t(language, "reason")}: TODO\n- ${t(language, "confidence")}: TODO (high / medium / low)\n- 需要人类决定的问题：\n  - ${t(language, "todo")}\n\n## ${heading(language, "source")}\n\n- ${t(language, "urlOrFile")}: ${input.source}\n- ${t(language, "captured")}: ${input.capturedAt}\n- ${t(language, "detected")}: ${detected}\n\n## ${heading(language, "primaryDimension")}\n\n${t(language, "todo")}\n\n## ${heading(language, "secondaryTags")}\n\n${t(language, "todo")}\n\n## ${heading(language, "whatIsGood")}\n\n${t(language, "todo")}：按“感知效果 → 实现机制 → 证据”书写，并在证据后引用图。\n\n## ${heading(language, "figures")}\n\n${(input.media ?? []).map((entry, index) => `- ${t(language, "figuresLabel")}${index + 1}: ![${entry.caption ?? entry.kind}](${entry.path})`).join("\n") || `- ${t(language, "todo")}`}\n\n## ${heading(language, "whatNotToTake")}\n\n${t(language, "todo")}\n\n## ${heading(language, "measuredData")}\n\n${t(language, "todo")}\n\n## ${heading(language, "antiReferenceNotes")}\n\n${t(language, "todo")}\n\n## ${heading(language, "humanReview")}\n\n- ${t(language, "humanReviewer")}:\n- ${t(language, "reviewDate")}:\n- ${t(language, "decision")}: TODO (approve / revise / reject)\n- ${t(language, "notes")}:\n`;
   let inferredId = input.id ?? slugify(input.title);
   try { inferredId = globalSlug(input.source, inferredId); } catch { /* Local sources keep their slug. */ }
   return serializeCard({
     id: inferredId,
     kind: input.kind ?? "element",
     title: input.title,
+    lang: language,
     ...(input.category ? { category: input.category } : {}),
     ...(input.tags?.length ? { tags: input.tags } : {}),
     ...(input.medium ? { medium: input.medium } : {}),
@@ -43,12 +47,12 @@ export function renderCard(input: CardInput): string {
 }
 
 export function readCardSummary(markdown: string): string {
-  const match = markdown.match(/^## Summary\s*\r?\n+([^\r\n]+)/m);
-  return match?.[1]?.trim() || "TODO: one-line summary";
+  const match = markdown.match(new RegExp(`${sectionPattern("summary").source}\\s*\\r?\\n+([^\\r\\n]+)`, "mi"));
+  return match?.[1]?.trim() || t("en", "todoSummary");
 }
 
 export function readCardSource(markdown: string): string {
-  const match = markdown.match(/^- URL or file:\s*(.+)$/m);
+  const match = markdown.match(/^- (?:URL or file|URL 或文件):\s*(.+)$/mi);
   return match?.[1]?.trim() || "unknown";
 }
 
@@ -131,3 +135,13 @@ export function motionFromAnimations(value: unknown): MotionEntry[] {
   }
   return [...groups.values()].sort((a, b) => (b.count ?? 0) - (a.count ?? 0)).slice(0, 6).map(({ _selectors: _ignored, ...entry }) => entry);
 }
+
+
+
+
+
+
+
+
+
+

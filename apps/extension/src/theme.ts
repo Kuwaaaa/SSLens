@@ -1,4 +1,4 @@
-export const LUMEN_THEME_IDS = ["classic", "signal", "paper"] as const;
+export const LUMEN_THEME_IDS = ["classic", "signal", "paper", "linusbio"] as const;
 
 export type LumenThemeId = (typeof LUMEN_THEME_IDS)[number];
 
@@ -78,6 +78,23 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
       markerCount: 2,
     },
   },
+  linusbio: {
+    id: "linusbio",
+    label: "LinusBio",
+    description: "Blue-field research surfaces with white-sheet cards, strict rules, and restrained coral accents.",
+    marker: {
+      primary: "#317ea6",
+      cluster2: "#4d91ad",
+      cluster3: "#c97852",
+      cluster4: "#cf6b3c",
+    },
+    bloom: {
+      colors: ["hsl(198 55% 32%)", "hsl(198 55% 46%)", "hsl(18 58% 54%)"],
+      spread: 48,
+      cardOpenCount: { top: 3, bottom: 3, side: 1 },
+      markerCount: 3,
+    },
+  },
 };
 
 export function normalizeThemeId(value: unknown): LumenThemeId {
@@ -85,4 +102,5 @@ export function normalizeThemeId(value: unknown): LumenThemeId {
     ? (value as LumenThemeId)
     : DEFAULT_THEME_ID;
 }
+
 
