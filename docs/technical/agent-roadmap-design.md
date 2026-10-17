@@ -7,6 +7,16 @@ This document reframes Roadmap Studio as a reusable project tool for a solo
 developer working with coding agents. lumen can be the first host project, but
 the system should be separable and useful across other projects and domains.
 
+## Current lumen implementation (2026-10-12)
+
+This document retains the broader reusable product direction; it is not a claim
+that every proposed collaboration layer is implemented. The current contract is
+`roadmap-studio-design.md`: feature-owned `docs/roadmap/features/<id>/feature.json`
+files, generated `docs/roadmap.json` overview, local REST CRUD/archive/restore,
+and stdio MCP sharing a validated filesystem store. No cloud Roadmap service,
+operator edit form, multi-agent lease runtime or automatic public sanitization
+is implemented. Prefer the current contract over earlier monolithic JSON examples.
+
 ## 1. User Goal
 
 The primary user is a solo developer who delegates work to agents and wants to

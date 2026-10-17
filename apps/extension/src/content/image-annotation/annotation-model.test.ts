@@ -77,7 +77,8 @@ describe("image authoring presentation", () => {
       image: { src: "https://example.com/image.jpg", sources: [], occurrence: 0, alt: "Photo", naturalWidth: 1000, naturalHeight: 600 },
       onCancel: () => {}, onPublish: async () => {},
     }));
-    expect(markup).toContain('aria-modal="true"');
+    expect(markup).not.toContain('aria-modal="true"');
+    expect(markup).not.toContain("image-editor-backdrop");
     expect(markup).toContain('aria-label="Annotation tools"');
     expect(markup).toContain('aria-label="Annotation canvas"');
     expect(markup).toContain('image-annotation-eyebrow');

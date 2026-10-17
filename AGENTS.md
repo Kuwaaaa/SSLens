@@ -6,6 +6,7 @@ AI entry and routing document, not the current implementation snapshot.
 
 ## Source Of Truth
 
+- User/collaborator context and stable interaction preferences: docs/USER_CONTEXT.md.
 - Current implementation, release state, verification checklist, and near-term
   plan: `docs/project-status.md`.
 - Temporary session handoff: `CODEX_SESSION_HANDOFF.md`. It may be overwritten

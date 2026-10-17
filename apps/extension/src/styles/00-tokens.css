@@ -131,6 +131,8 @@
   --lumen-color-success: #2f7a63;
   --lumen-surface-panel: rgba(255, 255, 255, 0.97);
   --lumen-surface-solid: #fbfcfc;
+  /* Shared floating surface for Companion and Lens authoring. */
+  --lumen-surface-floating: color-mix(in srgb, var(--lumen-surface-solid) 98%, transparent);
   --lumen-surface-control: #fbfcfc;
   --lumen-surface-code: #173746;
   --lumen-text-code: #e8f2f6;

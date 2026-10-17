@@ -38,9 +38,7 @@ export function CompanionChat({
   return (
     <div className={`companion-chat ${open ? "expanded" : "collapsed"}`} aria-hidden={!open}>
       <div ref={listRef} className="companion-chat-messages">
-        {messages.length === 0 ? (
-          <div className="companion-chat-empty">Tiny chat starts here.</div>
-        ) : messages.map((message) => {
+        {messages.map((message) => {
           const mine = currentUserId !== null && message.userId === currentUserId;
           return (
             <div key={message.id} className={`companion-chat-message ${mine ? "mine" : ""}`}>
@@ -54,11 +52,23 @@ export function CompanionChat({
         <input
           value={body}
           onChange={(e) => setBody(e.currentTarget.value.slice(0, 280))}
-          placeholder={disabled ? "Reconnecting..." : "Say something small"}
+          placeholder=""
+          aria-label="Chat message"
           disabled={disabled}
           maxLength={280}
         />
-        <button disabled={disabled || !body.trim()}>Send</button>
+        <button
+          type="submit"
+          className="companion-chat-send"
+          aria-label="Send message"
+          title="Send message"
+          disabled={disabled || !body.trim()}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12 20 4l-4 16-4.5-6.2L4 12Z" />
+            <path d="m11.5 13.8 8.5-9.8" />
+          </svg>
+        </button>
       </form>
     </div>
   );

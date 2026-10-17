@@ -1,13 +1,16 @@
 # PDF Lens Surface Implementation Plan
 
-Date: 2026-10-11
+Date: 2026-10-12
 Status: MVP implemented; isolated browser smoke passed; corpus/live acceptance pending
 
 ## Accepted boundary
 
 Implement an explicit extension-owned PDF.js reader for public, text-based PDFs.
-Do not intercept native PDF viewers. Local reading is offline by default; joining
-public Lens requires an explicit disclosure that quotes and comments are uploaded.
+Do not intercept native PDF viewers. Opening a PDF defaults to public Lens:
+room loading starts automatically once identity and authentication are ready.
+A non-blocking notice explains that posted quotes and comments are public; PDF
+bytes remain local. No enable/consent checkbox or separate join step is required.
+Unsigned readers can read and draft; publishing still requires authentication.
 No file upload, OCR, private rooms, cross-document merging, EPUB, book library,
 or new Companion interactions. Existing webpage room hashes remain unchanged.
 
@@ -20,6 +23,26 @@ or Companion. Existing `content/companion/` and webpage directories stay in
 place in this change. Do not migrate historical modules just for symmetry.
 Existing UI/transport are consumed through narrow public interfaces; PDF does
 not import Companion internals. A future directory cleanup is separate work.
+
+## Shared Composer skin contract (2026-10-12)
+
+PDF keeps the existing webpage Composer component and shared overlay stylesheet.
+The shared final authoring contract consumes `--lumen-reading-*` and font tokens
+instead of fixed paper colors/fonts or legacy `--paper-*` aliases. Editor
+transparency, layout, references, preview and publishing behavior remain intact.
+The PDF host already subscribes to the stored skin; no separate theme runtime or
+PDF-specific Composer CSS is needed. Changing the skin updates the mounted editor
+without reopening it or losing its draft. LinusBio Composer uses the same
+shared floating-surface token as Companion (`#fbfcfc` at 98% opacity), while
+Lens cards keep their separate reading surface. Browser acceptance compares
+the two actual computed backgrounds under both webpage and PDF hosts.
+
+Verification: typecheck, standard regressions (106 extension tests), PDF
+unit/backend tests, shared CSS browser acceptance (96 states across four skins
+and four widths plus live switching under webpage/PDF host IDs), and MV3 PDF
+smoke with actual storage-driven switching all pass. Corpus and live-backend
+acceptance remain pending. Legacy cascade layers and `!important` guards remain;
+this fix changes token ownership, not the entire stylesheet architecture.
 
 ## Architecture and compatibility
 
@@ -36,8 +59,10 @@ not import Companion internals. A future directory cleanup is separate work.
   No 50 MiB or 500-page product gate. PDF.js may still require many ranges for
   page trees/resources or unusually structured PDFs; range loading is not a
   constant-memory guarantee for PDF.js internals.
+- Loading readiness: PDF.js document readiness is independent from sampled document identity; the reader may show the PDF while the Lens identity and room continue preparing in the background.
 - Page list: virtual viewport window with spacers, measured sizes for visited
-  pages and estimates elsewhere. Direct page jumps mount the requested window
+  pages and estimates elsewhere, plus a two-page preload window before and after
+  the visible pages. Direct page jumps mount the requested window
   and correct its position after measuring. Do not fetch every page for sizing.
 - Room synchronization: keep one initial full room snapshot and reconcile on
   reconnect/retry, with single-flight requests and mutations replayed across
@@ -79,9 +104,9 @@ not import Companion internals. A future directory cleanup is separate work.
 3. Reader and public Lens loop
    - Add reader HTML/Vite entry and popup entry, local files and public URL load.
    - Render PDF.js canvas/text layers with bounded lazy page rendering.
-   - Add explicit public opt-in, room fetch/realtime, selection composer,
+   - Default to public Lens with non-blocking disclosure, room fetch/realtime, selection composer,
      markers, cards, reactions, reporting and author re-anchoring.
-   - Reset public consent and room state on document replacement.
+   - Replace room state on document replacement and automatically load the new room.
 4. Verification and handoff
    - Run schema, identity, geometry, server and existing extension tests;
      typecheck; verify a development-mode bundle includes a local worker.
@@ -103,6 +128,24 @@ merging remains out of scope. Public room APIs remain public; warning text must
 not promise privacy. Do not send local paths or source URL queries.
 
 ## Implementation log
+
+- 2026-10-12: Centered Open local PDF as the primary empty-reader action;
+  loaded/loading documents keep it in the header for replacement. Reused one
+  file picker and handler; URL opening, same-file reopening and cancellation
+  remain unchanged. Isolated MV3 smoke verifies centering at 1200/390/700px,
+  keyboard focus, loaded-header placement and invalid-file recovery.
+- 2026-10-12: User replaced the original public opt-in policy with default-on
+  Lens when opening the extension-owned reader. Removed enable/join/checkbox UI;
+  retained non-blocking public-content disclosure, authentication and reading-mode
+  controls. Identity stays asynchronous and never gates PDF first-screen rendering.
+  Unsigned readers can draft; publishing requires sign-in and preserves the draft.
+- 2026-10-12: Removed the shared Composer's hardcoded sample account from both
+  identity text and preview. Webpage settings and PDF session supply the handle
+  from the same stored identity used by popup; updates propagate without remount.
+  Missing identity uses neutral text. PDF settings reads reject stale completions.
+  MV3 acceptance covers popup/Composer agreement, live identity/preview/anonymity,
+  default loading/reopening and signing in with a retained unsigned draft.
+
 
 - 2026-10-11: Plan approved through the implementation request; feature reopened.
 
@@ -141,11 +184,11 @@ Passed:
 - Development-mode extension bundle with local PDF worker, fonts, CMaps, WASM
   and ICC assets. PDF runtime is not imported by the webpage content entry.
 - `bun run test:pdf:browser`: Chromium MV3 with a disposable profile and local
-  mock API/WebSocket; local PDF rendering; no Lens HTTP/WS before consent;
+  mock API/WebSocket; local PDF rendering; automatic authenticated Lens loading;
   multiline selection and cross-page rejection; compose/publish/marker/card;
   zoom, rotation, CropBox and intrinsic rotation; offscreen pending/remount;
-  image-only page notice; byte-identical reopening with fresh consent and restored
-  Lens; public URL loading; invalid-document error and replacement cleanup.
+  image-only page notice; byte-identical reopening with automatic room loading and
+  restored Lens; public URL loading; invalid-document error and replacement cleanup.
 
 - Additional range-loading acceptance: synthetic 54,763,368-byte, 600-page PDF
   opened and jumped directly to the last page with fewer than 10 mounted page

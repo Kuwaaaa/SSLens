@@ -1,0 +1,146 @@
+{
+  "id": "roadmap-page",
+  "title": "Roadmap Page",
+  "status": "ongoing",
+  "phase": "Project Communication",
+  "progress": 100,
+  "currentStage": "Content review and local operator form planning",
+  "summary": "Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.",
+  "why": "A public roadmap helps beta users and future agents see what is moving without turning planning into a heavy project-management system.",
+  "notePath": "./roadmap/features/roadmap-page/note.md",
+  "resumePoint": "Feature-folder canonical storage, local REST CRUD and shared MCP rules are verified. The LinusBio-aligned overview has compact aligned cards and API/static lazy details. No registration/edit form is implemented yet.",
+  "nextActions": [
+    "Review real feature wording and public/private publication boundaries",
+    "If requested, design a local registration/edit form against the existing API",
+    "Keep Roadmap out of the lumen cloud server"
+  ],
+  "lastWorkedAt": "2026-10-12",
+  "scope": [
+    "Feature-folder source with generated overview index",
+    "Static docs page renderer",
+    "Feature stages and progress",
+    "Recent updates per feature",
+    "Homepage entry point",
+    "Generated agent Markdown",
+    "Feature notebook notes",
+    "Local-only roadmap preview server",
+    "Local stdio MCP server",
+    "Local validated CRUD with archive/restore and optimistic REST revisions",
+    "Aligned compact cards with lazy full details"
+  ],
+  "outOfScope": [
+    "GitHub issue synchronization",
+    "Automatic changelog generation",
+    "A full project-management dashboard"
+  ],
+  "stages": [
+    {
+      "id": "schema",
+      "title": "Roadmap schema",
+      "status": "done",
+      "updatedAt": "2026-07-27"
+    },
+    {
+      "id": "page",
+      "title": "Roadmap page",
+      "status": "done",
+      "updatedAt": "2026-07-27"
+    },
+    {
+      "id": "crud-api",
+      "title": "Feature CRUD API",
+      "status": "done",
+      "updatedAt": "2026-10-12"
+    },
+    {
+      "id": "sqlite",
+      "title": "Roadmap SQLite persistence",
+      "status": "cut",
+      "updatedAt": "2026-07-28"
+    },
+    {
+      "id": "agent-export",
+      "title": "Feature notebook and agent export",
+      "status": "done",
+      "updatedAt": "2026-07-28"
+    },
+    {
+      "id": "service-separation",
+      "title": "Separate from lumen server",
+      "status": "done",
+      "updatedAt": "2026-07-28"
+    },
+    {
+      "id": "mcp",
+      "title": "Local Roadmap MCP",
+      "status": "done",
+      "updatedAt": "2026-07-29"
+    },
+    {
+      "id": "review",
+      "title": "Content review",
+      "status": "now",
+      "updatedAt": "2026-07-28"
+    },
+    {
+      "id": "feature-folders",
+      "title": "Feature-folder storage and local CRUD API",
+      "status": "done",
+      "updatedAt": "2026-10-12"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-07-27",
+      "kind": "implementation",
+      "text": "Initial roadmap data model and static page implementation started."
+    },
+    {
+      "date": "2026-07-27",
+      "kind": "api",
+      "text": "Added operator-only CRUD API design and implementation for roadmap features."
+    },
+    {
+      "date": "2026-07-27",
+      "kind": "api",
+      "text": "Roadmap Studio plan saved; public API, SQLite persistence, and operator feature CRUD moved into active development."
+    },
+    {
+      "date": "2026-07-28",
+      "kind": "agent",
+      "text": "Added feature notebooks and generated docs/roadmap.md so fresh-context agents can resume feature work."
+    },
+    {
+      "date": "2026-07-28",
+      "kind": "architecture",
+      "text": "Removed Roadmap from the lumen server boundary and kept it as a local/static project notebook."
+    },
+    {
+      "date": "2026-07-29",
+      "kind": "mcp",
+      "text": "Added a local stdio MCP server for roadmap resources and feature-stage update tools."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Moved to ongoing: the roadmap remains active for content review and maintenance without competing for a current Lens content implementation slot."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "architecture",
+      "text": "Migrated 18 features into canonical feature directories with a generated compact index. Added shared REST/MCP mutations, reversible archive/restore, cross-process write locking and REST revisions. Verified compact LinusBio cards, static detail fallback, 21 storage/API/MCP tests and browser checks. Deep-module guidance documented in both architecture languages."
+    }
+  ],
+  "links": [
+    {
+      "label": "Roadmap page",
+      "href": "./roadmap.html"
+    },
+    {
+      "label": "Roadmap Studio design",
+      "href": "./technical/roadmap-studio-design.md"
+    }
+  ],
+  "updatedAt": "2026-10-12",
+  "order": 1
+}

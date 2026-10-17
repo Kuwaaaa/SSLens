@@ -1,43 +1,12 @@
-import { extname, join, normalize } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { roadmapStore } from "./roadmap-data.ts";
+import { createRoadmapHandler } from "./roadmap-http.ts";
 
-const PORT = Number(process.env.ROADMAP_PORT ?? 4177);
-const DOCS_ROOT = normalize(join(process.cwd(), "docs"));
-
-const contentTypes: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".md": "text/markdown; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-};
-
-function docsPath(pathname: string): string | null {
-  const decoded = decodeURIComponent(pathname === "/" ? "/roadmap.html" : pathname);
-  const target = normalize(join(DOCS_ROOT, decoded.replace(/^\/+/, "")));
-  return target.startsWith(DOCS_ROOT) ? target : null;
-}
-
+const docsRoot = join(dirname(dirname(fileURLToPath(import.meta.url))), "docs");
 const server = Bun.serve({
-  port: PORT,
-  async fetch(req) {
-    const url = new URL(req.url);
-
-    if (url.pathname === "/api/roadmap") {
-      return new Response(Bun.file(join(DOCS_ROOT, "roadmap.json")), {
-        headers: { "Content-Type": contentTypes[".json"] },
-      });
-    }
-
-    const path = docsPath(url.pathname);
-    if (!path) return new Response("Forbidden", { status: 403 });
-
-    const file = Bun.file(path);
-    if (!(await file.exists())) return new Response("Not found", { status: 404 });
-
-    return new Response(file, {
-      headers: { "Content-Type": contentTypes[extname(path)] ?? "application/octet-stream" },
-    });
-  },
+  hostname: "127.0.0.1",
+  port: Number(process.env.ROADMAP_PORT ?? 4177),
+  fetch: createRoadmapHandler(roadmapStore, docsRoot),
 });
-
-console.log(`Roadmap local server listening on http://localhost:${server.port}`);
+console.log(`Roadmap local server listening on http://127.0.0.1:${server.port}`);

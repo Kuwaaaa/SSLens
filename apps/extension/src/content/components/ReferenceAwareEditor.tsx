@@ -1,9 +1,18 @@
+import { tokenizeComposerBody, deleteReferenceAtSelection, replaceReferenceInBody, selectionAfterInput, insertMarkdown, insertReference, type EditorToken } from "../../features/lens-authoring/editing";
+export { tokenizeComposerBody, deleteReferenceAtSelection, replaceReferenceInBody, selectionAfterInput } from "../../features/lens-authoring/editing";
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Lens } from "@lumen/schema";
 import { ReferenceToken, referencePresentation } from "../../reference-token";
 
-const LENS_REF_RE = /\[\[(lens|url):([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+// Our trailing-line sentinel, or the placeholder <br> Chrome inserts to keep an emptied last line
+// open. A <br> in last position never adds a visible line of its own, so neither maps to source text.
+function isSentinel(node: Node): boolean {
+  if (!(node instanceof HTMLElement)) return false;
+  return node.dataset.lumenSentinel !== undefined || (node.tagName === "BR" && node.nextSibling === null);
+}
+
+
 
 export interface ReferenceAwareEditorHandle {
   focus: () => void;
@@ -15,6 +24,7 @@ export interface ReferenceAwareEditorHandle {
 
 interface ReferenceAwareEditorProps {
   value: string;
+  readOnly?: boolean;
   knownLenses: Lens[];
   currentRoomId?: string;
   unavailableLensIds?: ReadonlySet<string>;
@@ -24,15 +34,8 @@ interface ReferenceAwareEditorProps {
   onReferenceReplace?: (raw: string) => void;
 }
 
-interface EditorToken {
-  kind: "text" | "lens" | "url";
-  value: string;
-  raw: string;
-  label?: string;
-}
-
 export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, ReferenceAwareEditorProps>(function ReferenceAwareEditor(
-  { value, knownLenses, currentRoomId, unavailableLensIds, placeholder, onChange, onReferenceOpen, onReferenceReplace },
+  { value, readOnly = false, knownLenses, currentRoomId, unavailableLensIds, placeholder, onChange, onReferenceOpen, onReferenceReplace },
   forwardedRef,
 ) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -44,6 +47,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
   const [referenceMounts, setReferenceMounts] = useState<{ chip: HTMLElement; token: EditorToken }[]>([]);
 
   function commit(nextValue: string, selection: [number, number]) {
+    if (readOnly) return;
     pendingSelectionRef.current = selection;
     lastSelectionRef.current = selection;
     onChange(nextValue, selection);
@@ -58,21 +62,13 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
     },
     replaceSelection(before, after, placeholderText) {
       const selection = readSourceSelection(editorRef.current) ?? lastSelectionRef.current;
-      const content = value.slice(selection[0], selection[1]) || placeholderText;
-      const nextValue = value.slice(0, selection[0]) + before + content + after + value.slice(selection[1]);
-      commit(nextValue, [selection[0] + before.length, selection[0] + before.length + content.length]);
+      const result = insertMarkdown(value, selection, before, after, placeholderText);
+      commit(result.value, result.selection);
     },
     insertReference(lensId) {
       const selection = readSourceSelection(editorRef.current) ?? lastSelectionRef.current;
-      let start = selection[0];
-      const openRef = value.slice(0, start).match(/\[\[[^\]\n]*$/);
-      if (openRef) start -= openRef[0].length;
-      const prefix = value.slice(0, start);
-      const suffix = value.slice(selection[1]);
-      const spacerBefore = prefix.length > 0 && !/\s$/.test(prefix) ? " " : "";
-      const spacerAfter = suffix.length > 0 && !/^\s/.test(suffix) ? " " : "";
-      const inserted = `${spacerBefore}[[lens:${lensId}]]${spacerAfter}`;
-      commit(prefix + inserted + suffix, [start + inserted.length, start + inserted.length]);
+      const result = insertReference(value, selection, lensId);
+      commit(result.value, result.selection);
     },
     replaceReference(raw, replacement) {
       const replaced = replaceReferenceInBody(value, raw, replacement);
@@ -80,7 +76,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
       setRevealedReference(null);
       commit(replaced.value, [replaced.start + replacement.length, replaced.start + replacement.length]);
     },
-  }), [value, onChange]);
+  }), [value, onChange, readOnly]);
 
   useLayoutEffect(() => {
     const editor = editorRef.current;
@@ -129,7 +125,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
   }, [revealedReference]);
 
   function handleInput() {
-    if (composingRef.current || !editorRef.current) return;
+    if (readOnly || composingRef.current || !editorRef.current) return;
     const serialized = serializeEditor(editorRef.current);
     const inputContext = inputSelectionRef.current;
     inputSelectionRef.current = null;
@@ -175,7 +171,8 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
       <div
         ref={editorRef}
         className="composer-reference-editor"
-        contentEditable
+        contentEditable={!readOnly}
+        aria-readonly={readOnly}
         suppressContentEditableWarning
         role="textbox"
         aria-label="Lens body"
@@ -183,6 +180,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         data-placeholder={placeholder}
         onInput={handleInput}
         onBeforeInput={(event) => {
+          if (readOnly) { event.preventDefault(); return; }
           const nativeEvent = event.nativeEvent as InputEvent;
           // Composition updates land through the IME; let the browser own the caret there.
           if (nativeEvent.isComposing || nativeEvent.inputType?.startsWith("insertComposition")) return;
@@ -204,6 +202,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         onCompositionStart={() => { composingRef.current = true; inputSelectionRef.current = null; }}
         onCompositionEnd={() => { composingRef.current = false; handleInput(); }}
         onKeyDown={(event) => {
+          if (readOnly) return;
           // Keys pressed while an IME is composing (including Enter to confirm) belong to the IME.
           if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) return;
           const chip = (event.target as Element).closest<HTMLElement>(".composer-reference-chip");
@@ -253,6 +252,7 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         }}
         onPaste={(event) => {
           event.preventDefault();
+          if (readOnly) return;
           insertPlainText(event.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n"));
         }}
         onSelect={() => {
@@ -281,8 +281,8 @@ export const ReferenceAwareEditor = forwardRef<ReferenceAwareEditorHandle, Refer
         <div className="composer-reference-detail" style={detailStyle}>
           {revealedMount && <ReferenceToken kind={revealedMount.token.kind as "lens" | "url"} value={revealedMount.token.value} label={revealedMount.token.label} lens={revealedLens} currentRoomId={currentRoomId} variant="picker" />}
           <button type="button" onClick={openReference}>Open</button>
-          <button type="button" onClick={() => onReferenceReplace?.(revealedReference)}>Replace</button>
-          <button type="button" onClick={removeReference}>Remove</button>
+          <button type="button" disabled={readOnly} onClick={() => onReferenceReplace?.(revealedReference)}>Replace</button>
+          <button type="button" disabled={readOnly} onClick={removeReference}>Remove</button>
         </div>
       )}
     </div>
@@ -300,20 +300,6 @@ function referenceDetailPosition(chip: HTMLElement, shell: HTMLElement | null): 
     right: "auto",
     bottom: "auto",
   };
-}
-
-export function tokenizeComposerBody(body: string): EditorToken[] {
-  const tokens: EditorToken[] = [];
-  let lastIndex = 0;
-  LENS_REF_RE.lastIndex = 0;
-  let match: RegExpExecArray | null;
-  while ((match = LENS_REF_RE.exec(body)) !== null) {
-    if (match.index > lastIndex) tokens.push({ kind: "text", value: body.slice(lastIndex, match.index), raw: body.slice(lastIndex, match.index) });
-    tokens.push({ kind: match[1] as "lens" | "url", value: match[2].trim(), label: match[3]?.trim(), raw: match[0] });
-    lastIndex = match.index + match[0].length;
-  }
-  if (lastIndex < body.length) tokens.push({ kind: "text", value: body.slice(lastIndex), raw: body.slice(lastIndex) });
-  return tokens;
 }
 
 function renderEditor(editor: HTMLElement, body: string) {
@@ -359,38 +345,6 @@ function renderEditor(editor: HTMLElement, body: string) {
     editor.append(sentinel);
   }
   return mounts;
-}
-
-export function deleteReferenceAtSelection(body: string, selection: [number, number], direction: "backward" | "forward"): { value: string; selection: [number, number] } | null {
-  let offset = 0;
-  let [start, end] = selection;
-  let matched = false;
-  for (const token of tokenizeComposerBody(body)) {
-    const tokenEnd = offset + token.raw.length;
-    const intersects = start === end
-      ? direction === "backward" ? start > offset && start <= tokenEnd : start >= offset && start < tokenEnd
-      : start < tokenEnd && end > offset;
-    if (token.kind !== "text" && intersects) {
-      start = Math.min(start, offset);
-      end = Math.max(end, tokenEnd);
-      matched = true;
-    }
-    offset = tokenEnd;
-  }
-  return matched ? { value: body.slice(0, start) + body.slice(end), selection: [start, start] } : null;
-}
-
-export function replaceReferenceInBody(body: string, raw: string, replacement: string): { value: string; start: number } | null {
-  const start = body.indexOf(raw);
-  if (start < 0) return null;
-  return { value: body.slice(0, start) + replacement + body.slice(start + raw.length), start };
-}
-
-// Our trailing-line sentinel, or the placeholder <br> Chrome inserts to keep an emptied last line
-// open. A <br> in last position never adds a visible line of its own, so neither maps to source text.
-function isSentinel(node: Node): boolean {
-  if (!(node instanceof HTMLElement)) return false;
-  return node.dataset.lumenSentinel !== undefined || (node.tagName === "BR" && node.nextSibling === null);
 }
 
 export function serializeEditor(editor: HTMLElement): string {
@@ -461,26 +415,6 @@ function readSourceSelection(editor: HTMLElement | null): [number, number] | nul
   const start = sourceOffset(editor, range.startContainer, range.startOffset);
   const end = sourceOffset(editor, range.endContainer, range.endOffset);
   return start === null || end === null ? null : [start, end];
-}
-
-export function selectionAfterInput(
-  input: { selection: [number, number]; inputType: string; data: string },
-  nativeSelection: [number, number] | null,
-  contentLength: number,
-): [number, number] {
-  const [start, end] = input.selection;
-  if (input.data && !input.inputType.startsWith("delete")) {
-    const next = Math.min(contentLength, start + input.data.length);
-    return [next, next];
-  }
-  if (input.inputType === "deleteContentBackward") {
-    const next = Math.max(0, start - (start === end ? 1 : 0));
-    return [next, next];
-  }
-  if (input.inputType === "deleteContentForward") {
-    return [Math.min(contentLength, start), Math.min(contentLength, start)];
-  }
-  return nativeSelection ?? [Math.min(contentLength, end), Math.min(contentLength, end)];
 }
 
 function setSourceSelection(editor: HTMLElement, selection: [number, number]) {

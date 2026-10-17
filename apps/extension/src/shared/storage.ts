@@ -38,6 +38,16 @@ export async function logout(): Promise<void> {
   await chrome.storage.local.remove([KEY_TOKEN, KEY_USER]);
 }
 
+// Bind a rejected request to the account that issued it. A late 401 must not
+// remove a token installed by a subsequent login.
+export async function logoutIfCurrent(rejectedToken: string | null): Promise<boolean> {
+  if (!rejectedToken || await getToken() !== rejectedToken) return false;
+  // Chrome storage has no compare-and-swap: a login between this read and
+  // removal can still be cleared. This guard only rejects already-stale tokens.
+  await logout();
+  return true;
+}
+
 export async function getReadingMode(): Promise<ReadingMode> {
   const r = await chrome.storage.local.get(KEY_READING_MODE);
   return (r[KEY_READING_MODE] as ReadingMode | undefined) ?? "quiet";

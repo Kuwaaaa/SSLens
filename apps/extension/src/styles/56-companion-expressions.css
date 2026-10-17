@@ -1,0 +1,46 @@
+﻿/* Companion expression tools extend the existing quiet card/token vocabulary. */
+:host([data-lumen-theme]) .companion-sticker-art { width: 28px; height: 28px; object-fit: contain; color: var(--lumen-color-primary); }
+:host([data-lumen-theme]) .companion-sticker-slot { position: relative; min-width: 0; }
+:host([data-lumen-theme]) .companion-sticker-slot > .companion-emoji-button { width: 100%; }
+:host([data-lumen-theme]) .companion-panel .sticker-remove { position: absolute; right: -3px; top: -8px; padding: 0 3px; background: var(--lumen-surface-solid); }
+:host([data-lumen-theme]) .companion-panel .companion-error { color: var(--lumen-color-text); font-size: 11px; line-height: 1.5; border-left: 2px solid var(--lumen-color-primary); padding-left: 8px; }
+:host([data-lumen-theme]) .companion-panel .companion-fx-composer { padding-top: 14px; }
+:host([data-lumen-theme]) .companion-panel .companion-fx-primitives { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
+:host([data-lumen-theme]) .companion-panel button[aria-pressed="true"] { color: var(--lumen-color-primary); background: var(--lumen-color-primary-soft); border-color: var(--lumen-border-strong); }
+:host([data-lumen-theme]) .companion-panel button.companion-fx-stage { display: grid; place-items: center; width: 100%; height: 140px; overflow: hidden; border: 1px solid var(--lumen-border-subtle); background: var(--lumen-color-primary-wash); }
+:host([data-lumen-theme]) .companion-fx-art { display: grid; place-items: center; color: var(--lumen-color-primary); animation: companion-fx-bloom 1.8s cubic-bezier(.4,0,.2,1) both; }
+:host([data-lumen-theme]) .companion-fx-art svg { width: 100%; height: 100%; }
+:host([data-lumen-theme]) .companion-fx-art.fx-ripple { animation-name: companion-fx-ripple; }
+:host([data-lumen-theme]) .companion-fx-art.fx-edge-trail { animation-name: companion-fx-trail; }
+:host([data-lumen-theme]) .companion-fx-art.fx-scatter { animation-name: companion-fx-scatter; }
+:host([data-lumen-theme]) .companion-fx-art.fx-caption { animation-name: companion-fx-caption; }
+:host([data-lumen-theme]) .companion-fx-caption { display: block; max-width: 100%; padding: 6px; border: 1px solid var(--lumen-border-strong); border-radius: var(--lumen-radius-control); background: var(--lumen-surface-solid); font: 12px/1.4 var(--lumen-font-ui); overflow-wrap: anywhere; }
+:host([data-lumen-theme]) .companion-panel .companion-fx-parameter { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; margin: 12px 0; }
+:host([data-lumen-theme]) .companion-panel .companion-fx-parameter output { margin-left: auto; color: var(--lumen-color-muted); }
+:host([data-lumen-theme]) .companion-panel .companion-fx-parameter input { width: 100%; min-width: 0; accent-color: var(--lumen-color-primary); }
+:host([data-lumen-theme]) .companion-panel input:not([type="range"]) { box-sizing: border-box; max-width: 100%; border: 1px solid var(--lumen-border-strong); border-radius: var(--lumen-radius-control); background: var(--lumen-surface-control); color: var(--lumen-color-text); padding: 7px 8px; font: inherit; }
+:host([data-lumen-theme]) .companion-gesture-history { margin: 10px 0; max-height: 180px; overflow-y: auto; border-top: 1px solid var(--lumen-border-subtle); }
+:host([data-lumen-theme]) .companion-gesture-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 5px 0; border-bottom: 1px solid var(--lumen-border-subtle); }
+:host([data-lumen-theme]) .companion-panel .companion-point-ref { text-align: left; overflow-wrap: anywhere; max-width: 100%; color: var(--lumen-color-primary); }
+:host([data-lumen-theme]) .companion-volume { display: flex; align-items: center; gap: 8px; font-size: 11px; margin: 8px 0; }
+:host([data-lumen-theme]) .companion-volume input { min-width: 0; flex: 1; accent-color: var(--lumen-color-primary); }
+:host([data-lumen-theme]) .companion-listening-queue { max-height: 90px; overflow-y: auto; padding-left: 18px; font-size: 11px; overflow-wrap: anywhere; }
+:host([data-lumen-theme]) .companion-add-track { display: flex; gap: 4px; margin-top: 10px; }
+:host([data-lumen-theme]) .companion-add-track input { flex: 1; min-width: 0; }
+:host([data-lumen-theme]) .companion-expression-layer { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; overflow: hidden; color: var(--lumen-color-primary); }
+:host([data-lumen-theme]) .companion-sticker-toss { position: absolute; right: 20px; animation: companion-sticker-toss 1.4s cubic-bezier(.4,0,.2,1) both; }
+:host([data-lumen-theme]) .companion-page-fx { position: absolute; pointer-events: none; overflow: hidden; }
+:host([data-lumen-theme]) .companion-point-contour { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: .8; stroke-dasharray: 8 5; animation: companion-point-trace 1.8s linear; }
+:host([data-lumen-theme]) .companion-point-star { position: absolute; width: 24px; height: 24px; padding: 0; border: 0; background: var(--lumen-surface-solid); color: inherit; border-radius: var(--lumen-radius-control); cursor: pointer; pointer-events: auto; }
+:host([data-lumen-theme]) .companion-pending-point { position: absolute; right: 66px; bottom: 20px; max-width: min(200px, calc(100vw - 100px)); padding: 6px 8px; font: 11px/1.4 var(--lumen-font-ui); border: 1px solid var(--lumen-border-strong); border-radius: var(--lumen-radius-control); background: var(--lumen-surface-solid); color: inherit; cursor: pointer; pointer-events: auto; }
+:host([data-lumen-theme]) :is(.companion-pending-point,.companion-point-star):focus-visible { outline: 2px solid var(--lumen-color-primary); outline-offset: 2px; }
+@keyframes companion-sticker-toss { 0% { opacity: 0; transform: translateX(20px); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-80px) translateY(-10px); } }
+@keyframes companion-fx-bloom { 0% { transform: scale(.5); } 45% { transform: scale(1); } 100% { transform: scale(1.1); opacity: 0; } }
+@keyframes companion-fx-ripple { 0% { transform: scale(.3); } 100% { transform: scale(1); opacity: 0; } }
+@keyframes companion-fx-trail { 0% { transform: translateX(20px); } 100% { transform: translateX(-25px); opacity: 0; } }
+@keyframes companion-fx-scatter { 0% { transform: scale(.4) rotate(-12deg); } 100% { transform: scale(1) rotate(12deg); opacity: 0; } }
+@keyframes companion-fx-caption { 0% { transform: translateY(4px); } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes companion-point-trace { to { stroke-dashoffset: -52; } }
+@media (prefers-reduced-motion: reduce) {
+  :host([data-lumen-theme]) :is(.companion-fx-art,.companion-sticker-toss,.companion-point-contour) { animation: none; }
+}

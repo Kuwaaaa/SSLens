@@ -1,0 +1,33 @@
+{
+  "id": "atlas-ui",
+  "title": "Atlas UI",
+  "status": "deferred",
+  "phase": "Future Ecosystem",
+  "progress": 0,
+  "currentStage": "Deferred",
+  "summary": "Atlas remains a long-term ecosystem direction, not a visible lumen UI surface.",
+  "why": "current beta should validate contextual Lens participation before introducing knowledge graph interfaces.",
+  "scope": [
+    "Keep Lens data compatible with future node candidates",
+    "Avoid exposing graph UI in current beta"
+  ],
+  "outOfScope": [
+    "Knowledge graph UI",
+    "Skill tree UI",
+    "Public reputation or canonical node workflows"
+  ],
+  "stages": [],
+  "updates": [],
+  "links": [
+    {
+      "label": "Atlas design",
+      "href": "./product/atlas-design.md"
+    },
+    {
+      "label": "Ecosystem roadmap",
+      "href": "./product/ecosystem-roadmap.md"
+    }
+  ],
+  "updatedAt": "2026-07-27",
+  "order": 17
+}

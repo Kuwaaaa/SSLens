@@ -43,9 +43,22 @@ export function ImageAnnotationSurface({ lenses, token, roomId, canonical, readi
   // layoutTick intentionally reprojects every rect after nested scrolling.
   void layoutTick;
   useEffect(() => {
-    const hover = (event: PointerEvent) => { const target = event.target; if (target instanceof HTMLImageElement) setHovered(target); else if (target instanceof Element && !target.closest("#lumen-root")) setHovered(null); };
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    const cancelHide = () => { clearTimeout(hideTimer); hideTimer = undefined; };
+    const hover = (event: PointerEvent) => {
+      const target = event.target;
+      const overEntry = event.composedPath().some((node) => node instanceof Element && node.hasAttribute("data-image-entry"));
+      if (target instanceof HTMLImageElement) { cancelHide(); setHovered(target); }
+      else if (overEntry) cancelHide();
+      else if (target instanceof Element && !target.closest("#lumen-root")) {
+        cancelHide();
+        // Bridge the gap between the image and its outside entry without adding
+        // an invisible hit area that would block the surrounding webpage.
+        hideTimer = setTimeout(() => setHovered(null), 400);
+      }
+    };
     document.addEventListener("pointerover", hover);
-    return () => document.removeEventListener("pointerover", hover);
+    return () => { cancelHide(); document.removeEventListener("pointerover", hover); };
   }, []);
   useEffect(() => {
     onEditing(!!editor);
@@ -86,9 +99,12 @@ export function ImageAnnotationSurface({ lenses, token, roomId, canonical, readi
       const imageLenses = groups.get(image) ?? [];
       const shown = imageLenses.filter((lens) => enabled.has(lens.id));
       const { clip, image: full } = geometry;
+      const imageRight = clip.left + clip.width;
+      const entryLeft = imageRight + 8 + 28 <= window.innerWidth ? imageRight + 8 : Math.max(8, clip.left - 36);
+      const entryTop = Math.max(8, Math.min(window.innerHeight - 36, clip.top - 2));
       return <div key={index}>
         {shown.length > 0 && <div className="image-annotation-clip" style={{ position: "fixed", left: clip.left, top: clip.top, width: clip.width, height: clip.height }}><svg aria-hidden="true" viewBox={`0 0 1000 ${1000 * image.naturalHeight / image.naturalWidth}`} preserveAspectRatio="none" style={{ position: "absolute", left: full.left - clip.left, top: full.top - clip.top, width: full.width, height: full.height }}>{shown.map((lens) => <AnnotationArtwork key={lens.id} objects={lens.imageAnnotation!.objects} ratio={image.naturalWidth / image.naturalHeight} />)}</svg></div>}
-        <button type="button" data-image-entry="" className={`image-lens-entry ${imageLenses.length || image === hovered || image === activeImage ? "is-visible" : ""}`} style={{ left: Math.max(8, Math.min(window.innerWidth - 40, clip.left + clip.width - 36)), top: Math.max(8, Math.min(window.innerHeight - 40, clip.top + 4)) }} aria-label={imageLenses.length ? `Open ${imageLenses.length} image Lens` : "Create an image Lens"} title={imageLenses.length ? "Image Lens" : "Annotate image"} aria-expanded={image === activeImage} onClick={(event) => { entryRef.current = event.currentTarget; setActiveImage(image === activeImage ? null : image); }}>
+        <button type="button" data-image-entry="" className={`image-lens-entry ${imageLenses.length || image === hovered || image === activeImage ? "is-visible" : ""}`} style={{ left: entryLeft, top: entryTop }} aria-label={imageLenses.length ? `Open ${imageLenses.length} image Lens` : "Create an image Lens"} title={imageLenses.length ? "Image Lens" : "Annotate image"} aria-expanded={image === activeImage} onClick={(event) => { entryRef.current = event.currentTarget; setActiveImage(image === activeImage ? null : image); }}>
           <LensGlyph />
         </button>
       </div>;
@@ -103,7 +119,7 @@ export function ImageAnnotationSurface({ lenses, token, roomId, canonical, readi
       </section>)}{!activeLenses.length && <p className="image-lens-hint">No Lens on this image yet.</p>}</div>
       {activeImage instanceof HTMLImageElement && <button type="button" className="image-lens-create" disabled={!images.includes(activeImage)} onClick={() => { setEditor(captureImageIdentity(activeImage, images)); }}>Create image Lens<span className="image-action-arrow" aria-hidden="true">{"\u2197"}</span></button>}
     </div>}
-    {editor && <ImageAnnotationEditor image={editor} onCancel={() => setEditor(null)} onPublish={publish} />}
+    {editor && <ImageAnnotationEditor image={editor} anchorRect={activeGeometry?.clip} onCancel={() => setEditor(null)} onPublish={publish} />}
   </>;
 }
 function LensGlyph() { return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.5" /><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>; }

@@ -1,0 +1,31 @@
+{
+  "id": "personal-lens-collections",
+  "title": "Personal Lens Collections",
+  "status": "deferred",
+  "phase": "Future Lens Organization",
+  "progress": 0,
+  "currentStage": "Deferred",
+  "summary": "Privately organize Lens cards and optionally publish a collection reference inside a Lens.",
+  "why": "Personal organization may become useful, but precise page-bound Lens annotation is the current focus.",
+  "scope": [
+    "Private personal collections by default",
+    "Optional publication of a collection reference inside a Lens",
+    "Revisit proposals, issues, and open contributions only when collaboration is reopened"
+  ],
+  "outOfScope": [
+    "Multi-person collection management in the current beta",
+    "Project-organization ownership in the current beta",
+    "Replacing page-bound Lens cards with collection content"
+  ],
+  "stages": [],
+  "updates": [
+    {
+      "date": "2026-09-25",
+      "kind": "decision",
+      "text": "Deferred personal collections and optional publication as Lens references. Multi-person participation and project ownership are out of scope; focus next on precise annotation of image and formula regions."
+    }
+  ],
+  "links": [],
+  "updatedAt": "2026-09-25",
+  "order": 15
+}

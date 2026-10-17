@@ -101,16 +101,41 @@ try {
  const id=new URL(worker.url()).host;
  const page=await context.newPage();page.on('pageerror',e=>logs.push('ERROR '+e.stack));page.on('console',m=>{if(['error','warning'].includes(m.type()))logs.push(m.type()+' '+m.text());});
  await page.goto(`chrome-extension://${id}/pdf.html`);
+ async function assertCenteredLocalPicker(width, height) {
+  await page.setViewportSize({width, height});
+  const picker = page.locator('.pdf-empty .pdf-file-button');
+  await picker.waitFor();
+  assert.equal(await page.locator('input[type=file]').count(), 1);
+  assert.equal(await page.locator('.pdf-app-header .pdf-file-button').count(), 0);
+  const bounds = await picker.boundingBox();
+  const surface = await page.locator('.pdf-empty').boundingBox();
+  assert(Math.abs(bounds.x + bounds.width / 2 - width / 2) < 2, 'local picker must be horizontally centered');
+  assert(Math.abs(bounds.y + bounds.height / 2 - (surface.y + surface.height / 2)) < 2, 'local picker must be vertically centered in the reading surface');
+  assert(surface.y + surface.height >= height - 1, 'empty surface must fill the viewport below the header');
+  await page.getByLabel('Open local PDF', {exact:true}).focus();
+  assert(await picker.evaluate(element => element.matches(':focus-within')), 'file picker must support keyboard focus');
+ }
+ await assertCenteredLocalPicker(1200, 900);
+ await assertCenteredLocalPicker(390, 844);
+ await assertCenteredLocalPicker(700, 600);
+ await page.setViewportSize({width:1200,height:900});
+ await page.screenshot({path:join(scratch,'pdf-empty.png')});
+ console.log('PASS centered local picker / desktop and mobile / keyboard focus');
+
  await page.evaluate(()=>chrome.storage.local.set({'lumen.token':'isolated-test-token','lumen.readingMode':'full','lumen.user':{userId:'tester',handle:'tester'}}));
  await page.locator('input[type=file]').setInputFiles(fixture);
  await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ assert.equal(await page.locator('.pdf-empty').count(), 0);
+ assert.equal(await page.locator('.pdf-app-header .pdf-file-button').count(), 1);
+ assert.equal(await page.locator('input[type=file]').count(), 1);
+
  await page.waitForFunction(()=>document.querySelector('#pdf-page-0 .textLayer')?.textContent?.includes('hello'));
- assert.equal(calls.filter(c=>c.path.startsWith('/api')||c.path==='/ws').length,0,'no Lens networking before consent');
- console.log('PASS local render / no backend requests before consent');
- await page.getByRole('button',{name:'Enable public Lens',exact:true}).click();
- assert.equal(await page.getByRole('button',{name:'Join public Lens',exact:true}).isDisabled(),true);
- await page.getByRole('checkbox').check();await page.getByRole('button',{name:'Join public Lens',exact:true}).click();
- await page.waitForFunction(()=>document.querySelector('.pdf-toolbar')?.textContent.includes('Leave public Lens'));
+ await page.waitForFunction(() => document.querySelector('.pdf-toolbar')?.textContent.includes('Lenses ('));
+ await page.waitForFunction(() => !!document.querySelector('#pdf-page-0 .textLayer'));
+ assert.equal(await page.getByRole('button',{name:'Enable public Lens',exact:true}).count(),0);
+ assert.equal(await page.getByRole('checkbox').count(),0);
+ await page.getByLabel('Public Lens notice').waitFor();
+ console.log('PASS default public Lens / non-blocking disclosure / local render');
  async function selectSingle(){
   await page.evaluate(()=>{const node=document.querySelector('#pdf-page-0 .textLayer span').firstChild;const r=document.createRange();r.setStart(node,8);r.setEnd(node,25);const s=getSelection();s.removeAllRanges();s.addRange(r);document.querySelector('.pdf-pages').dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));});
  }
@@ -120,10 +145,67 @@ try {
  await page.getByRole('button',{name:'Cancel',exact:true}).click();
  await page.evaluate(()=>{const r=document.createRange();r.setStart(document.querySelector('#pdf-page-0 .textLayer span').firstChild,8);r.setEnd(document.querySelector('#pdf-page-1 .textLayer span').firstChild,18);getSelection().removeAllRanges();getSelection().addRange(r);document.querySelector('.pdf-pages').dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));});
  assert.equal(await page.getByRole('button',{name:'Leave a Lens',exact:true}).count(),0);
- assert((await page.locator('.pdf-message').innerText()).includes('single page'));
+ assert((await page.locator('.pdf-message[role=status]').innerText()).includes('single page'));
  console.log('PASS multiline selection / cross-page rejection');
  await selectSingle();await page.getByRole('button',{name:'Leave a Lens',exact:true}).click();
- await page.locator('[contenteditable=true]').fill('Smoke test public comment');await page.getByRole('button',{name:'Publish',exact:true}).click();
+ await page.locator('[contenteditable=true]').fill('Smoke test public comment');
+ await page.getByRole('switch', {name:'Posting as @tester', exact:true}).waitFor();
+ await page.evaluate(() => chrome.storage.local.set({'lumen.user':{userId:'tester',handle:'updated-tester'}}));
+ await page.getByRole('switch', {name:'Posting as @updated-tester', exact:true}).waitFor();
+ const popup = await context.newPage();
+ await popup.goto(`chrome-extension://${id}/popup.html`);
+ await popup.getByText('updated-tester', {exact:true}).waitFor();
+ await popup.close();
+
+ await page.getByRole('button', {name:'Preview', exact:true}).click();
+ await page.locator('.composer-preview-pane').getByText('@updated-tester', {exact:false}).waitFor();
+ assert.equal(await page.locator('[contenteditable=true]').innerText(), 'Smoke test public comment');
+ await page.getByRole('switch', {name:'Posting as @updated-tester', exact:true}).click();
+ await page.getByRole('switch', {name:'Posting anonymously', exact:false}).waitFor();
+ assert.equal(await page.locator('.composer-preview-pane').getByText('@updated-tester', {exact:false}).count(), 0);
+ await page.getByRole('switch', {name:'Posting anonymously', exact:false}).click();
+ await page.getByRole('button', {name:'Preview', exact:true}).click();
+ await page.evaluate(() => chrome.storage.local.set({'lumen.user':{userId:'tester',handle:'tester'}}));
+ await page.getByRole('switch', {name:'Posting as @tester', exact:true}).waitFor();
+ console.log('PASS stored account identity / live handle update / preview author / anonymity');
+
+ const skinSignatures = [];
+ for (const theme of ['classic', 'signal', 'paper', 'linusbio', 'classic']) {
+  await page.evaluate(theme => chrome.storage.local.set({'lumen.theme':theme}), theme);
+  await page.waitForFunction(theme => document.getElementById('lumen-pdf-overlay').dataset.lumenTheme === theme, theme);
+  const editor = page.locator('[contenteditable=true]');
+  await editor.focus();
+  skinSignatures.push(await editor.evaluate(element => {
+   const composer = element.closest('.composer');
+   const probe = document.createElement('div');
+   probe.style.cssText = 'background-color:var(--lumen-reading-surface);font-family:var(--lumen-font-prose)';
+   composer.append(probe);
+   const actual = getComputedStyle(composer), input = getComputedStyle(element), expected = getComputedStyle(probe);
+   if (actual.backgroundColor !== expected.backgroundColor || input.fontFamily !== expected.fontFamily) throw new Error('PDF Composer is not following shared skin tokens');
+   const signature = [actual.backgroundColor, actual.borderColor, actual.boxShadow, input.fontFamily];
+   probe.remove(); return signature;
+  }));
+  assert.equal(await editor.innerText(), 'Smoke test public comment', 'live skin changes must preserve the PDF draft');
+ }
+ assert.equal(new Set(skinSignatures.slice(0,4).map(JSON.stringify)).size, 4);
+ assert.deepEqual(skinSignatures[0], skinSignatures[4]);
+ console.log('PASS live storage skin switching / shared Composer tokens / draft preservation');
+ const editingPage = await page.locator('#pdf-page-0').boundingBox();
+ await page.getByRole('button',{name:'Zoom in',exact:true}).click();
+ await page.waitForFunction(width => document.querySelector('#pdf-page-0')?.getBoundingClientRect().width > width, editingPage.width);
+ await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ assert.equal(await page.locator('[contenteditable=true]').innerText(), 'Smoke test public comment');
+ await page.getByRole('button',{name:'Rotate',exact:true}).click();
+ await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ assert.equal(await page.locator('[contenteditable=true]').innerText(), 'Smoke test public comment');
+ // Restore the view so the existing marker/capture assertions retain their coordinates.
+ for (let turn=0;turn<3;turn++) { await page.getByRole('button',{name:'Rotate',exact:true}).click(); await page.locator('#pdf-page-0 .textLayer span').first().waitFor(); }
+ await page.getByRole('button',{name:'Zoom out',exact:true}).click();
+ await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await page.locator('[contenteditable=true]').waitFor({state:'visible'});
+ assert.equal(await page.locator('[contenteditable=true]').innerText(), 'Smoke test public comment');
+ console.log('PASS open Composer survives zoom / all quarter rotations / geometry updates');
+ await page.getByRole('button',{name:'Publish',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#lumen-pdf-overlay')?.shadowRoot?.querySelector('.card'));
  assert.equal(lenses.length,1);assert.equal(lenses[0].anchor.kind,'pdf-document');
  await page.locator('#pdf-page-0 .pdf-marker').first().waitFor();
@@ -172,17 +254,13 @@ try {
  await page.locator('.pdf-lens-row > button').first().click();
  await page.locator('#pdf-page-0 .pdf-marker').first().waitFor();
  console.log('PASS offscreen pending / remount / scanned-page notice');
- const count=calls.length;
+ const snapshotsBeforeReopen = calls.filter(call => call.path === '/api/lenses' && call.method === 'GET').length;
  await page.locator('input[type=file]').setInputFiles(fixture);
  await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
- assert(await page.getByRole('button',{name:'Enable public Lens',exact:true}).isVisible());
- await page.waitForTimeout(200);assert.equal(calls.length,count,'opening identical document must reset consent');
- await page.getByRole('button',{name:'Enable public Lens',exact:true}).click();
- assert.equal(await page.getByRole('checkbox').isChecked(),false);
- await page.getByRole('checkbox').check();await page.getByRole('button',{name:'Join public Lens',exact:true}).click();
  await page.locator('#pdf-page-0 .pdf-marker').first().waitFor();
- console.log('PASS same-byte reopen / reset consent / restored Lens');
- await page.getByRole('button',{name:'Leave public Lens',exact:true}).click();
+ assert(calls.filter(call => call.path === '/api/lenses' && call.method === 'GET').length > snapshotsBeforeReopen, 'reopened document must automatically load its Lens room');
+ assert.equal(await page.getByRole('button',{name:'Enable public Lens',exact:true}).count(),0);
+ console.log('PASS same-byte reopen / automatic room load / restored Lens');
  await page.getByRole('textbox',{name:'Public PDF URL',exact:true}).fill(apiBase + '/fixture.pdf');
  await page.getByRole('button',{name:'Open URL',exact:true}).click();
  await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
@@ -198,9 +276,45 @@ try {
  assert(await page.locator('.pdf-page').count() < 10);
  assert(largeTransferred < 2 * 1024 * 1024, `range loading transferred ${largeTransferred} bytes of ${largePdf.length}`);
  console.log(`PASS >50 MiB / >500 pages / bounded DOM / direct last-page seek (${largeTransferred} bytes fetched of ${largePdf.length})`);
+ await page.evaluate(() => chrome.storage.local.remove(['lumen.token','lumen.user']));
+ await page.waitForFunction(() => document.querySelector('[aria-label="Public Lens notice"]')?.textContent.includes('Sign in from'));
+ await page.locator('input[type=file]').setInputFiles(fixture);
+ await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await page.waitForFunction(() => document.querySelector('.pdf-toolbar')?.textContent.includes('Lenses ('));
+ await selectSingle(); await page.getByRole('button',{name:'Leave a Lens',exact:true}).click();
+ await page.getByRole('switch',{name:'Posting with your account',exact:true}).waitFor();
+ await page.locator('[contenteditable=true]').fill('Unsigned draft');
+ const postsBefore = calls.filter(call => call.path === '/api/lenses' && call.method === 'POST').length;
+ await page.getByRole('button',{name:'Publish',exact:true}).click();
+ await page.getByText('Sign in from the extension popup to publish. Your draft is kept.',{exact:true}).waitFor();
+ assert.equal(calls.filter(call => call.path === '/api/lenses' && call.method === 'POST').length, postsBefore);
+ assert.equal(await page.locator('[contenteditable=true]').innerText(),'Unsigned draft');
+ await page.evaluate(() => chrome.storage.local.set({'lumen.token':'isolated-test-token','lumen.user':{userId:'tester',handle:'tester'}}));
+ await page.getByRole('switch',{name:'Posting as @tester',exact:true}).waitFor();
+ await page.locator('#pdf-page-0 .pdf-marker').first().waitFor();
+ assert.equal(await page.locator('[contenteditable=true]').innerText(),'Unsigned draft');
+ await page.waitForFunction(async () => Object.values(await chrome.storage.local.get(null)).some(value => value?.body === 'Unsigned draft'));
+ console.log('PASS unsigned reading / distinct sign-in copy / blocked publish / automatic sign-in room load / preserved draft');
+ await page.evaluate(() => {
+  window.restoreDraftStorage = chrome.storage.local.set.bind(chrome.storage.local);
+  chrome.storage.local.set = async values => {
+   if (Object.keys(values).some(key => key.startsWith('lumen.composerDraft.'))) throw Error('storage full');
+   return window.restoreDraftStorage(values);
+  };
+ });
+ await page.locator('[contenteditable=true]').fill('Unsaved replacement draft');
+ await page.locator('input[type=file]').setInputFiles(fixture);
+ await page.getByText('Document replacement was cancelled;', {exact:false}).waitFor();
+ const replacementError = await page.locator('[role=alert]').innerText();
+ assert(replacementError.includes('current document is kept') && replacementError.includes('storage full'));
+ assert.equal(await page.locator('[contenteditable=true]').innerText(),'Unsaved replacement draft');
+ assert.equal(await page.locator('#pdf-page-0').count(),1);
+ await page.evaluate(() => { chrome.storage.local.set = window.restoreDraftStorage; });
+ console.log('PASS replacement flush failure cancels replacement / retains current document and draft / explains reason');
  await page.locator('input[type=file]').setInputFiles({name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('not a PDF')});
  await page.locator('[role=alert]').waitFor();
  assert((await page.locator('[role=alert]').innerText()).includes('PDF'));
+ await assertCenteredLocalPicker(1200, 900);
  console.log('PASS invalid-document error / replaced document cleanup');
  assert.equal(logs.filter(l=>l.startsWith('ERROR')).length,0,JSON.stringify(logs));
  assert.equal(logs.filter(l=>l.includes('socket error')).length,0,JSON.stringify(logs));

@@ -1,0 +1,69 @@
+{
+  "id": "reference-shelf",
+  "title": "Reference Shelf",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 80,
+  "currentStage": "Loaded-extension smoke",
+  "resumePoint": "Agreed with the owner on 2026-10-08. Readers keep Lenses privately from an entry's right-click / long-press menu; kept Lenses appear in a Kept group of the composer reference picker and in an InfoPanel list, so cross-page references no longer need copy/paste. Local-only storage for now.",
+  "nextActions": [
+    "Reload the extension and smoke: Keep via right-click / long-press / ContextMenu key, Kept group in the picker on another page, InfoPanel Kept list, cross-tab sync, deleted Lens shows unavailable",
+    "Decide whether the InfoPanel 'Current Lens' block (Copy reference / Report) is removed now that entries have a context menu"
+  ],
+  "summary": "A private shelf of kept Lenses that follows the reader across pages and feeds the reference picker.",
+  "why": "Cross-page references currently need Copy ref on one page and paste on another. A private shelf turns that into keep-then-pick, and it removes Copy ref from the always-visible per-entry controls that were covering Lens text.",
+  "scope": [
+    "Keep / Remove from shelf in the entry context menu (right-click, long-press, ContextMenu key)",
+    "Local storage in chrome.storage.local via the service worker; item = lens id, label snapshot, page title, url, kept time",
+    "Refresh kept items through the existing Lens lookup; deleted Lenses show as unavailable",
+    "Reference picker groups: This page and Kept, searched together",
+    "InfoPanel Kept list; same-page opens in the card, cross-page uses Open on page landing",
+    "Private: no public counts; the vestigial saveCount field stays unused"
+  ],
+  "outOfScope": [
+    "Server storage and cross-device sync",
+    "Folders, tags, notes on kept items",
+    "Any public signal of how often a Lens is kept"
+  ],
+  "stages": [
+    {
+      "id": "design",
+      "title": "Interaction design with owner",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "implementation",
+      "title": "Local shelf, context menu, and picker integration",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "verification",
+      "title": "Loaded-extension smoke",
+      "status": "now",
+      "updatedAt": "2026-10-08"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-08",
+      "kind": "design",
+      "text": "Owner decisions: per-entry hover shows only a react button in the meta line; Keep, Copy ref and Report live in a context menu; Locate is removed (the sub-anchor line becomes clickable); the shelf is local-only and private."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "progress",
+      "text": "Implemented after two review rounds: versioned local store { v: 1, items } behind lumen.shelf worker messages with a 500-item cap and cross-tab refresh; entry action row removed in favour of meta-line reaction chips, a hover React button (zero measured body shift), a kept bookmark glyph, and a viewport-positioned context menu (Keep / Remove from Kept, Copy ref, Report, Re-anchor where available); Locate removed and the sub-anchor line made clickable; picker This page / Kept groups with same-page detection by roomId only; InfoPanel Kept list with unavailable state. Typecheck, 81 extension tests, build and the phase-5 harness pass."
+    }
+  ],
+  "links": [
+    {
+      "label": "Related: Lens Surface Refresh",
+      "href": "./roadmap.md#lens-surface-refresh"
+    }
+  ],
+  "updatedAt": "2026-10-08",
+  "lastWorkedAt": "2026-10-08",
+  "order": 8
+}

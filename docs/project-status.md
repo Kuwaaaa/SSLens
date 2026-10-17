@@ -1,6 +1,6 @@
 # lumen Project Status
 
-Date: 2026-10-11 (PDF surface update; other verification records unchanged)
+Date: 2026-10-12 (shared Composer skin fix; other verification records unchanged)
 Status: pre-release beta stabilization
 
 This is the current project snapshot for humans and AI assistants. It is the
@@ -58,7 +58,7 @@ Implemented:
   clients; the old query form remains temporarily accepted for beta transition.
 - Public page-bound Lens rooms do not currently have per-room ACLs; future
   private chat rooms should add their own membership authorization separately.
-- Companion-mode in-memory presence, emoji toss, chat, and short chat history.
+- Companion-mode in-memory presence, emoji toss, chat, short chat history, and the\n  permanent page-bound listening/expressions layer (stickers, FX, and text Points).
 - WebSocket presence refcounts for multi-tab stability.
 - Companion chat/emoji WebSocket throttles and periodic memory pruning.
 - Runtime validation for Lens create/update payloads through `@lumen/schema`.
@@ -103,11 +103,38 @@ Implemented:
 Not implemented yet:
 
 - GitHub OAuth badge.
-- Cross-page Lens lookup for references to Lens not on the current page.
-- Composer Markdown preview.
 - Persistent Lounge.
 
-### PDF Lens Surface (2026-10-11)
+### Shared Lens authoring (2026-10-17)
+
+Webpage and PDF use the shared `features/lens-authoring/` model, pure text editing,
+session draft repository/controller, reference lookup and Surface publish command.
+`Composer` retains rendering and DOM/selection handling; storage and lifecycle
+orchestration have moved behind the shared boundary. Webpage Range and PDF
+user-space target/overlap logic live in their adapters. Reader, active-card,
+re-anchor and marker ownership remains with the existing hosts.
+
+Drafts flush on ordinary unmount; Cancel waits for save and retains the editor on
+failure. Per-key ordering and session generations protect restore, key switching,
+publish/Discard cleanup and late responses. Publishing closes after draft cleanup;
+cleanup failure reports the published state and blocks duplicate submission.
+Publishing/saving also lock editing, paste, anonymous and insertion controls.
+References scan only Composer and active-card bodies, with manual/prefetch dedup,
+unavailable/retry semantics and room/token isolation. Late 401 responses cannot
+clear an already installed replacement token. PDF keeps the mounted Composer on
+zoom/rotation and waits for draft flush before replacing a document.
+
+Preserved: API/schema, draft key/shape/TTL, Markdown references, preview, anonymous,
+reading modes, host geometry and unsigned-reader policy. Runtime ordering is not
+cross-tab/crash persistence; identical quotes still share a draft and failed
+storage deletion can expose old data after a complete runtime restart.
+
+Verified: workspace typecheck, 129 extension tests, 14 authoring browser scenarios,
+PDF frontend/backend tests, 96 Composer style states and real MV3 PDF smoke
+including open-editor zoom/quarter rotations. See
+`technical/lens-authoring-abstraction-plan.md` for implementation details.
+
+### PDF Lens Surface (2026-10-12)
 
 An independent extension-owned PDF reader MVP is implemented at
 `apps/extension/src/features/pdf/`, opened explicitly from the popup. It is a
@@ -115,12 +142,31 @@ parallel feature boundary: existing Companion and webpage directories are not
 migrated. Composer and LensCard retain Range support and additionally accept a
 small geometry interface for PDF placement.
 
-- Local and public HTTP(S) PDFs; byte-range loading and virtual pages; no OCR.
+- Composer identity text and preview now use the stored account handle rather
+  than a hardcoded sample. Webpage and PDF callers supply the same identity source
+  as popup; live updates preserve drafts and anonymity.
+- PDF and webpage authoring reuse the same Composer component and shared CSS
+  contract. Fixed skin-independent background, font and focus-color overrides;
+  Composer now consumes reading tokens directly rather than legacy paper aliases.
+  Live storage-driven skin switching preserves the mounted PDF draft. Isolated
+  CSS acceptance covers four skins/four widths (96 states), live switching and
+  identical computed skins under both host IDs; MV3 smoke also verifies the real
+  PDF storage subscription. LinusBio authoring and Companion share the same
+  floating background token; Lens card backgrounds are unchanged. No
+  PDF-specific Composer style fork was introduced.
+- The empty reader centers its primary Open local PDF action in the available
+  reading surface. Loaded/loading documents retain the header picker for replacement;
+  one shared file-input handler preserves reopening and cancellation behavior.
+  Isolated MV3 acceptance covers desktop/mobile centering, keyboard focus and
+  recovery after invalid-file errors.
+- Local and public HTTP(S) PDFs; byte-range loading and virtual pages with a two-page preload window; PDF.js first-screen loading is independent from background Lens identity preparation; no OCR.
 - Versioned sampled identity and namespaced PDF rooms; webpage room hashes
   and URL requests are unchanged.
 - Single-page versioned quote/context, text-offset and PDF-user-space rectangle
   anchors; lazy pages are pending rather than orphaned.
-- Local reading without Lens networking until explicit public consent. Quotes,
+- Public Lens is enabled by default in the PDF reader: identity and authentication
+  trigger automatic room loading, without enable/join/consent UI. Non-blocking
+  disclosure remains; unsigned readers can read/draft but cannot publish. Quotes,
   context and comments are public after posting; files, paths and source URLs
   are not uploaded. A hash is not access control.
 - Additive SQLite target migration and existing Lens/reaction/report APIs.
@@ -209,10 +255,15 @@ The repo contains a simple GitHub Pages docs site:
 - `docs/roadmap.md`
 - `docs/privacy.html`
 
-Roadmap is intentionally not part of the lumen cloud server. `docs/roadmap.json`
-is the static roadmap snapshot, `docs/roadmap.md` is generated for
-fresh-context agents, and `bun run dev:roadmap` starts a local-only preview
-server.
+Roadmap is intentionally not part of the lumen cloud server. Canonical feature
+state lives in `docs/roadmap/features/<id>/feature.json` with feature-owned notes.
+`docs/roadmap.json` is a generated compact index; `docs/roadmap.md` is the agent
+projection. `bun run dev:roadmap` starts a loopback-only REST CRUD/preview server,
+and stdio MCP uses the same storage rules. DELETE archives reversibly. Writes
+validate input, serialize across processes and rebuild projections; optional
+If-Match prevents stale REST edits. The page uses aligned compact cards and lazy
+ID-based details, with static HTTP fallback. Scoped storage/API and browser
+checks passed on 2026-10-12. No operator edit form or remote editing is included.
 
 The extension manifest includes generated PNG icons.
 
@@ -332,7 +383,7 @@ Manual smoke tests:
 - Public roadmap page and feature-stage progress source:
   `docs/roadmap.html` and `docs/roadmap.json`.
 - Agent-readable generated roadmap and feature notebooks:
-  `docs/roadmap.md` and `docs/features/`.
+  `docs/roadmap.md` and `docs/roadmap/features/` (legacy `docs/features/` links retained).
 - Roadmap Studio architecture and API plan:
   `docs/technical/roadmap-studio-design.md`.
 - Reusable Agent Roadmap product and architecture direction:

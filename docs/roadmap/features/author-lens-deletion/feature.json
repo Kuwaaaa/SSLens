@@ -1,0 +1,59 @@
+{
+  "id": "author-lens-deletion",
+  "title": "Author Lens Deletion",
+  "status": "planned",
+  "phase": "Current Lens Content",
+  "progress": 0,
+  "currentStage": "Agreed design, not started",
+  "resumePoint": "Owner agreed on 2026-10-09 that authors need to delete their own Lens, but deferred implementation. Today only the operator DELETE /api/lenses/:id route exists.",
+  "nextActions": [
+    "Add an author-scoped soft delete on the server (deleted_at, author check) and filter deleted Lenses from room and lookup responses",
+    "Add Delete to the entry context menu for the author, with an inline confirm step in the menu",
+    "Verify that refs to a deleted Lens render as unavailable and that reports on it stay reviewable in the Operator Console"
+  ],
+  "summary": "Let an author remove their own Lens from every reader's view while keeping the record for moderation.",
+  "why": "Authors currently have no way to take back a Lens. Deletion must not erase moderation evidence, so it is a soft delete.",
+  "scope": [
+    "Author-only Delete in the entry context menu with inline confirmation",
+    "Server soft delete: hidden from all readers and from Lens lookup; record, author and reports retained",
+    "References to a deleted Lens show the existing unavailable state; kept items show as unavailable"
+  ],
+  "outOfScope": [
+    "Editing a published Lens",
+    "Undo after confirmation",
+    "Hard deletion of records"
+  ],
+  "stages": [
+    {
+      "id": "design",
+      "title": "Interaction and moderation semantics",
+      "status": "done",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "implementation",
+      "title": "Server soft delete and context-menu Delete",
+      "status": "next",
+      "updatedAt": "2026-10-09"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-09",
+      "kind": "design",
+      "text": "Owner approved the design (context-menu Delete with inline confirm, server soft delete that keeps moderation records) and asked to register it without implementing yet."
+    }
+  ],
+  "links": [
+    {
+      "label": "Related: Reference Shelf",
+      "href": "./roadmap.md#reference-shelf"
+    },
+    {
+      "label": "Related: Operator Console",
+      "href": "./roadmap.md#operator-console"
+    }
+  ],
+  "updatedAt": "2026-10-09",
+  "order": 9
+}

@@ -85,6 +85,35 @@ On `companion_join`, the server sends:
 
 The extension merges history and live messages by stable message `id`, so late joins and reconnects do not duplicate visible chat rows.
 
+## Companion Lab Layer
+
+The Companion panel now includes a permanent `listening` section. Listening is not a
+separate room, membership flow, or matching surface: its queue and play/pause/skip
+state are shared by the existing page-bound Companion session. Each participant
+chooses locally whether to hear the queue and controls only their own volume. Closing
+the panel keeps opted-in playback alive; leaving Companion, losing the connection,
+or navigating away stops page-bound playback.
+
+The current audio boundary intentionally accepts only direct HTTPS media URLs with a
+known audio extension (`mp3`, `ogg`, `wav`, `m4a`, `aac`, `webm`, `opus`, or `flac`).
+It does not claim to integrate YouTube, Bilibili, NetEase, or other page/player
+providers. The server stores queue state in memory and does not persist media or
+history to SQLite; a server restart clears it.
+
+Companion expressions are ephemeral and page-bound:
+
+- six built-in SVG stickers plus locally imported static WebP stickers;
+- declarative FX (`edge trail`, `bloom`, `ripple`, `scatter`, and `caption`) with
+  bounded intensity, duration, size, and caption parameters;
+- text-anchored Points that can remain pending when their quote is off-screen,
+  without forcing a scroll.
+
+FX and Point history is kept briefly in server memory for late joined participants.
+Sticker media is not added to history. Receiver policy (`all`, `stickers`, or `off`)
+and reduced-motion preferences are local display controls; listening is deliberately
+unaffected by that policy. Rich expressions are sent only to opted-in Companion
+participants, and the schema/server reject remote images, scripts, unbounded data,
+invalid anchors, and out-of-range parameters.
 ## Files
 
 Primary implementation:

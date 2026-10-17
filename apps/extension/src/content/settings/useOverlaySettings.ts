@@ -13,13 +13,13 @@ import {
   KEY_TOKEN,
   KEY_USER,
   normalizeHost,
-  logout,
   setReadingMode as saveReadingMode,
   setTheme as saveTheme,
   type StoredUser,
 } from "../../shared/storage";
 import { DEFAULT_THEME_ID, normalizeThemeId, type LumenThemeId } from "../../theme";
 import { applyRuntimeTheme } from "../theme-host";
+import { useAuthRejected } from "../../shared/useAuthRejected";
 
 interface UseOverlaySettingsInput {
   url: string;
@@ -109,15 +109,7 @@ export function useOverlaySettings({ url, canonical }: UseOverlaySettingsInput) 
     setTabHidden(false);
   }, []);
 
-  const clearAuthState = useCallback(() => {
-    setToken(null);
-    setCurrentUser(null);
-  }, []);
-
-  const handleAuthRejected = useCallback(async () => {
-    await logout();
-    clearAuthState();
-  }, [clearAuthState]);
+  const handleAuthRejected = useAuthRejected(token);
 
   return {
     siteHost,

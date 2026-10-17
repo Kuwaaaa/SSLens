@@ -1,0 +1,131 @@
+{
+  "id": "pdf-lens-surface",
+  "title": "PDF Lens Surface",
+  "status": "now",
+  "phase": "Future Surface",
+  "progress": 85,
+  "currentStage": "MVP implemented; real-document and multi-user acceptance",
+  "summary": "Independent PDF.js reader with sampled document identity, local/HTTP byte-range loading, virtualized pages and default-on public Lens with non-blocking disclosure. Existing webpage/Companion layout is unchanged.",
+  "why": "PDFs are a natural reading surface for papers, manuals, and exported books, but they need a surface adapter instead of PDF branches throughout the webpage content script.",
+  "scope": [
+    "Document-level identity first",
+    "Text quote and page rectangle anchors",
+    "PDF.js reader direction",
+    "Surface adapter boundary"
+  ],
+  "outOfScope": [
+    "OCR for scanned PDFs",
+    "Automatic cross-PDF merging",
+    "EPUB support",
+    "Book graph UI"
+  ],
+  "stages": [
+    {
+      "id": "design-notes",
+      "title": "Design notes",
+      "status": "done",
+      "updatedAt": "2026-05-06"
+    },
+    {
+      "id": "surface-boundary",
+      "title": "Independent PDF surface and narrow shared UI geometry boundary",
+      "status": "done",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "target-schema-backend",
+      "title": "Document identity, target schema and additive backend persistence",
+      "status": "done",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "reader-public-lens",
+      "title": "Extension-owned reader and default-on public Lens loop with non-blocking disclosure",
+      "status": "done",
+      "updatedAt": "2026-10-12"
+    },
+    {
+      "id": "acceptance",
+      "title": "Real-document corpus and multi-user acceptance; isolated MV3 smoke passed",
+      "status": "now",
+      "updatedAt": "2026-10-11"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-05-06",
+      "kind": "design",
+      "text": "PDF Lens direction captured in the Lens product design and extension runtime boundary notes."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "architecture",
+      "text": "User confirmed PDF as an orthogonal parallel feature module. Implement under apps/extension/src/features/pdf with its own entry/lifecycle/surface/room integration; leave existing Companion and webpage directory structure unchanged."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Implemented features/pdf with its own HTML entry, document lifecycle, PDF surface and public-room orchestration; reused Composer/LensCard through optional geometry callbacks without relocating existing Companion/webpage modules. Added byte-hash room identity, strict versioned PDF anchors and additive SQLite target migration. Typecheck, regression/unit/backend tests and isolated Chromium MV3 smoke passed (local/URL load, privacy gating, multiline/cross-page selection, publish/marker/card, zoom/rotation/CropBox, pending/remount and consent reset). Browser suite uses a disposable profile plus mock API/WS; real-document corpus and live multi-user acceptance remain pending."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "performance",
+      "text": "Replaced full-file input/hash with File.slice / HTTP Range PDFDataRangeTransport and sampled fingerprint v1 (length + canonical sample intervals + head/middle/tail 64 KiB). Removed fixed 50 MiB/500-page gates, virtualized page components and indexed Lens by page. Initial room fetch is single-flight; publish/events no longer refetch the full room, personalized single-item lookup and stale-delete guards pass MV3 tests. Synthetic 54,763,368-byte / 600-page fixture opened and sought last page with 434,024 bytes fetched and <10 page components. No-range hosts explicitly fall back to full download. Initial/reconnect room snapshots remain full-room; summary/body pagination is still pending. Experimental old full-byte-hash rooms are not automatically migrated. Typecheck, regressions, PDF unit/backend and isolated mock-WS MV3 tests pass; real corpus/live acceptance stays pending."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "performance",
+      "text": "Changed the virtual PDF page window from pixel overscan to an explicit two-page preload policy: two pages before and after the visible range, clamped at document boundaries. Added unit coverage for initial, middle, tail, and custom preload windows; existing PDF/webpage/Companion module boundaries remain unchanged."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "performance",
+      "text": "Separated PDF first-screen readiness from Lens identity readiness. PDF.js document loading now starts in parallel with sampled identity calculation; the reader can mount the virtual PDF page surface as soon as PDF.js is ready, while document identity and Lens room preparation continue in the background. PDF remains readable during Lens preparation, and public Lens actions wait for identity readiness. PDF continues to use the shared webpage Composer component, now passing shared draft scope, geometry, references, kept items and unavailable-reference state instead of a PDF-specific composer."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "fix",
+      "text": "Fixed PDF/webpage Composer skin switching in the existing shared final authoring CSS contract, not a PDF style fork. Replaced fixed paper backgrounds, fonts, focus/rule and interaction colors with shared reading tokens; Composer aliases now consume reading tokens directly instead of legacy paper aliases. Existing PDF storage theme subscription works unchanged. Browser acceptance reproduces the old override failure and now verifies four distinct skins, round-trip live switching, preserved drafts and identical webpage/PDF host styles; real MV3 PDF smoke tests actual storage-driven switching before publishing. Typecheck, standard regressions (106 extension tests), PDF unit/backend tests, 96 shared CSS browser states and full isolated PDF smoke pass. Legacy cascade guards remain; real-document/live multi-user acceptance is still pending."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "fix",
+      "text": "Aligned LinusBio Composer background with Companion using one shared floating-surface token (#fbfcfc at 98% opacity). The override is scoped to LinusBio Composer; Lens card backgrounds and other skins remain unchanged, and Companion retains its existing appearance. Shared browser acceptance asserts actual computed Composer/Companion background equality under both webpage and PDF hosts. All 96 Composer CSS states, live switching/draft preservation/parity checks and full isolated MV3 PDF smoke pass."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "implementation",
+      "text": "User changed PDF public Lens policy to default-on for the explicitly opened extension reader. Removed enable/join/consent checkbox UI; automatically load the authenticated room after background identity readiness and again on document replacement. Retained non-blocking public-content disclosure and existing reading modes; PDF bytes are not uploaded and Companion is unaffected. Unsigned readers can read/draft, publishing remains authenticated, and signing in loads Lens without losing the draft. Removed hardcoded sample account from shared Composer identity text and preview; webpage/PDF pass the same stored handle used by popup, with live updates and neutral missing-account text. Typecheck, 106 extension regression tests, 96 shared CSS browser states plus identity/preview checks, and isolated MV3 PDF smoke pass. MV3 acceptance compares popup and Composer handles, live author updates/anonymity, default room load/reopen, unauthenticated publish rejection and retained drafts after sign-in."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "ux",
+      "text": "Centered Open local PDF as the primary action in the empty reader's available viewport, with existing quiet sage styling. Loaded/loading documents retain the header picker for replacement; one shared file input/handler preserves reopening and cancellation, and public URL opening is unchanged. Typecheck and full isolated MV3 PDF smoke pass, including desktop/mobile centering at 1200/390/700px, keyboard focus, loaded-header placement and invalid-file recovery. Existing real-document/live multi-user acceptance remains pending; progress unchanged."
+    },
+    {
+      "date": "2026-10-17",
+      "kind": "plan",
+      "text": "Revised the shared authoring direction after a code audit. Draft persistence and publish error copy are already shared through Composer. The real divergences are PDF reference lookup (no-op body callback, separate knownRefs), overlap, re-anchor errors and 401 handling, plus a zoom/rotation draft-loss defect (clearInteraction unmount, unflushed 450 ms debounce). Plan reordered: fix divergences (Phase A/B), checkpoint, then extract controller and adapters (Phase C/D). No code changed."
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens product design",
+      "href": "./product/lens-design.md"
+    },
+    {
+      "label": "Extension runtime notes",
+      "href": "https://github.com/Kuwaaaa/SSLens/blob/main/apps/extension/README.md"
+    }
+  ],
+  "updatedAt": "2026-10-17",
+  "notePath": "./roadmap/features/pdf-lens-surface/note.md",
+  "resumePoint": "Range loading, sampled fingerprint v1, page windowing and incremental Lens events are implemented and isolated MV3 smoke passes. Initial/reconnect Lens snapshots still load the whole room. Continue with paginated summaries/page bodies, real corpus/memory/cancellation and live multi-user acceptance.",
+  "nextActions": [
+    "Separate paginated document-wide Lens summaries from page-scoped Lens bodies; initial snapshots are still full-room",
+    "Dogfood real CJK, embedded-font and double-column PDFs; verify long-scroll memory and range/cancellation failures",
+    "Verify two-user live Lens sync, repair and moderation against a disposable backend"
+  ],
+  "lastWorkedAt": "2026-10-17",
+  "order": 13
+}

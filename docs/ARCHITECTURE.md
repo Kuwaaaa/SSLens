@@ -443,3 +443,90 @@ CSS is imported as `?inline` into the content script bundle — **changes requir
 | CSS Custom Highlight API (MDN) | https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API | Interop 2026 |
 | W3C Web Annotation Data Model | https://www.w3.org/TR/annotation-model/ | REC since 2017 |
 | ClearURLs rules (URL canonicalization) | https://github.com/ClearURLs/Rules | active |
+
+## 14. Deep modules and vertical ownership
+
+lumen uses domain-centered deep modules rather than a project-wide collection of
+shallow technical layers. A deep module owns a meaningful domain boundary,
+including its data model, invariants, validation, use cases, and tests, while
+exposing a small public surface to its callers.
+
+The directory shape is a consequence of ownership, not the architecture itself.
+A folder is a useful module when it can hide implementation choices and callers
+can depend on a stable contract. Do not create managers, services, or adapters
+that only forward calls.
+
+### Module rules
+
+- Each domain module owns its domain data and invariants.
+- HTTP routes, MCP handlers, CLIs, and React components are adapters; they do
+  not duplicate domain rules or write another module's private state.
+- Cross-module imports must use the module's public entry point, not internal
+  file paths.
+- Shared packages stay small and dependency-light; not every helper deserves a
+  new module.
+- Organize feature code vertically by domain and rate of change, not only by
+  controller/service/repository type.
+- Prefer generated indexes and projections over duplicated mutable state.
+- When a module changes persistence, rendering, or transport, callers should not
+  need to change if its public contract remains valid.
+
+### Data-heavy modules
+
+For a collection with independent entities, notes, history, or assets, use an
+index-plus-entity-directory layout:
+
+```text
+module/
+├── index.json                  # generated overview and locations
+├── entities/<id>/
+│   ├── entity.json             # canonical structured entity data
+│   ├── note.md                 # human-readable context, when needed
+│   └── assets/                 # entity-owned supporting material
+├── repository.ts               # storage boundary
+└── export.ts                   # generated projections
+```
+
+The index is a projection for scanning and navigation, not the full source of
+truth. The entity file owns the entity's structured facts. Callers go through
+the repository or domain API so that JSON, SQLite, or another persistence
+choice can change without leaking into the rest of the application.
+
+### Roadmap as the reference implementation
+
+Roadmap follows this pattern:
+
+```text
+docs/roadmap.json                       # generated overview index
+docs/roadmap/features/<id>/feature.json # feature source of truth
+docs/roadmap/features/<id>/note.md      # deep context
+```
+
+The local Roadmap API and MCP server share the same roadmap data layer. They may
+read or update a feature, but they do not maintain separate rules or manually
+synchronize the index. `docs/roadmap.md` and the public HTML page are generated
+or rendered projections.
+
+### Boundary test
+
+Before introducing a module, ask:
+
+1. Does it own a real domain invariant or data boundary?
+2. Can it expose a small, stable public interface?
+3. Does it hide a change that would otherwise spread across callers?
+4. Can it be tested independently?
+5. Does it reduce coupling rather than add a forwarding layer?
+
+If most answers are no, keep the code local until a meaningful boundary appears.
+
+Domain logic stays independent of IO, UI and transport; ownership of a complete
+module does not mean mixing those responsibilities in one file. The example
+layout is optional for data-heavy entities, not a project-wide filesystem rule.
+Do not migrate unrelated features merely to make their directories match.
+
+In Roadmap, model owns validation, store owns writes/locking, projection owns
+formatting, and HTTP/MCP own protocols. Existing IDs, feature context and local
+preview entry points are preserved; the overview is now a generated projection.
+The remaining tradeoff is filesystem simplicity versus transactional durability:
+feature writes are atomic, but index/Markdown rebuilds are recoverable, not a
+multi-file transaction.

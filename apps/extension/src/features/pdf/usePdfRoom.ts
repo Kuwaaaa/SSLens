@@ -1,16 +1,17 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Lens, LensAnchor, ReactionKind, PdfDocumentTarget } from "@lumen/schema";
 import { createLens, fetchLensById, fetchLensesForRoom, reportLens, toggleReaction, updateLensAnchor } from "../../shared/api-proxy";
 import { refsFromBody } from "../../content/lens-model";
 import { applyReactionResult, applyReactionUpdate } from "../../content/lens-room/lens-events";
 import { useWsBridge } from "../../content/ws/useWsBridge";
 
-interface Input { token: string | null; enabled: boolean; target: PdfDocumentTarget; roomId: string }
+interface Input { token: string | null; enabled: boolean; target: PdfDocumentTarget | null; roomId: string | null }
 interface PublishInput { type: "quick"; body: string; tags: string[]; anonymous: boolean }
 
 /** PDF room orchestration. No selection DOM, renderer or Companion state. */
 export function usePdfRoom({ token, enabled, target, roomId }: Input) {
   const [lenses, setLenses] = useState<Lens[]>([]);
+  const targetId = target?.documentId ?? "";
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const generation = useRef(0);
@@ -26,7 +27,7 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
     setLenses(update);
   }
   function upsert(lens: Lens) {
-    if (lens.target?.documentId !== target.documentId || lens.roomId !== roomId) return;
+    if (!target || !roomId || lens.target?.documentId !== target.documentId || lens.roomId !== roomId) return;
     const counts = reactionCounts.current.get(lens.id);
     change(items => {
       const next = [...items.filter(item => item.id !== lens.id), lens].sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
@@ -34,7 +35,7 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
     });
   }
   const refresh = useCallback((): Promise<void> => {
-    if (!token || !enabled || !live.current) return Promise.resolve();
+    if (!token || !enabled || !live.current || !target || !roomId) return Promise.resolve();
     if (fullFlight.current) return fullFlight.current;
     const request = ++generation.current;
     deltas.current = []; setLoading(true);
@@ -54,7 +55,7 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
     })();
     fullFlight.current = operation;
     return operation;
-  }, [enabled, token, roomId, target.documentId]);
+  }, [enabled, token, roomId, targetId]);
   useEffect(() => {
     session.current++;
     live.current = enabled;
@@ -68,6 +69,7 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
   }, [enabled, refresh]);
   async function refreshOne(id: string) {
     if (!token || !enabled || !live.current) return;
+    if (!target || !roomId) return;
     const epoch = session.current, revision = (revisions.current.get(id) ?? 0) + 1;
     revisions.current.set(id, revision);
     try {
@@ -77,7 +79,7 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
       if (lens) upsert(lens); else change(items => items.filter(item => item.id !== id));
     } catch (err) { if (live.current && epoch === session.current) setError(String(err)); }
   }
-  const { connected } = useWsBridge({ token, roomId, disabled: !enabled,
+  const { connected } = useWsBridge({ token, roomId: roomId ?? "", disabled: !enabled || !roomId,
     onOpen: () => {
       // Subscribe first, then snapshot. HTTP fallback still works if WS is unavailable.
       if (bootstrap.current !== null) clearTimeout(bootstrap.current); bootstrap.current = null;
@@ -102,14 +104,18 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
     },
   });
   function requireToken() {
-    if (!token || !enabled || !live.current) throw new Error("Enable public Lens and sign in first.");
+    if (!token || !enabled || !live.current || !target || !roomId) throw new Error("Lens is still preparing or public Lens is not enabled.");
     return token;
   }
   return {
     lenses, error, loading, connected, refresh,
     async publish(input: PublishInput, anchor: LensAnchor) {
+      const activeTarget = target;
+      const activeRoomId = roomId;
       const epoch = session.current;
-      const lens = await createLens({ ...input, anchor, target, roomId, pageTitle: "PDF document", refs: refsFromBody(input.body) }, requireToken());
+      requireToken();
+      if (!activeTarget || !activeRoomId) throw new Error("Lens is still preparing.");
+      const lens = await createLens({ ...input, tags: [], anchor, target: activeTarget, roomId: activeRoomId, pageTitle: "PDF document", refs: refsFromBody(input.body) }, requireToken());
       if (live.current && epoch === session.current) { revisions.current.set(lens.id, (revisions.current.get(lens.id) ?? 0) + 1); upsert(lens); }
       return lens;
     },
@@ -124,6 +130,5 @@ export function usePdfRoom({ token, enabled, target, roomId }: Input) {
       if (live.current && epoch === session.current) { reactionCounts.current.set(result.lensId, result.reactions); change(current => applyReactionResult(current, result)); }
     },
     async report(lensId: string) { await reportLens(lensId, requireToken()); },
-    async lookup(lensId: string) { return fetchLensById(lensId, requireToken()); },
   };
 }

@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { validateImageAnnotation, type AnnotationPoint, type ImageAnnotation, type ImageAnnotationObject, type ImageIdentity } from "@lumen/schema";
 import { AnnotationArtwork } from "./AnnotationArtwork";
 import { clamp, commitObjects, hitObject, normalizeRotation, objectBounds, redoObjects, undoObjects, type AnnotationHistory } from "./annotation-model";
 
+import type { ImageRect } from "./image-target";
+
 interface Props {
+  anchorRect?: ImageRect | null;
   image: ImageIdentity;
   onCancel: () => void;
   onPublish: (annotation: ImageAnnotation, body: string, anonymous: boolean) => Promise<void>;
 }
 type Gesture = { pointerId: number; kind: "draw" | "move" | "rotate"; start: AnnotationPoint; before: ImageAnnotationObject[]; object: ImageAnnotationObject; angle?: number };
 
-export function ImageAnnotationEditor({ image, onCancel, onPublish }: Props) {
+export function ImageAnnotationEditor({ image, anchorRect, onCancel, onPublish }: Props) {
   const [history, setHistory] = useState<AnnotationHistory>({ past: [], present: [], future: [] });
   const [tool, setTool] = useState<"draw" | "select" | "text">("draw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -36,17 +39,34 @@ export function ImageAnnotationEditor({ image, onCancel, onPublish }: Props) {
     const state = stateRef.current;
     if (!state.busy && (!state.dirty || window.confirm("Discard this image Lens draft?"))) state.onCancel();
   }
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    const place = () => {
+      const margin = 8, gap = 12;
+      const available = window.innerWidth - margin * 2;
+      const right = anchorRect ? anchorRect.left + anchorRect.width + gap : margin;
+      const beside = !!anchorRect && window.innerWidth - right - margin >= 600;
+      const width = Math.min(760, beside ? window.innerWidth - right - margin : available);
+      element.style.width = `${width}px`;
+      const left = beside ? right : Math.max(margin, Math.min(anchorRect?.left ?? margin, window.innerWidth - width - margin));
+      const desiredTop = anchorRect ? (beside ? anchorRect.top : anchorRect.top + anchorRect.height + gap) : margin;
+      // Keep every control reachable when there is not enough space below the image.
+      const top = Math.max(margin, Math.min(desiredTop, window.innerHeight - 320 - margin));
+      element.style.maxHeight = `${window.innerHeight - top - margin}px`;
+      element.style.left = `${left}px`;
+      element.style.top = `${top}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [anchorRect?.left, anchorRect?.top, anchorRect?.width, anchorRect?.height]);
   useEffect(() => {
     const priorFocus = document.activeElement as HTMLElement | null;
     dialog.current?.querySelector<HTMLButtonElement>("button")?.focus();
     const key = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); cancel(); }
-      if (event.key === "Tab") {
-        const items = [...(dialog.current?.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [tabindex='0']") ?? [])];
-        const focused = dialog.current?.getRootNode() instanceof ShadowRoot ? (dialog.current.getRootNode() as ShadowRoot).activeElement : document.activeElement;
-        const index = items.indexOf(focused as HTMLElement);
-        if ((event.shiftKey && index <= 0) || (!event.shiftKey && index === items.length - 1)) { event.preventDefault(); (event.shiftKey ? items.at(-1) : items[0])?.focus(); }
-      }
+      if (event.key === "Escape" && dialog.current && event.composedPath().includes(dialog.current)) { event.preventDefault(); event.stopImmediatePropagation(); cancel(); }
+
     };
     document.addEventListener("keydown", key, true);
     return () => { document.removeEventListener("keydown", key, true); priorFocus?.focus(); };
@@ -121,8 +141,8 @@ export function ImageAnnotationEditor({ image, onCancel, onPublish }: Props) {
     try { await onPublish(annotation, body.trim(), anonymous); }
     catch (err) { setError(err instanceof Error ? err.message : "Could not publish. Your draft is still here."); setBusy(false); }
   }
-  return <div className="image-editor-backdrop" data-lumen-overlay="">
-    <div ref={dialog} className="image-editor" role="dialog" aria-modal="true" aria-label="Create image Lens">
+  return <div className="image-editor-surface" data-lumen-overlay="">
+    <div ref={dialog} className="image-editor" role="dialog" aria-label="Create image Lens">
       <header><div><span className="image-annotation-eyebrow">LUMEN / IMAGE</span><strong>Leave your mark.</strong><small>Draw or place text. Your message stays with the image.</small></div><button className="image-annotation-dismiss" type="button" onClick={cancel} disabled={busy} aria-label="Close image editor">Close</button></header>
       <div className="image-editor-toolbar" role="toolbar" aria-label="Annotation tools">
         {(["draw", "select", "text"] as const).map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(name)} disabled={busy}>{name === "draw" ? "Draw" : name === "select" ? "Move / rotate" : "Place text"}</button>)}

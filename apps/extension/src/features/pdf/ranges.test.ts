@@ -67,9 +67,16 @@ describe("PDF page window", () => {
   test("a long document mounts a viewport window and can seek directly to its last page", () => {
     const offsets = pageOffsets(10000, new Map(), 1, 0);
     const initial = pageWindow(offsets, 0, 800);
+    expect(initial.start).toBe(0);
+    expect(initial.end).toBe(3);
     expect(initial.end - initial.start).toBeLessThan(5);
+    const middle = pageWindow(offsets, offsets[5000], 800);
+    expect(middle.start).toBe(4998);
+    expect(middle.end).toBe(5003);
     const last = pageWindow(offsets, offsets[9999], 800);
-    expect(last.end).toBe(10000); expect(last.start).toBeGreaterThan(9995);
+    expect(last.end).toBe(10000); expect(last.start).toBe(9997);
+    const custom = pageWindow(offsets, offsets[5000], 800, 4);
+    expect(custom.start).toBe(4996); expect(custom.end).toBe(5005);
     const measured = pageOffsets(3, new Map([[1, { width: 500, height: 1000 }]]), 2, 90);
     expect(measured[2] - measured[1]).toBe(1024);
   });

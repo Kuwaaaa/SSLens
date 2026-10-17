@@ -12,6 +12,7 @@ export type PdfAnchorState = "pending" | "resolved" | "unresolved";
 export interface PdfSelection {
   anchor: LensAnchor;
   text: string;
+  pageText: string;
   rect: DOMRect;
 }
 
@@ -80,7 +81,7 @@ export class PdfSurface {
       const rects = Array.from(range.getClientRects()).filter(r => r.width > 0 && r.height > 0 && r.width <= origin.width + 1 && r.height <= origin.height + 1)
         .map(r => viewportToPdf({ x: r.left - origin.left, y: r.top - origin.top, width: r.width, height: r.height }, page.viewport));
       if (!rects.length || rects.length > 256) return null;
-      return { text, rect: range.getBoundingClientRect(), anchor: makePdfAnchor(pageIndex, normalized.text, trimmedStart, trimmedEnd, rects) };
+      return { text, pageText: normalized.text, rect: range.getBoundingClientRect(), anchor: makePdfAnchor(pageIndex, normalized.text, trimmedStart, trimmedEnd, rects) };
     }
     return null; // Cross-page selections are intentionally not supported.
   }

@@ -1,0 +1,117 @@
+{
+  "id": "companion-expression",
+  "title": "Companion Expression",
+  "status": "now",
+  "phase": "Page Companion",
+  "progress": 15,
+  "currentStage": "Interaction prototype review",
+  "resumePoint": "Static prototype docs/companion-lab.html covers the rail entry, quiet deep-field panel, stickers, range-anchored point (marquee contour with a pale star, pending-until-visible delivery, seen acknowledgement), parametric fx composer, and opt-in listening. Owner has steered point visuals and toss behaviour; next is owner sign-off on the prototype, then splitting real implementation into protocol, server, and extension work.",
+  "nextActions": [
+    "Get owner sign-off on the point star, contour settle motion, and paper-host visibility in docs/companion-lab.html",
+    "Write the protocol additions in packages/schema: companion_point, companion_point_seen, sticker toss, fx object and reference, listening state and queue",
+    "Decide implementation order across point, stickers, fx, and listening, then dispatch server and extension work",
+    "Define the sticker upload pipeline (server re-encode to WebP, size limits, no external URLs) and its moderation dependency on Operator Console",
+    "Decide listening playback architecture (offscreen document, platform embeds versus direct audio, server-clock sync)"
+  ],
+  "lastWorkedAt": "2026-10-09",
+  "summary": "Richer live expression inside opt-in Companion: stickers and custom images, a range-anchored point gesture with seen acknowledgement, parametric user-defined effects, and opt-in shared listening, presented through the edge rail and a quiet deep-field panel.",
+  "why": "Companion currently offers six emoji and tiny chat. Expression should grow out of lumen's own vocabulary (edge, enclosure, star) rather than generic chat-room chrome, while staying opt-in, ephemeral, and quiet on the host page.",
+  "scope": [
+    "Rail entry and deep-field Companion panel with chat focus mode",
+    "Official monochrome geometric sticker pack; emoji and user stickers keep their own colours and toss without any backing chip",
+    "Tosses are edge animations only and never post to chat",
+    "Point: a contour around the selected passage with a pale outlined star travelling in a moving gap, settling onto the passage on arrival",
+    "Point delivery: held as pending until the passage is in view and the tab is focused, rail tick for off-screen passages, chat trace line with replay, two-minute expiry, no auto-scroll",
+    "Seen acknowledgement: receiver clicks the star, contour, or handle; sender sees a quiet seen suffix in chat",
+    "Parametric fx: fixed primitives with bounded parameters, immutable content-hash ids, [[fx:id]] references, remix with attribution, no user code or styles",
+    "Receiver controls: effects all / stickers only / off, per-user mute",
+    "Listening: silent until the user explicitly joins; shared queue where any joined user can add or skip; platform embeds and direct audio links",
+    "User-uploaded stickers stored on the lumen server, re-encoded, size-limited"
+  ],
+  "outOfScope": [
+    "Autoplaying audio or any sound before an explicit join",
+    "User-supplied HTML, CSS, or JavaScript in effects",
+    "External image URLs for stickers",
+    "Durable companion history; persistence stays Lens-shaped",
+    "Counts, reputation, or leaderboards for points or seen acknowledgements",
+    "Auto-scrolling or defocusing the host page",
+    "Copyright handling for shared listening (explicitly deferred by the owner)"
+  ],
+  "stages": [
+    {
+      "id": "direction",
+      "title": "Product direction and constraints",
+      "status": "done",
+      "updatedAt": "2026-10-02"
+    },
+    {
+      "id": "prototype",
+      "title": "Interaction prototype review",
+      "status": "now",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "protocol",
+      "title": "Schema and WebSocket protocol",
+      "status": "next",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "panel-and-point",
+      "title": "Rail, panel, and point with seen acknowledgement",
+      "status": "next",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "stickers",
+      "title": "Sticker pack and user uploads",
+      "status": "planned",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "fx",
+      "title": "Parametric effects and references",
+      "status": "planned",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "listening",
+      "title": "Opt-in shared listening",
+      "status": "planned",
+      "updatedAt": "2026-10-09"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-02",
+      "kind": "design",
+      "text": "Opened the track. Agreed constraints: expression grows from lumen's existing vocabulary, effects are parametric declarations rather than code, stickers are not external URLs, listening requires an explicit join. Owner framed lumen as an anonymous forum for now and deferred copyright concerns for listening, asking for high freedom in sources and queue control."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "design",
+      "text": "Built docs/companion-lab.html over several review rounds. Decisions from owner review: the panel deep field must be quiet with no bright blob; point is a marquee contour around the passage rather than a per-line box or mark texture; a point is held until the receiver can see it and can be acknowledged as seen; tosses must not post to chat."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "design",
+      "text": "Owner steered the point star away from a warm filled star with a bright tail: it is now a pale outlined four-point star with a cool halo, no tail, a thinner and fainter contour, plain host-ink handle text, and a settle motion where the contour arrives loose and tightens onto the passage to locate it. Tossed emoji and stickers lost their dark backing chip."
+    }
+  ],
+  "links": [
+    {
+      "label": "Interaction prototype",
+      "href": "./companion-lab.html"
+    },
+    {
+      "label": "Companion mode MVP",
+      "href": "./technical/companion-mode-mvp.md"
+    },
+    {
+      "label": "UI design language",
+      "href": "./product/ui-design-language.md"
+    }
+  ],
+  "updatedAt": "2026-10-09",
+  "order": 11
+}

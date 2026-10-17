@@ -1,3 +1,5 @@
+import { validateCompanionExpression, validateListeningCommand } from "@lumen/schema";
+import { expressionHistory, rememberExpression, listeningState, changeListening, clearCompanionSession, pruneExpressions } from "./companion-session";
 import type { Server, ServerWebSocket } from "bun";
 import { verifyToken, type TokenPayload } from "./auth.ts";
 import { db } from "./db.ts";
@@ -24,6 +26,9 @@ const COMPANION_CHAT_HISTORY_MAX_AGE_MS = 30 * 60 * 1000;
 const WS_RATE_RULES = {
   companion_chat: { limit: 10, windowMs: 1000 },
   companion_emoji: { limit: 5, windowMs: 1000 },
+  companion_expression: { limit: 3, windowMs: 1000 },
+  companion_point_seen: { limit: 5, windowMs: 1000 },
+  companion_listening: { limit: 5, windowMs: 1000 },
 } as const;
 const COMPANION_EMOJI_CHOICES = new Set([
   "\u{1F44B}",
@@ -143,6 +148,7 @@ function checkWsRateLimit(
 }
 
 export function pruneWsMemory(now = Date.now()) {
+  pruneExpressions(now);
   for (const roomId of [...companionChatHistory.keys()]) {
     pruneCompanionChatHistory(roomId, now);
   }
@@ -196,7 +202,7 @@ function leaveCompanion(ws: ServerWebSocket<WSData>, connectionOpen = true) {
   if (connectionOpen) ws.unsubscribe(companionTopic(roomId));
   if (companionLeave(roomId, ws.data.user.sub) && serverRef) {
     const users = companionList(roomId);
-    if (users.length === 0) pruneCompanionChatHistory(roomId);
+    if (users.length === 0) { pruneCompanionChatHistory(roomId); clearCompanionSession(roomId); }
     serverRef.publish(companionTopic(roomId), JSON.stringify({
       type: "companion_left",
       userId: ws.data.user.sub,
@@ -228,9 +234,12 @@ export const websocket = {
   },
 
   message(ws: ServerWebSocket<WSData>, raw: string | Buffer) {
-    let msg: { type?: string; roomId?: string; emoji?: unknown; edge?: unknown; y?: unknown; body?: unknown };
+    if (raw.length > 145000) return;
+    let msg: Record<string, unknown>;
     try {
-      msg = JSON.parse(typeof raw === "string" ? raw : raw.toString());
+      const input: unknown = JSON.parse(typeof raw === "string" ? raw : raw.toString());
+      if (!input || typeof input !== "object" || Array.isArray(input)) return;
+      msg = input as Record<string, unknown>;
     } catch {
       return;
     }
@@ -271,6 +280,10 @@ export const websocket = {
     if (msg.type === "companion_join") {
       if (!ws.data.roomId) return;
       const roomId = ws.data.roomId;
+      const sendSession = () => {
+        ws.send(JSON.stringify({ type: "companion_expression_history", events: expressionHistory(roomId) }));
+        ws.send(JSON.stringify({ type: "companion_listening_state", state: listeningState(roomId), serverAt: Date.now() }));
+      };
       if (ws.data.companionRoomId === roomId) {
         ws.send(JSON.stringify({
           type: "companion_presence",
@@ -280,6 +293,7 @@ export const websocket = {
           type: "companion_chat_history",
           messages: pruneCompanionChatHistory(roomId),
         }));
+        sendSession();
         return;
       }
       if (ws.data.companionRoomId) leaveCompanion(ws);
@@ -292,6 +306,7 @@ export const websocket = {
         type: "companion_chat_history",
         messages: pruneCompanionChatHistory(roomId),
       }));
+      sendSession();
       if (newToCompanion) {
         ws.publish(companionTopic(roomId), JSON.stringify({
           type: "companion_joined",
@@ -309,6 +324,31 @@ export const websocket = {
       leaveCompanion(ws);
       if (roomId) {
         ws.send(JSON.stringify({ type: "companion_status", occupied: companionList(roomId).length > 0 }));
+      }
+      return;
+    }
+
+    if (["companion_expression", "companion_point_seen", "companion_listening"].includes(String(msg.type))) {
+      const roomId = ws.data.companionRoomId;
+      if (!roomId || roomId !== ws.data.roomId) return;
+      const action = msg.type as "companion_expression" | "companion_point_seen" | "companion_listening";
+      if (!checkWsRateLimit(action, roomId, ws.data.user.sub)) return;
+      const broadcast = (event: unknown) => { const payload = JSON.stringify(event); ws.send(payload); ws.publish(companionTopic(roomId), payload); };
+      if (action === "companion_expression") {
+        const expression = validateCompanionExpression(msg.expression);
+        if (!expression) return;
+        const event = { ...expression, id: crypto.randomUUID(), userId: ws.data.user.sub, handle: companionHandle(ws.data.user.sub), at: Date.now() };
+        rememberExpression(roomId, event);
+        broadcast({ type: "companion_expression", event });
+      } else if (action === "companion_point_seen") {
+        if (typeof msg.pointId !== "string" || !expressionHistory(roomId).some(x => x.id === msg.pointId && x.kind === "point")) return;
+        broadcast({ type: "companion_point_seen", pointId: msg.pointId, userId: ws.data.user.sub, handle: companionHandle(ws.data.user.sub) });
+      } else {
+        const command = validateListeningCommand(msg.command);
+        if (!command) return;
+        const state = changeListening(roomId, command, companionHandle(ws.data.user.sub));
+        if (!state) { ws.send(JSON.stringify({ type: "companion_listening_state", state: listeningState(roomId), serverAt: Date.now(), error: "Queue full or state changed. Try again." })); return; }
+        broadcast({ type: "companion_listening_state", state, serverAt: Date.now() });
       }
       return;
     }

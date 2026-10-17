@@ -337,9 +337,13 @@ export type CompanionClientMessage =
   | { type: "companion_join" }
   | { type: "companion_leave" }
   | { type: "companion_emoji"; emoji: string; edge: "left" | "right"; y: number }
-  | { type: "companion_chat"; body: string };
+  | { type: "companion_chat"; body: string }
+  | { type: "companion_expression"; expression: import("./companion").CompanionExpression }
+  | { type: "companion_point_seen"; pointId: string }
+  | { type: "companion_listening"; command: import("./companion").ListeningCommand };
 
 export type CompanionServerMessage =
+  | CompanionRichServerMessage
   | { type: "companion_status"; occupied: boolean }
   | { type: "companion_presence"; users: string[] }
   | { type: "companion_joined"; userId: string; users: string[] }
@@ -347,6 +351,12 @@ export type CompanionServerMessage =
   | { type: "companion_emoji"; userId: string; emoji: string; edge: "left" | "right"; y: number; at: number }
   | { type: "companion_chat"; id: string; userId: string; handle: string; body: string; at: number }
   | { type: "companion_chat_history"; messages: Array<{ id: string; userId: string; handle: string; body: string; at: number }> };
+
+export type CompanionRichServerMessage =
+  | { type: "companion_expression"; event: import("./companion").CompanionExpressionRecord }
+  | { type: "companion_expression_history"; events: import("./companion").CompanionExpressionRecord[] }
+  | { type: "companion_point_seen"; pointId: string; userId: string; handle: string }
+  | { type: "companion_listening_state"; state: import("./companion").CompanionListeningState; serverAt: number; error?: string };
 
 export interface LiveMessage {
   id: string;
@@ -364,3 +374,5 @@ export interface SkillNode {
   progress: number;
   state: "locked" | "seen" | "sparked" | "contributed" | "recognized";
 }
+
+export * from "./companion";

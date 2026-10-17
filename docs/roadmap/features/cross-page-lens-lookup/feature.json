@@ -1,0 +1,100 @@
+{
+  "id": "cross-page-lens-lookup",
+  "title": "Cross-page Lens Reference Lookup",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 85,
+  "currentStage": "Cross-page and same-page verification",
+  "resumePoint": "Server GET by Lens id, rate limiting, page-title storage, a read-only reference-preview response, extension bridge, loading/unavailable display, caching, and return navigation are in the worktree. Typecheck, full tests, focused lookup tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.",
+  "nextActions": [
+    "Verify same-page and cross-page navigation, missing/deleted refs, and SPA page changes in the extension",
+    "Check anonymous source preview and return behavior with real authenticated Lens data"
+  ],
+  "lastWorkedAt": "2026-10-08",
+  "summary": "Resolve `[[lens:id]]` references when the referenced Lens is not on the current page.",
+  "why": "Lens references are first-class; cross-page lookup makes the reference graph more useful without exposing Atlas UI.",
+  "scope": [
+    "Server lookup route",
+    "Lookup response carries the referenced Lens's full source page URL and title",
+    "Bounded, rate-limited lookup over non-enumerable Lens ids",
+    "Anonymous Lens author display redacted in the cross-page response while server-side authorship is preserved",
+    "Disabled and loading chip states",
+    "Small referenced Lens preview and return navigation",
+    "Searchable Lens insertion in the composer, without formal relationship labels"
+  ],
+  "outOfScope": [
+    "Visible knowledge graph UI",
+    "Atlas node editor",
+    "Recommendation feed",
+    "Formal reply, supplement, or rebuttal relationship types"
+  ],
+  "stages": [
+    {
+      "id": "lookup-contract",
+      "title": "Id-enumeration and anonymity contract",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "server-and-bridge",
+      "title": "Server lookup and extension bridge",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "reference-navigation",
+      "title": "Preview states and return navigation",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "verification",
+      "title": "Cross-page and same-page verification",
+      "status": "now",
+      "updatedAt": "2026-09-25"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-09-25",
+      "kind": "design",
+      "text": "Kept citations as free-form user expression, with lookup and navigation but no formal Lens relationship labels. Coordinated with composer insertion in the Lens Content Experience plan."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Promoted to now at user request. Lookup/access contract is the first active stage; implementation progress remains zero."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "decision",
+      "text": "Settled the cross-page privacy boundary: the lookup response returns the referenced Lens's full source page URL and title. The owner explicitly accepted the consequence that any holder of a Lens id can see that Lens's source page URL. This is no longer an open question. Two requirements remain and are a separate abuse surface from the privacy choice: the lookup must be bounded and rate-limited over non-enumerable Lens ids, and anonymous Lens author display must be redacted in the cross-page response while server-side authorship is preserved."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "verification",
+      "text": "Implemented authenticated, rate-limited Lens-id lookup with source page URL/title and anonymous author redaction, plus extension bridge and cross-page card navigation. Full typecheck and test suite and focused server lookup tests pass. Multi-level and real-page extension smoke checks remain open; image-anchored previews are deferred."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "progress",
+      "text": "Fixed from a real-browser walkthrough: unresolved refs no longer show raw ids (one shared label helper for composer and card); Back now restores real previous-state snapshots instead of reusing appended child ids; cross-page \"Open source page\" now lands on the target Lens. Landing goes through the service worker (new tab with the unchanged source URL plus a one-shot per-tab pending landing in chrome.storage.session) so host URLs and hash routes are never modified. Also fixed an anchoring boundary bug in flatOffsetsToRange. Typecheck and 51 extension tests pass; live service-worker tab handoff still needs a loaded-extension smoke. The append-below + Back pattern is being replaced by an in-card Peek/Push view stack."
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens content experience plan",
+      "href": "./features/lens-content-experience.md"
+    },
+    {
+      "label": "Related: Composer Markdown Preview (cross-page preview reuses the preview renderer)",
+      "href": "./roadmap.md#composer-markdown-preview"
+    },
+    {
+      "label": "Related: Image-Region Lens Annotations (deferred; image-anchored previews are future work)",
+      "href": "./roadmap.md#image-region-lens-annotations"
+    }
+  ],
+  "updatedAt": "2026-10-08",
+  "order": 10
+}

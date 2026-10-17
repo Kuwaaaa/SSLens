@@ -1,0 +1,95 @@
+{
+  "id": "composer-markdown-preview",
+  "title": "Composer Markdown Preview",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 85,
+  "currentStage": "Lightweight actions, local drafts, and verification",
+  "resumePoint": "Shared renderer, edit/preview/split modes, reference insertion, Markdown actions, and local drafts are implemented in the worktree. Typecheck, full tests, and the HTTP beta production build pass; a loaded browser extension was unavailable for manual interaction verification.",
+  "nextActions": [
+    "Manual browser smoke for edit/preview/split, caret and scroll preservation, draft recovery, and publish",
+    "Add targeted composer tests for draft and insertion edge cases where feasible"
+  ],
+  "lastWorkedAt": "2026-09-25",
+  "summary": "Give Lens authors an optional, faithful Markdown preview before publishing without slowing down quick comments.",
+  "why": "Authors need to see the actual Lens reading experience, including references and anchor context, without slowing down quick comments.",
+  "scope": [
+    "Optional edit/preview toggle using the published Lens renderer and reference presentation",
+    "Preserve draft, caret, selection, and scroll when switching views",
+    "Responsive side-by-side preview where space allows, with anchor-context preview",
+    "Discoverable Lens reference insertion, lightweight Markdown actions, and local draft recovery",
+    "Keep quick Lens creation fast"
+  ],
+  "outOfScope": [
+    "Full rich-text or WYSIWYG editor",
+    "Image uploads",
+    "Tables unless real usage asks for them"
+  ],
+  "stages": [
+    {
+      "id": "preview-parity",
+      "title": "Published-card preview parity",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "authoring-flow",
+      "title": "Preserved editing state and responsive preview",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "reference-insertion",
+      "title": "Reference insertion and preview feedback",
+      "status": "done",
+      "updatedAt": "2026-09-25"
+    },
+    {
+      "id": "drafts-and-qa",
+      "title": "Lightweight actions, local drafts, and verification",
+      "status": "now",
+      "updatedAt": "2026-09-25"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-09-25",
+      "kind": "design",
+      "text": "Expanded preview from a simple Markdown toggle to an optional, faithful Lens-reading preview; kept quick publishing and Markdown source editing. Implementation checklist is in the Lens Content Experience feature note."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Promoted to now at user request. First active stage is published-card preview parity; implementation progress remains zero until code work is verified."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "verification",
+      "text": "Implemented shared Lens body rendering and optional edit/preview/split authoring with Markdown actions, reference insertion, and local draft recovery. Full typecheck and test suite pass. Manual extension interactions remain unverified; image drawing-layer preview is deferred with image-region annotations."
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens reading design",
+      "href": "./product/lens-reading-design.md"
+    },
+    {
+      "label": "Lens content experience plan",
+      "href": "./features/lens-content-experience.md"
+    },
+    {
+      "label": "Related: Image-Region Lens Annotations (deferred; drawing-layer preview is future work)",
+      "href": "./roadmap.md#image-region-lens-annotations"
+    },
+    {
+      "label": "Related: Cross-page Lens Reference Lookup (preview must show unresolved and cross-page references)",
+      "href": "./roadmap.md#cross-page-lens-reference-lookup"
+    },
+    {
+      "label": "Follow-up: Composer Authoring Refresh (replaces the edit/preview/split control and reference button layout)",
+      "href": "./roadmap.md#composer-authoring-refresh"
+    }
+  ],
+  "updatedAt": "2026-09-25",
+  "order": 5
+}

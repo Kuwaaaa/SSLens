@@ -1,0 +1,28 @@
+{
+  "id": "persistent-lounge",
+  "title": "Persistent Lounge",
+  "status": "deferred",
+  "phase": "Future Ecosystem",
+  "progress": 0,
+  "currentStage": "Deferred",
+  "summary": "A durable social space may exist later, but page-bound Lens cards remain the current beta center.",
+  "why": "Durable Lounge history could compete with Lens as the page memory before the core participation loop is validated.",
+  "scope": [
+    "Keep product thinking available",
+    "Revisit only after page Lens participation is stable"
+  ],
+  "outOfScope": [
+    "Durable Lounge chat in current beta",
+    "Replacing Lens cards as page memory"
+  ],
+  "stages": [],
+  "updates": [],
+  "links": [
+    {
+      "label": "Persistent Lounge design",
+      "href": "./product/persistent-lounge-design.md"
+    }
+  ],
+  "updatedAt": "2026-07-27",
+  "order": 16
+}

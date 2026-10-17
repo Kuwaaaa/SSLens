@@ -16,6 +16,10 @@ import { type Lens, type LensType } from "@lumen/schema";
 import { applyDraftHighlight, clearAllHighlights, clearDraftHighlight, highlightLensEntry } from "../marker";
 import { BloomLayer } from "../shapes";
 import { useBloomRuntime } from "./bloom/useBloomRuntime";
+import { createAnchor, restoreAnchor } from "@lumen/anchoring";
+import type { CompanionExpressionRecord, ListeningCommand } from "@lumen/schema";
+import { useCompanionAudio } from "./companion/useCompanionAudio";
+import { CompanionExpressionLayer } from "./components/CompanionExpressionLayer";
 import { useCompanionRoom } from "./companion/useCompanionRoom";
 import {
   ClusterHeatOverlay,
@@ -35,7 +39,10 @@ import {
   preferredLensIdAtPoint,
 } from "./lens-room/active-stack";
 import { useAnchorRegistry } from "./lens-room/anchor-registry";
-import { useLensReferenceLookup } from "./lens-room/useLensReferenceLookup";
+import { useLensReferenceLookup } from "../features/lens-authoring/useLensReferenceLookup";
+import { publishSelection } from "../features/lens-authoring/surface";
+import { reanchorError as formatReanchorError } from "../features/lens-authoring/model";
+import { webpageAuthoringSurface } from "./surface/webpage-authoring";
 import { waitForLandingLens } from "./lens-room/lens-landing";
 import { openLensSourcePage, takePendingLensLanding } from "../shared/lens-landing-proxy";
 import { KEPT_STORE_KEY, type KeptItem, parseKeptStore } from "../shared/kept-store";
@@ -120,6 +127,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const [reanchorError, setReanchorError] = useState<string | null>(null);
   const [keptItems, setKeptItems] = useState<KeptItem[]>([]);
   const {
+    expressions: companionExpressions,
     active: companionActive,
     emojiBursts,
     chatOpen,
@@ -141,7 +149,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     lenses,
     visibleLenses,
     clusterableLenses,
-    draftOverlapLenses,
     handleLensCreated,
     handleLensAnchorUpdated,
     handleLensDeleted,
@@ -156,7 +163,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     canonical,
     lumenHidden,
     readingMode,
-    draft,
     anchorRegistry: {
       orphanIds,
       getRange,
@@ -169,14 +175,15 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     },
     onAuthRejected: handleAuthRejected,
   });
+  const webpageDraftScope = window.location.href;
+  const authoringSurface = useMemo(() => webpageAuthoringSurface(webpageDraftScope, getRange, orphanIds), [getRange, orphanIds, webpageDraftScope]);
+  const draftOverlapLenses = useMemo(() => draft ? lenses.filter(lens => authoringSurface.overlaps(draft, lens)) : [], [draft, lenses, authoringSurface]);
+  const roomActiveLensStack = useMemo(() => lensesForActiveStack(activeLens, lenses), [activeLens, lenses]);
   const { knownLenses, unavailableLensIds, resolveReference } = useLensReferenceLookup({
     token,
     roomId,
-    lenses,
-    clusterableLenses,
-    activeLens,
-    getRange,
-    composerBody: composerReferenceBody,
+    knownLenses: lenses,
+    referenceBodies: [...roomActiveLensStack.map(lens => lens.body), composerReferenceBody],
   });
   const [panelOpen, setPanelOpen] = useState(false);
   useEffect(() => {
@@ -370,8 +377,12 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   });
 
   async function publish(input: { type: LensType; body: string; tags: string[]; anonymous: boolean }) {
-    if (!token || !draft) return;
-    await publishLensDraft(input, draft.range);
+    if (!token) throw new Error("401 Unauthorized");
+    if (!draft) throw new Error("Select text before publishing.");
+    await publishSelection(authoringSurface, draft, input, publishLensDraft, handleAuthRejected);
+  }
+
+  function finishPublish() {
     setComposerOpen(false);
     setComposerHasContent(false);
     setDraft(null);
@@ -388,16 +399,20 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       setDraft(null);
       window.getSelection()?.removeAllRanges();
     } catch (e) {
-      const message = e instanceof Error ? e.message : String(e);
-      setReanchorError(
-        message.includes("403")
-          ? "Only the original author or an operator can re-anchor this Lens."
-          : message,
-      );
+      setReanchorError(formatReanchorError(e));
     } finally {
       setReanchorBusy(false);
     }
   }
+
+  const sendListening = useCallback((command: ListeningCommand) => {
+    if (companionActive && wsBridge.connected) wsBridge.send({type:"companion_listening", command});
+  }, [companionActive, wsBridge.connected, wsBridge.send]);
+  const companionAudio = useCompanionAudio(companionExpressions.listening, companionActive && !lumenHidden, wsBridge.connected, companionExpressions.serverOffset, sendListening);
+  const selectionAnchor = useMemo(() => {
+    if (!draft || !companionActive || draft.text.length > 2000) return null;
+    try { return createAnchor(draft.range); } catch { return null; }
+  }, [draft, companionActive]);
 
   const highlightEntry = useCallback((id: string | null) => highlightLensEntry(id ? getRange(id) : null), [getRange]);
 
@@ -407,11 +422,21 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   if (!token) return <NoTokenHint />;
 
   const activeLensStack = activeLens
-    ? lensesForActiveStack(activeLens, knownLenses)
+    ? [activeLens.rootId, ...activeLens.clusterIds]
+        .map(id => roomActiveLensStack.find(lens => lens.id === id) ?? knownLenses.find(lens => lens.id === id))
+        .filter((lens): lens is Lens => !!lens)
     : [];
   const activeLensRange = activeLens ? getRange(activeLens.rootId) : null;
   const activeLensClusterCount = activeLens ? activeLens.clusterIds.length + 1 : 0;
   const companionConnected = wsBridge.connected;
+  const locatePoint = (event: CompanionExpressionRecord) => {
+    if (event.kind !== "point" || companionExpressions.policy !== "all") return;
+    const range = restoreAnchor(event.anchor);
+    if (range) { scrollRangeIntoView(range); companionExpressions.replay(event); }
+  };
+  const acknowledgePoint = (pointId: string) => {
+    if (companionActive && companionConnected) wsBridge.send({type:"companion_point_seen", pointId});
+  };
 
   function jumpToLensAnchor(id: string) {
     const range = getRange(id);
@@ -477,6 +502,16 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       />
       {panelOpen && (
         <InfoPanel
+          companionControls={{
+            selection: selectionAnchor, policy: companionExpressions.policy, setPolicy: companionExpressions.setPolicy,
+            muted: companionExpressions.muted, toggleMute: companionExpressions.toggleMute,
+            history: companionExpressions.history, seen: companionExpressions.seen,
+            onExpression: expression => companionExpressions.sendExpression(wsBridge.send, companionConnected, expression),
+            onReplay: companionExpressions.replay, onLocate: locatePoint, onSeen: acknowledgePoint,
+            onPreview: fx => companionExpressions.replay({kind:"fx", fx, id:crypto.randomUUID(), userId:currentUser?.userId ?? "local", handle:"you", at:Date.now()}),
+            listening: companionExpressions.listening, listeningError: companionExpressions.listeningError,
+            onListening: sendListening, audio: companionAudio,
+          }}
           total={lenses.length}
           orphanLenses={lenses.filter((l) => orphanIds.has(l.id))}
           currentLens={activeLensStack[activeLensStack.length - 1] ?? null}
@@ -531,7 +566,9 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       )}
       {composerOpen && draft && !reanchorTargetId && (
         <ComposerPanel
+          authorHandle={token ? currentUser?.handle : null}
           draft={draft}
+          draftScope={authoringSurface.draftScope}
           referenceLenses={lenses}
           knownLenses={knownLenses}
           currentRoomId={roomId}
@@ -546,6 +583,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
             setDraft(null);
           }}
           onSubmit={publish}
+          onPublished={finishPublish}
         />
       )}
       {activeLens && activeLensStack.length > 0 && (
@@ -581,7 +619,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       {blooms.map((b) => (
         <BloomLayer key={b.id} spec={b.spec} onComplete={() => removeBloom(b.id)} />
       ))}
-      <CompanionEmojiLayer bursts={emojiBursts} />
+      <CompanionEmojiLayer bursts={companionActive && companionConnected ? emojiBursts : []} />
+      <CompanionExpressionLayer live={readingMode === "full" && companionConnected ? companionExpressions.live : []} onLocate={locatePoint} onSeen={acknowledgePoint} />
     </>
   );
 }

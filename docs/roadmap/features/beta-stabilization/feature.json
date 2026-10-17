@@ -1,0 +1,86 @@
+{
+  "id": "beta-stabilization",
+  "title": "Beta Stabilization",
+  "status": "ongoing",
+  "phase": "Phase A",
+  "progress": 62,
+  "currentStage": "Dogfood and verification",
+  "summary": "Keep the current page-bound Lens loop stable before inviting more users.",
+  "why": "The current beta hypothesis depends on reliable Lens creation, anchoring, reading modes, and companion opt-in behavior.",
+  "notePath": "./roadmap/features/beta-stabilization/note.md",
+  "resumePoint": "Continue with manual smoke testing and backup/observability review before inviting more beta users.",
+  "nextActions": [
+    "Run focused automated tests",
+    "Run the manual smoke checklist from project status",
+    "Review open reports",
+    "Decide the backup and observability minimum for broader beta use"
+  ],
+  "lastWorkedAt": "2026-09-22",
+  "scope": [
+    "Keep production API-base build guard working",
+    "Keep canonicalization tests passing",
+    "Re-test companion mode after service-worker or WebSocket changes",
+    "Review open reports through the operator queue",
+    "Back up local and server data before broader beta use"
+  ],
+  "outOfScope": [
+    "Durable Lounge history",
+    "Atlas UI",
+    "Public reputation systems"
+  ],
+  "stages": [
+    {
+      "id": "current-loop",
+      "title": "Current Lens loop",
+      "status": "done",
+      "updatedAt": "2026-05-06"
+    },
+    {
+      "id": "manual-smoke",
+      "title": "Manual smoke tests",
+      "status": "now",
+      "updatedAt": "2026-07-27"
+    },
+    {
+      "id": "backup",
+      "title": "Backup and observability review",
+      "status": "next"
+    },
+    {
+      "id": "ops-hardening",
+      "title": "Ops hardening plan recorded",
+      "status": "next",
+      "updatedAt": "2026-09-22"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-05-06",
+      "kind": "status",
+      "text": "Project status moved to pre-release beta stabilization."
+    },
+    {
+      "date": "2026-07-27",
+      "kind": "roadmap",
+      "text": "Added to the public roadmap as the active stabilization track."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "plan",
+      "text": "Long-term dev/ops audit produced a prioritized hardening plan at docs/features/beta-ops-hardening.md. Phases: (1) WAL-safe scheduled backup + offsite keys.json + token recovery; (2) CI workflow; (3) WS revocation/expiry re-check; (4) observability (fix /api/status false-positive writability probe, slow-request logging, windowed error rate, WS close-code logs); (5) config fail-fast + request-body cap + WS rate/abuse guards + rate-limit IP attribution; (6) moderation audit table + Biome + dep pinning + server tests. ARCHITECTURE.md/.zh.md corrected: Litestream marked planned (not shipped) to match apps/server/README.md."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Moved from now to the new ongoing category so continuous stabilization work is not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: stabilization stays always-active work, it simply no longer competes for a now slot."
+    }
+  ],
+  "links": [
+    {
+      "label": "Project status",
+      "href": "./project-status.md"
+    }
+  ],
+  "updatedAt": "2026-09-25",
+  "order": 0
+}

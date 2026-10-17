@@ -1,0 +1,113 @@
+{
+  "id": "composer-authoring-refresh",
+  "title": "Composer Authoring Refresh",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 90,
+  "currentStage": "Composer tests, theme checks, and manual smoke",
+  "resumePoint": "Composer behavior fixes, footer-row layout, collapsed formatting menu, reference/anonymous/preview toggles, responsive split preview, draft discard, proportional auto-growing textarea, and readable publish errors are implemented. Typecheck, 26 extension tests, and the HTTPS production build pass. The current environment had no browser instance, so loaded-extension desktop/narrow visual smoke remains.",
+  "nextActions": [
+    "Load the extension and smoke-test outside click, auto-grow, format insertion, reference insertion, anonymous mode, preview, draft restore/discard, publish, and anchor scrolling",
+    "Check the footer at narrow viewport widths and both themes",
+    "Get owner visual review and make any final spacing adjustments"
+  ],
+  "summary": "Make writing a Lens feel like leaving a quick note beside a passage, not opening a document editor: tools recede into one footer row and the visual system is unified.",
+  "why": "The product frame says cards must feel human and quick publishing comes first, and that no Lens should feel like document editing. Today a user has to read past a three-way view switch, a technical label, a monospace box, and a row of tools before writing a one-line joke. The amber 'Lens already here' warning also frames other people's presence, which is the point of lumen, as a problem.",
+  "scope": [
+    "Behavior: outside click does not close the composer when the draft is non-empty (collapse or keep open instead of silently relying on autosave)",
+    "Behavior: proportional body font, a short writing prompt as placeholder, textarea starts at two lines and auto-grows; drop manual resize",
+    "Behavior: replace raw system error strings with human-readable messages",
+    "Layout: one footer row with Format (Aa), Reference ([[), Anonymous, and Preview toggles on the left and Cancel / Publish on the right",
+    "Layout: the six format buttons collapse behind Aa; the word 'link' becomes an icon consistent with the others",
+    "Layout: remove the full-width 'Insert reference' button; hide the reference toggle when the page has no other Lens; keep [[ typing as the trigger",
+    "Layout: an icon Anonymous toggle with tooltip replaces the 'Post as Anonymous' checkbox",
+    "Layout: remove the Edit / Preview / Side by side control; preview is an off-by-default toggle that splits side by side automatically when width allows",
+    "Layout: remove the 'Body' label",
+    "Layout: replace the amber overlap warning with a quiet top line such as '3 others wrote here · peek', with correct pluralization",
+    "Layout: move 'Local draft restored' to the top and add a discard action",
+    "Layout, open: the mockup shows the selected passage as a faint quote line at the top; the owner declined the matching behavior fix, so confirm at mockup review",
+    "Visual: reduce corner radii from six values (14/10/8/7/6/4px) to two or three",
+    "Visual: body text at least 14px; stop using 10-12px for primary content",
+    "Visual: a single accent colour; the amber palette goes away with the overlap warning",
+    "Keep existing preview parity, reference insertion, and local draft behavior from Composer Markdown Preview"
+  ],
+  "outOfScope": [
+    "New keyboard shortcuts (Ctrl/Cmd+Enter to publish, Escape to close); declined by the owner for now",
+    "Keeping the composer visible when the anchored selection scrolls off screen; declined by the owner for now",
+    "Showing the selected passage while editing as a behavior fix; declined for now (see the open scope note on the quote line)",
+    "Section 17 grazing marks applied to the composer quote line; optional idea, not part of this plan",
+    "Full rich-text or WYSIWYG editor",
+    "Changes to the published Lens card design"
+  ],
+  "stages": [
+    {
+      "id": "behavior-fixes",
+      "title": "Behavior fixes",
+      "status": "done",
+      "updatedAt": "2026-09-28"
+    },
+    {
+      "id": "layout-mockup",
+      "title": "Static layout mockup and owner review",
+      "status": "done",
+      "updatedAt": "2026-09-28"
+    },
+    {
+      "id": "layout-implementation",
+      "title": "Footer-row layout in the composer",
+      "status": "done",
+      "updatedAt": "2026-09-28"
+    },
+    {
+      "id": "visual-unification",
+      "title": "Radius, type scale, and accent unification",
+      "status": "done",
+      "updatedAt": "2026-09-28"
+    },
+    {
+      "id": "verification",
+      "title": "Composer tests, theme checks, and manual smoke",
+      "status": "now",
+      "updatedAt": "2026-09-28"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-09-28",
+      "kind": "design",
+      "text": "Plan agreed with the owner. Of six proposed behavior fixes, three were kept (outside-click safety, writing font and placeholder with auto-grow, readable errors); shortcuts, showing the passage while editing, and off-screen persistence were declined for now. The footer-row layout and visual unification were accepted as proposed."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "priority",
+      "text": "Promoted to now at the owner's request. Behavior fixes are the first active stage; implementation progress remains zero."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "progress",
+      "text": "Implemented the authoring refresh: non-empty drafts survive outside clicks; the body uses a proportional auto-growing textarea and readable errors; Edit/Preview/Split and Body chrome were replaced by a compact footer with collapsed formatting, reference, anonymous, and preview controls; overlap and restored-draft states were quieted; responsive split preview and existing Markdown/reference/draft behavior were preserved. Added focused behavior and error tests. Typecheck, 26 extension tests, and the HTTPS production build pass; loaded-extension visual smoke remains because no browser instance was available."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "design",
+      "text": "Owner revised two 2026-09-28 decisions as part of Lens Surface Refresh phase 4: footer text buttons (Aa / [[ / Anon / Preview) become icon buttons with tooltips and the Anonymous toggle moves into a \"Posting as @handle / anonymously\" identity line; the passage quote stays hidden while editing but is shown in Preview, which now renders exactly like the published card. All other behaviour from this feature is kept."
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens content experience plan",
+      "href": "./features/lens-content-experience.md"
+    },
+    {
+      "label": "UI design language",
+      "href": "./product/ui-design-language.md"
+    },
+    {
+      "label": "Depends on: Composer Markdown Preview (manual smoke should land before its controls are replaced)",
+      "href": "./roadmap.md#composer-markdown-preview"
+    }
+  ],
+  "updatedAt": "2026-10-08",
+  "lastWorkedAt": "2026-10-08",
+  "order": 6
+}

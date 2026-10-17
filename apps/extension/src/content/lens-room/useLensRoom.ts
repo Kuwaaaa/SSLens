@@ -2,9 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Lens, LensType, ReactionKind, ReadingMode } from "@lumen/schema";
 
 import { fetchLensesForRoom } from "../../shared/api-proxy";
-import type { SelectionDraft } from "../types";
 import { mergeLensLists, shouldShowInMode } from "../lens-model";
-import { rangesOverlap } from "./active-stack";
 import {
   appendCreatedLens,
   applyReactionResult,
@@ -13,7 +11,7 @@ import {
   upsertAnchorUpdatedLens,
 } from "./lens-events";
 import {
-  publishLens,
+  publishLensAtAnchor,
   reanchorLens,
   reportLensById as reportLensCommand,
   toggleLensReaction,
@@ -36,7 +34,6 @@ interface UseLensRoomInput {
   canonical: string;
   lumenHidden: boolean;
   readingMode: ReadingMode;
-  draft: SelectionDraft | null;
   anchorRegistry: AnchorRegistryApi;
   onAuthRejected: () => void | Promise<void>;
 }
@@ -54,7 +51,6 @@ export function useLensRoom({
   canonical,
   lumenHidden,
   readingMode,
-  draft,
   anchorRegistry,
   onAuthRejected,
 }: UseLensRoomInput) {
@@ -105,15 +101,6 @@ export function useLensRoom({
     [lenses, lumenHidden, orphanIds],
   );
 
-  const draftOverlapLenses = useMemo(() => {
-    if (!draft) return [];
-    return lenses.filter((lens) => {
-      if (orphanIds.has(lens.id)) return false;
-      const range = getRange(lens.id);
-      return range ? rangesOverlap(draft.range, range) : false;
-    });
-  }, [draft, lenses, orphanIds, getRange]);
-
   const handleLensCreated = useCallback((lens: Lens): Range | null => {
     let restoredRange: Range | null = null;
     if (!hasRange(lens.id)) {
@@ -140,26 +127,10 @@ export function useLensRoom({
     setLenses((prev) => applyReactionUpdate(prev, lensId, reactions));
   }, []);
 
-  const publish = useCallback(async (input: PublishInput, range: Range) => {
-    if (!token) return;
-    try {
-      await publishLens({
-        token,
-        roomId,
-        canonical,
-        range,
-        type: input.type,
-        body: input.body,
-        tags: input.tags,
-        anonymous: input.anonymous,
-      });
-    } catch (err) {
-      if (err instanceof Error && err.message.includes("createLens 401")) {
-        await onAuthRejected();
-      }
-      throw err;
-    }
-  }, [token, roomId, canonical, onAuthRejected]);
+  const publish = useCallback(async (input: PublishInput, anchor: Lens["anchor"]) => {
+    if (!token) throw new Error("401 Unauthorized");
+    await publishLensAtAnchor({ ...input, token, roomId, canonical }, anchor);
+  }, [token, roomId, canonical]);
 
   const reanchor = useCallback(async (lensId: string, range: Range): Promise<Lens | null> => {
     if (!token) return null;
@@ -184,7 +155,6 @@ export function useLensRoom({
     lenses,
     visibleLenses,
     clusterableLenses,
-    draftOverlapLenses,
     handleLensCreated,
     handleLensAnchorUpdated,
     handleLensDeleted,

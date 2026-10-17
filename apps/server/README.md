@@ -48,8 +48,9 @@ original Lens author or an operator. `DELETE /api/lenses/:id` is operator-only
 and also removes reports/reactions for that Lens. Configure operators with
 comma-separated `LUMEN_OPERATOR_USER_IDS` or `LUMEN_OPERATOR_HANDLES`.
 Roadmap is intentionally not part of the lumen server. Use `bun run
-dev:roadmap` for local roadmap preview and `docs/roadmap.json` as the roadmap
-snapshot.
+dev:roadmap` for local REST CRUD and preview. Canonical feature state lives in
+`docs/roadmap/features/<id>/feature.json`; `docs/roadmap.json` is a generated
+overview index. Roadmap API/MCP do not use the lumen server or its database.
 
 Write routes have a small in-memory rate limiter as beta abuse protection.
 Companion chat and emoji also have per-user WebSocket throttles. These limits

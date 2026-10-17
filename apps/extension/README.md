@@ -78,12 +78,16 @@ Open **Open PDF reader** from the popup. This is an explicit extension page, not
 an injected native-viewer replacement. Local files and public HTTP(S) URLs are
 supported without fixed size/page gates. Local files use slice-based range reads;
 remote hosts use HTTP ranges or an explicitly disclosed complete-download fallback.
-Only a viewport window of page components is mounted. Text-based PDFs use
+Only a viewport window of page components is mounted, with two additional pages
+preloaded before and after the visible range. Text-based PDFs use
 PDF.js's own text layer;
 scanned text has no Lens anchoring without OCR, which is out of scope.
 
-Reading is local by default. Joining the public Lens room requires explicit
-consent. Posting shares selected text, context, page location and comment, never
+Public Lens is on by default when a PDF opens. Room loading starts automatically
+when document identity and authentication are ready; there is no separate join or
+consent step. A non-blocking notice explains the public-content boundary. Unsigned
+readers can read and draft but must sign in to publish. Posting shares selected
+text, context, page location and comment, never
 PDF bytes, local filenames/paths or source URLs. Room identity uses a versioned
 file-size plus head/middle/tail sample fingerprint.
 Unsampled changes in equally sized files can share a room; this is not an integrity

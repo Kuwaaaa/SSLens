@@ -442,3 +442,68 @@ CSS 通过 `?inline` 被打入 content script bundle —— **改 CSS 需要重�
 | CSS Custom Highlight API（MDN） | https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API | Interop 2026 |
 | W3C Web Annotation Data Model | https://www.w3.org/TR/annotation-model/ | 2017 起为 REC |
 | ClearURLs 规则（URL 规范化） | https://github.com/ClearURLs/Rules | 活跃 |
+
+
+## 14. 深模块与纵向职责归属
+
+lumen 采用以领域为中心的深模块，避免在整个项目中堆叠浅层技术分层。深模块拥有明确的领域边界，
+包括数据模型、不变量、校验、用例和测试，并向调用方暴露小而稳定的接口。目录结构是职责归属的结果，
+模块应隐藏实现选择，让调用方依赖稳定契约；不要创建仅转发调用的 manager、service 或 adapter。
+
+### 模块规则
+
+- 每个领域模块拥有自己的领域数据和不变量。
+- HTTP、MCP、CLI 和 React 组件是适配层，不重复领域规则，也不写入其他模块的私有状态。
+- 跨模块调用通过公开入口，不依赖内部文件路径。
+- 共享包保持小巧、依赖轻量；不是每个辅助函数都需要独立模块。
+- 按领域和变化频率纵向组织功能代码，不只按 controller/service/repository 类型分层。
+- 优先生成索引和投影，避免重复维护可变状态。
+- 公开契约仍然有效时，模块内部更换持久化、渲染或传输方式不应要求调用方同步修改。
+
+### 数据密集型模块
+
+对于包含独立实体、笔记、历史记录或资源的集合，可采用索引加实体目录的布局：
+
+```text
+module/
+  index.json                  # 生成的概览与位置索引
+  entities/<id>/
+    entity.json               # 实体的权威结构化数据
+    note.md                   # 按需保留的人类可读上下文
+    assets/                   # 实体拥有的辅助资源
+  repository.ts               # 存储边界
+  export.ts                   # 生成投影
+```
+
+索引用于浏览与导航，不是完整的事实来源；实体文件拥有结构化事实。调用方通过 repository 或领域 API 访问，
+使 JSON、SQLite 等持久化选择的变化不会泄漏到应用其他部分。完整模块的职责归属不意味着在同一文件混合领域逻辑、
+IO、UI 与传输；这种布局只适用于需要它的数据实体，不是全项目的目录规范，也不应据此迁移无关功能。
+
+### Roadmap 参考实现
+
+```text
+docs/roadmap.json                       # 生成的概览索引
+docs/roadmap/features/<id>/feature.json # 功能的权威数据源
+docs/roadmap/features/<id>/note.md      # 深入上下文
+```
+
+本地 REST 与 MCP 共用同一 roadmap 数据层，可以读写功能，但不各自维护规则，也不手工同步索引。
+roadmap.md 是供 agent 阅读的生成投影，HTML 页面是渲染投影。
+领域逻辑独立于 IO、UI 和传输，完整的职责归属不要求把这些实现混在同一文件。
+
+Roadmap 的 model 负责校验，store 负责写入与锁，projection 负责格式化，
+HTTP/MCP 负责协议。既有 ID、功能上下文和本地预览入口保持不变，概览改为生成投影。
+剩余权衡是文件系统的简单性与事务持久性：功能文件原子写入，
+但索引和 Markdown 的重建依靠可恢复性，并非跨文件事务。
+
+### 边界检验
+
+引入模块前先问：
+
+1. 它是否拥有真实的领域不变量或数据边界？
+2. 它能否暴露小而稳定的公开接口？
+3. 它是否隐藏了原本会扩散到多个调用方的变化？
+4. 它能否独立测试？
+5. 它是否降低耦合，而不是增加转发层？
+
+如果多数答案是否定的，先把代码留在本地，直到出现有意义的边界。

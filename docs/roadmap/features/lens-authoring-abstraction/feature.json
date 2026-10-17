@@ -1,0 +1,127 @@
+{
+  "id": "lens-authoring-abstraction",
+  "title": "Lens Authoring Abstraction",
+  "status": "shipped",
+  "phase": "Extension Architecture",
+  "progress": 100,
+  "currentStage": "Completed: shared authoring and acceptance",
+  "summary": "Webpage and PDF share Composer state/editing, ordered session drafts, reference lookup and publish lifecycle through minimal Surface adapters; both host migrations and automated acceptance are complete.",
+  "why": "Composer UI, draft persistence and preview already share an implementation. Host orchestration still diverges, and debounced drafts can lose recent input on unmount. Fix those defects before extracting a reusable authoring boundary.",
+  "scope": [
+    "Phase 0: characterize webpage/PDF authoring behavior and existing contracts",
+    "Phase A: shared reference lookup with explicit scan sources, request isolation and retry semantics",
+    "Phase A: session draft writer, ordered flush/clear and PDF view-change draft preservation",
+    "Phase B: Surface-aware overlap, readable re-anchor errors and PDF auth-rejected alignment",
+    "Checkpoint: size the required shared boundary without canceling extraction",
+    "Phase C: shared Composer model, persistence and publish lifecycle; webpage first, PDF second",
+    "Phase D: remove duplicate authoring orchestration while retaining host reader/active/re-anchor state",
+    "Focused model, concurrency, integration and browser acceptance"
+  ],
+  "outOfScope": [
+    "Server schema/API, room identity or existing draft key/TTL changes",
+    "Companion, LensCard or re-anchor workflow rewrite; no new re-anchor command abstraction",
+    "Global state management or a universal Surface runtime",
+    "Image annotation, EPUB or future Surface implementation",
+    "Cross-tab draft conflict resolution or crash-proof persistence guarantees"
+  ],
+  "stages": [
+    {
+      "id": "contract-characterization",
+      "title": "Phase 0: Contract and characterization",
+      "status": "done"
+    },
+    {
+      "id": "reference-lookup",
+      "title": "Phase A: Shared reference lookup",
+      "status": "done"
+    },
+    {
+      "id": "draft-safety",
+      "title": "Phase A: Draft ordering and PDF view-change safety",
+      "status": "done"
+    },
+    {
+      "id": "behavior-alignment",
+      "title": "Phase B: Overlap, errors and authentication",
+      "status": "done"
+    },
+    {
+      "id": "boundary-checkpoint",
+      "title": "Checkpoint: Size the required shared boundary",
+      "status": "done"
+    },
+    {
+      "id": "composer-model-drafts",
+      "title": "Phase C: Shared Composer model and session persistence",
+      "status": "done"
+    },
+    {
+      "id": "surface-command-adapters",
+      "title": "Phase C: Minimal Surface and publish adapters",
+      "status": "done"
+    },
+    {
+      "id": "webpage-migration",
+      "title": "Phase C: Webpage migration and regression",
+      "status": "done"
+    },
+    {
+      "id": "pdf-migration",
+      "title": "Phase C: PDF migration and regression",
+      "status": "done"
+    },
+    {
+      "id": "orchestration-cleanup",
+      "title": "Phase D: Remove duplicate orchestration",
+      "status": "done"
+    },
+    {
+      "id": "acceptance",
+      "title": "Final acceptance and status update",
+      "status": "done"
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens authoring abstraction plan",
+      "href": "./technical/lens-authoring-abstraction-plan.md"
+    },
+    {
+      "label": "Related: Composer Authoring Refresh",
+      "href": "./roadmap/features/composer-authoring-refresh/feature.json"
+    },
+    {
+      "label": "Related: PDF Lens Surface",
+      "href": "./roadmap/features/pdf-lens-surface/feature.json"
+    },
+    {
+      "label": "Related: Content Runtime Modularization",
+      "href": "./roadmap/features/content-runtime-modularization/feature.json"
+    }
+  ],
+  "resumePoint": "Completed 2026-10-17. Shared authoring is in apps/extension/src/features/lens-authoring; webpage/PDF retain selection geometry, active cards, re-anchor and reader state. Independent review findings were fixed and re-reviewed. See plan section 14 for the delivered boundary and verification.",
+  "nextActions": [
+    "Preserve the shared model/controller/reference boundary when adding another Surface; implement selection/target/overlap adapters using existing geometry contracts",
+    "Track PDF corpus, live-backend and long-scroll release acceptance under pdf-lens-surface",
+    "Cross-tab atomic draft conflicts and crash persistence remain out of scope; identical quotes retain the legacy shared draft key"
+  ],
+  "updatedAt": "2026-10-17",
+  "order": 14,
+  "updates": [
+    {
+      "date": "2026-10-17",
+      "kind": "plan",
+      "text": "Reorganized after code audit/review: fix actual host divergence before required shared extraction; checkpoint sizes the boundary. Added session draft ordering/terminal-state rules and explicit reference scan sources with request isolation. Re-anchor stays in the existing room workflow. No implementation completed."
+    },
+    {
+      "date": "2026-10-17",
+      "kind": "implementation",
+      "text": "Completed Phase 0–D: extracted pure state/editing, ordered session drafts, shared controller and explicit-source reference lookup; migrated webpage/PDF through minimal target/overlap adapters. Fixed unmount/publish cleanup races, preserved PDF Composer on zoom/rotation, gated document replacement on flush, and guarded auth rejection by request token. Hilbert review findings on native editing while busy and late 401 were fixed; re-review found no blocking issue. Verification: full typecheck, 129 extension tests, 14 authoring browser scenarios, PDF unit/backend tests, 96 Composer style states and MV3 PDF browser smoke. Updated implementation plan, project status and PDF note."
+    },
+    {
+      "date": "2026-10-17",
+      "kind": "fix",
+      "text": "Follow-up fix pass: restored UTF-8 text and Unicode legacy-key coverage, removed PDF BOMs, added a 30-second abort timeout covering Lens create fetch and body reads, and verified that timeout preserves drafts and releases same-key reopen. Distinguished unsigned PDF publishing from server 401s, cleared recovered save errors without clearing publish errors, and explained cancelled document replacement. Removed unused publishing code, shared token-bound auth rejection, restored overlap memoization and reused active-stack results. Documented Chrome storage's non-atomic read/remove limitation. All required checks passed: five-project typecheck; canonicalize 7 cases, anchoring/schema checks, schema 4, extension 132 and roadmap 21 tests; PDF 12 frontend plus 3 backend tests; authoring browser 16 scenarios; MV3 PDF 17 assertion groups; Composer styles 96 states. Remains shipped at 100%."
+    }
+  ]
+}

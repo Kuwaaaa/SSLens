@@ -1,0 +1,130 @@
+{
+  "id": "image-region-lens-annotations",
+  "title": "Image-Region Lens Annotations",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 75,
+  "currentStage": "Recovery, accessibility, and real-page verification",
+  "resumePoint": "Vector authoring, immutable storage, grouped entrances, and independent initially hidden layers are implemented. Image UI now follows the indexed LinusBio art direction. Full automated tests, typechecking, and isolated Chromium desktop/mobile component acceptance pass; live-extension real-page verification and operator visual moderation remain before release.",
+  "nextActions": [
+    "Run live-extension real-page smoke checks for pointer gestures, keyboard focus, small/large image entrances, and independent overlapping layers",
+    "Verify responsive/cropped/repeated image targets and reload-to-hidden behavior on real pages",
+    "Add operator visual review of reported image annotations before release"
+  ],
+  "lastWorkedAt": "2026-10-12",
+  "summary": "Attach text and author-drawn annotations to image content without obscuring the image by default.",
+  "why": "Multiple readers may explain different parts of an image-based formula while keeping the original article readable.",
+  "scope": [
+    "One fixed-size restrained corner entrance per HTML image groups author messages",
+    "Pointer-trajectory strokes and freely placed text with per-object draft movement and rotation",
+    "Published image annotations are immutable; no bitmap copy is stored",
+    "Newest-first messages with stable id tie-breaking",
+    "Independently enabled layers can overlap; all layers start hidden and toggles are session-only",
+    "Explicit source/occurrence identity, normalized vectors, and missing-target message recovery"
+  ],
+  "outOfScope": [
+    "Automatically showing any annotation or persisting layer toggle state",
+    "Editing published annotations",
+    "Personal Lens collections or formal Lens relationship types",
+    "CSS-background, canvas, inline SVG, rotated/skewed, and sub-48px image surfaces"
+  ],
+  "stages": [
+    {
+      "id": "feasibility-spike",
+      "title": "Image feasibility spike",
+      "status": "now",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "target-contract",
+      "title": "Image target and drawing contract",
+      "status": "done",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "authoring",
+      "title": "Image drawing and Lens authoring",
+      "status": "done",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "candidate-reader",
+      "title": "Grouped marker and text-first candidate reader",
+      "status": "done",
+      "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "recovery-and-qa",
+      "title": "Recovery, accessibility, and real-page verification",
+      "status": "now",
+      "updatedAt": "2026-10-11"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-09-25",
+      "kind": "design",
+      "text": "Agreed on a single image-side marker, text-first candidates, and user-selected drawing overlays hidden by default. Tool details, candidate ordering, and exact image support remain open design decisions."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Promoted to now at user request. Image target and drawing contract is the first active stage; implementation progress remains zero."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "decision",
+      "text": "Candidate ordering stays deliberately open. Support or popularity-based ordering is ruled out by the no-reputation principle, so ordering cannot be settled by borrowing a ranking signal. The grouped candidate reader is therefore blocked: candidate rendering cannot start until an ordering rule is chosen."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "decision",
+      "text": "Supersedes the previous ordering decision: show image annotation candidates by publication time, newest first, with stable id tie-breaking. The candidate-reader stage is planned rather than blocked; drawings remain hidden until the reader selects a candidate."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Deferred at owner request. Keep the agreed design and implementation checklist, but do not start the image feasibility spike or implementation now. Composer preview and cross-page Lens lookup proceed independently of image support."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Implemented the user-approved simplified phase: pointer vectors plus free text, editable draft transforms, immutable published annotations, one image entry with author messages, independent overlapping layer toggles all off by default. Typechecking and automated schema, geometry, vector, and server tests pass. No browser connection was available; real-page verification and operator visual moderation remain pending. This supersedes the earlier single-visible-candidate scope and deferred state."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "verification",
+      "text": "Added mandatory project art-direction routing/index to AGENTS.md and its Chinese mirror; restyled only image entrances, authoring editor, and grouped messages using the captured LinusBio evidence and existing theme contracts. Full tests (106 extension and 4 image-schema tests plus canonicalization/anchoring/validation checks) and typechecking pass. Isolated Chromium acceptance covers fixed-size small/large entrances, independently enabled overlapping layers, pointer drawing/text movement, rotation, undo/redo, immutable vector publishing, reload-to-hidden, mobile fit, and Escape; desktop/mobile screenshots reviewed. Live-extension real-page QA and operator visual moderation still remain; this is not release completion."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "refinement",
+      "text": "Moved image Lens entrances to the image's upper-right outside edge, with a left-side fallback only when the viewport has no room. Simplified the icon to a transparent 18px line glyph inside a 32px accessible hit area, removing the circular background, blur, and shadow so the image remains unobstructed."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "refinement",
+      "text": "Converted the image authoring composer from a centered modal with a full-screen backdrop into a non-modal image-anchored floating editor. It prefers the image's right side, falls back below when space is insufficient, clamps to the viewport, and repositions on page scroll/resize without resetting the draft. Removed modal semantics and Tab trapping; retained focused Escape/discard safeguards. Typechecking, 106 extension tests, and isolated Chromium placement/scroll/authoring/mobile acceptance pass."
+    }
+  ],
+  "links": [
+    {
+      "label": "Lens content experience plan",
+      "href": "./features/lens-content-experience.md"
+    },
+    {
+      "label": "Lens anchoring design",
+      "href": "./technical/lens-anchoring.md"
+    },
+    {
+      "label": "Related: Composer Markdown Preview (drawing-layer preview is future work)",
+      "href": "./roadmap.md#composer-markdown-preview"
+    },
+    {
+      "label": "Related: Cross-page Lens Reference Lookup (image-anchored preview is future work)",
+      "href": "./roadmap.md#cross-page-lens-reference-lookup"
+    }
+  ],
+  "updatedAt": "2026-10-12",
+  "order": 12
+}

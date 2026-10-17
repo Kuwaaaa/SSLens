@@ -1,0 +1,220 @@
+{
+  "id": "theme-system",
+  "title": "Theme System",
+  "status": "ongoing",
+  "phase": "Beta Quality",
+  "progress": 93,
+  "currentStage": "CSS architecture cleanup",
+  "summary": "Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.",
+  "why": "lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.",
+  "notePath": "./roadmap/features/theme-system/note.md",
+  "resumePoint": "Composer compatibility rules are now owned by 58-composer-final-contract.css; 55-companion-panel.css is Companion-only apart from Companion-scoped composer-hint/input selectors. Next, establish Companion/LinusBio browser baselines, then audit 40/60/80 ownership before further cascade cleanup.",
+  "nextActions": [
+    "Run the 96-state Composer CSS regression plus typecheck, extension tests, and build after each cascade move",
+    "Extend isolated browser regression coverage to Companion and late LinusBio adapters before consolidating their cascade",
+    "Audit 40/60/80 override ownership and shorthand/longhand interactions; remove only demonstrably redundant declarations",
+    "Consolidate the Composer paper/reading token boundary while preserving Classic, Signal, Paper, and LinusBio colors",
+    "Reduce remaining important declarations individually with computed-style and pixel comparison, not by count alone",
+    "Complete loaded-extension manual QA for Composer, Companion, and LinusBio states"
+  ],
+  "lastWorkedAt": "2026-10-12",
+  "scope": [
+    "Core theme contract",
+    "Extension CSS token extraction",
+    "Stored theme preference",
+    "Shadow host theme application",
+    "Popup theme selector",
+    "A second built-in theme",
+    "Theme-aware bloom and generated motion",
+    "Specimen coverage for major states"
+  ],
+  "outOfScope": [
+    "User-created custom themes",
+    "Theme marketplace",
+    "Replacing reading modes with theme choices"
+  ],
+  "stages": [
+    {
+      "id": "design",
+      "title": "Design contract",
+      "status": "done",
+      "updatedAt": "2026-07-27"
+    },
+    {
+      "id": "tokens",
+      "title": "Extract CSS tokens",
+      "status": "done",
+      "updatedAt": "2026-08-03"
+    },
+    {
+      "id": "runtime",
+      "title": "Persist and apply theme preference",
+      "status": "done",
+      "updatedAt": "2026-08-03"
+    },
+    {
+      "id": "switcher",
+      "title": "Popup theme switcher",
+      "status": "done",
+      "updatedAt": "2026-08-03"
+    },
+    {
+      "id": "second-theme",
+      "title": "Second built-in theme",
+      "status": "done",
+      "updatedAt": "2026-08-03"
+    },
+    {
+      "id": "paper-skin",
+      "title": "Paper skin",
+      "status": "now",
+      "updatedAt": "2026-10-09"
+    },
+    {
+      "id": "motion",
+      "title": "Theme-aware bloom and motion",
+      "status": "done",
+      "updatedAt": "2026-08-03"
+    },
+    {
+      "id": "specimen",
+      "title": "Specimen coverage",
+      "status": "done",
+      "updatedAt": "2026-08-09"
+    },
+    {
+      "id": "qa",
+      "title": "Visual QA",
+      "status": "now",
+      "updatedAt": "2026-08-09"
+    },
+    {
+      "id": "lens-surface-phase1",
+      "title": "Lens surface foundation and unified reference tokens",
+      "status": "done",
+      "updatedAt": "2026-10-02"
+    },
+    {
+      "id": "passage-thread-phase2",
+      "title": "Height-capped passage thread and reference-token polish",
+      "status": "done",
+      "updatedAt": "2026-10-02"
+    },
+    {
+      "id": "css-architecture",
+      "title": "CSS architecture cleanup",
+      "status": "now",
+      "updatedAt": "2026-10-11"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-07-27",
+      "kind": "design",
+      "text": "Theme system design documented with a roadmap feedback contract for future implementation stages."
+    },
+    {
+      "date": "2026-08-03",
+      "kind": "implementation",
+      "text": "Committed theme switching foundation on codex/theme-switching at 9776f67: added theme profiles, stored theme preference, popup skin selector, Shadow host theme attributes, theme-aware marker styles, and theme-aware bloom generation with Classic and Signal skins."
+    },
+    {
+      "date": "2026-08-06",
+      "kind": "planning",
+      "text": "Re-reviewed the theme-system follow-up through the single-responsibility lens. Next work should stay focused on specimen/manual visual QA and gradual token cleanup; theme storage/application/generated visuals should remain separate from content overlay orchestration, and content.tsx extraction should happen only where it preserves behavior and reduces coupling."
+    },
+    {
+      "date": "2026-08-07",
+      "kind": "implementation",
+      "text": "Merged theme switching into main and added the webpage InfoPanel UI skin switcher, so Classic and Signal can be changed from the page overlay as well as the extension popup."
+    },
+    {
+      "date": "2026-08-09",
+      "kind": "qa",
+      "text": "Added a focused theme specimen/manual QA checklist and kept richer social theme customization deferred so the page-bound Lens layer remains quiet."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "priority",
+      "text": "Moved from now to the new ongoing category so continuous theme QA and token cleanup are not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: theme QA stays always-active work, it simply no longer competes for a now slot."
+    },
+    {
+      "date": "2026-10-02",
+      "kind": "verification",
+      "text": "Completed approved Lens surface phase 1 against lens-surface-lab Proposed variants: shared opaque light paper for Classic/Signal, hue-194 value hierarchy, type-pill removal, shared reference glyph/label/scope states, refs-only pills, atomic editor deletion, and unavailable refs without a removed-Lens banner. Typecheck, unit tests, production build, and a mocked-bridge Chromium fixture passed; screenshots are in tmp-shots/impl/phase1/. Signal night chrome and legacy marker palettes remain outside the reading-surface adapter; no later-phase navigation or composer restructuring was built."
+    },
+    {
+      "date": "2026-10-02",
+      "kind": "verification",
+      "text": "Completed approved Lens surface phase 2: shared majority/intersection/union passage rule, preserved root-first and range-specific cluster order, flat capped thread with initial three/more loading, scroll position hints, one expanded entry, keyboard navigation, exact temporary anchor highlights, hover/focus/touch actions and eligible re-anchoring. Lightened composer references and ellipsized unboxed scope suffixes. Typecheck, full tests (70 extension tests), production build and mocked-bridge Chromium checks passed; 11 screenshots are in tmp-shots/impl/phase2/. Reference append/Back remains unchanged; phases 3 and 4 are not implemented."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "progress",
+      "text": "Owner approved the lumen style profile at tools/art-director/profiles/lumen/style-profile.md. It defines a closed motion vocabulary (Enter, Bloom, Expand, Toss, plus the new Settle and Handoff), a two-curve rule (functional cubic-bezier(0.2,0.8,0.2,1); expressive cubic-bezier(0.16,1,0.3,1)), intensity tiers mapped to Quiet/Thinking/Full plus an opt-in Companion burst tier, six rules carried over from the linusbio reference system, anti-references and review rubric additions. Known legacy exception: Expand animates max-height/margin/padding. The profile was produced with the general-purpose art-director toolkit (tools/art-director, not part of the lumen runtime)."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "implementation",
+      "text": "Started the approved Paper skin as an independent third theme: warm opaque reading tokens, deep teal and ochre semantic accents, theme-aware marker decoration colors, and restrained bloom generation. Classic remains the default and Signal remains available."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "plan",
+      "text": "Registered CSS architecture cleanup plan. Phase 1: preserve the current Shadow DOM injection contract and capture a baseline for Classic, Signal, Paper, and LinusBio states. Phase 2: split styles.css by visual responsibility (tokens, primitives, orb, Lens card, InfoPanel, Companion, Composer, overlays, themes, motion) without changing selectors, declaration values, or cascade order. Phase 3: consolidate cascade debt in Composer, Companion, and LinusBio final overrides. Phase 4: move repeated surface values behind semantic panel/composer/companion/reading tokens and reduce theme-specific selector duplication. Phase 5: verify typecheck, extension tests, production build, and loaded-extension visual states before reducing remaining !important declarations. Keep CSS Modules, wholesale utility-framework migration, and broad selector renames out of scope."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Implemented the first behavior-preserving CSS architecture pass. The Shadow-DOM entrypoint remains apps/extension/src/styles.css?inline, while the stylesheet is now split into nine ordered responsibility-oriented modules under apps/extension/src/styles/: tokens, orb/Lens, Composer base, InfoPanel, references/theme contract, Composer refresh, paper authoring, motion/shapes, and responsive/final compatibility rules. Import order preserves the existing cascade; no selectors, class names, declaration values, or runtime theme behavior were intentionally changed. Verification passed: bun run typecheck, bun run test (86 extension/project tests), and bun run build:extension."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "继续完成 CSS 架构清理：将 Companion panel 专属规则收拢到 `apps/extension/src/styles/55-companion-panel.css`，并为 live/docked Companion surface 建立语义化颜色 token（surface、ink、muted、rule、control、action）。修复 token 自引用并让最终兼容层复用 surface token；未改变 class、selector、主题运行时或既有 !important 策略。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`；产物仍包含 Companion selector、theme token 与 `lumen-appear`。下一步仍是 Composer 覆盖层合并和逐步减少 !important。"
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "继续收拢 Companion CSS：将 `40-references-and-theme-contract.css` 中原有的 live `.info-panel.companion-open` 规则整体迁移到 `55-companion-panel.css`，并统一旧的 `--companion-*` 引用为 `--lumen-companion-*` 语义 token；`40` 已不再包含 Companion 专属规则，`80` 仅保留最终兼容层覆盖。保留 mine-message 等独立语义颜色，未改变 class、selector 或运行时主题行为。检查确认无自引用 custom property、无旧 Companion token 残留。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`。"
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "继续 Composer 边界清理：将 Paper authoring 阶段内部使用的通用 `--composer-*` token 重命名为带命名空间的 `--lumen-composer-*`（ink、muted、primary、rule），避免与组件 class/外部变量产生歧义；未改变 token 值、selector、级联顺序或视觉行为。当前 Composer 的历史覆盖层仍按原顺序保留，避免在没有视觉回归基线时贸然移除 `!important`。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`。"
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "plan",
+      "text": "下一阶段详细计划：1）建立 CSS 级联基线，记录 10 个模块的 selector/规则数、93 个 `!important`、Classic/Signal/Paper/LinusBio 的 Composer 与 Companion 关键状态，后续每次迁移都保持 import 顺序和渲染行为；2）从 `50-composer-refresh.css` 提取 359 行之后的 Composer final/paper contract 到新增的 `58-composer-final-contract.css`，让 `50` 聚焦 authoring layout/interaction，同时保持其位于 `60-paper-authoring.css` 之前的级联位置；3）将 `50` 中 314-358 行的 thread/entry/reaction 规则迁移到合适的 Lens/thread 样式边界，避免 Composer 文件继续承载非 Composer 职责；4）统一 Composer semantic tokens，检查 `--paper-*` 是否应保留为 Paper 局部 token，避免在 Classic/Signal 中出现未定义继承；5）按 selector 分组审查 `40`、`50`、`58`、`60`、`80` 的重复声明，先合并等值规则，再逐条验证并减少 `!important`，不做无基线的全量删除；6）补充静态检查（旧 token、自引用变量、重复 final selector、import 顺序）并执行 typecheck、86+ tests、build 和四主题手动视觉 QA。完成条件：Composer 责任集中、thread 规则归位、行为基线无变化、`!important` 有可解释清单而非盲目追求数量下降。"
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Completed the Composer final-contract split: added `apps/extension/src/styles/58-composer-final-contract.css`, moved the final/paper Composer overrides out of `50-composer-refresh.css`, and preserved the import cascade with 58 after 55 and before 60. `50` now ends at the Composer authoring/interaction and still-unmigrated Thread/Entry rules; selectors, declaration intent, and runtime behavior were preserved. Validation passed: typecheck, 86 tests, extension build, legacy token scan, and custom-property self-reference scan. Thread/Entry extraction remains the next CSS boundary cleanup."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Continued the CSS boundary cleanup by adding `apps/extension/src/styles/45-thread-entry-contract.css` and moving the Thread/Entry interaction, kept-shelf, and reference-insert group-label contract out of `50-composer-refresh.css`. `50` now contains Composer authoring/interaction rules only; import order remains 40 → 45 → 50 → 55 → 58 → 60. No selectors or declaration intent changed. Validation passed again: typecheck, 86 tests, extension build, and custom-property self-reference scan. `git diff --check` reports only pre-existing unrelated blank-line warnings outside this CSS change."
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "implementation",
+      "text": "Removed 17 identical, same-selector/same-priority declarations from 58-composer-final-contract.css, including 7 redundant !important declarations; retained the later copies and all import ordering. The current stylesheet has 85 !important declarations (40:4, 55:30, 58:50, 80:1); no identical top-level declaration duplicates remain within 58. Documented that Composer aliases intentionally consume the shared legacy --paper-* adapter in 60 rather than silently switching existing theme colors to reading tokens. Added scripts/test-composer-styles.mjs and bun run test:styles:browser using the real React Composer in an isolated Shadow DOM and installed Vite/Playwright. Compared pre-change flattened CSS with the candidate across Classic/Signal/Paper/LinusBio, widths 1440/800/600/480, and draft/editor-focus/tool-hover/format-menu/reference-panel/preview: all 96 states had identical computed styles, geometry, and screenshot pixels. The standalone 96-state smoke run, typecheck, full tests (106 extension tests plus canonicalize/anchoring/schema checks), and extension build passed. Build retains its large PDF chunk warning; diff-check only flags an unrelated concurrent PDF test EOF change. Loaded-extension/Companion manual QA remains pending."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "implementation",
+      "text": "按 CSS 职责原子化计划完成第一步：移除 `apps/extension/src/styles/55-companion-panel.css` 中独立的 Composer compatibility block，Composer final/compatibility contract 统一由已按 import 顺序位于其后的 `58-composer-final-contract.css` 负责；55 现在只保留 Companion 规则及 Companion 内部对 composer-hint/input 的作用域样式，并在 58 增加了 ownership 注释。未改变 selector、import 顺序或最终级联意图。验证通过：`bun run test:styles:browser`（四主题、四宽度、96 状态、live skin switching、draft preservation、PDF/webpage parity）、`bun run typecheck`、`bun run test`（106 pass / 0 fail）和 `bun run build:extension`。下一步是建立 Companion/LinusBio 隔离浏览器基线，再审计 40/60/80 的覆盖归属与 shorthand/longhand 交互。"
+    }
+  ],
+  "links": [
+    {
+      "label": "Theme system design",
+      "href": "./technical/theme-system-design.md"
+    }
+  ],
+  "updatedAt": "2026-10-12",
+  "order": 2
+}

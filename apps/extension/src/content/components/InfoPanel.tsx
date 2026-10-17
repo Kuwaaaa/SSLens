@@ -6,7 +6,10 @@ import type { CompanionChatMessage } from "../types";
 import { CompanionPanel } from "./CompanionPanel";
 import type { KeptItem } from "../../shared/kept-store";
 
+import type { CompanionControls } from "../companion/companion-controls";
+
 interface InfoPanelProps {
+  companionControls?: CompanionControls;
   total: number;
   orphanLenses: Lens[];
   currentLens: Lens | null;
@@ -37,6 +40,7 @@ interface InfoPanelProps {
 }
 
 export function InfoPanel({
+  companionControls,
   total,
   orphanLenses,
   currentLens,
@@ -117,6 +121,7 @@ export function InfoPanel({
   return (
     <>
       <CompanionPanel
+        controls={companionControls}
         active={companionActive}
         connected={companionConnected}
         count={companionCount}

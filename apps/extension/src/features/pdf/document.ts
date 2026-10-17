@@ -5,11 +5,15 @@ import type { PdfDocumentTarget } from "@lumen/schema";
 import { openByteSource, sampledDocumentId, type PdfByteSource } from "./ranges";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
+export interface PdfIdentity {
+  target: PdfDocumentTarget;
+  roomId: string;
+}
 export interface LoadedPdf {
   pdf: PDFDocumentProxy;
   dispose: () => Promise<void>;
-  target: PdfDocumentTarget;
-  roomId: string;
+  /** Resolves independently after the PDF document is ready for first-page rendering. */
+  identity: Promise<PdfIdentity>;
   label: string;
   loadingMode: PdfByteSource["mode"];
 }
@@ -27,8 +31,13 @@ export async function loadPdf(source: File | string, signal: AbortSignal, label:
   const cancel = () => { bytes.dispose(); void task?.destroy().catch(() => {}); };
   signal.addEventListener("abort", cancel, { once: true });
   try {
-    const documentId = await sampledDocumentId(bytes);
-    signal.throwIfAborted();
+    const identity = sampledDocumentId(bytes).then(async documentId => ({
+      target: { kind: "pdf-document" as const, documentId, pageCount: (await task!.promise).numPages },
+      roomId: await pdfRoomIdFor(documentId),
+    }));
+    // A failed PDF.js task can reject the parallel identity promise after the
+    // caller has already handled the document error. Keep that failure owned.
+    void identity.catch(() => {});
     const transport = new SourceTransport(bytes, error => { rangeError = error; cancel(); });
     task = getDocument({
       range: transport, rangeChunkSize: 64 * 1024,
@@ -41,8 +50,7 @@ export async function loadPdf(source: File | string, signal: AbortSignal, label:
     const pdf = await task.promise;
     signal.throwIfAborted();
     return { pdf, dispose: async () => { bytes.dispose(); await task!.destroy(); },
-      target: { kind: "pdf-document", documentId, pageCount: pdf.numPages },
-      roomId: await pdfRoomIdFor(documentId), label, loadingMode: bytes.mode };
+      identity, label, loadingMode: bytes.mode };
   } catch (error) { cancel(); await task?.destroy().catch(() => {}); throw rangeError ?? error; }
   finally { signal.removeEventListener("abort", cancel); }
 }

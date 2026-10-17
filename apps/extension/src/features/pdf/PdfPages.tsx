@@ -3,7 +3,7 @@ import type { Lens } from "@lumen/schema";
 import type { PDFDocumentProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { PdfPage } from "./PdfPage";
 import type { PdfSurface } from "./surface";
-import { PAGE_GAP, pageOffsets, pageWindow, type PageSize } from "./page-window";
+import { PAGE_GAP, PRELOAD_PAGES, pageOffsets, pageWindow, type PageSize } from "./page-window";
 
 export interface PdfPagesHandle { jump(pageIndex: number): void }
 interface Props {
@@ -51,7 +51,7 @@ export const PdfPages = forwardRef<PdfPagesHandle, Props>(function PdfPages(prop
     const index = pendingJump.current;
     if (index !== null && sizes.has(index)) { pendingJump.current = null; scrollToPage(index); }
   }, [sizes, scrollToPage]);
-  const { start, end } = pageWindow(offsets, view.top, view.height);
+  const { start, end } = pageWindow(offsets, view.top, view.height, PRELOAD_PAGES);
   const indexes = Array.from({ length: end - start }, (_, index) => start + index);
   return <main className="pdf-pages" ref={root} onPointerUp={props.onSelect} onKeyUp={event => { if (event.key === "Shift") props.onSelect(); }}>
     <div className="pdf-page-spacer" aria-hidden="true" style={{ height: offsets[start] }} />

@@ -1,0 +1,273 @@
+{
+  "id": "content-runtime-modularization",
+  "title": "Content Runtime Modularization",
+  "status": "shipped",
+  "phase": "Extension Architecture",
+  "progress": 100,
+  "currentStage": "Complete",
+  "summary": "Move the extension content script toward a thin runtime shell with explicit settings, theme, surface, Lens room, WebSocket, Companion, bloom, and UI boundaries.",
+  "why": "Theme switching, Companion, anchoring, markers, and Lens UI now share one large content runtime. Clear ownership will reduce coupling before the next wave of UI and surface work.",
+  "notePath": "./roadmap/features/content-runtime-modularization/note.md",
+  "resumePoint": "Content runtime modularization is complete. The entry is bootstrap-only, Overlay is a composition layer, runtime concerns are split into settings/theme/surface/Lens room/WebSocket/Companion/bloom hooks, focused tests are wired, and real unauthenticated plus authenticated extension smokes passed.",
+  "nextActions": [
+    "Keep future content runtime changes inside the established module boundaries",
+    "Use the authenticated smoke checklist when changing selection, publishing, WebSocket, Companion, re-anchor, references, or theme host behavior",
+    "Move new surface-specific behavior behind surface adapters instead of expanding Overlay"
+  ],
+  "lastWorkedAt": "2026-08-08",
+  "scope": [
+    "Behavior-preserving decomposition of apps/extension/src/content.tsx",
+    "Settings and theme runtime isolation",
+    "Lens anchor registry and active stack ownership",
+    "Webpage surface mechanics for selection, marker clicks, Range geometry, clusters, scrolling, and layout ticks",
+    "Lens room state, commands, and WebSocket event application",
+    "WebSocket bridge separation from Lens and Companion domain events",
+    "Companion presence, emoji, and chat state",
+    "Bloom runtime and clipboard/browser capability adapters",
+    "Prop-driven UI component extraction",
+    "Focused pure tests for model, event, active-stack, cluster, and theme-host logic"
+  ],
+  "outOfScope": [
+    "Product behavior changes",
+    "New visual language or theme design",
+    "Server API changes",
+    "Replacing React or the MV3 service-worker WebSocket bridge",
+    "Full browser automation as the first testing step"
+  ],
+  "stages": [
+    {
+      "id": "baseline",
+      "title": "Freeze behavior baseline",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "pure-model",
+      "title": "Extract pure types and model helpers",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "leaf-ui",
+      "title": "Extract leaf prop-driven UI components early",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "bootstrap",
+      "title": "Extract bootstrap, route runtime, and theme host",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "settings",
+      "title": "Extract settings and theme runtime hook",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "anchor-registry",
+      "title": "Extract anchor registry and active stack",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "surface",
+      "title": "Extract webpage surface mechanics",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "lens-room",
+      "title": "Extract Lens room state and commands",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "ws-companion",
+      "title": "Extract WebSocket bridge and Companion room",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "bloom-browser",
+      "title": "Extract bloom runtime and browser adapters",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "components",
+      "title": "Extract prop-driven UI components",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "overlay-composition",
+      "title": "Shrink Overlay to composition",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "focused-tests",
+      "title": "Add focused runtime tests",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "test-wiring",
+      "title": "Wire test:extension before focused tests",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "runtime-smoke",
+      "title": "Manual runtime smoke",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "final-audit",
+      "title": "Final responsibility audit",
+      "status": "done",
+      "updatedAt": "2026-08-08"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Recorded the behavior baseline and completed the pure extraction pass. Shared content runtime types moved into apps/extension/src/content/types.ts, Lens model helpers moved into content/lens-model.ts, and Companion chat guards/merge helpers moved into content/companion-model.ts. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-07",
+      "kind": "planning",
+      "text": "Recorded a staged large-rewrite target for the extension content runtime: behavior baseline, pure model extraction, bootstrap/settings, anchor registry and active-stack ownership, surface hooks, Lens room, WebSocket and Companion separation, bloom/browser adapters, UI components, and focused tests."
+    },
+    {
+      "date": "2026-08-07",
+      "kind": "audit",
+      "text": "Sub-agent audit agreed with the direction and adjusted the sequence: anchor-registry and active-stack ownership should be established before surface extraction so the mutable lensId-to-Range map does not leak across modules."
+    },
+    {
+      "date": "2026-08-07",
+      "kind": "review",
+      "text": "Second review confirmed the direction and added four constraints plus one reorder. Constraints: (1) bun run test does not run any extension tests yet, so a test:extension script must be wired before the phase-11 focused tests give signal; typecheck already covers the extension tsconfig; (2) the anchor registry stays a ref Map, never React state, to preserve the live lens_created dedup path; (3) the hide/visibility reset must be coordinated via a per-hook reset() invoked by Overlay rather than one implicit multi-state effect; (4) useWsBridge stays a single connection with subscriber callbacks to avoid reconnect churn. Reorder: pull leaf prop-driven UI components into content/components/ early (new leaf-ui stage) to drop content.tsx from ~2230 to ~900 lines so later hook-extraction phases diff cleanly."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Started phase 1.5 leaf UI extraction. Moved Orb, CompanionEmojiLayer, ClusterHeatOverlay, NoTokenHint, RestoreTabButton, CreateButton, ReanchorConfirm, and TargetIcon into apps/extension/src/content/components/ and kept runtime hooks unchanged. content.tsx is down to roughly 2000 lines. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Continued phase 1.5 leaf UI extraction by moving CompanionChat into apps/extension/src/content/components/CompanionChat.tsx. The component keeps only local input and scroll state and still communicates through the onSend callback; WebSocket and Companion runtime hooks remain unchanged. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Continued phase 1.5 by moving Composer into apps/extension/src/content/components/Composer.tsx. Composer keeps local draft form state, tag parsing, anonymous toggle, and reference insertion, while the content runtime still owns publish via the onSubmit callback. content.tsx is down to roughly 1814 lines. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Continued phase 1.5 by moving InfoPanel into apps/extension/src/content/components/InfoPanel.tsx and moving clipboard fallback behavior into apps/extension/src/content/browser/clipboard.ts. InfoPanel keeps local copy/report/debug UI state while reading mode, theme, report, re-anchor, and Companion commands remain callback-driven from the content runtime. content.tsx is down to roughly 1462 lines. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Continued phase 1.5 by moving LensPanel into apps/extension/src/content/components/LensPanel.tsx. LensPanel keeps reaction picker/busy state and long-body expansion locally, while reaction commands, reference navigation, and anchor jumping remain callback-driven from the content runtime. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 1.5 by moving LensCard into apps/extension/src/content/components/LensCard.tsx. LensCard owns card positioning, cluster expansion, expandable height measurement, and LensPanel composition, while active stack construction and card-open bloom triggering remain owned by the content runtime through props. content.tsx is down to roughly 1142 lines. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 2 by moving Shadow DOM host creation, CSS injection, React root rendering, canonical room refresh, route hooks, and theme host/marker application into apps/extension/src/content/bootstrap.tsx, route-runtime.ts, and theme-host.ts. Overlay still owns Lens, Companion, WebSocket, storage, surface, and bloom runtime state. content.tsx is down to roughly 1049 lines. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 3 by moving token, user, reading mode, theme, site-hidden, tab-hidden, settings load, popup storage change listening, theme application, and settings commands into apps/extension/src/content/settings/useOverlaySettings.ts. Overlay consumes settings state and commands while Lens, Companion, WebSocket, surface, and bloom ownership remain unchanged. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 4 by moving ref-backed Lens anchor range ownership and orphan synchronization into apps/extension/src/content/lens-room/anchor-registry.ts, and active stack, overlap ordering, preferred marker-hit selection, cluster sibling ordering, and reference navigation stack updates into apps/extension/src/content/lens-room/active-stack.ts. anchorRanges remains a ref-backed Map inside the registry, never React state. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 5 by moving webpage surface mechanics into apps/extension/src/content/surface/: layout tick handling, cluster heat segment/rect calculation, page selection capture, marker click hit testing, marker highlight effects, overlay-target exclusion, and jump-to-anchor scrolling. Overlay still owns Lens fetch/command orchestration, WebSocket transport lifecycle, Companion state, and bloom runtime. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 6 by moving Lens room ownership into apps/extension/src/content/lens-room/useLensRoom.ts, lens-events.ts, and lens-commands.ts. The hook now owns Lens list state, initial fetch, visible/clusterable/draft-overlap derivation, Lens command helpers, and Lens WebSocket event application callbacks while Overlay keeps WebSocket transport, Companion state, active Lens UI state, and bloom runtime. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 7 by moving the single shared WebSocket transport into apps/extension/src/content/ws/useWsBridge.ts and Companion room state/commands/events into apps/extension/src/content/companion/useCompanionRoom.ts. Lens and Companion still share one chrome.runtime.connect service-worker port; Companion receives the bridge send function instead of opening its own connection. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 8 by moving bloom runtime ownership into apps/extension/src/content/bloom/useBloomRuntime.ts. The hook now owns bloom list state, marker/card-open bloom creation, theme-aware bloom specs, and cleanup; the clipboard browser adapter had already moved into content/browser/clipboard.ts with InfoPanel. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 10 by moving Overlay runtime composition into apps/extension/src/content/Overlay.tsx and shrinking apps/extension/src/content.tsx to a bootstrap-only entry that imports Overlay and calls bootContentRuntime. Verified with bun run typecheck and bun run test."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "progress",
+      "text": "Completed phase 11 focused runtime tests. Added test:extension to the root test chain, added Bun tests for Lens model helpers, Companion model helpers, active stack ordering/reference navigation, cluster heat rects, WebSocket room event decoding, and theme host attributes, and extracted decodeWsRoomEvent into content/ws/ws-events.ts. Automated verification is now wired; manual extension runtime verification remains before final completion."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "audit",
+      "text": "Completed a final responsibility audit pass with an independent sub-agent. No severe responsibility regression was found: content.tsx remains bootstrap-only, components avoid storage/chrome/ws/API/marker/anchor ownership, useWsBridge remains a single chrome.runtime.connect bridge, and anchorRanges remains a ref-backed Map. Follow-up cleanup removed duplicate publish auth handling from Overlay, moved auth rejection persistence to the settings boundary, and extracted WebSocket room event routing into a tested dispatcher. Manual browser extension verification remains before marking the track complete."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "verification",
+      "text": "Completed automated phase-12 preflight and additional boundary cleanup. Verified dev extension manifest at localhost:5173, confirmed the local server responds on localhost:3000 with the expected unauthorized /api/status response, confirmed production build guard still blocks missing VITE_LUMEN_API_BASE, and verified the current HTTP beta extension build succeeds. Also extracted Companion room event helpers and pure cluster heat segment calculation with focused tests. Manual browser interaction verification on a loaded unpacked extension remains the final gate."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "architecture",
+      "text": "Extracted the hidden-state runtime reset coordinator into content/visibility/useHiddenRuntimeReset.ts. Overlay now provides only its local UI reset callback while marker/cluster highlight clearing, Companion reset, and bloom reset remain explicitly centralized. This resolves the remaining P2 visibility-reset coupling from the responsibility audit without scattering hidden-state listeners across runtime hooks."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "verification",
+      "text": "Continued phase 12 with a real unpacked-extension runtime pass in Playwright Chromium. Fixed the CRXJS content-script loader contract by exporting onExecute from the bootstrap-only content entry, and fixed initial host reading-mode application by loading readingMode during bootContentRuntime. Verified #lumen-root injection, open Shadow DOM, lumen isolated execution context, no-token overlay rendering, no runtime errors, stored Signal theme and Full reading mode application, and same-tab navigation survival. Authenticated publish/reaction/report/re-anchor/Companion smoke remains the final gate."
+    },
+    {
+      "date": "2026-08-08",
+      "kind": "verification",
+      "text": "Completed authenticated phase-12 runtime smoke against a localhost API extension build in Playwright Chromium. Verified authenticated startup, selection-to-composer, Lens publish, card opening, Lens reference parsing and card visibility, reaction, report, orphan re-anchor, Companion join/emoji/chat/leave, popup theme switching, and InfoPanel theme switching. Fixed theme-host to update the current #lumen-root host when applying runtime theme attributes, then reran typecheck, tests, and responsibility audit."
+    }
+  ],
+  "links": [
+    {
+      "label": "Feature note",
+      "href": "./features/content-runtime-modularization.md"
+    },
+    {
+      "label": "Theme System",
+      "href": "./features/theme-system.md"
+    },
+    {
+      "label": "Project status",
+      "href": "./project-status.md"
+    }
+  ],
+  "updatedAt": "2026-08-08",
+  "order": 4
+}

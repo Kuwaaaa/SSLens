@@ -1,15 +1,6 @@
 import {
-  ACTIVE_FEATURE_STATUSES,
-  assertFeatureStatus,
-  assertStageStatus,
-  exportRoadmapMarkdown,
-  findFeature,
-  readRoadmap,
-  readRoadmapMarkdown,
-  todayIsoDate,
-  writeRoadmap,
-  type RoadmapDocument,
-  type RoadmapFeature,
+  ACTIVE_FEATURE_STATUSES, RoadmapError, findFeature, readRoadmap, readRoadmapMarkdown,
+  roadmapStore, type RoadmapFeature,
 } from "./roadmap-data.ts";
 
 type JsonRpcRequest = {
@@ -60,12 +51,6 @@ function text(input: unknown, field: string): string {
 
 function optionalText(input: unknown): string | undefined {
   return typeof input === "string" && input.trim() ? input.trim() : undefined;
-}
-
-function textArray(input: unknown): string[] | undefined {
-  if (input === undefined) return undefined;
-  if (!Array.isArray(input)) throw new Error("expected string array");
-  return input.map((item) => text(item, "array item"));
 }
 
 function jsonText(value: unknown): ToolResult {
@@ -147,206 +132,68 @@ ${(feature.outOfScope ?? ["None listed."]).map((item) => `- ${item}`).join("\n")
 `;
 }
 
-function saveAndExport(roadmap: RoadmapDocument): void {
-  writeRoadmap(roadmap);
-  exportRoadmapMarkdown(roadmap);
-}
-
 function listFeatures(params: unknown): ToolResult {
-  const roadmap = readRoadmap();
   const status = isRecord(params) ? optionalText(params.status) : undefined;
-  // "active" is a meta-filter: active work is not only "now". "ongoing" is
-  // continuous quality work that is always active and must not be read as
-  // backlog just because it does not hold the "now" slot.
-  const features = status
-    ? status === "active"
-      ? roadmap.features.filter((feature) => ACTIVE_FEATURE_STATUSES.includes(feature.status))
-      : roadmap.features.filter((feature) => feature.status === status)
-    : roadmap.features;
-  return jsonText({
-    updatedAt: roadmap.updatedAt,
-    activeStatuses: ACTIVE_FEATURE_STATUSES,
-    features: features.map(summarizeFeature),
-  });
+  const includeArchived = isRecord(params) ? params.includeArchived === true : false;
+  return jsonText({ updatedAt: readRoadmap().updatedAt, activeStatuses: ACTIVE_FEATURE_STATUSES,
+    features: roadmapStore.list({ status, includeArchived }).map(summarizeFeature) });
 }
-
 function getFeature(params: unknown): ToolResult {
-  if (!isRecord(params)) throw new Error("params object required");
-  const roadmap = readRoadmap();
-  return jsonText(findFeature(roadmap, text(params.featureId, "featureId")));
+  if (!isRecord(params)) throw new RoadmapError("params object required");
+  return jsonText(roadmapStore.get(text(params.featureId, "featureId")));
 }
-
 function appendUpdate(params: unknown): ToolResult {
-  if (!isRecord(params)) throw new Error("params object required");
-  const roadmap = readRoadmap();
-  const feature = findFeature(roadmap, text(params.featureId, "featureId"));
-  const update = {
-    date: optionalText(params.date) ?? todayIsoDate(),
-    kind: optionalText(params.kind) ?? "update",
-    text: text(params.text, "text"),
-  };
-  feature.updates = [...(feature.updates ?? []), update];
-  feature.lastWorkedAt = update.date;
-  feature.updatedAt = update.date;
-  saveAndExport(roadmap);
-  return jsonText({ featureId: feature.id, update });
+  if (!isRecord(params)) throw new RoadmapError("params object required");
+  const { featureId, ...update } = params;
+  return jsonText(roadmapStore.appendUpdate(text(featureId, "featureId"), update));
 }
-
 function setStageStatus(params: unknown): ToolResult {
-  if (!isRecord(params)) throw new Error("params object required");
-  const roadmap = readRoadmap();
-  const feature = findFeature(roadmap, text(params.featureId, "featureId"));
-  const stageId = text(params.stageId, "stageId");
-  const status = text(params.status, "status");
-  assertStageStatus(status);
-
-  const updatedAt = optionalText(params.updatedAt) ?? todayIsoDate();
-  const stages = feature.stages ?? [];
-  const existing = stages.find((stage) => stage.id === stageId);
-  if (existing) {
-    existing.status = status;
-    existing.updatedAt = updatedAt;
-    if (params.title !== undefined) existing.title = text(params.title, "title");
-  } else {
-    stages.push({
-      id: stageId,
-      title: text(params.title, "title"),
-      status,
-      updatedAt,
-    });
-  }
-
-  feature.stages = stages;
-  feature.lastWorkedAt = updatedAt;
-  feature.updatedAt = updatedAt;
-  // Stage statuses are unchanged by the "ongoing" feature status: "now" is
-  // still the only stage status that names the current stage. An "ongoing"
-  // feature still has exactly one "now" stage.
-  if (status === "now") {
-    feature.currentStage = existing?.title ?? text(params.title, "title");
-  }
-  saveAndExport(roadmap);
-  return jsonText({ featureId: feature.id, stageId, status, updatedAt });
+  if (!isRecord(params)) throw new RoadmapError("params object required");
+  const { featureId, stageId, ...stage } = params;
+  return jsonText(roadmapStore.setStage(text(featureId, "featureId"), text(stageId, "stageId"), stage));
 }
-
 function updateFeature(params: unknown): ToolResult {
-  if (!isRecord(params) || !isRecord(params.patch)) throw new Error("featureId and patch required");
-  const roadmap = readRoadmap();
-  const feature = findFeature(roadmap, text(params.featureId, "featureId"));
-  const patch = params.patch;
-
-  if (patch.status !== undefined) {
-    const status = text(patch.status, "status");
-    assertFeatureStatus(status);
-    feature.status = status;
-  }
-  if (patch.title !== undefined) feature.title = text(patch.title, "title");
-  if (patch.phase !== undefined) feature.phase = text(patch.phase, "phase");
-  if (patch.progress !== undefined) {
-    if (typeof patch.progress !== "number") throw new Error("progress must be a number");
-    feature.progress = Math.max(0, Math.min(100, Math.round(patch.progress)));
-  }
-  if (patch.currentStage !== undefined) feature.currentStage = text(patch.currentStage, "currentStage");
-  if (patch.summary !== undefined) feature.summary = text(patch.summary, "summary");
-  if (patch.why !== undefined) feature.why = text(patch.why, "why");
-  if (patch.notePath !== undefined) feature.notePath = text(patch.notePath, "notePath");
-  if (patch.resumePoint !== undefined) feature.resumePoint = text(patch.resumePoint, "resumePoint");
-  if (patch.nextActions !== undefined) feature.nextActions = textArray(patch.nextActions);
-  if (patch.scope !== undefined) feature.scope = textArray(patch.scope);
-  if (patch.outOfScope !== undefined) feature.outOfScope = textArray(patch.outOfScope);
-
-  const updatedAt = optionalText(patch.updatedAt) ?? todayIsoDate();
-  feature.lastWorkedAt = optionalText(patch.lastWorkedAt) ?? updatedAt;
-  feature.updatedAt = updatedAt;
-  saveAndExport(roadmap);
-  return jsonText(feature);
+  if (!isRecord(params)) throw new RoadmapError("params object required");
+  return jsonText(roadmapStore.patch(text(params.featureId, "featureId"), params.patch));
 }
-
-function exportAgentMarkdown(): ToolResult {
-  exportRoadmapMarkdown(readRoadmap());
-  return plainText("Wrote docs/roadmap.md");
-}
-
+const idSchema = { type: "object", properties: { featureId: { type: "string" } }, required: ["featureId"], additionalProperties: false };
 const tools = [
-  {
-    name: "list_features",
-    description:
-      "List roadmap features, optionally filtered by status. Pass status \"active\" for all active work, which is both \"now\" (competing active tracks) and \"ongoing\" (continuous quality work that is always active). \"ongoing\" is never backlog.",
-    inputSchema: {
-      type: "object",
-      properties: { status: { type: "string" } },
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "get_feature",
-    description: "Read one roadmap feature by id.",
-    inputSchema: {
-      type: "object",
-      properties: { featureId: { type: "string" } },
-      required: ["featureId"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "append_update",
-    description: "Append a dated update to one feature and regenerate docs/roadmap.md.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        featureId: { type: "string" },
-        kind: { type: "string" },
-        text: { type: "string" },
-        date: { type: "string" },
-      },
-      required: ["featureId", "text"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "set_stage_status",
-    description: "Set or create a feature stage status and regenerate docs/roadmap.md.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        featureId: { type: "string" },
-        stageId: { type: "string" },
-        title: { type: "string" },
-        status: { type: "string" },
-        updatedAt: { type: "string" },
-      },
-      required: ["featureId", "stageId", "status"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "update_feature",
-    description: "Patch safe top-level roadmap feature fields and regenerate docs/roadmap.md.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        featureId: { type: "string" },
-        patch: { type: "object" },
-      },
-      required: ["featureId", "patch"],
-      additionalProperties: false,
-    },
-  },
-  {
-    name: "export_agent_markdown",
-    description: "Regenerate docs/roadmap.md from docs/roadmap.json.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
-  },
+  { name: "list_features", description: 'List roadmap features. "active" includes now and ongoing; archived features are excluded by default.',
+    inputSchema: { type: "object", properties: { status: { type: "string" }, includeArchived: { type: "boolean" } }, additionalProperties: false } },
+  { name: "get_feature", description: "Read one complete roadmap feature by id.", inputSchema: idSchema },
+  { name: "create_feature", description: "Register a feature folder, note template, index entry, and agent projection.",
+    inputSchema: { type: "object", properties: {
+      id: { type: "string" }, title: { type: "string" }, status: { type: "string" }, summary: { type: "string" },
+      phase: { type: "string" }, why: { type: "string" }, currentStage: { type: "string" }, progress: { type: "number" },
+      nextActions: { type: "array", items: { type: "string" } }, scope: { type: "array", items: { type: "string" } },
+      outOfScope: { type: "array", items: { type: "string" } }, resumePoint: { type: "string" },
+      order: { type: "number" }, links: { type: "array", items: { type: "object" } }, stages: { type: "array", items: { type: "object" } },
+    }, required: ["id", "title", "status", "summary"], additionalProperties: false } },
+  { name: "append_update", description: "Append a dated update and rebuild projections.",
+    inputSchema: { type: "object", properties: { featureId: { type: "string" }, kind: { type: "string" }, text: { type: "string" }, date: { type: "string" } }, required: ["featureId", "text"], additionalProperties: false } },
+  { name: "set_stage_status", description: "Set or create a stage. A new now stage queues other current stages without declaring them complete.",
+    inputSchema: { type: "object", properties: { featureId: { type: "string" }, stageId: { type: "string" }, title: { type: "string" }, status: { type: "string" }, updatedAt: { type: "string" } }, required: ["featureId", "stageId", "status"], additionalProperties: false } },
+  { name: "update_feature", description: "Patch feature planning fields through the shared domain boundary. IDs, paths, updates, and updatedAt are not patchable.",
+    inputSchema: { type: "object", properties: { featureId: { type: "string" }, patch: { type: "object" } }, required: ["featureId", "patch"], additionalProperties: false } },
+  { name: "archive_feature", description: "Reversibly remove a feature from default lists, preserving its folder.", inputSchema: idSchema },
+  { name: "restore_feature", description: "Restore an archived feature.", inputSchema: idSchema },
+  { name: "export_agent_markdown", description: "Rebuild the overview index and agent Markdown from canonical feature folders.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false } },
 ];
-
 function callTool(name: string, args: unknown): ToolResult {
   if (name === "list_features") return listFeatures(args);
   if (name === "get_feature") return getFeature(args);
   if (name === "append_update") return appendUpdate(args);
   if (name === "set_stage_status") return setStageStatus(args);
   if (name === "update_feature") return updateFeature(args);
-  if (name === "export_agent_markdown") return exportAgentMarkdown();
-  throw new Error(`unknown tool: ${name}`);
+  if (name === "create_feature") return jsonText(roadmapStore.create(args));
+  if (name === "archive_feature" || name === "restore_feature") {
+    if (!isRecord(args)) throw new RoadmapError("params object required");
+    const id = text(args.featureId, "featureId");
+    return jsonText(name === "archive_feature" ? roadmapStore.archive(id) : roadmapStore.restore(id));
+  }
+  if (name === "export_agent_markdown") { roadmapStore.reindex(); return plainText("Rebuilt docs/roadmap.json and docs/roadmap.md"); }
+  throw new RoadmapError(`unknown tool: ${name}`);
 }
 
 function resourcesList() {
@@ -412,7 +259,11 @@ async function handleRequest(request: JsonRpcRequest): Promise<void> {
     }
     if (request.method === "tools/call") {
       if (!isRecord(request.params)) throw new Error("params object required");
-      respond(request.id, callTool(text(request.params.name, "name"), request.params.arguments ?? {}));
+      try {
+        respond(request.id, callTool(text(request.params.name, "name"), request.params.arguments ?? {}));
+      } catch (error) {
+        respond(request.id, { ...plainText(error instanceof Error ? error.message : "Tool failed"), isError: true });
+      }
       return;
     }
     if (request.method === "resources/list") {

@@ -1,4 +1,3 @@
-import { exportRoadmapMarkdown, readRoadmap, ROADMAP_MD } from "./roadmap-data.ts";
-
-exportRoadmapMarkdown(readRoadmap());
+import { exportRoadmapMarkdown, ROADMAP_MD } from "./roadmap-data.ts";
+exportRoadmapMarkdown();
 console.log(`Wrote ${ROADMAP_MD}`);

@@ -48,7 +48,7 @@
   }
 }
 
-:host([data-lumen-theme="linusbio"]) :is(.card, .composer, .info-panel) {
+:host([data-lumen-theme="linusbio"]) :is(.card, .composer, .info-panel:not(.companion-panel)) {
   border-color: var(--lumen-reading-rule);
   background-color: var(--lumen-reading-surface);
   background-image: var(--lumen-reading-texture);
@@ -66,56 +66,6 @@
 }
 
 /* Final composer surface contract. */
-
-/* Companion panel wins over the generic paper adapter when membership is active. */
-:host([data-lumen-theme]) .info-panel.companion-open {
-  border: 0;
-  border-radius: 6px;
-  background: var(--lumen-companion-surface);
-  background-image: none;
-  color: var(--lumen-companion-ink);
-  box-shadow: 0 18px 42px rgba(7, 28, 36, 0.34);
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .ip-header {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .ip-section {
-  border-bottom-color: var(--lumen-companion-rule);
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .ip-label,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-header strong,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-current-meta,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-row,
-:host([data-lumen-theme]) .info-panel.companion-open .kept-row-main,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-debug-toggle {
-  color: var(--lumen-companion-ink);
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .ip-header-meta,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-hint,
-:host([data-lumen-theme]) .info-panel.companion-open .companion-panel-note,
-:host([data-lumen-theme]) .info-panel.companion-open .companion-section-meta,
-:host([data-lumen-theme]) .info-panel.companion-open .companion-chat-meta,
-:host([data-lumen-theme]) .info-panel.companion-open .companion-chat-empty,
-:host([data-lumen-theme]) .info-panel.companion-open .close,
-:host([data-lumen-theme]) .info-panel.companion-open .ip-link-action {
-  color: var(--lumen-companion-muted);
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .companion-emoji-button {
-  border-color: var(--lumen-companion-rule);
-  background: var(--lumen-companion-control);
-  color: var(--lumen-companion-ink);
-}
-
-:host([data-lumen-theme]) .info-panel.companion-open .companion-chat {
-  border-color: var(--lumen-companion-rule);
-  background: var(--lumen-companion-control-soft);
-}
 
 :host([data-lumen-theme="linusbio"]) :is(.card, .composer, .info-panel:not(.companion-panel)) {
   border-radius: 0;

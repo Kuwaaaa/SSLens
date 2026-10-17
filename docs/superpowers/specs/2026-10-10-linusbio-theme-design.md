@@ -37,6 +37,40 @@ Markers use the primary blue. Cluster heat and bloom progress from blue toward
 coral. Quiet, Thinking, and Full retain authority over opacity, density, and
 motion.
 
+### Companion Alignment (2026-10-11)
+
+The live Companion panel follows the selected skin rather than forcing a dark
+teal field in every theme. In LinusBio it uses the near-white panel, blue rules,
+8px panel radius, 4px controls, and a light heading. Sticker tabs, chat messages,
+receiver controls, and the inactive listening placeholder share those tokens.
+Own messages use a pale primary wash; coral is not a second chat palette.
+
+Remove the decorative blurred field, retain the existing bloom vocabulary, and
+keep explicit opt-in membership and reading-mode behavior unchanged. The live
+chat composer owns a Companion-specific class so generic Lens authoring rules
+do not position or texture it. Keep keyboard focus visible, the panel scrollable
+on short viewports, and reduced-motion preferences respected. Other skins retain
+their own palette, including Signal's dark surface.
+
+### Companion Refinement (2026-10-11)
+
+Use a 98%-coverage solid-theme tint and 20px backdrop blur for the floating
+Companion surface. The goal is to obscure page text and imagery, not create
+see-through glass. Solid surfaces remain the fallback without blur support;
+text and controls keep full opacity. This is a scoped exception to the original
+floating-control-only blur guideline.
+
+Keep one Find companion action in the unjoined body; the header only gains Leave
+after joining. Animate the bounded shell's measured natural height for 300ms,
+anchored at its existing bottom edge, with a short opacity entrance for joined
+content. Observe content rather than the animated shell, cancel superseded
+motion, and skip motion when reduced motion is requested.
+
+Replace the italic-letter Orb with an original pair of offset outlined Lens
+cards. Use theme-colored strokes, a lightly frosted compact shell, and a small
+presence dot. Preserve connecting, empty, occupied, expanded, focus, and toggle
+semantics without a continuous animation or any borrowed brand artwork.
+
 ## Popup Treatment
 
 Keep the existing 292px width and all business flows. Recompose the popup as a

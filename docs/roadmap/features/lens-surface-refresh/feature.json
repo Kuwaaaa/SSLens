@@ -1,0 +1,112 @@
+{
+  "id": "lens-surface-refresh",
+  "title": "Lens Surface Refresh",
+  "status": "now",
+  "phase": "Current Lens Content",
+  "progress": 90,
+  "currentStage": "Loaded-extension smoke and owner visual review",
+  "resumePoint": "All four implementation phases are in the worktree (uncommitted): shared hue-194 paper surface, ReferenceToken, height-capped passage thread, per-card Peek/Push/Leave view stack, and the simplified composer (icon footer, identity line, preview rendered as the card, token Open/Replace/Remove popover). Typecheck, 78 extension tests and the build pass; mocked-bridge harnesses for every phase live under tmp-shots/impl/. Remaining: owner smoke in a loaded extension (reload required because the service worker changed).",
+  "nextActions": [
+    "Owner decides whether the InfoPanel drops its 'Current Lens' block (duplicated by the entry context menu) and moves onto the paper surface",
+    "Owner re-smoke in the loaded extension after reload",
+    "Commit when the owner approves",
+    "Later, separate pass: active-passage highlight and markers still use the legacy amber/violet palette"
+  ],
+  "summary": "Make the published Lens card and the composer read as one quiet object: one hue, a passage thread instead of a reply tree, references that stay in the sentence, and one navigation pattern for every jump.",
+  "why": "A real-browser walkthrough showed multiple Lenses on one passage reading as a nested reply tree with repeated quotes and controls, reference chips that did not say where they lead, two visual languages between card and composer, and multi-hop references appended below the card with an unreliable Back. Future preview views would multiply the jump problem without a single paradigm.",
+  "scope": [
+    "Card and composer on one hue-194 editorial paper surface; no type pill; light paper on dark hosts, surface alpha behind a token",
+    "Unified reference token: glyph + label + scope suffix; inline dotted underline, pills only for refs-only lists; unresolved never shows ids; deleted is inert",
+    "Passage thread card: shared quote once, flat sibling entries, sub-anchor hint and hover highlight, height cap with internal scroll, one expanded entry at a time",
+    "Peek -> Push -> Leave: hover preview, in-card view stack with crumb trail, explicit Open on page with a return line on landing; future url/page previews are new view kinds",
+    "Composer simplification onto the same surface"
+  ],
+  "outOfScope": [
+    "Marker shape and active-passage highlight palette (separate pass)",
+    "URL and page preview views themselves (only the stack seam)",
+    "Schema or server changes",
+    "Translucent card surface (measured in the lab, not shipped)"
+  ],
+  "stages": [
+    {
+      "id": "prototype",
+      "title": "Surface lab prototype and owner review",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "foundation-ref-token",
+      "title": "Design-language foundation and unified reference token",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "passage-thread",
+      "title": "Passage thread card",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "view-stack",
+      "title": "In-card Peek / Push navigation stack",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "composer-simplify",
+      "title": "Composer simplification",
+      "status": "done",
+      "updatedAt": "2026-10-08"
+    },
+    {
+      "id": "verification",
+      "title": "Loaded-extension smoke and owner visual review",
+      "status": "now",
+      "updatedAt": "2026-10-08"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-08",
+      "kind": "design",
+      "text": "Owner approved migrating cards to the design language, keeping light paper on dark hosts (translucency measured at 11.1-13.2:1 but reads muddy), and a height-capped passage thread that never pulls the page long."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "progress",
+      "text": "Phase 1 (shared surface, ReferenceToken) and phase 2 (passage thread card) implemented. Typecheck, 70 extension tests and the extension build pass; mocked-bridge Chromium screenshots under tmp-shots/impl/. Live backend and real-site QA not yet run."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "progress",
+      "text": "Phase 3 done: card-local discriminated view stack with a renderer map (future url/page previews are new kinds), delayed/focus Peek popover, same-card Push with crumb trail (collapses past depth 3), scroll and focus restoration, same-page range flash, cross-page read-only view with Open on page, and a landing return line using the origin title. The old append-below + Back path was removed. Card-open bloom kept as one-shot per marker click; push, peek, hover and landing never bloom. Typecheck, 76 extension tests and the build pass; mocked-bridge harness passes. Live service-worker tab handoff still unverified."
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "progress",
+      "text": "Phase 4 done after two review rounds: icon footer with tooltips (format / insert reference / preview), identity line replaces Anon with a moderation note in the anonymous state, passage quote hidden while editing but shown in Preview, which renders as the card in a flat split or stacked pane; token popover with Open / Replace / Remove; composer shares the card's opaque paper surface on dark hosts; menus are mutually exclusive; NaN relative time guarded. Harness now asserts each state before capture and records sampled HSL. Typecheck, 78 extension tests and the build pass."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "progress",
+      "text": "Owner smoke in the real extension found six issues; all fixed and verified with a new real-extension harness (tmp-shots/impl/phase6/real.cjs: headed persistent Chromium, loaded MV3 build, fresh local server and DB, real registration). Root cause of Keep doing nothing: the portaled context menu's document-level outside-click listener saw Shadow DOM-retargeted mousedown as external and unmounted the menu before click; now uses composedPath(). Also: reference control always visible in the composer, thread header shows \"N Lenses\" instead of a position hint, short entries do not change on click and expanded entries reserve no extra space, React shows only on hover or focus-visible, and the Create Lens button moved to the opaque paper style (pixel-measured 6.36:1 on paper and dark hosts, no entrance fade). Typecheck, 81 tests and the build pass."
+    }
+  ],
+  "links": [
+    {
+      "label": "Surface lab prototype",
+      "href": "./lens-surface-lab.html"
+    },
+    {
+      "label": "UI design language",
+      "href": "./product/ui-design-language.md"
+    },
+    {
+      "label": "Related: Cross-page Lens Reference Lookup",
+      "href": "./roadmap.md#cross-page-lens-lookup"
+    }
+  ],
+  "updatedAt": "2026-10-08",
+  "lastWorkedAt": "2026-10-08",
+  "order": 7
+}

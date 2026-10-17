@@ -61,20 +61,30 @@ export interface CreateLensInput {
 }
 
 export async function createLens(input: CreateLensInput, token: string): Promise<Lens> {
-  const res = await fetch(`${API_BASE}/api/lenses`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(input),
-  });
-  if (!res.ok) {
-    const txt = await res.text();
-    throw new Error(`createLens ${res.status}: ${txt}`);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30_000);
+  try {
+    const res = await fetch(`${API_BASE}/api/lenses`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(input),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`createLens ${res.status}: ${txt}`);
+    }
+    const data = (await res.json()) as { lens: Lens };
+    return data.lens;
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error("Lens publish request timed out. Your draft is kept.");
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-  const data = (await res.json()) as { lens: Lens };
-  return data.lens;
 }
 
 export async function updateLensAnchor(

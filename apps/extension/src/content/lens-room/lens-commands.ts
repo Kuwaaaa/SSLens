@@ -8,14 +8,12 @@ interface PublishLensInput {
   token: string;
   roomId: string;
   canonical: string;
-  range: Range;
   type: LensType;
   body: string;
-  tags: string[];
   anonymous: boolean;
 }
 
-export async function publishLens(input: PublishLensInput): Promise<void> {
+export async function publishLensAtAnchor(input: PublishLensInput, anchor: Lens["anchor"]): Promise<void> {
   await createLens(
     {
       roomId: input.roomId,
@@ -23,8 +21,8 @@ export async function publishLens(input: PublishLensInput): Promise<void> {
       pageTitle: document.title,
       type: input.type,
       body: input.body,
-      anchor: createAnchor(input.range),
-      tags: input.tags,
+      anchor,
+      tags: [],
       refs: refsFromBody(input.body),
       anonymous: input.anonymous,
     },
