@@ -4,6 +4,7 @@ import "./reader.css";
 import overlayCss from "../../styles.css?inline";
 import { getTheme } from "../../shared/storage";
 import { PdfReader } from "./PdfReader";
+import { LocaleProvider } from "../../shared/i18n";
 
 const root = document.getElementById("root");
 if (root) {
@@ -23,5 +24,5 @@ if (root) {
   shadow.appendChild(overlay);
   const syncTheme = () => { void getTheme().then(theme => { host.dataset.lumenTheme = theme; }).catch(() => {}); };
   syncTheme(); chrome.storage.onChanged.addListener(syncTheme);
-  createRoot(root).render(<PdfReader overlay={overlay} />);
+  createRoot(root).render(<LocaleProvider><PdfReader overlay={overlay} /></LocaleProvider>);
 }

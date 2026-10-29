@@ -1,3 +1,5 @@
+import { RegionLensSurface } from "../region-lens/RegionLensSurface";
+import { pdfRegionAdapter } from "./regions";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Lens, ReadingMode } from "@lumen/schema";
@@ -23,13 +25,16 @@ interface Props { document: LoadedPdf; overlay: HTMLElement; registerDraftFlush?
 export function PdfSession({ document: loaded, overlay, registerDraftFlush }: Props) {
   const pages = useRef<PdfPagesHandle>(null);
   const [surface] = useState(() => new PdfSurface());
+  const regionAdapter = useMemo(() => pdfRegionAdapter(surface, index => pages.current?.jump(index)), [surface]);
+  const [regionBusy, setRegionBusy] = useState(false);
+  const [regionRequest, setRegionRequest] = useState<{ lensId: string }>();
   const [tick, setTick] = useState(0);
   const changed = useCallback(() => setTick(value => value + 1), []);
   const [authorHandle, setAuthorHandle] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [identity, setIdentity] = useState<PdfIdentity | null>(null);
   const [identityError, setIdentityError] = useState<string | null>(null);
-  const [mode, setMode] = useState<ReadingMode>("quiet");
+  const [mode, setMode] = useState<ReadingMode>("full");
   const publicEnabled = !!identity;
   const [scale, setScale] = useState(1.15), [rotation, setRotation] = useState(0);
   const [pageNumber, setPageNumber] = useState("1");
@@ -98,12 +103,16 @@ export function PdfSession({ document: loaded, overlay, registerDraftFlush }: Pr
     setScale(nextScale); setRotation(nextRotation);
   }
   function jump(lens: Lens) {
+    if (lens.anchor.region) {
+      regionAdapter.jump(lens.anchor.region); setRegionRequest({ lensId: lens.id });
+      setActiveId(null); setDraft(null); setComposing(false); return;
+    }
     if (!lens.anchor.pdf) return;
     pages.current?.jump(lens.anchor.pdf.pageIndex);
     setActiveId(lens.id); setDraft(null); setComposing(false);
   }
   function selectText() {
-    if (!publicEnabled || !identity || composing) return;
+    if (!publicEnabled || !identity || composing || regionBusy) return;
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) return;
     const selected = surface.captureSelection(selection);
@@ -111,7 +120,7 @@ export function PdfSession({ document: loaded, overlay, registerDraftFlush }: Pr
     setNotice(selected ? null : "Select 3–4096 readable characters on a single page. Cross-page and scanned-image selections are not supported.");
   }
   function samePassage(a: Lens, b: Lens) {
-    return a.anchor.pdf?.pageIndex === b.anchor.pdf?.pageIndex && a.anchor.pdf?.textPosition.start === b.anchor.pdf?.textPosition.start && a.anchor.pdf?.textPosition.end === b.anchor.pdf?.textPosition.end;
+    return !!a.anchor.pdf && !!b.anchor.pdf && a.anchor.pdf.pageIndex === b.anchor.pdf.pageIndex && a.anchor.pdf?.textPosition.start === b.anchor.pdf?.textPosition.start && a.anchor.pdf?.textPosition.end === b.anchor.pdf?.textPosition.end;
   }
   const overlaps = draft ? room.lenses.filter(lens => authoringSurface.overlaps(draft, lens)) : [];
   const draftRect = draftGeometry?.getRect();
@@ -128,7 +137,7 @@ export function PdfSession({ document: loaded, overlay, registerDraftFlush }: Pr
       <button onClick={() => changeView(Math.min(2.5, scale + .15), rotation)} aria-label="Zoom in">+</button>
       <button onClick={() => changeView(scale, (rotation + 90) % 360)}>Rotate</button>
       {publicEnabled && <><select aria-label="Reading mode" value={mode} onChange={event => { const next = event.target.value as ReadingMode; setMode(next); void setReadingMode(next); }}>
-        <option value="quiet">Quiet</option><option value="thinking">Thinking</option><option value="full">Full</option>
+        <option value="quiet">Quiet</option><option value="full">Full</option>
       </select><button aria-expanded={listOpen} onClick={() => setListOpen(value => !value)}>Lenses ({visible.length})</button></>}
     </div>
     <div className="pdf-message" aria-label="Public Lens notice">Public Lens is on by default. Posted quotes, context and comments are public; PDF files, filenames, paths and source URLs are not uploaded. {!token && "Sign in from the extension popup to load and publish Lens."}</div>
@@ -140,19 +149,27 @@ export function PdfSession({ document: loaded, overlay, registerDraftFlush }: Pr
     {repairId && <div className="pdf-message">Select replacement text on one page, then choose "Use as anchor". <button onClick={() => { setRepairId(null); setDraft(null); }}>Cancel repair</button></div>}
     {publicEnabled && listOpen && <aside className="pdf-lens-list" aria-label="PDF Lenses">
       <header><strong>{room.loading ? "Loading Lens..." : `${visible.length} Lens`}</strong><span>{room.connected ? "Live" : "Reconnecting"}</span></header>
-      {visible.length === 0 && <p>No Lens in this reading mode. Select text to leave one.</p>}
+      {visible.length === 0 && <p>No Lens in this reading mode. Select text or a region to leave one.</p>}
       {visible.map(lens => {
-        const state = surface.restore(lens.anchor);
-        return <div key={lens.id} className="pdf-lens-row"><button onClick={() => jump(lens)}>Page {(lens.anchor.pdf?.pageIndex ?? 0) + 1}: {lens.anchor.quote.exact.slice(0, 100)}</button>
-          <small>{state === "pending" ? "Page not loaded yet" : state === "unresolved" ? "Text anchor could not be verified" : "Text anchor verified"}</small>
+        const region = lens.anchor.region;
+        const state = region ? regionAdapter.resolve(region) ? "resolved" : "pending" : surface.restore(lens.anchor);
+        const pageIndex = region?.target.kind === "pdf-page" ? region.target.pageIndex : lens.anchor.pdf?.pageIndex ?? 0;
+        return <div key={lens.id} className="pdf-lens-row"><button disabled={regionBusy} onClick={() => jump(lens)}>Page {pageIndex + 1}: {region ? "Region" : lens.anchor.quote.exact.slice(0, 100)}</button>
+          <small>{state === "pending" ? "Page not loaded yet" : state === "unresolved" ? "Text anchor could not be verified" : region ? "Region anchor" : "Text anchor verified"}</small>
           {state === "unresolved" && lens.canEditAnchor && <button onClick={() => { setRepairId(lens.id); setDraft(null); setComposing(false); setActiveId(null); }}>Repair anchor</button>}
         </div>;
       })}
     </aside>}
     <PdfPages ref={pages} pdf={loaded.pdf} scale={scale} rotation={rotation} surface={surface}
       lensesByPage={lensesByPage} activeId={highlightId ?? activeId} onSelect={selectText}
-      onOpen={lens => { setActiveId(lens.id); setDraft(null); setComposing(false); }} onChange={changed} />
+      onOpen={lens => { if (regionBusy) return; setActiveId(lens.id); setDraft(null); setComposing(false); }} onChange={changed} />
     {publicEnabled && identity && createPortal(<>
+      <RegionLensSurface adapter={regionAdapter} lenses={room.lenses} roomId={identity.roomId} token={token}
+        authorHandle={authorHandle} readingMode={mode} draftScope={authoringSurface.draftScope}
+        layoutTick={tick} keptItems={keptItems} registerDraftFlush={registerDraftFlush}
+        disabled={!!draft || !!repairId || !!activeId} openRequest={regionRequest} onBusyChange={setRegionBusy}
+        publish={async (input, anchor) => { if (!token) throw new NotSignedInError(); return room.publish(input, anchor); }}
+        onAuthRejected={handleAuthRejected} onReact={room.react} onReport={room.report} />
       {draft && !composing && draftRect && <div className="pdf-selection-action" style={{ top: Math.min(window.innerHeight - 60, Math.max(8, draftRect.bottom + 8)), left: Math.max(8, Math.min(window.innerWidth - 260, draftRect.left)) }}>
         <button disabled={repairBusy} onClick={() => {
           if (!repairId) { setComposing(true); return; }

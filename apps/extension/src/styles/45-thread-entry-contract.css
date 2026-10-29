@@ -1,18 +1,28 @@
-/* Phase 5 entry controls stay in the meta line; bodies never reserve an action row. */
+/* Lens entry metadata stays separate from the reaction row below the body. */
 :host([data-lumen-theme]) .thread-shared-quote {
   display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--lumen-reading-meta);
   text-align: left; cursor: pointer;
 }
-:host([data-lumen-theme]) .entry-meta { position: relative; min-height: 28px; padding-right: 32px; align-items: center; }
+:host([data-lumen-theme]) .entry-meta { min-height: 28px; align-items: center; }
 :host([data-lumen-theme]) .entry-meta .entry-toggle { flex: 0 1 auto; text-align: left; }
+:host([data-lumen-theme]) .entry-reaction-row {
+  display: flex;
+  min-height: 24px;
+  margin-top: 8px;
+  align-items: center;
+  gap: 4px;
+}
+:host([data-lumen-theme]) .entry-reaction-row.is-empty { margin-top: 4px; }
 :host([data-lumen-theme]) .entry-reaction-count,
 :host([data-lumen-theme]) .entry-react-button { border: 0; background: transparent; color: var(--lumen-reading-muted); cursor: pointer; }
-:host([data-lumen-theme]) .entry-reaction-count { padding: 1px 4px; border-radius: 3px; font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .entry-reaction-count { padding: 2px 5px; border-radius: 3px; font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui); }
 :host([data-lumen-theme]) .entry-reaction-count.is-selected { background: color-mix(in srgb, var(--lumen-reading-primary) 10%, transparent); color: var(--lumen-reading-primary); }
-:host([data-lumen-theme]) .entry-react-button { position: absolute; top: 2px; right: 0; display: inline-flex; visibility: hidden; width: 24px; height: 24px; margin: 0; padding: 4px; border-radius: 3px; align-items: center; justify-content: center; }
+:host([data-lumen-theme]) .entry-react-button { display: inline-flex; width: 24px; height: 24px; margin-left: 2px; padding: 4px; border-radius: 3px; align-items: center; justify-content: center; visibility: hidden; }
+:host([data-lumen-theme]) .entry-reaction-row:not(.is-empty) .entry-react-button,
 :host([data-lumen-theme]) .thread-entry:hover .entry-react-button,
 :host([data-lumen-theme]) .thread-entry:has(:focus-visible) .entry-react-button,
 :host([data-lumen-theme]) .thread-entry.is-expanded .entry-react-button { visibility: visible; }
+:host([data-lumen-theme]) .entry-reaction-row.is-empty .entry-react-button { visibility: hidden; }
 :host([data-lumen-theme]) .entry-react-icon { width: 16px; height: 16px; }
 :host([data-lumen-theme]) .entry-reaction-picker { position: fixed; z-index: 2147483647; display: grid; grid-template-columns: repeat(8, 28px); gap: 2px; width: 234px; padding: 5px; box-sizing: border-box; border: 1px solid var(--lumen-reading-rule); border-radius: 4px; background: var(--lumen-reading-raised); box-shadow: var(--lumen-reading-shadow); }
 :host([data-lumen-theme]) .entry-reaction-picker > span { display: contents; }

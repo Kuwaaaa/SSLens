@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { restoreAnchor } from "@lumen/anchoring";
 import type { CompanionExpressionRecord, CompanionFx } from "@lumen/schema";
-import type { LiveExpression } from "../companion/useCompanionExpressions";
+import type { CompanionPointBubble, CompanionPointSeenNotice, LiveExpression } from "../companion/useCompanionExpressions";
 import { StickerArtwork } from "./CompanionStickerShelf";
 import { FxArtwork } from "./CompanionFxComposer";
 
@@ -33,7 +33,18 @@ function PointGesture({ event, onLocate, onSeen }: { event: Extract<CompanionExp
   const last = rects[rects.length-1];
   return <><svg className="companion-point-contour" aria-hidden="true">{rects.map((r,i) => <rect key={i} x={r.left-2} y={r.top-2} width={r.width+4} height={r.height+4} rx="2" />)}</svg><button className="companion-point-star" aria-label={`Acknowledge point from ${event.handle}`} onClick={() => onSeen(event.id)} style={{ left: Math.max(0,Math.min(innerWidth-24,last.right+3)), top: Math.max(0,Math.min(innerHeight-24,last.top)) }}><svg viewBox="0 0 28 28" fill="none" stroke="currentColor"><path d="m14 3 2 8 9 3-9 2-2 9-3-9-8-2 8-3Z" /></svg></button></>;
 }
-export function CompanionExpressionLayer({ live, onLocate, onSeen }: { live: LiveExpression[]; onLocate: (event: CompanionExpressionRecord) => void; onSeen: (id: string) => void }) {
-  if (!live.length) return null;
-  return <div className="companion-expression-layer" data-lumen-overlay="">{live.map(({event, replayId}) => event.kind === "sticker" ? <span key={replayId} className="companion-sticker-toss" style={{top:`${event.y*100}%`}} aria-hidden="true"><StickerArtwork sticker={event.sticker} /></span> : event.kind === "fx" ? <FxGesture key={replayId} fx={event.fx} /> : <PointGesture key={replayId} event={event} onLocate={onLocate} onSeen={onSeen} />)}</div>;
+function PointBubble({ bubble, onLocate, onSeen, onClose, returnAvailable, onReturn }: { bubble: CompanionPointBubble; onLocate: (event: CompanionExpressionRecord) => void; onSeen: (id: string) => void; onClose: () => void; returnAvailable: boolean; onReturn: () => void }) {
+  const quote = bubble.event.anchor.quote?.exact?.trim() ?? "";
+  const summary = quote.length > 120 ? `${quote.slice(0, 117)}…` : quote;
+  return <aside className="companion-point-bubble" role="status" aria-label={`Point from ${bubble.event.handle}`}>
+    <button type="button" className="companion-point-bubble-main" onClick={() => { onSeen(bubble.id); onLocate(bubble.event); }}><span className="companion-point-bubble-author">@{bubble.event.handle}</span><span className="companion-point-bubble-quote">“{summary}”</span><span className="companion-point-bubble-action">view passage</span></button>
+    <div className="companion-point-bubble-actions"><button type="button" onClick={onClose} aria-label="Close point">×</button>{returnAvailable && <button type="button" onClick={onReturn} aria-label="Return to reading position">return</button>}</div>
+  </aside>;
+}
+function PointSeenNotice({ notice, onClose }: { notice: CompanionPointSeenNotice; onClose: () => void }) {
+  return <div className="companion-point-seen-notice" role="status"><span>@{notice.handle} saw your point</span><button type="button" onClick={onClose} aria-label="Close point acknowledgement">×</button></div>;
+}
+export function CompanionExpressionLayer({ live, pointBubble, pointSeenNotice, onLocate, onSeen, onDismissPoint, onCloseSeenNotice, returnAvailable, onReturn }: { live: LiveExpression[]; pointBubble: CompanionPointBubble | null; pointSeenNotice: CompanionPointSeenNotice | null; onLocate: (event: CompanionExpressionRecord) => void; onSeen: (id: string) => void; onDismissPoint: (id: string) => void; onCloseSeenNotice: () => void; returnAvailable: boolean; onReturn: () => void }) {
+  if (!live.length && !pointBubble && !pointSeenNotice) return null;
+  return <div className="companion-expression-layer" data-lumen-overlay="">{live.map(({event, replayId}) => event.kind === "sticker" ? <span key={replayId} className="companion-sticker-toss" style={{top:`${event.y*100}%`}} aria-hidden="true"><StickerArtwork sticker={event.sticker} /></span> : event.kind === "fx" ? <FxGesture key={replayId} fx={event.fx} /> : <PointGesture key={replayId} event={event} onLocate={onLocate} onSeen={onSeen} />)}{pointBubble && <PointBubble bubble={pointBubble} onLocate={onLocate} onSeen={onSeen} onClose={() => onDismissPoint(pointBubble.id)} returnAvailable={returnAvailable} onReturn={onReturn} />}{pointSeenNotice && <PointSeenNotice notice={pointSeenNotice} onClose={onCloseSeenNotice} />}</div>;
 }

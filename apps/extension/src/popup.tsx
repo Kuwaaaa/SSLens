@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { ReadingMode } from "@lumen/schema";
 
@@ -14,14 +14,14 @@ import {
   normalizeHost,
   setReadingMode as saveReadingMode,
   setSiteHidden,
-  setTheme as saveTheme,
   setToken,
   setUser,
   type StoredUser,
 } from "./shared/storage";
-import { DEFAULT_THEME_ID, LUMEN_THEME_IDS, LUMEN_THEMES, type LumenThemeId } from "./theme";
+import { DEFAULT_THEME_ID, type LumenThemeId } from "./theme";
+import { LOCALES, LocaleProvider, useLocale } from "./shared/i18n";
 
-const MODES: ReadingMode[] = ["quiet", "thinking", "full"];
+const MODES: ReadingMode[] = ["quiet", "full"];
 
 function hostForTabUrl(url: string | undefined): string | null {
   if (!url) return null;
@@ -37,9 +37,10 @@ function openPdfReader() {
 }
 
 function Popup() {
+  const { locale, setLocale, t } = useLocale();
   const [token, setTok] = useState<string | null>(null);
   const [user, setU] = useState<StoredUser | null>(null);
-  const [mode, setMode] = useState<ReadingMode>("quiet");
+  const [mode, setMode] = useState<ReadingMode>("full");
   const [theme, setTheme] = useState<LumenThemeId>(DEFAULT_THEME_ID);
   const [currentHost, setCurrentHost] = useState<string | null>(null);
   const [siteHidden, setSiteHiddenState] = useState(false);
@@ -71,7 +72,7 @@ function Popup() {
 
   async function onRedeem() {
     if (!handle.trim()) {
-      setError("handle required");
+      setError(t("popup.handleRequired"));
       return;
     }
     setBusy(true);
@@ -101,12 +102,6 @@ function Popup() {
     setMode(m);
   }
 
-  async function onThemeChange(nextTheme: LumenThemeId) {
-    await saveTheme(nextTheme);
-    setTheme(nextTheme);
-    document.documentElement.dataset.lumenTheme = nextTheme;
-  }
-
   async function onSiteHiddenChange(value: boolean) {
     if (!currentHost) return;
     await setSiteHidden(currentHost, value);
@@ -118,12 +113,12 @@ function Popup() {
       <div className={`popup popup-${theme}`}>
         <div className="popup-hero">
           <h1>lumen</h1>
-          <p>Logged in as <strong>{user.handle}</strong></p>
+          <p>{t("popup.loggedInAs", { handle: user.handle })}</p>
         </div>
 
         <div className="popup-setting">
-          <span className="popup-setting-label">Reading mode</span>
-          <div className="mode-buttons" role="group" aria-label="Reading mode">
+          <span className="popup-setting-label">{t("readingMode.label")}</span>
+          <div className="mode-buttons" role="group" aria-label={t("readingMode.label")}>
             {MODES.map((m) => (
               <button
                 key={m}
@@ -131,28 +126,12 @@ function Popup() {
                 onClick={() => onModeChange(m)}
                 aria-pressed={mode === m}
               >
-                {m}
+                {t(`readingMode.${m}` as "readingMode.quiet" | "readingMode.full")}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="popup-setting">
-          <span className="popup-setting-label">UI skin</span>
-          <div className="theme-buttons" role="group" aria-label="UI skin">
-            {LUMEN_THEME_IDS.map((id) => (
-              <button
-                key={id}
-                className={`theme-btn ${theme === id ? "active" : ""}`}
-                onClick={() => onThemeChange(id)}
-                aria-pressed={theme === id}
-              >
-                <span className="theme-swatch" aria-hidden="true" data-theme={id} />
-                <span>{LUMEN_THEMES[id].label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         {currentHost && (
           <label className="site-toggle">
@@ -161,15 +140,31 @@ function Popup() {
               checked={siteHidden}
               onChange={(e) => void onSiteHiddenChange(e.currentTarget.checked)}
             />
-            <span>Disable lumen on {currentHost}</span>
+            <span>{t("popup.disableOn", { host: currentHost })}</span>
           </label>
         )}
 
-        <button className="secondary" onClick={openPdfReader}>Open PDF reader</button>
+        <label className="popup-setting">
+          <span className="popup-setting-label">{t("locale.switchLabel")}</span>
+          <select
+            className="popup-select"
+            value={locale}
+            onChange={event => void setLocale(event.target.value as typeof locale)}
+            aria-label={t("locale.switchLabel")}
+          >
+            {LOCALES.map(option => (
+              <option key={option} value={option}>
+                {option === "zh-CN" ? t("locale.zhCN") : t("locale.en")}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <button className="secondary" onClick={openPdfReader}>{t("popup.openPdf")}</button>
 
         <div className="popup-footer">
-          <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">Privacy</a>
-          <button className="secondary" onClick={onLogout}>Log out</button>
+          <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">{t("popup.privacy")}</a>
+          <button className="secondary" onClick={onLogout}>{t("popup.logout")}</button>
         </div>
       </div>
     );
@@ -179,20 +174,20 @@ function Popup() {
     <div className={`popup popup-${theme}`}>
       <div className="popup-hero">
         <h1>lumen</h1>
-        <p>Leave a lens on the page.</p>
+        <p>{t("popup.leaveLens")}</p>
       </div>
-      <button className="secondary" onClick={openPdfReader}>Open PDF reader</button>
-      <p className="hint">Choose a handle to start.</p>
-      <label>Handle</label>
-      <input value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="e.g. alice" />
-      <label>Invite code <span className="optional">optional</span></label>
-      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="leave blank" />
-      <button onClick={onRedeem} disabled={busy}>{busy ? "Starting..." : "Start"}</button>
-      <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">Privacy</a>
+      <button className="secondary" onClick={openPdfReader}>{t("popup.openPdf")}</button>
+      <p className="hint">{t("popup.chooseHandle")}</p>
+      <label>{t("popup.handle")}</label>
+      <input value={handle} onChange={(e) => setHandle(e.target.value)} placeholder={t("popup.handlePlaceholder")} />
+      <label>{t("popup.inviteCode")} <span className="optional">{t("popup.optional")}</span></label>
+      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("popup.invitePlaceholder")} />
+      <button onClick={onRedeem} disabled={busy}>{busy ? t("popup.starting") : t("popup.start")}</button>
+      <a className="privacy-link" href={`${API_BASE}/privacy`} target="_blank" rel="noreferrer">{t("popup.privacy")}</a>
       {error && <p className="err">{error}</p>}
     </div>
   );
 }
 
 const root = document.getElementById("root");
-if (root) createRoot(root).render(<Popup />);
+if (root) createRoot(root).render(<LocaleProvider><Popup /></LocaleProvider>);

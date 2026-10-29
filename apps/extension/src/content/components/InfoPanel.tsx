@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
+import { useLocale } from "../../shared/i18n";
 import type { Lens } from "@lumen/schema";
 
 import { writeClipboardText } from "../browser/clipboard";
@@ -17,10 +18,11 @@ interface InfoPanelProps {
   roomId: string;
   reanchorTargetId: string | null;
   companionActive: boolean;
+  companionVisibility: "lurk" | "visible";
   companionCount: number;
   companionConnected: boolean;
   companionEmojiChoices: readonly string[];
-  chatOpen: boolean;
+  companionAnnouncement?: string;
   companionMessages: CompanionChatMessage[];
   currentUserId: string | null;
   onClose: () => void;
@@ -28,7 +30,7 @@ interface InfoPanelProps {
   onFindCompanion: () => void;
   onLeaveCompanion: () => void;
   onTossCompanionEmoji: (emoji: string) => void;
-  onToggleChat: () => void;
+  onRetryCompanionChat: (message: CompanionChatMessage) => void;
   onSendCompanionChat: (body: string) => void;
   onReport: (id: string) => void | Promise<void>;
   onReanchor: (id: string) => void;
@@ -48,10 +50,11 @@ export function InfoPanel({
   roomId,
   reanchorTargetId,
   companionActive,
+  companionVisibility,
   companionCount,
   companionConnected,
   companionEmojiChoices,
-  chatOpen,
+  companionAnnouncement,
   companionMessages,
   currentUserId,
   onClose,
@@ -59,13 +62,14 @@ export function InfoPanel({
   onFindCompanion,
   onLeaveCompanion,
   onTossCompanionEmoji,
-  onToggleChat,
+  onRetryCompanionChat,
   onSendCompanionChat,
   onReport,
   onReanchor,
   onCancelReanchor,
   keptItems = [], onRemoveKept, onOpenKept, unavailableLensIds,
 }: InfoPanelProps) {
+  const { t } = useLocale();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [reportState, setReportState] = useState<"idle" | "reported" | "failed">("idle");
   const [debugOpen, setDebugOpen] = useState(false);
@@ -108,32 +112,34 @@ export function InfoPanel({
     reportResetTimer.current = window.setTimeout(() => setReportState("idle"), 1800);
   }
 
-  const copyLabel = copyState === "copied"
-    ? "Copied"
+  const copyLabel = copyState === t("common.copied")
+    ? t("common.copied")
     : copyState === "failed"
-      ? "Copy failed"
-      : "Copy reference";
-  const reportLabel = reportState === "reported"
-    ? "Reported"
+      ? t("common.copyFailed")
+      : t("common.copyReference");
+  const reportLabel = reportState === t("common.reported")
+    ? t("common.reported")
     : reportState === "failed"
-      ? "Report failed"
+      ? t("common.reportFailed")
       : "Report";
   return (
     <>
       <CompanionPanel
         controls={companionControls}
         active={companionActive}
+        visibility={companionVisibility}
         connected={companionConnected}
         count={companionCount}
         emojiChoices={companionEmojiChoices}
-        chatOpen={chatOpen}
+        reanchorTargetId={reanchorTargetId}
+        announcement={companionAnnouncement}
         messages={companionMessages}
         currentUserId={currentUserId}
         onClose={onClose}
         onJoin={onFindCompanion}
         onLeave={onLeaveCompanion}
         onToss={onTossCompanionEmoji}
-        onToggleChat={onToggleChat}
+        onRetry={onRetryCompanionChat}
         onSend={onSendCompanionChat}
       >
       <div className="companion-extra-sections">
@@ -141,7 +147,7 @@ export function InfoPanel({
       {currentLens && (
         <div className="ip-section">
             <div className="ip-section-head">
-              <span className="ip-label">Current lens</span>
+              <span className="ip-label">{t("common.currentLens")}</span>
             </div>
             <div className="ip-row">
               <span className="ip-current-meta">
@@ -151,13 +157,13 @@ export function InfoPanel({
             </div>
             <div className="ip-actions">
               <button
-                className={copyState === "copied" ? "success" : copyState === "failed" ? "danger" : ""}
+                className={copyState === t("common.copied") ? "success" : copyState === "failed" ? "danger" : ""}
                 onClick={() => void copyRef()}
               >
                 {copyLabel}
               </button>
               <button
-                className={`report ${reportState === "reported" ? "success" : reportState === "failed" ? "danger" : ""}`}
+                className={`report ${reportState === t("common.reported") ? "success" : reportState === "failed" ? "danger" : ""}`}
                 onClick={() => void report()}
               >
                 {reportLabel}
@@ -173,7 +179,7 @@ export function InfoPanel({
             <button type="button" className="kept-row-main" disabled={unavailableLensIds?.has(item.lensId)} onClick={() => onOpenKept?.(item)}>
               <span className="kept-row-label">{item.label}</span><span className="kept-row-page">{item.pageTitle}</span>
             </button>
-            <button type="button" className="kept-row-remove" aria-label={`Remove ${item.label} from Kept`} onClick={() => void onRemoveKept?.(item.lensId)}>×</button>
+            <button type="button" className="kept-row-remove" aria-label={`Remove ${item.label} from Kept`} onClick={() => void onRemoveKept?.(item.lensId)}>脳</button>
           </div>
         ))}
       </div>
@@ -184,7 +190,7 @@ export function InfoPanel({
               <span className="ip-label">Orphan lens</span>
             </div>
             {reanchorTargetId && (
-              <div className="ip-hint reanchor-hint">
+              <div className="ip-hint reanchor-hint" tabIndex={-1} data-companion-initial-focus="">
                 <span>Select the new text anchor on the page.</span>
                 <button onClick={onCancelReanchor}>Cancel</button>
               </div>
@@ -207,7 +213,7 @@ export function InfoPanel({
                     onClick={() => onReanchor(l.id)}
                     disabled={reanchorTargetId === l.id}
                   >
-                    {reanchorTargetId === l.id ? "Selecting..." : "Re-anchor"}
+                    {reanchorTargetId === l.id ? t("common.selecting") : t("common.reanchor")}
                   </button>
                 ) : (
                   <div className="orphan-note">Only the author or an operator can re-anchor this Lens.</div>

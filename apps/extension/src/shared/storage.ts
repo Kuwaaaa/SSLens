@@ -2,14 +2,30 @@
 // reading mode. Keys are exported so listeners (content scripts, popup)
 // can subscribe to changes via chrome.storage.onChanged.
 
-import type { ReadingMode } from "@lumen/schema";
+import type { EffectsPolicy, ReadingMode } from "@lumen/schema";
 import { DEFAULT_THEME_ID, normalizeThemeId, type LumenThemeId } from "../theme";
 
 export const KEY_TOKEN = "lumen.token";
 export const KEY_USER = "lumen.user";
 export const KEY_READING_MODE = "lumen.readingMode";
+export const DEFAULT_READING_MODE: ReadingMode = "full";
 export const KEY_HIDDEN_SITES = "lumen.hiddenSites";
 export const KEY_THEME = "lumen.theme";
+export const KEY_LOCALE = "lumen.locale";
+export const KEY_COMPANION_POLICY = "lumen.companion.effectsPolicy";
+export const COMPANION_MUTE_PREFIX = "lumen.companion.muted.";
+
+export function parseCompanionPreferences(values: Record<string, unknown>): { policy: EffectsPolicy; muted: string[] } {
+  const policy = values[KEY_COMPANION_POLICY];
+  return {
+    policy: policy === "off" || policy === "stickers" ? policy : "all",
+    muted: Object.keys(values).filter(key => key.startsWith(COMPANION_MUTE_PREFIX) && values[key] === true).map(key => key.slice(COMPANION_MUTE_PREFIX.length)),
+  };
+}
+
+export async function saveCompanionMute(userId: string, muted: boolean): Promise<void> {
+  await chrome.storage.local.set({ [COMPANION_MUTE_PREFIX + userId]: muted });
+}
 
 export interface StoredUser {
   userId: string;
@@ -48,13 +64,40 @@ export async function logoutIfCurrent(rejectedToken: string | null): Promise<boo
   return true;
 }
 
+export function normalizeReadingMode(value: unknown): ReadingMode {
+  return value === "quiet" || value === "full" ? value : DEFAULT_READING_MODE;
+}
+
 export async function getReadingMode(): Promise<ReadingMode> {
   const r = await chrome.storage.local.get(KEY_READING_MODE);
-  return (r[KEY_READING_MODE] as ReadingMode | undefined) ?? "quiet";
+  return normalizeReadingMode(r[KEY_READING_MODE]);
 }
 
 export async function setReadingMode(mode: ReadingMode): Promise<void> {
-  await chrome.storage.local.set({ [KEY_READING_MODE]: mode });
+  await chrome.storage.local.set({ [KEY_READING_MODE]: normalizeReadingMode(mode) });
+}
+
+export type LumenLocale = "zh-CN" | "en";
+
+export function normalizeLocale(value: unknown): LumenLocale {
+  return value === "zh-CN" || value === "en" ? value : "en";
+}
+
+export function browserLocale(): LumenLocale {
+  const languages = typeof navigator !== "undefined" ? navigator.languages ?? [navigator.language] : [];
+  return languages.some(language => language.toLowerCase().startsWith("zh")) ? "zh-CN" : "en";
+}
+
+export async function getLocale(): Promise<LumenLocale> {
+  const r = await chrome.storage.local.get(KEY_LOCALE);
+  if (r[KEY_LOCALE] !== undefined) return normalizeLocale(r[KEY_LOCALE]);
+  const next = browserLocale();
+  await chrome.storage.local.set({ [KEY_LOCALE]: next });
+  return next;
+}
+
+export async function setLocale(locale: LumenLocale): Promise<void> {
+  await chrome.storage.local.set({ [KEY_LOCALE]: normalizeLocale(locale) });
 }
 
 export async function getTheme(): Promise<LumenThemeId> {

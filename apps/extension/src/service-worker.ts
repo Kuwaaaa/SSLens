@@ -165,7 +165,7 @@ chrome.runtime.onMessage.addListener((message: ApiRequest, _sender, sendResponse
 });
 
 type WsBridgeRequest =
-  | { namespace: "lumen.ws"; type: "connect"; token: string; roomId: string }
+  | { namespace: "lumen.ws"; type: "connect"; token: string; roomId: string; companionActive?: boolean; companionVisibility?: "lurk" | "visible" }
   | { namespace: "lumen.ws"; type: "send"; payload: unknown }
   | { namespace: "lumen.ws"; type: "disconnect" };
 
@@ -202,6 +202,7 @@ chrome.runtime.onConnect.addListener((port) => {
   let heartbeatId: number | null = null;
   let roomId: string | null = null;
   let companionActive = false;
+  let companionVisibility: "lurk" | "visible" = "lurk";
 
   function clearHeartbeat() {
     if (heartbeatId !== null) {
@@ -223,13 +224,25 @@ chrome.runtime.onConnect.addListener((port) => {
 
   function sendPayload(payload: unknown) {
     if (!isObject(payload) || typeof payload.type !== "string") return;
-    if (payload.type === "companion_join") companionActive = true;
+    if (payload.type === "companion_join") {
+      companionActive = true;
+      companionVisibility = payload.visibility === "lurk" ? "lurk" : "visible";
+    }
     if (payload.type === "companion_leave") companionActive = false;
-    if (!ws || ws.readyState !== 1) return;
-    ws.send(JSON.stringify(payload));
+    if (!ws || ws.readyState !== 1) {
+      if (payload.type === "companion_chat") sendPort(port, { namespace: "lumen.ws", type: "message", data: JSON.stringify({ type: "companion_chat_failed", clientId: payload.clientId }) });
+      return;
+    }
+    try {
+      ws.send(JSON.stringify(payload));
+    } catch {
+      if (payload.type === "companion_chat") {
+        sendPort(port, { namespace: "lumen.ws", type: "message", data: JSON.stringify({ type: "companion_chat_failed", clientId: payload.clientId }) });
+      }
+    }
   }
 
-  function connect(token: string, nextRoomId: string) {
+  function connect(token: string, nextRoomId: string, joined = false, visibility: "lurk" | "visible" = "lurk") {
     if (!token || !isValidRoomId(nextRoomId)) {
       sendPort(port, { namespace: "lumen.ws", type: "error", error: "invalid connect request" });
       return;
@@ -237,13 +250,14 @@ chrome.runtime.onConnect.addListener((port) => {
 
     closeSocket();
     roomId = nextRoomId;
-    companionActive = false;
+    companionActive = joined;
+    companionVisibility = visibility;
     ws = new ReconnectingWS(`${WS_BASE}/ws`, [tokenSubprotocol(token), "lumen.v1"]);
 
     ws.addEventListener("open", () => {
       sendPort(port, { namespace: "lumen.ws", type: "open" });
       sendPayload({ type: "subscribe", roomId });
-      if (companionActive) sendPayload({ type: "companion_join" });
+      if (companionActive) sendPayload({ type: "companion_join", visibility: companionVisibility });
       clearHeartbeat();
       heartbeatId = setInterval(() => {
         sendPayload({ type: "ping" });
@@ -274,7 +288,7 @@ chrome.runtime.onConnect.addListener((port) => {
   port.onMessage.addListener((message: WsBridgeRequest) => {
     if (!message || message.namespace !== "lumen.ws") return;
     if (message.type === "connect") {
-      connect(message.token, message.roomId);
+      connect(message.token, message.roomId, message.companionActive, message.companionVisibility);
     } else if (message.type === "send") {
       sendPayload(message.payload);
     } else if (message.type === "disconnect") {

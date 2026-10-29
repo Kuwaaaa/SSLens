@@ -10,6 +10,11 @@
 // The service worker owns the real WebSocket so HTTPS pages do not directly
 // connect to an insecure ws:// backend during the no-domain beta.
 
+import { RegionLensSurface } from "../features/region-lens/RegionLensSurface";
+import { webpageRegionAdapter } from "../features/region-lens/webpage";
+import { createLens } from "../shared/api-proxy";
+import { refsFromBody } from "./lens-model";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Lens, type LensType } from "@lumen/schema";
 
@@ -119,6 +124,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const [activeLens, setActiveLens] = useState<ActiveLensStack | null>(null);
   const [draft, setDraft] = useState<SelectionDraft | null>(null);
   const [imageEditorOpen, setImageEditorOpen] = useState(false);
+  const [regionBusy, setRegionBusy] = useState(false);
+  const regionAdapter = useMemo(webpageRegionAdapter, []);
   const [composerOpen, setComposerOpen] = useState(false);
   const [composerHasContent, setComposerHasContent] = useState(false);
   const [composerReferenceBody, setComposerReferenceBody] = useState("");
@@ -126,16 +133,18 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const [reanchorBusy, setReanchorBusy] = useState(false);
   const [reanchorError, setReanchorError] = useState<string | null>(null);
   const [keptItems, setKeptItems] = useState<KeptItem[]>([]);
+  const [pointReturnAvailable, setPointReturnAvailable] = useState(false);
+  const pointReturnRef = useRef<{ x: number; y: number } | null>(null);
   const {
     expressions: companionExpressions,
     active: companionActive,
+    visibility: companionVisibility,
     emojiBursts,
-    chatOpen,
+    announcement: companionAnnouncement,
     messages: companionMessages,
     count: companionCount,
     occupied: companionOccupied,
     reset: resetCompanion,
-    handleBridgeOpen: handleCompanionBridgeOpen,
     handleBridgeClose: handleCompanionBridgeClose,
     handleBeforeBridgeDisconnect: handleBeforeCompanionBridgeDisconnect,
     handleEvent: handleCompanionEvent,
@@ -143,8 +152,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     leave: leaveCompanion,
     tossEmoji: tossCompanionEmoji,
     sendChat: sendCompanionChat,
-    toggleChat: toggleCompanionChat,
-  } = useCompanionRoom();
+  } = useCompanionRoom(currentUser?.userId ?? null, readingMode);
   const {
     lenses,
     visibleLenses,
@@ -271,11 +279,25 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     token,
     roomId,
     disabled: lumenHidden,
-    onOpen: handleCompanionBridgeOpen,
     onClose: handleCompanionBridgeClose,
     onBeforeDisconnect: handleBeforeCompanionBridgeDisconnect,
     onMessage: handleWsMessage,
   });
+
+  useEffect(() => {
+    if (panelOpen && !companionActive) joinCompanion(wsBridge.send);
+  }, [panelOpen, companionActive, joinCompanion, wsBridge.send]);
+
+  useEffect(() => {
+    if (companionActive && companionVisibility === "visible" && wsBridge.connected) {
+      try { wsBridge.send({ type: "companion_join", visibility: "visible" }); } catch { /* Keep visibility for reconnect. */ }
+    }
+  }, [companionActive, companionVisibility, wsBridge.connected, wsBridge.send]);
+
+  const closeCompanionPanel = () => {
+    if (companionActive && companionVisibility === "lurk") leaveCompanion(wsBridge.send);
+    setPanelOpen(false);
+  };
 
   const resetOverlayUi = useCallback(() => {
     setPanelOpen(false);
@@ -366,12 +388,12 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   }, []);
 
   usePageSelection({
-    disabled: lumenHidden || imageEditorOpen,
+    disabled: lumenHidden || imageEditorOpen || regionBusy,
     onDraft: handleSelectionDraft,
     onClearDraft: clearDraft,
   });
   useMarkerClicks({
-    disabled: lumenHidden || imageEditorOpen,
+    disabled: lumenHidden || imageEditorOpen || regionBusy,
     onMarkerLensIds: openMarkerLensIds,
     onEmptyClick: clearActiveLens,
   });
@@ -406,7 +428,9 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   }
 
   const sendListening = useCallback((command: ListeningCommand) => {
-    if (companionActive && wsBridge.connected) wsBridge.send({type:"companion_listening", command});
+    if (companionActive && wsBridge.connected) {
+      try { wsBridge.send({type:"companion_listening", command}); } catch { /* Reconnect will refresh listening state. */ }
+    }
   }, [companionActive, wsBridge.connected, wsBridge.send]);
   const companionAudio = useCompanionAudio(companionExpressions.listening, companionActive && !lumenHidden, wsBridge.connected, companionExpressions.serverOffset, sendListening);
   const selectionAnchor = useMemo(() => {
@@ -432,10 +456,25 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
   const locatePoint = (event: CompanionExpressionRecord) => {
     if (event.kind !== "point" || companionExpressions.policy !== "all") return;
     const range = restoreAnchor(event.anchor);
-    if (range) { scrollRangeIntoView(range); companionExpressions.replay(event); }
+    if (range) {
+      pointReturnRef.current = { x: window.scrollX, y: window.scrollY };
+      setPointReturnAvailable(true);
+      scrollRangeIntoView(range);
+      companionExpressions.replay(event);
+    }
+  };
+  const returnFromPoint = () => {
+    const position = pointReturnRef.current;
+    if (!position) return;
+    window.scrollTo({ left: position.x, top: position.y, behavior: "smooth" });
+    pointReturnRef.current = null;
+    setPointReturnAvailable(false);
+    if (companionExpressions.pointBubble) companionExpressions.dismissPoint(companionExpressions.pointBubble.id);
   };
   const acknowledgePoint = (pointId: string) => {
-    if (companionActive && companionConnected) wsBridge.send({type:"companion_point_seen", pointId});
+    if (companionActive && companionConnected) {
+      try { wsBridge.send({type:"companion_point_seen", pointId}); } catch { /* The point remains available after reconnect. */ }
+    }
   };
 
   function jumpToLensAnchor(id: string) {
@@ -481,9 +520,19 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       <Orb
         occupied={companionConnected ? companionOccupied : null}
         expanded={panelOpen}
-        onToggle={() => setPanelOpen((v) => !v)}
+        onToggle={() => panelOpen ? closeCompanionPanel() : setPanelOpen(true)}
       />
       <ClusterHeatOverlay rects={clusterHeatRects} />
+      <RegionLensSurface key={`region:${roomId}`} adapter={regionAdapter} lenses={lenses} roomId={roomId} token={token}
+        authorHandle={currentUser?.handle} readingMode={readingMode} draftScope={webpageDraftScope}
+        layoutTick={layoutTick} keptItems={keptItems}
+        disabled={composerOpen || imageEditorOpen || !!activeLens || !!reanchorTargetId || panelOpen} onBusyChange={setRegionBusy}
+        onAuthRejected={handleAuthRejected} onReact={reactToLens} onReport={reportLensById}
+        publish={async (input, anchor) => {
+          if (!token) throw new Error("401 Unauthorized");
+          const lens = await createLens({ ...input, anchor, roomId, url: canonical, pageTitle: document.title, refs: refsFromBody(input.body) }, token);
+          handleLensCreated(lens); return lens;
+        }} />
       <ImageAnnotationSurface
         key={roomId}
         lenses={lenses}
@@ -492,7 +541,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
         canonical={canonical}
         readingMode={readingMode}
         layoutTick={layoutTick}
-        disabled={composerOpen || !!reanchorTargetId}
+        disabled={composerOpen || regionBusy || !!reanchorTargetId}
         onCreated={handleLensCreated}
         onAuthRejected={handleAuthRejected}
         onEditing={setImageEditorOpen}
@@ -519,18 +568,19 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           roomId={roomId}
           reanchorTargetId={reanchorTargetId}
           companionActive={companionActive}
+          companionVisibility={companionVisibility}
           companionCount={companionCount}
           companionConnected={companionConnected}
           companionEmojiChoices={COMPANION_EMOJI_CHOICES}
-          chatOpen={chatOpen}
+          companionAnnouncement={companionAnnouncement}
           companionMessages={companionMessages}
           currentUserId={currentUser?.userId ?? null}
-          onClose={() => setPanelOpen(false)}
+          onClose={closeCompanionPanel}
           onHideTab={hideTab}
           onFindCompanion={() => joinCompanion(wsBridge.send)}
-          onLeaveCompanion={() => leaveCompanion(wsBridge.send)}
+          onLeaveCompanion={() => { leaveCompanion(wsBridge.send); setPanelOpen(false); }}
           onTossCompanionEmoji={(emoji) => tossCompanionEmoji(wsBridge.send, companionConnected, emoji)}
-          onToggleChat={toggleCompanionChat}
+          onRetryCompanionChat={message => sendCompanionChat(wsBridge.send, companionConnected, message.body, message.clientId)}
           onSendCompanionChat={(body) => sendCompanionChat(wsBridge.send, companionConnected, body)}
           onReport={reportLensById}
           onReanchor={startReanchor}
@@ -619,8 +669,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       {blooms.map((b) => (
         <BloomLayer key={b.id} spec={b.spec} onComplete={() => removeBloom(b.id)} />
       ))}
-      <CompanionEmojiLayer bursts={companionActive && companionConnected ? emojiBursts : []} />
-      <CompanionExpressionLayer live={readingMode === "full" && companionConnected ? companionExpressions.live : []} onLocate={locatePoint} onSeen={acknowledgePoint} />
+      <CompanionEmojiLayer bursts={companionActive ? emojiBursts : []} />
+      <CompanionExpressionLayer live={companionActive ? companionExpressions.live : []} pointBubble={companionActive ? companionExpressions.pointBubble : null} pointSeenNotice={companionActive ? companionExpressions.pointSeenNotice : null} onLocate={locatePoint} onSeen={acknowledgePoint} onDismissPoint={companionExpressions.dismissPoint} onCloseSeenNotice={companionExpressions.clearPointSeenNotice} returnAvailable={pointReturnAvailable} onReturn={returnFromPoint} />
     </>
   );
 }

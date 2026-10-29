@@ -83,7 +83,7 @@ export function PdfPage({ pdf, pageIndex, scale, rotation, surface, lenses, acti
   }}>
     {near && <><canvas key={`${scale}-${rotation}`} ref={canvas} aria-label={`PDF page ${pageIndex + 1}`} /><div key={`text-${scale}-${rotation}`} ref={text} className="textLayer" /></>}
     {!ready && <div className="pdf-page-status" role="status">{error ? `Page ${pageIndex + 1}: ${error}` : `Page ${pageIndex + 1}`}</div>}
-    {ready && !hasText && <div className="pdf-page-note">No selectable text on this page. OCR is not included.</div>}
+    {ready && !hasText && <div className="pdf-page-note">No selectable text on this page. Use Select region to leave a Lens.</div>}
     {ready && <div className="pdf-markers">{lenses.map(lens => surface.getRects(lens.anchor).map((rect, index) =>
       <button key={`${lens.id}-${index}`} type="button" className={`pdf-marker${activeId === lens.id ? " active" : ""}`}
         aria-label={`Open Lens: ${lens.anchor.quote.exact.slice(0, 80)}`} title={lens.anchor.quote.exact}

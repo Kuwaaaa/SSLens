@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale } from "../../shared/i18n";
 import type { Lens } from "@lumen/schema";
 
 import type { AnchorGeometry } from "../surface/geometry";
@@ -56,6 +57,7 @@ function ComposerView({
   onPublished,
   keptItems = [],
 }: ComposerProps & { draftKey: string }) {
+  const { t } = useLocale();
   const { body, setBody, anonymous, setAnonymous, lensPanelMode, setLensPanelMode,
     refQuery, setRefQuery, previewOpen, setPreviewOpen, formatMenuOpen, setFormatMenuOpen,
     restored, busy, published, error, cancel, discardDraft, submit } = useComposerController({ draftKey, onSubmit, onPublished, onCancel, registerDraftFlush });
@@ -251,30 +253,30 @@ function ComposerView({
       </div>
       {error && <div className="err">{error}</div>}
       <button type="button" className="composer-identity" disabled={readOnly} role="switch" aria-checked={anonymous} onClick={() => setAnonymous((value) => !value)}>
-        <span>{anonymous ? "Posting anonymously" : authorHandle ? `Posting as @${authorHandle}` : "Posting with your account"}</span>
+        <span>{anonymous ? t("composer.postingAnonymously") : authorHandle ? t("composer.postingAs", { handle: authorHandle }) : t("composer.postingWithAccount")}</span>
         {anonymous && <small>Your handle is still recorded for moderation.</small>}
       </button>
       <div className="composer-footer">
         <div className="composer-tools">
           <div className="composer-format">
-            <button type="button" className={formatMenuOpen ? "tool-toggle selected" : "tool-toggle"} aria-label="Format" disabled={readOnly} aria-expanded={formatMenuOpen} data-tooltip="Format" onClick={() => { setLensPanelMode("closed"); setFormatMenuOpen((value) => !value); }}><ComposerIcon kind="format" /></button>
+            <button type="button" className={formatMenuOpen ? "tool-toggle selected" : "tool-toggle"} aria-label={t("common.format")} disabled={readOnly} aria-expanded={formatMenuOpen} data-tooltip={t("common.format")} onClick={() => { setLensPanelMode("closed"); setFormatMenuOpen((value) => !value); }}><ComposerIcon kind="format" /></button>
             {formatMenuOpen && (
-              <div className="composer-markdown-actions" role="group" aria-label="Markdown formatting">
-                <button type="button" aria-label="Bold" disabled={readOnly} title="Bold" onClick={() => insertMarkdown("**", "**", "bold")}><strong>B</strong></button>
-                <button type="button" aria-label="Italic" disabled={readOnly} title="Italic" onClick={() => insertMarkdown("*", "*", "italic")}><em>I</em></button>
-                <button type="button" aria-label="Quote" disabled={readOnly} title="Quote" onClick={() => insertMarkdown("> ", "", "quote")}>&gt;</button>
-                <button type="button" aria-label="List" disabled={readOnly} title="List" onClick={() => insertMarkdown("- ", "", "item")}>-</button>
-                <button type="button" aria-label="Code" disabled={readOnly} title="Code" onClick={() => insertMarkdown("\x60", "\x60", "code")}>&lt;/&gt;</button>
-                <button type="button" aria-label="Link" disabled={readOnly} title="Link" onClick={() => insertMarkdown("[", "](https://)", "link")}>#</button>
+              <div className="composer-markdown-actions" role="group" aria-label={t("common.markdownFormatting")}>
+                <button type="button" aria-label={t("common.bold")} disabled={readOnly} title={t("common.bold")} onClick={() => insertMarkdown("**", "**", "bold")}><strong>B</strong></button>
+                <button type="button" aria-label={t("common.italic")} disabled={readOnly} title={t("common.italic")} onClick={() => insertMarkdown("*", "*", "italic")}><em>I</em></button>
+                <button type="button" aria-label={t("common.quote")} disabled={readOnly} title={t("common.quote")} onClick={() => insertMarkdown("> ", "", "quote")}>&gt;</button>
+                <button type="button" aria-label={t("common.list")} disabled={readOnly} title={t("common.list")} onClick={() => insertMarkdown("- ", "", "item")}>-</button>
+                <button type="button" aria-label={t("common.code")} disabled={readOnly} title={t("common.code")} onClick={() => insertMarkdown("\x60", "\x60", "code")}>&lt;/&gt;</button>
+                <button type="button" aria-label={t("common.link")} disabled={readOnly} title={t("common.link")} onClick={() => insertMarkdown("[", "](https://)", "link")}>#</button>
               </div>
             )}
           </div>
-          <button type="button" className={lensPanelMode === "reference" ? "tool-toggle selected" : "tool-toggle"} aria-label="Insert reference" disabled={readOnly} aria-pressed={lensPanelMode === "reference"} data-tooltip="Insert reference" onClick={() => { setFormatMenuOpen(false); setLensPanelMode((mode) => mode === "reference" ? "closed" : "reference"); }}><ComposerIcon kind="reference" /></button>
-          <button type="button" className={previewOpen ? "tool-toggle selected" : "tool-toggle"} aria-label="Preview" aria-pressed={previewOpen} data-tooltip="Preview" onClick={togglePreview}><ComposerIcon kind="preview" /></button>
+          <button type="button" className={lensPanelMode === "reference" ? "tool-toggle selected" : "tool-toggle"} aria-label={t("common.insertReference")} disabled={readOnly} aria-pressed={lensPanelMode === "reference"} data-tooltip={t("common.insertReference")} onClick={() => { setFormatMenuOpen(false); setLensPanelMode((mode) => mode === "reference" ? "closed" : "reference"); }}><ComposerIcon kind="reference" /></button>
+          <button type="button" className={previewOpen ? "tool-toggle selected" : "tool-toggle"} aria-label={t("common.preview")} aria-pressed={previewOpen} data-tooltip={t("common.preview")} onClick={togglePreview}><ComposerIcon kind="preview" /></button>
         </div>
         <div className="composer-actions">
-          <button type="button" className="cancel" onClick={() => void cancel()} disabled={busy}>{published ? "Close" : "Cancel"}</button>
-          <button type="button" onClick={submit} disabled={busy || published}>{busy ? "Publishing..." : "Publish"}</button>
+          <button type="button" className="cancel" onClick={() => void cancel()} disabled={busy}>{published ? t("common.close") : t("common.cancel")}</button>
+          <button type="button" onClick={submit} disabled={busy || published}>{busy ? t("common.publishing") : t("common.publish")}</button>
         </div>
       </div>
       {peek && <LensPeek peek={peek} currentRoomId={currentRoomId ?? ""} onEnter={() => {}} onLeave={() => {}} onDismiss={() => setPeek(null)} onPush={() => setPeek(null)} />}

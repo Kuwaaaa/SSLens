@@ -1,0 +1,109 @@
+{
+  "id": "extension-internationalization",
+  "title": "Extension Release Readiness · Chinese First i18n",
+  "status": "now",
+  "phase": "Beta Quality",
+  "progress": 76,
+  "currentStage": "Chinese UI surface adoption",
+  "summary": "Prepare the lumen extension for beta release and add bilingual UI support for Simplified Chinese and English, starting with a complete Chinese experience while keeping user-generated Lens content unchanged.",
+  "why": "Make the first release easier to use for Chinese readers, establish a clean localization boundary, and preserve English as the second supported locale without expanding into broader localization work.",
+  "scope": [
+    "Keep the release defaults: Full reading by default, no Thinking mode, and LinusBio as the default UI skin",
+    "Support exactly two UI locales: Simplified Chinese (zh-CN) and English (en)",
+    "Introduce a typed shared i18n module, locale storage, browser-language fallback, and cross-context synchronization",
+    "Complete Chinese translations for Popup, webpage Lens UI, InfoPanel, Lens cards, Composer, Companion UI, and PDF reader first",
+    "Add the English dictionary after the Chinese message inventory and UI boundary are stable",
+    "Keep user-generated Lens bodies, comments, quoted webpage text, page titles, and usernames unchanged",
+    "Add dictionary completeness, locale persistence, fallback, and key error mapping tests"
+  ],
+  "outOfScope": [
+    "Locales beyond Simplified Chinese and English",
+    "Operator Console localization unless separately scheduled",
+    "Automatic translation of user-generated content",
+    "Translation of Lens body, comments, quoted webpage text, page titles, or usernames",
+    "Full ICU plural/date/number formatting beyond what the current UI requires"
+  ],
+  "nextActions": [
+    "Audit remaining fixed labels in Lens landing, reference, and re-anchor surfaces",
+    "Add locale persistence and cross-context synchronization coverage where browser mocks allow it",
+    "Run browser-level Chinese and English localization QA, including Popup, PDF, and image annotation flows",
+    "Complete English parity review and remove any accidental translation of user-generated or page-originated text"
+  ],
+  "resumePoint": "Popup visual and encoding cleanup is complete; continue with remaining fixed Lens surfaces and browser QA.",
+  "links": [
+    {
+      "label": "Project status",
+      "href": "docs/project-status.md"
+    },
+    {
+      "label": "Extension implementation",
+      "href": "apps/extension/src"
+    },
+    {
+      "label": "Architecture",
+      "href": "docs/ARCHITECTURE.md"
+    }
+  ],
+  "stages": [
+    {
+      "id": "scope",
+      "title": "Release defaults and popup surface cleanup",
+      "status": "done",
+      "updatedAt": "2026-10-28"
+    },
+    {
+      "id": "shared-i18n-boundary",
+      "title": "Chinese-first i18n boundary and locale persistence",
+      "status": "done",
+      "updatedAt": "2026-10-29"
+    },
+    {
+      "id": "extension-adoption",
+      "title": "Chinese UI surface adoption",
+      "status": "now",
+      "updatedAt": "2026-10-29"
+    },
+    {
+      "id": "coverage-and-qa",
+      "title": "English parity and localization QA",
+      "status": "planned",
+      "updatedAt": "2026-10-29"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-21",
+      "kind": "registration",
+      "text": "Registered the feature with a staged path from message inventory through the shared i18n boundary, extension adoption, and completeness QA. Keep user-generated Lens content outside the translation boundary."
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "implementation",
+      "text": "Renamed the feature to Extension Release Readiness. Implemented Full as the default reading mode with Thinking migration, removed Thinking controls, set LinusBio as the default UI skin, and removed the popup skin selector. Extension typecheck, build, and 144 tests pass."
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "scope",
+      "text": "Narrowed localization scope to exactly zh-CN and en, with Chinese first. No i18n runtime or dictionary exists yet; the prior 30% reflects release-default cleanup, so the next implementation begins with the Chinese message inventory and shared locale boundary."
+    },
+    {
+      "date": "2026-10-29",
+      "kind": "implementation",
+      "text": "Implemented the shared typed locale boundary for zh-CN and en, browser fallback, persisted locale synchronization, Popup language switching, and Chinese-first core translations for InfoPanel, Composer, and Lens panel actions. Added dictionary parity and interpolation tests; extension tests, typecheck, and build pass."
+    },
+    {
+      "kind": "implementation",
+      "text": "Extended Chinese-first i18n through Companion chat, receiver controls, listening, effects, gesture history, PDF reader, and image annotation surfaces. Added typed dictionary entries for both zh-CN and en while leaving Lens bodies, comments, quoted page text, page titles, and usernames untouched. Extension tests (147), typecheck, build, and roadmap tests pass.",
+      "date": "2026-10-29"
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-29",
+      "text": "Refined the Popup to follow the LinusBio art direction: blue title band, white paper surface, blue hairline rules, restrained square controls, and a more readable bilingual type scale. Removed the remaining literal ?? labels, fixed the duplicated locale selector, and kept the Popup skin selector removed. Extension tests (147), typecheck, build, and roadmap tests pass."
+    }
+  ],
+  "notePath": "./roadmap/features/extension-internationalization/note.md",
+  "updatedAt": "2026-10-29",
+  "modifiedAt": "2026-10-29T05:56:38.400Z",
+  "lastWorkedAt": "2026-10-29"
+}

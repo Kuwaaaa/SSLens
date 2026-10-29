@@ -55,6 +55,15 @@ export class PdfSurface {
   register(pageIndex: number, handle: PdfPageHandle) { this.pages.set(pageIndex, handle); this.textFor(handle); }
   unregister(pageIndex: number, handle: PdfPageHandle) { if (this.pages.get(pageIndex) === handle) this.pages.delete(pageIndex); }
 
+  getPage(pageIndex: number) { return this.pages.get(pageIndex); }
+  pageAt(x: number, y: number) {
+    for (const [pageIndex, page] of this.pages) {
+      const bounds = page.element.getBoundingClientRect();
+      if (x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom) return { pageIndex, page, bounds };
+    }
+    return null;
+  }
+
   captureSelection(selection: Selection | null): PdfSelection | null {
     if (!selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
     const range = selection.getRangeAt(0);

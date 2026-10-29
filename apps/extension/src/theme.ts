@@ -24,7 +24,7 @@ export interface LumenThemeProfile {
   };
 }
 
-export const DEFAULT_THEME_ID: LumenThemeId = "classic";
+export const DEFAULT_THEME_ID: LumenThemeId = "linusbio";
 
 export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
   classic: {

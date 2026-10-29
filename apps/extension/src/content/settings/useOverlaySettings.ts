@@ -12,6 +12,8 @@ import {
   KEY_THEME,
   KEY_TOKEN,
   KEY_USER,
+  DEFAULT_READING_MODE,
+  normalizeReadingMode,
   normalizeHost,
   setReadingMode as saveReadingMode,
   setTheme as saveTheme,
@@ -38,7 +40,7 @@ export function useOverlaySettings({ url, canonical }: UseOverlaySettingsInput) 
   const siteHost = useMemo(() => hostForUrl(canonical || url), [canonical, url]);
   const [token, setToken] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<StoredUser | null>(null);
-  const [readingMode, setReadingMode] = useState<ReadingMode>("quiet");
+  const [readingMode, setReadingMode] = useState<ReadingMode>(DEFAULT_READING_MODE);
   const [themeId, setThemeId] = useState<LumenThemeId>(DEFAULT_THEME_ID);
   const [siteHidden, setSiteHiddenState] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
@@ -74,7 +76,7 @@ export function useOverlaySettings({ url, canonical }: UseOverlaySettingsInput) 
       const userChange = changes[KEY_USER];
       if (userChange) setCurrentUser((userChange.newValue as StoredUser | undefined) ?? null);
       const modeChange = changes[KEY_READING_MODE];
-      if (modeChange) setReadingMode((modeChange.newValue as ReadingMode | undefined) ?? "quiet");
+      if (modeChange) setReadingMode(normalizeReadingMode(modeChange.newValue));
       const themeChange = changes[KEY_THEME];
       if (themeChange) setThemeId(normalizeThemeId(themeChange.newValue));
       const hiddenChange = changes[KEY_HIDDEN_SITES];

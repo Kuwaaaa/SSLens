@@ -4,6 +4,7 @@ import { AnnotationArtwork } from "./AnnotationArtwork";
 import { clamp, commitObjects, hitObject, normalizeRotation, objectBounds, redoObjects, undoObjects, type AnnotationHistory } from "./annotation-model";
 
 import type { ImageRect } from "./image-target";
+import { useLocale } from "../../shared/i18n";
 
 interface Props {
   anchorRect?: ImageRect | null;
@@ -14,6 +15,7 @@ interface Props {
 type Gesture = { pointerId: number; kind: "draw" | "move" | "rotate"; start: AnnotationPoint; before: ImageAnnotationObject[]; object: ImageAnnotationObject; angle?: number };
 
 export function ImageAnnotationEditor({ image, anchorRect, onCancel, onPublish }: Props) {
+  const { t } = useLocale();
   const [history, setHistory] = useState<AnnotationHistory>({ past: [], present: [], future: [] });
   const [tool, setTool] = useState<"draw" | "select" | "text">("draw");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -37,7 +39,7 @@ export function ImageAnnotationEditor({ image, anchorRect, onCancel, onPublish }
   stateRef.current = { busy, dirty: objects.length > 0 || body.trim().length > 0, onCancel };
   function cancel() {
     const state = stateRef.current;
-    if (!state.busy && (!state.dirty || window.confirm("Discard this image Lens draft?"))) state.onCancel();
+    if (!state.busy && (!state.dirty || window.confirm(t("image.discardDraft")))) state.onCancel();
   }
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -139,21 +141,21 @@ export function ImageAnnotationEditor({ image, anchorRect, onCancel, onPublish }
     if (!annotation || !body.trim()) { setError("Add a drawing or text and a message before publishing. Limit: 20,000 points and 5,000 annotation characters."); return; }
     setBusy(true); setError(null);
     try { await onPublish(annotation, body.trim(), anonymous); }
-    catch (err) { setError(err instanceof Error ? err.message : "Could not publish. Your draft is still here."); setBusy(false); }
+    catch (err) { setError(err instanceof Error ? err.message : t("image.publishError")); setBusy(false); }
   }
   return <div className="image-editor-surface" data-lumen-overlay="">
-    <div ref={dialog} className="image-editor" role="dialog" aria-label="Create image Lens">
-      <header><div><span className="image-annotation-eyebrow">LUMEN / IMAGE</span><strong>Leave your mark.</strong><small>Draw or place text. Your message stays with the image.</small></div><button className="image-annotation-dismiss" type="button" onClick={cancel} disabled={busy} aria-label="Close image editor">Close</button></header>
-      <div className="image-editor-toolbar" role="toolbar" aria-label="Annotation tools">
-        {(["draw", "select", "text"] as const).map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(name)} disabled={busy}>{name === "draw" ? "Draw" : name === "select" ? "Move / rotate" : "Place text"}</button>)}
-        <label>Color <input type="color" aria-label="Annotation color" value={selected?.color ?? color} disabled={busy} onChange={(e) => { setColor(e.target.value); if (selected) updateSelected({ color: e.target.value }); }} /></label>
-        <button type="button" disabled={busy || !history.past.length} onClick={() => { setHistory(undoObjects); setSelectedId(null); }}>Undo</button>
-        <button type="button" disabled={busy || !history.future.length} onClick={() => { setHistory(redoObjects); setSelectedId(null); }}>Redo</button>
+    <div ref={dialog} className="image-editor" role="dialog" aria-label={t("image.editorTitle")}>
+      <header><div><span className="image-annotation-eyebrow">LUMEN / IMAGE</span><strong>{t("image.leaveMark")}</strong><small>{t("image.editorHint")}</small></div><button className="image-annotation-dismiss" type="button" onClick={cancel} disabled={busy} aria-label={t("image.closeEditor")}>{t("common.close")}</button></header>
+      <div className="image-editor-toolbar" role="toolbar" aria-label={t("image.tools")}>
+        {(["draw", "select", "text"] as const).map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(name)} disabled={busy}>{name === "draw" ? t("image.draw") : name === "select" ? t("image.moveRotate") : t("image.placeText")}</button>)}
+        <label>{t("image.color")} <input type="color" aria-label={t("image.color")} value={selected?.color ?? color} disabled={busy} onChange={(e) => { setColor(e.target.value); if (selected) updateSelected({ color: e.target.value }); }} /></label>
+        <button type="button" disabled={busy || !history.past.length} onClick={() => { setHistory(undoObjects); setSelectedId(null); }}>{t("common.undo")}</button>
+        <button type="button" disabled={busy || !history.future.length} onClick={() => { setHistory(redoObjects); setSelectedId(null); }}>{t("common.redo")}</button>
       </div>
       <div className="image-editor-workspace">
         <div className="image-editor-stage"><div className="image-editor-canvas" style={{ aspectRatio: `${ratio}`, width: `min(100%, ${ratio * 52}vh)` }}>
           <img src={image.src} alt={image.alt || "Image being annotated"} draggable={false} />
-          <svg ref={canvas} viewBox={`0 0 1000 ${1000 / ratio}`} preserveAspectRatio="none" className={`image-editor-svg tool-${tool}`} aria-label="Annotation canvas" onPointerDown={begin} onPointerMove={move} onPointerUp={(e) => finish(e)} onPointerCancel={(e) => finish(e, true)} onLostPointerCapture={(e) => finish(e, true)}>
+          <svg ref={canvas} viewBox={`0 0 1000 ${1000 / ratio}`} preserveAspectRatio="none" className={`image-editor-svg tool-${tool}`} aria-label={t("image.canvas")} onPointerDown={begin} onPointerMove={move} onPointerUp={(e) => finish(e)} onPointerCancel={(e) => finish(e, true)} onLostPointerCapture={(e) => finish(e, true)}>
             <AnnotationArtwork objects={objects} ratio={ratio} />
             {selected && bounds && <g transform={`translate(${selected.x * 1000} ${selected.y * 1000 / ratio}) rotate(${selected.rotation})`}>
               <rect className="image-object-selection" x={bounds.x * 1000 - 8} y={bounds.y * 1000 / ratio - 8} width={Math.max(12, bounds.width * 1000) + 16} height={Math.max(12, bounds.height * 1000 / ratio) + 16} />
@@ -162,21 +164,21 @@ export function ImageAnnotationEditor({ image, anchorRect, onCancel, onPublish }
             </g>}
           </svg>
         </div></div>
-        <aside className="image-editor-inspector"><div className="image-inspector-heading"><span>Objects</span><span>{objects.length}</span></div>
-          <small>{tool === "draw" ? "Drag to draw a stroke." : tool === "text" ? "Click the image to place text." : "Select an object and drag it. Use the round handle to rotate."}</small>
-          <div className="image-object-list" aria-label="Annotation objects">{objects.map((object, index) => <button type="button" key={object.id} disabled={busy} aria-pressed={object.id === selectedId} onClick={() => { setSelectedId(object.id); setTool("select"); }}>{object.type === "text" ? object.text.slice(0, 35) || "Empty text" : `Stroke ${index + 1}`}</button>)}</div>
-          {!objects.length && <p className="image-objects-empty">A stroke or a few words.<br />Start anywhere on the image.</p>}
-          {selected && <fieldset disabled={busy}><legend>Selected object</legend>
-            {selected.type === "text" && <label>Text<textarea aria-label="Annotation text" value={selected.text} maxLength={500} onChange={(e) => updateSelected({ text: e.target.value })} /></label>}
-            <label>Rotation<input type="range" min="-180" max="180" step="1" value={selected.rotation} aria-label="Object rotation" onChange={(e) => updateSelected({ rotation: Number(e.target.value) })} /><output>{Math.round(selected.rotation)} deg</output></label>
-            <label>{selected.type === "text" ? "Text size" : "Stroke width"}<input type="range" min={selected.type === "text" ? 0.01 : 0.001} max={selected.type === "text" ? 0.15 : 0.05} step="0.001" value={selected.type === "text" ? selected.fontSize : selected.width} aria-label="Object size" onChange={(e) => updateSelected(selected.type === "text" ? { fontSize: Number(e.target.value) } : { width: Number(e.target.value) })} /></label>
-            <div className="image-object-nudge">{([["Left", -0.01, 0], ["Up", 0, -0.01], ["Down", 0, 0.01], ["Right", 0.01, 0]] as const).map(([label, dx, dy]) => <button key={label} type="button" onClick={() => updateSelected({ x: clamp(selected.x + dx), y: clamp(selected.y + dy) })}>{label}</button>)}</div>
-            <button type="button" onClick={() => { commit(objects.filter((object) => object.id !== selectedId)); setSelectedId(null); }}>Delete object</button>
+        <aside className="image-editor-inspector"><div className="image-inspector-heading"><span>{t("image.objects")}</span><span>{objects.length}</span></div>
+          <small>{tool === "draw" ? t("image.drawHint") : tool === "text" ? t("image.textHint") : t("image.selectHint")}</small>
+          <div className="image-object-list" aria-label={t("image.annotationObjects")}>{objects.map((object, index) => <button type="button" key={object.id} disabled={busy} aria-pressed={object.id === selectedId} onClick={() => { setSelectedId(object.id); setTool("select"); }}>{object.type === "text" ? object.text.slice(0, 35) || t("image.emptyText") : t("image.stroke", { count: index + 1 })}</button>)}</div>
+          {!objects.length && <p className="image-objects-empty">{t("image.emptyObjects")}</p>}
+          {selected && <fieldset disabled={busy}><legend>{t("image.selectedObject")}</legend>
+            {selected.type === "text" && <label>{t("image.annotationText")}<textarea aria-label={t("image.annotationText")} value={selected.text} maxLength={500} onChange={(e) => updateSelected({ text: e.target.value })} /></label>}
+            <label>{t("image.rotation")}<input type="range" min="-180" max="180" step="1" value={selected.rotation} aria-label={t("image.objectRotation")} onChange={(e) => updateSelected({ rotation: Number(e.target.value) })} /><output>{Math.round(selected.rotation)} deg</output></label>
+            <label>{t(selected.type === "text" ? "image.textSize" : "image.strokeWidth")}<input type="range" min={selected.type === "text" ? 0.01 : 0.001} max={selected.type === "text" ? 0.15 : 0.05} step="0.001" value={selected.type === "text" ? selected.fontSize : selected.width} aria-label={t("image.objectSize")} onChange={(e) => updateSelected(selected.type === "text" ? { fontSize: Number(e.target.value) } : { width: Number(e.target.value) })} /></label>
+            <div className="image-object-nudge">{([[t("image.left"), -0.01, 0], [t("image.up"), 0, -0.01], [t("image.down"), 0, 0.01], [t("image.right"), 0.01, 0]] as const).map(([label, dx, dy]) => <button key={label} type="button" onClick={() => updateSelected({ x: clamp(selected.x + dx), y: clamp(selected.y + dy) })}>{label}</button>)}</div>
+            <button type="button" onClick={() => { commit(objects.filter((object) => object.id !== selectedId)); setSelectedId(null); }}>{t("image.deleteObject")}</button>
           </fieldset>}
         </aside>
       </div>
-      <footer><label className="image-message-label"><span>Your message</span><textarea aria-label="Lens message" placeholder="Leave a message about your annotation..." maxLength={4096} value={body} disabled={busy} onChange={(e) => setBody(e.target.value)} /></label>
-        <div className="image-editor-publish"><label><input type="checkbox" checked={anonymous} disabled={busy} onChange={(e) => setAnonymous(e.target.checked)} /> Anonymous</label><small>Published annotations cannot be edited.</small><button type="button" disabled={busy || !objects.length || !body.trim()} onClick={() => void publish()}>{busy ? "Publishing..." : "Publish Lens"}<span className="image-action-arrow" aria-hidden="true">{"\u2197"}</span></button></div>
+      <footer><label className="image-message-label"><span>{t("image.yourMessage")}</span><textarea aria-label={t("image.yourMessage")} placeholder={t("image.messagePlaceholder")} maxLength={4096} value={body} disabled={busy} onChange={(e) => setBody(e.target.value)} /></label>
+        <div className="image-editor-publish"><label><input type="checkbox" checked={anonymous} disabled={busy} onChange={(e) => setAnonymous(e.target.checked)} /> {t("image.anonymous")}</label><small>{t("image.publishedCannotEdit")}</small><button type="button" disabled={busy || !objects.length || !body.trim()} onClick={() => void publish()}>{busy ? t("image.publishing") : t("image.publish")}<span className="image-action-arrow" aria-hidden="true">{"\u2197"}</span></button></div>
         {error && <p role="alert" className="image-annotation-error">{error}</p>}
       </footer>
     </div>

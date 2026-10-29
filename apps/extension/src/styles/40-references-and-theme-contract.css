@@ -93,15 +93,13 @@
 :host([data-lumen-theme]) .show-more-lens,
 :host([data-lumen-theme]) .jump-anchor,
 :host([data-lumen-theme]) .orphan-action,
-:host([data-lumen-theme]) .reanchor-hint,
-:host([data-lumen-theme]) .ip-action.companion {
+:host([data-lumen-theme]) .reanchor-hint {
   color: var(--lumen-color-accent-text);
 }
 
 :host([data-lumen-theme]) .cluster-note,
 :host([data-lumen-theme]) .companion-chat-message.mine .companion-chat-body,
-:host([data-lumen-theme]) .orphan-row,
-:host([data-lumen-theme]) .ip-action.companion {
+:host([data-lumen-theme]) .orphan-row {
   border-color: var(--lumen-border-accent);
   background: var(--lumen-color-accent-soft);
 }
@@ -137,7 +135,6 @@
 :host([data-lumen-theme]) .ref-lens,
 :host([data-lumen-theme]) .ip-link-action,
 :host([data-lumen-theme]) .composer .overlap-hint button,
-:host([data-lumen-theme]) .info-panel .ip-action,
 :host([data-lumen-theme]) .info-panel .ip-actions button,
 :host([data-lumen-theme]) .companion-chat-form button,
 :host([data-lumen-theme]) .icon-action {
@@ -168,7 +165,6 @@
 :host([data-lumen-theme]) .composer input[type="text"],
 :host([data-lumen-theme]) .composer .ref-insert-list,
 :host([data-lumen-theme]) .composer .ref-insert-item,
-:host([data-lumen-theme]) .info-panel .ip-action,
 :host([data-lumen-theme]) .info-panel .ip-actions button,
 :host([data-lumen-theme]) .companion-emoji-button,
 :host([data-lumen-theme]) .companion-chat,
@@ -188,7 +184,6 @@
 :host([data-lumen-theme]) .composer .ref-insert-item:hover,
 :host([data-lumen-theme]) .restore-tab:hover,
 :host([data-lumen-theme]) .icon-action:hover,
-:host([data-lumen-theme]) .info-panel .ip-action:hover,
 :host([data-lumen-theme]) .info-panel .ip-actions button:hover {
   background: var(--lumen-color-primary-hover);
 }
@@ -197,8 +192,7 @@
 :host([data-lumen-theme]) .show-more-lens:hover,
 :host([data-lumen-theme]) .collapsed-lens:hover,
 :host([data-lumen-theme]) .jump-anchor:hover,
-:host([data-lumen-theme]) .orphan-action:hover:not(:disabled),
-:host([data-lumen-theme]) .info-panel .ip-action.companion:hover {
+:host([data-lumen-theme]) .orphan-action:hover:not(:disabled) {
   border-color: var(--lumen-border-accent);
   background: var(--lumen-color-accent-soft);
   color: var(--lumen-color-accent-text);

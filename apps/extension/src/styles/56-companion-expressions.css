@@ -1,10 +1,10 @@
-﻿/* Companion expression tools extend the existing quiet card/token vocabulary. */
+/* Companion expression tools extend the existing quiet card/token vocabulary. */
 :host([data-lumen-theme]) .companion-sticker-art { width: 28px; height: 28px; object-fit: contain; color: var(--lumen-color-primary); }
 :host([data-lumen-theme]) .companion-sticker-slot { position: relative; min-width: 0; }
 :host([data-lumen-theme]) .companion-sticker-slot > .companion-emoji-button { width: 100%; }
 :host([data-lumen-theme]) .companion-panel .sticker-remove { position: absolute; right: -3px; top: -8px; padding: 0 3px; background: var(--lumen-surface-solid); }
 :host([data-lumen-theme]) .companion-panel .companion-error { color: var(--lumen-color-text); font-size: 11px; line-height: 1.5; border-left: 2px solid var(--lumen-color-primary); padding-left: 8px; }
-:host([data-lumen-theme]) .companion-panel .companion-fx-composer { padding-top: 14px; }
+:host([data-lumen-theme]) .companion-panel .companion-fx-composer { padding: 14px; border: 1px solid var(--lumen-companion-rule); border-radius: var(--lumen-radius-control); background: color-mix(in srgb, var(--lumen-companion-surface) 94%, var(--lumen-color-text) 6%); }
 :host([data-lumen-theme]) .companion-panel .companion-fx-primitives { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
 :host([data-lumen-theme]) .companion-panel button[aria-pressed="true"] { color: var(--lumen-color-primary); background: var(--lumen-color-primary-soft); border-color: var(--lumen-border-strong); }
 :host([data-lumen-theme]) .companion-panel button.companion-fx-stage { display: grid; place-items: center; width: 100%; height: 140px; overflow: hidden; border: 1px solid var(--lumen-border-subtle); background: var(--lumen-color-primary-wash); }
@@ -33,6 +33,16 @@
 :host([data-lumen-theme]) .companion-point-contour { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: .8; stroke-dasharray: 8 5; animation: companion-point-trace 1.8s linear; }
 :host([data-lumen-theme]) .companion-point-star { position: absolute; width: 24px; height: 24px; padding: 0; border: 0; background: var(--lumen-surface-solid); color: inherit; border-radius: var(--lumen-radius-control); cursor: pointer; pointer-events: auto; }
 :host([data-lumen-theme]) .companion-pending-point { position: absolute; right: 66px; bottom: 20px; max-width: min(200px, calc(100vw - 100px)); padding: 6px 8px; font: 11px/1.4 var(--lumen-font-ui); border: 1px solid var(--lumen-border-strong); border-radius: var(--lumen-radius-control); background: var(--lumen-surface-solid); color: inherit; cursor: pointer; pointer-events: auto; }
+:host([data-lumen-theme]) .companion-point-bubble, :host([data-lumen-theme]) .companion-point-seen-notice { position: fixed; right: 18px; bottom: 76px; z-index: 2; display: flex; align-items: flex-start; gap: 8px; max-width: min(320px, calc(100vw - 36px)); padding: 8px; border: 1px solid var(--lumen-border-strong); border-radius: 10px; background: color-mix(in srgb, var(--lumen-surface-solid) 82%, transparent); backdrop-filter: blur(14px); box-shadow: 0 10px 28px color-mix(in srgb, #000 14%, transparent); pointer-events: auto; color: var(--lumen-color-text); font: 11px/1.4 var(--lumen-font-ui); }
+:host([data-lumen-theme]) .companion-point-bubble-main { display: grid; gap: 2px; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+:host([data-lumen-theme]) .companion-point-bubble-author { color: var(--lumen-color-heading); }
+:host([data-lumen-theme]) .companion-point-bubble-quote { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lumen-color-muted); }
+:host([data-lumen-theme]) .companion-point-bubble-action { color: var(--lumen-color-primary); font-size: 10px; }
+:host([data-lumen-theme]) .companion-point-bubble-actions { display: flex; gap: 4px; align-items: center; }
+:host([data-lumen-theme]) .companion-point-bubble-actions button, :host([data-lumen-theme]) .companion-point-seen-notice button { padding: 1px 4px; border: 0; background: transparent; color: var(--lumen-color-muted); cursor: pointer; font: inherit; }
+:host([data-lumen-theme]) .companion-point-seen-notice { bottom: 22px; right: 18px; align-items: center; animation: companion-point-notice-in 180ms ease-out both; }
+@keyframes companion-point-notice-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
 :host([data-lumen-theme]) :is(.companion-pending-point,.companion-point-star):focus-visible { outline: 2px solid var(--lumen-color-primary); outline-offset: 2px; }
 @keyframes companion-sticker-toss { 0% { opacity: 0; transform: translateX(20px); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-80px) translateY(-10px); } }
 @keyframes companion-fx-bloom { 0% { transform: scale(.5); } 45% { transform: scale(1); } 100% { transform: scale(1.1); opacity: 0; } }
@@ -44,3 +54,6 @@
 @media (prefers-reduced-motion: reduce) {
   :host([data-lumen-theme]) :is(.companion-fx-art,.companion-sticker-toss,.companion-point-contour) { animation: none; }
 }
+:host([data-lumen-theme]) .companion-fx-primitive { display: inline-flex; width: 28px; min-width: 28px; height: 28px; align-items: center; justify-content: center; padding: 0; }
+:host([data-lumen-theme]) .companion-fx-primitive svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+:host([data-lumen-theme]) .companion-fx-primitive[aria-pressed="true"] { border-color: var(--lumen-border-strong); background: var(--lumen-color-primary-soft); color: var(--lumen-color-heading); }
