@@ -90,6 +90,16 @@
       "date": "2026-10-09",
       "kind": "progress",
       "text": "Owner smoke in the real extension found six issues; all fixed and verified with a new real-extension harness (tmp-shots/impl/phase6/real.cjs: headed persistent Chromium, loaded MV3 build, fresh local server and DB, real registration). Root cause of Keep doing nothing: the portaled context menu's document-level outside-click listener saw Shadow DOM-retargeted mousedown as external and unmounted the menu before click; now uses composedPath(). Also: reference control always visible in the composer, thread header shows \"N Lenses\" instead of a position hint, short entries do not change on click and expanded entries reserve no extra space, React shows only on hover or focus-visible, and the Create Lens button moved to the opaque paper style (pixel-measured 6.36:1 on paper and dark hosts, no entrance fade). Typecheck, 81 tests and the build pass."
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "planning",
+      "text": "Out-of-scope item \"marker shape and active-passage highlight palette\" is now tracked by the marker-framework feature (docs/technical/marker-framework-plan.md)."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "implementation",
+      "text": "Applied the approved icon-free Selection Capsule to the selected-text CreateButton. The action uses localized copy (en: Add a Lens; zh-CN: 添加 Lens), theme primary colors, pill radius, and visible hover, active, and keyboard focus states. Removed the paper-surface theme override for this control. Existing selection placement and creation callbacks are preserved. Validation: 4 i18n tests passed, extension TypeScript check passed, and 16 isolated browser cases passed across 2 locales, 2 viewport widths (320/1440), and 4 themes, including no SVG, visible focus, viewport fit, and Enter activation. Loaded-extension owner visual review remains pending."
     }
   ],
   "links": [
@@ -106,7 +116,8 @@
       "href": "./roadmap.md#cross-page-lens-lookup"
     }
   ],
-  "updatedAt": "2026-10-08",
-  "lastWorkedAt": "2026-10-08",
-  "order": 7
+  "updatedAt": "2026-11-04",
+  "lastWorkedAt": "2026-11-04",
+  "order": 7,
+  "modifiedAt": "2026-11-04T15:30:40.730Z"
 }

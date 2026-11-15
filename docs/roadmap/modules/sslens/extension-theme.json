@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-theme",
+  "title": "Extension theme profiles and shared tokens",
+  "responsibility": "Own supported skin/marker profile identifiers, normalization and shared Shadow DOM reading/chrome token definitions. Runtime marker rendering is not covered by this declaration.",
+  "nonResponsibilities": [
+    "Persisting selected skin or marker settings",
+    "Marker paint/brush algorithms",
+    "Every component stylesheet or the complete CSS cascade",
+    "Image/region behavior"
+  ],
+  "paths": [
+    "apps/extension/src/theme.ts",
+    "apps/extension/src/theme.test.ts",
+    "apps/extension/src/styles/00-tokens.css",
+    "apps/extension/src/styles/40-references-and-theme-contract.css"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "theme-profiles-and-tokens",
+      "promise": "Expose stable theme/marker identifiers and shared reading/chrome CSS tokens consumed across extension surfaces.",
+      "invariants": [
+        "Unknown skin values normalize to the current default; unknown marker styles normalize to inherit.",
+        "Explicit marker style overrides the profile render mode; the legacy brush profile remains recognized by normalization.",
+        "Shared tokens are selected by the host data-lumen-theme attribute so webpage and PDF overlays can consume the same reading contract."
+      ],
+      "checks": [
+        {
+          "id": "theme-regression",
+          "instruction": "Run bun test apps/extension/src/theme.test.ts apps/extension/src/content/theme-host.test.ts and bun run test:authoring:browser; verify both overlay hosts and live skin changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/theme.ts"
+        },
+        {
+          "source": "apps/extension/src/styles/00-tokens.css"
+        },
+        {
+          "source": "apps/extension/src/styles/40-references-and-theme-contract.css"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/entry.tsx"
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

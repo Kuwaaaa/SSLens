@@ -106,7 +106,8 @@ not as an unfinished requirement.
 ## 7. Current project context
 
 - Current center: pre-release beta stabilization for page-bound Lens cards.
-- Companion is opt-in and ephemeral; Lounge and Atlas remain future directions.
+- Companion is opt-in and ephemeral; Prism remains the wider future direction,
+  with Atlas as its skill-tree and path-weaving module.
 - PDF/ebook support is an explored direction, with PDF first. Avoid scattering
   surface-specific behavior through the webpage content runtime; use a surface
   boundary/adapter when implementation begins.

@@ -3,21 +3,20 @@
   "title": "Theme System",
   "status": "ongoing",
   "phase": "Beta Quality",
-  "progress": 93,
+  "progress": 95,
   "currentStage": "CSS architecture cleanup",
   "summary": "Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.",
   "why": "lumen will keep adding UI and motion; a theme contract prevents future components from hardcoding one visual style.",
   "notePath": "./roadmap/features/theme-system/note.md",
-  "resumePoint": "Composer compatibility rules are now owned by 58-composer-final-contract.css; 55-companion-panel.css is Companion-only apart from Companion-scoped composer-hint/input selectors. Next, establish Companion/LinusBio browser baselines, then audit 40/60/80 ownership before further cascade cleanup.",
+  "resumePoint": "Reading surface and theme tokens now live in 00-tokens.css; 70-motion-and-shapes.css owns motion and shape behavior; 80-responsive-and-final-contract.css has one consolidated responsive block, one reduced-motion block, and merged LinusBio final surface overrides. Next, establish Companion/LinusBio browser baselines, audit 40/58/60 ownership, and reduce remaining !important declarations one contract at a time.",
   "nextActions": [
     "Run the 96-state Composer CSS regression plus typecheck, extension tests, and build after each cascade move",
     "Extend isolated browser regression coverage to Companion and late LinusBio adapters before consolidating their cascade",
-    "Audit 40/60/80 override ownership and shorthand/longhand interactions; remove only demonstrably redundant declarations",
-    "Consolidate the Composer paper/reading token boundary while preserving Classic, Signal, Paper, and LinusBio colors",
+    "Audit 40/58/60 ownership and shorthand/longhand interactions; remove only demonstrably redundant declarations",
     "Reduce remaining important declarations individually with computed-style and pixel comparison, not by count alone",
     "Complete loaded-extension manual QA for Composer, Companion, and LinusBio states"
   ],
-  "lastWorkedAt": "2026-10-12",
+  "lastWorkedAt": "2026-11-06",
   "scope": [
     "Core theme contract",
     "Extension CSS token extraction",
@@ -104,7 +103,7 @@
       "id": "css-architecture",
       "title": "CSS architecture cleanup",
       "status": "now",
-      "updatedAt": "2026-10-11"
+      "updatedAt": "2026-10-25"
     }
   ],
   "updates": [
@@ -161,22 +160,22 @@
     {
       "date": "2026-10-11",
       "kind": "plan",
-      "text": "Registered CSS architecture cleanup plan. Phase 1: preserve the current Shadow DOM injection contract and capture a baseline for Classic, Signal, Paper, and LinusBio states. Phase 2: split styles.css by visual responsibility (tokens, primitives, orb, Lens card, InfoPanel, Companion, Composer, overlays, themes, motion) without changing selectors, declaration values, or cascade order. Phase 3: consolidate cascade debt in Composer, Companion, and LinusBio final overrides. Phase 4: move repeated surface values behind semantic panel/composer/companion/reading tokens and reduce theme-specific selector duplication. Phase 5: verify typecheck, extension tests, production build, and loaded-extension visual states before reducing remaining !important declarations. Keep CSS Modules, wholesale utility-framework migration, and broad selector renames out of scope."
+      "text": "Completed the first CSS responsibility pass for the Companion panel. Kept 55-companion-panel.css focused on the live/docked Companion surface and its tokenized colors, without changing classes, selectors, or temporary !important behavior. Validation passed: typecheck, tests, and extension build."
     },
     {
       "date": "2026-10-11",
       "kind": "implementation",
-      "text": "Implemented the first behavior-preserving CSS architecture pass. The Shadow-DOM entrypoint remains apps/extension/src/styles.css?inline, while the stylesheet is now split into nine ordered responsibility-oriented modules under apps/extension/src/styles/: tokens, orb/Lens, Composer base, InfoPanel, references/theme contract, Composer refresh, paper authoring, motion/shapes, and responsive/final compatibility rules. Import order preserves the existing cascade; no selectors, class names, declaration values, or runtime theme behavior were intentionally changed. Verification passed: bun run typecheck, bun run test (86 extension/project tests), and bun run build:extension."
+      "text": "Moved the live .info-panel.companion-open rules from 40-references-and-theme-contract.css into 55-companion-panel.css and unified the Companion tokens under the lumen-companion namespace. Validation passed: typecheck, tests, and extension build."
     },
     {
       "date": "2026-10-11",
       "kind": "implementation",
-      "text": "继续完成 CSS 架构清理：将 Companion panel 专属规则收拢到 `apps/extension/src/styles/55-companion-panel.css`，并为 live/docked Companion surface 建立语义化颜色 token（surface、ink、muted、rule、control、action）。修复 token 自引用并让最终兼容层复用 surface token；未改变 class、selector、主题运行时或既有 !important 策略。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`；产物仍包含 Companion selector、theme token 与 `lumen-appear`。下一步仍是 Composer 覆盖层合并和逐步减少 !important。"
+      "text": "Unified the Composer semantic tokens used by the Paper authoring boundary under the lumen-composer namespace while preserving selectors, token values, and cascade order. Validation passed: typecheck, tests, and extension build."
     },
     {
       "date": "2026-10-11",
       "kind": "implementation",
-      "text": "继续收拢 Companion CSS：将 `40-references-and-theme-contract.css` 中原有的 live `.info-panel.companion-open` 规则整体迁移到 `55-companion-panel.css`，并统一旧的 `--companion-*` 引用为 `--lumen-companion-*` 语义 token；`40` 已不再包含 Companion 专属规则，`80` 仅保留最终兼容层覆盖。保留 mine-message 等独立语义颜色，未改变 class、selector 或运行时主题行为。检查确认无自引用 custom property、无旧 Companion token 残留。验证通过：`bun run typecheck`、`bun run test`（86 pass / 0 fail）、`bun run build:extension`。"
+      "text": "Planned the next CSS boundary pass: inventory ownership and duplicate declarations, extract the Composer final contract, move Thread/Entry rules to their Lens boundary, audit semantic tokens, and validate each cascade change with typecheck, tests, build, and visual QA."
     },
     {
       "date": "2026-10-11",
@@ -206,7 +205,17 @@
     {
       "date": "2026-10-12",
       "kind": "implementation",
-      "text": "按 CSS 职责原子化计划完成第一步：移除 `apps/extension/src/styles/55-companion-panel.css` 中独立的 Composer compatibility block，Composer final/compatibility contract 统一由已按 import 顺序位于其后的 `58-composer-final-contract.css` 负责；55 现在只保留 Companion 规则及 Companion 内部对 composer-hint/input 的作用域样式，并在 58 增加了 ownership 注释。未改变 selector、import 顺序或最终级联意图。验证通过：`bun run test:styles:browser`（四主题、四宽度、96 状态、live skin switching、draft preservation、PDF/webpage parity）、`bun run typecheck`、`bun run test`（106 pass / 0 fail）和 `bun run build:extension`。下一步是建立 Companion/LinusBio 隔离浏览器基线，再审计 40/60/80 的覆盖归属与 shorthand/longhand 交互。"
+      "text": "Completed the first CSS responsibility split by removing the independent Composer compatibility block from 55-companion-panel.css. Composer final and compatibility rules now live in 58-composer-final-contract.css; 55 contains Companion rules and scoped Companion composer-hint/input styles. Selectors, import order, and cascade intent were preserved. Validation passed: styles browser checks, typecheck, tests, and extension build. Next: establish Companion/LinusBio browser baselines and audit 40/60/80 ownership."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Moved reading surface/theme tokens into `00-tokens.css`, consolidated duplicate hover/pointer and reduced-motion media blocks in `80-responsive-and-final-contract.css`, and merged the repeated LinusBio final card/composer surface overrides while preserving the InfoPanel-specific contract. Validation passed: `bun run test:styles:browser` (96 states across four themes and four viewport widths, live skin switching, draft preservation, and PDF/webpage parity). `bun run typecheck` remains blocked by existing implicit-any errors in `scripts/generate-icons.ts` and `scripts/recolor-original-icons.ts`, plus stale roadmap test API references."
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "implementation",
+      "text": "Implemented skin presets with component-level Marker overrides. The popup now keeps the overall skin selector separate from Marker selection (follow skin, underline, or Brush lettering); Marker Brush inherits the active skin color. Storage, bootstrap, runtime settings, and theme-host apply the override consistently. Legacy global Brush storage migrates to LinusBio plus the Marker Brush override. This iteration intentionally covers Marker only; other component overrides and custom theme editing remain out of scope."
     }
   ],
   "links": [
@@ -215,6 +224,16 @@
       "href": "./technical/theme-system-design.md"
     }
   ],
-  "updatedAt": "2026-10-12",
-  "order": 2
+  "updatedAt": "2026-11-12",
+  "order": 2,
+  "modifiedAt": "2026-11-12T06:43:02.584Z",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "extension-localization",
+      "extension-preferences",
+      "extension-theme"
+    ],
+    "analysisIds": []
+  }
 }

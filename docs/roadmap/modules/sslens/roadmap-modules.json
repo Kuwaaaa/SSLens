@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-modules",
+  "title": "Roadmap Module Contracts and Analysis",
+  "responsibility": "Own IO-free module declaration/input validation, canonical path matching, advisory impact propagation and deterministic graph projection.",
+  "nonResponsibilities": [
+    "Collecting authentic Git snapshots",
+    "Executing checks or enforcing merge policy",
+    "Persisting module records and reports",
+    "Rendering the graph"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/roadmap/module-model.ts",
+    "apps/roadmap-studio/src/roadmap/module-validation.ts",
+    "apps/roadmap-studio/src/roadmap/module-paths.ts",
+    "apps/roadmap-studio/src/roadmap/module-impact.ts",
+    "apps/roadmap-studio/src/roadmap/module-graph.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "module-declarations",
+      "promise": "Validate versioned project-scoped module responsibilities, public contracts and consumer-owned assumptions without executing IO.",
+      "invariants": [
+        "Reject unknown fields, invalid canonical relative paths, duplicate local identities and invalid exposed-contract references.",
+        "Provider existence is diagnosed downstream; validation does not fabricate undeclared relationships."
+      ],
+      "checks": [
+        {
+          "id": "module-regression",
+          "instruction": "Run bun run test:roadmap:modules and bun test apps/roadmap-studio/test/module-graph.test.ts; inspect declared-only uncertainty and consumer reason chains.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-model.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-validation.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-paths.ts"
+        }
+      ]
+    },
+    {
+      "id": "advisory-impact-and-graph",
+      "promise": "Derive consumer-to-provider graphs and bounded conditional impact findings only from supplied declarations and change classifications.",
+      "invariants": [
+        "Paths identify review candidates, not semantic contract breaks; propagate only through matching assumptions and explicitly exposed contracts.",
+        "Retain declared-only coverage, missing/archived references, evidence uncertainty, cycles and traversal limits.",
+        "Source revision identities are caller supplied; no independent live checkout validation or command execution is implied."
+      ],
+      "checks": [
+        {
+          "id": "module-regression",
+          "instruction": "Run bun run test:roadmap:modules and bun test apps/roadmap-studio/test/module-graph.test.ts; inspect declared-only uncertainty and consumer reason chains.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-impact.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-graph.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "shared-validation-primitives",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "shared-validation-primitives",
+      "reason": "Module validators and graph errors consume the shared ID, safe-link, object-field and domain-error primitives from model.ts; they do not consume Feature persistence.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "module-declarations",
+        "advisory-impact-and-graph"
+      ],
+      "checks": [
+        {
+          "id": "module-regression",
+          "instruction": "Run bun run test:roadmap:modules and bun test apps/roadmap-studio/test/module-graph.test.ts; inspect declared-only uncertainty and consumer reason chains.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-validation.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-graph.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -40,7 +40,7 @@ describe("companion events", () => {
         { id: "1", userId: "u", handle: "h", body: "hi", at: 1 },
         { id: "bad", body: "missing fields" },
       ],
-    })).toEqual([{ id: "1", userId: "u", handle: "h", body: "hi", at: 1 }]);
+    })).toEqual([{ id: "1", userId: "u", handle: "h", body: "hi", at: 1, history: true }]);
 
     expect(companionMessagesForEvent({
       type: "companion_chat",

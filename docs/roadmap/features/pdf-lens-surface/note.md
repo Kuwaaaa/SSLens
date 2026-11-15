@@ -14,6 +14,14 @@ Unsigned readers can read and draft; publishing still requires authentication.
 No file upload, OCR, private rooms, cross-document merging, EPUB, book library,
 or new Companion interactions. Existing webpage room hashes remain unchanged.
 
+## Popup local opening (2026-11-05)
+
+Implemented one shared signed-in/out popup chooser/drop entry and a short-lived
+local File handoff to the existing range reader. Real toolbar-popup/native
+chooser/dismissal acceptance and the full isolated MV3 suite pass, including a
+>50 MB local source. See [implementation and verification details](../../../features/pdf-lens-surface.md#popup-local-file-entry-2026-11-05).
+Broad real-document/live acceptance remains pending; feature progress stays 85.
+
 ## Module structure
 
 PDF is an orthogonal feature module at `apps/extension/src/features/pdf/`, with

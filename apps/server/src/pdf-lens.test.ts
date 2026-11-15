@@ -80,3 +80,35 @@ describe("PDF Lens backend compatibility", () => {
     expect(migrations.map(row => row.id)).toContain(4);
   });
 });
+
+
+describe("shared region Lens persistence", () => {
+  const region = { version: 1, coordinateSpace: "pdf-user-space", target: { kind: "pdf-page", pageIndex: 1 }, rect: { x: 10, y: 20, width: 120, height: 90 } } as const;
+  const regionAnchor = { kind: "region", region, quote: { exact: "Region" } };
+  const webAnchor = { kind: "region", region: { version: 1, coordinateSpace: "element-fraction", target: { kind: "web-element", selector: "#score", tag: "img" }, rect: { x: .1, y: .2, width: .3, height: .4 } }, quote: { exact: "Region" } };
+  test("PDF regions create/list/reload/repair with page and permission checks", async () => {
+    const response = await handleCreateLens(request({ ...body, anchor: regionAnchor }), author, server);
+    expect(response.status).toBe(201);
+    const { lens } = await response.json() as { lens: Lens };
+    expect(lens.anchor.region).toEqual(region);
+    const lookup = await handleGetLensById(lens.id, viewer).json() as { lens: Lens };
+    expect(lookup.lens.anchor.region).toEqual(region);
+    expect(broadcasts.at(-1)?.room).toBe(roomId);
+    expect((await handleUpdateLensAnchor(request({ anchor: regionAnchor }), viewer, server, lens.id)).status).toBe(403);
+    expect((await handleUpdateLensAnchor(request({ anchor: webAnchor }), author, server, lens.id)).status).toBe(400);
+    expect((await handleUpdateLensAnchor(request({ anchor: { ...regionAnchor, region: { ...region, target: { kind: "pdf-page", pageIndex: 2 } } } }), author, server, lens.id)).status).toBe(400);
+    expect((await handleUpdateLensAnchor(request({ anchor: regionAnchor }), author, server, lens.id)).status).toBe(200);
+    const list = await handleListLenses(new Request("http://localhost/api/lenses?room=" + roomId), viewer).json() as { lenses: Lens[] };
+    expect(list.lenses.find(item => item.id === lens.id)?.anchor.region).toEqual(region);
+  });
+  test("webpage regions use the same API and cannot cross into PDF targets", async () => {
+    const url = "https://example.org/region", room = await roomIdFor(url);
+    const response = await handleCreateLens(request({ roomId: room, url, anchor: webAnchor, type: "quick", body: "This diagram" }), author, server);
+    expect(response.status).toBe(201);
+    const { lens } = await response.json() as { lens: Lens };
+    expect(lens.anchor.region?.target.kind).toBe("web-element");
+    expect((await handleUpdateLensAnchor(request({ anchor: regionAnchor }), author, server, lens.id)).status).toBe(400);
+    expect((await handleCreateLens(request({ ...body, anchor: webAnchor }), author, server)).status).toBe(400);
+    expect((await handleCreateLens(request({ roomId: room, url, anchor: regionAnchor, type: "quick", body: "Invalid host" }), author, server)).status).toBe(400);
+  });
+});

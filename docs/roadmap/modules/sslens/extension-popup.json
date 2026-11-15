@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-popup",
+  "title": "Extension Popup",
+  "responsibility": "Own the browser-action popup's information hierarchy, compact layout, and presentation-level orchestration of extension settings and entry actions across signed-in and signed-out states. Interaction matching/brush normalizers and full popup acceptance remain outside this scoped dependency baseline.",
+  "nonResponsibilities": [
+    "Persistence semantics and storage keys",
+    "PDF document loading, file handoff, or reader lifecycle",
+    "Page overlay and Lens authoring surfaces",
+    "Localization dictionary/runtime ownership"
+  ],
+  "paths": [
+    "apps/extension/src/popup.tsx",
+    "apps/extension/src/popup.css"
+  ],
+  "lifecycle": "active",
+  "dependencies": [
+    {
+      "id": "local-pdf-entry",
+      "providerModuleId": "pdf-reader",
+      "contractId": "local-pdf-entry",
+      "reason": "Popup embeds PopupPdfOpen and relies on file selection/drop, busy/error state and handoff before dismissal.",
+      "exposesContracts": [
+        "compact-popup-shell"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PopupPdfOpen.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "local-pdf-entry",
+          "instruction": "Run bun run test:pdf:browser and inspect the real toolbar popup.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "account-preferences",
+      "providerModuleId": "extension-preferences",
+      "contractId": "account-preference-storage",
+      "reason": "Popup reads/writes account, reading/visibility, theme and interaction settings through storage helpers.",
+      "exposesContracts": [
+        "compact-popup-shell"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "account-preferences",
+          "instruction": "Run bun run test:extension; inspect signed-in/out and settings browser states.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "theme-presentation",
+      "providerModuleId": "extension-theme",
+      "contractId": "theme-profiles-and-tokens",
+      "reason": "Popup consumes profile identifiers, defaults and marker palettes and applies the theme host attribute.",
+      "exposesContracts": [
+        "compact-popup-shell"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        },
+        {
+          "source": "apps/extension/src/popup.css"
+        }
+      ],
+      "checks": [
+        {
+          "id": "theme-presentation",
+          "instruction": "Run bun run test:extension; inspect supported theme popup states.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "localized-popup",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "Popup mounts LocaleProvider and uses localized labels/actions.",
+      "exposesContracts": [
+        "compact-popup-shell"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "localized-popup",
+          "instruction": "Run bun run test:extension; inspect both supported locales.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "registration-action",
+      "providerModuleId": "extension-api-client",
+      "contractId": "registration-client",
+      "reason": "Popup redeems a handle and persists returned account/token separately using preference helpers.",
+      "exposesContracts": [
+        "compact-popup-shell"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "registration-action",
+          "instruction": "Inspect signed-in/out and registration errors; no dedicated redemption acceptance is claimed.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "compact-popup-shell",
+      "promise": "The popup presents its existing core controls and entry actions in a stable, compact browser-action surface.",
+      "invariants": [
+        "Keep the established popup width and avoid increasing the default window dimensions as features are added.",
+        "Keep frequent current-page controls primary on the home view; expose infrequent preferences on a separate settings view with grouped controls and collapsed brush tuning.",
+        "Preserve signed-in/out flows, PDF chooser/drop behavior, accessibility, themes, and both supported locales."
+      ],
+      "checks": [
+        {
+          "id": "popup-visual-states",
+          "instruction": "Verify signed-in/out, home/settings navigation, nested brush disclosure, PDF drag/busy/error, both locales, four supported themes, keyboard focus restoration/Escape and actual toolbar-popup dimensions.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/popup.tsx"
+        },
+        {
+          "source": "apps/extension/src/popup.css"
+        },
+        {
+          "source": "docs/superpowers/specs/2026-10-10-linusbio-theme-design.md"
+        }
+      ]
+    }
+  ]
+}

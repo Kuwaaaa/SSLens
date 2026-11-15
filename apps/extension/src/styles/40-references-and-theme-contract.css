@@ -57,7 +57,6 @@
    Keep old selectors as the Classic baseline, then make the active skin
    visible across the core overlay surfaces through shared tokens. */
 
-:host([data-lumen-theme]) .create-button,
 :host([data-lumen-theme]) .restore-tab {
   border: 1px solid var(--lumen-reading-rule);
   border-radius: var(--lumen-reading-radius);
@@ -67,13 +66,11 @@
   font: var(--lumen-reading-meta-size)/1.4 var(--lumen-font-ui);
 }
 
-:host([data-lumen-theme]) .create-button { padding: 5px 10px; }
-:host([data-lumen-theme]) .create-button-icon { width: 14px; height: 10px; flex: none; }
 :host([data-lumen-theme]) .create-button {
+  font: 600 12px/1.4 var(--lumen-font-ui);
   opacity: 1 !important;
   animation: none !important;
-  background-color: var(--lumen-reading-surface) !important;
-  background-image: var(--lumen-reading-texture) !important;
+  background: var(--lumen-color-primary) !important;
 }
 
 :host([data-lumen-theme]) .meta,

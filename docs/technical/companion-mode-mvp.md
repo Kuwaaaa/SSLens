@@ -1,6 +1,6 @@
 # Companion Mode MVP
 
-Date: 2026-04-29
+Updated: 2026-10-17
 
 This note records the current companion mode implementation after the first usable MVP pass.
 
@@ -51,23 +51,24 @@ Clicking an emoji sends:
 The server validates the emoji and edge, clamps `y`, then broadcasts:
 
 ```ts
-{ type: "companion_emoji", userId, emoji, edge, y, at }
+{ type: "companion_emoji", userId, handle, emoji, edge, y, at }
 ```
 
 The extension renders a short edge animation on the left or right side of the viewport. The animation respects `prefers-reduced-motion`.
 
 ### Tiny Chat
 
-Tiny chat is a togglable upgrade inside companion mode. It is closed by default. Opening chat puts the InfoPanel into chat focus mode:
-
-- Reading mode, Lens counts, hide controls, current Lens actions, and orphan rows collapse with a soft transition.
-- Companion status, emoji toss, `Close chat`, the chat panel, and `Leave companion` remain visible.
-- The chat message area expands to take the main panel space and scrolls internally.
+Chat is the primary joined-panel surface. It stays visible while joined; there is
+no separate chat toggle. An empty room says "just you for now — tosses wait for
+company" when alone, or "say hi, or just read along" with other participants.
+The input placeholder is "say something". A faint centered clock separator appears
+before the first message and after gaps longer than five minutes. Messages have no
+individual timestamps.
 
 Messages are limited to 280 characters. The server trims and broadcasts:
 
 ```ts
-{ type: "companion_chat", id, userId, handle, body, at }
+{ type: "companion_chat", id, userId, handle, body, at, clientId? }
 ```
 
 The server also keeps a short in-memory backlog per room:
@@ -83,7 +84,55 @@ On `companion_join`, the server sends:
 { type: "companion_chat_history", messages: [...] }
 ```
 
-The extension merges history and live messages by stable message `id`, so late joins and reconnects do not duplicate visible chat rows.
+The extension merges history and live messages by stable message `id`. Local
+outgoing rows carry a client nonce and show `sending` until the server echo arrives.
+A failed bridge/socket send, server validation or rate-limit rejection, disconnect,
+or ten-second acknowledgement timeout preserves the row as `not sent` with `retry`.
+The worker surfaces closed-socket sends instead of dropping them. The server echoes
+optional `clientId` and returns `{ type: "companion_chat_failed", clientId? }` for
+rejected sends. Retries reuse the nonce; the server deduplicates against its retained
+room history. A late echo also resolves a failed row. Text typed while disconnected
+stays in the disabled input.
+
+### Connection, Receiver Controls, and Reading Modes
+
+The header shows `connecting` during the first five seconds of reconnection, then
+`offline`. Brief reconnects retain the last participant count. The service worker
+owns socket rejoin; a replacement runtime port carries membership intent in its
+connect request so the content script does not issue a duplicate join.
+
+Every received chat row offers `mute @handle` on hover or keyboard focus. A mute
+uses stable userId and hides that person's chat, emoji tosses, stickers, FX, and
+Points locally. Receiver controls list muted users for unmuting, including users
+who only chatted. The effects select (`all`, `stickers only`, `off`) is the single
+received-effects control. Policy and per-user mute keys persist in
+`chrome.storage.local` and synchronize across tabs. Listening remains independent
+of received-effects policy.
+
+Own outgoing emoji, stickers, FX, and Points render in Quiet, Thinking, and Full.
+Self detection uses userId, including gestures sent from another tab. Received
+emoji, stickers, FX, and Points render only in Full and obey mutes and policy.
+Reduced-motion behavior remains in force for both own and received gestures.
+
+### Header and Accessibility
+
+Header actions appear in this order: leave (only while joined), hide, receiver
+controls. Leave uses the prototype's door-out icon; hide uses its downward chevron
+and keeps membership active. Icons use currentColor, 16px SVG glyphs, 1.5px strokes,
+and 28px targets. Leave has lower contrast until hover/focus, then uses the skin's
+danger/accent token. Tooltips and accessible labels distinguish `leave companion`
+from `hide panel`.
+
+Opening the panel focuses its first meaningful action; joining focuses chat;
+hiding returns focus to the Orb (`Open companion`). Received live chat uses a
+polite log with additions-only announcements. History backfill is rendered outside
+the live log and is not announced. A hidden polite status region briefly announces
+received tosses with handles, at most once per two seconds, respecting mute/policy.
+
+Receiver controls close on Escape or outside click and restore their trigger's
+focus. The toss popover and details sheet also trap keyboard focus and restore it
+on dismissal. Sticker tabs use roving tabindex, arrows, Home, and End. Starting
+re-anchor opens the details sheet, scrolls to the re-anchor hint, and focuses it.
 
 ## Companion Lab Layer
 
@@ -94,11 +143,61 @@ chooses locally whether to hear the queue and controls only their own volume. Cl
 the panel keeps opted-in playback alive; leaving Companion, losing the connection,
 or navigating away stops page-bound playback.
 
-The current audio boundary intentionally accepts only direct HTTPS media URLs with a
-known audio extension (`mp3`, `ogg`, `wav`, `m4a`, `aac`, `webm`, `opus`, or `flac`).
-It does not claim to integrate YouTube, Bilibili, NetEase, or other page/player
-providers. The server stores queue state in memory and does not persist media or
-history to SQLite; a server restart clears it.
+The audio boundary accepts prepared local files (`mp3`, `ogg`, `wav`, `m4a`, `aac`,
+`webm`, `opus`, or `flac`) and existing direct HTTPS media links. A local share has an
+editable title and no uploader attribution or original filename. Direct connections
+can expose public IP addresses to peers; this is UI anonymity, not network anonymity.
+The server stores queue state and socket-scoped signaling endpoints in memory, never
+media bytes. No platform/player integration or tab audio capture is included.
+
+Local-file transfer uses a reusable extension offscreen runtime. The generic connection
+and file modules own ICE negotiation, ordered 16 KiB chunks, backpressure, cancellation,
+timeouts and SHA-256 verification. Companion supplies authorized queue resources,
+retention policy and explicit listening. WebSocket remains authoritative for the queue,
+playback timeline and destination-only signaling. No account IDs are peer endpoints.
+
+The first source must keep its page joined to serve new downloads. A receiver fetches
+only after choosing to listen, verifies the complete file, then joins the current shared
+timeline. Fully received listeners can continue after the source leaves, while new
+listeners receive an unavailable-source error. Cached listeners do not redistribute.
+Leaving, disconnecting or navigating clears that page's runtime and playback URLs.
+
+Files are limited to 20 MiB, with a 60 MiB payload budget in each page runtime/cache and
+a 30-minute transport TTL checked on access and by periodic cleanup. The current
+locally opted-in track retains its separate playback URL across TTL expiry, shared
+pause and panel dismissal. Local stop, track change, end or playback error releases
+the protection; expired URLs are revoked immediately. Retained payload still counts
+against the page budget and does not prolong source availability for new downloads.
+Browser playback and bridge
+buffers add memory overhead; this is not a process RSS limit. No persistent media cache
+or server media storage is introduced. `LUMEN_STUN_URLS`, `LUMEN_TURN_URLS` and
+`LUMEN_TURN_SECRET` configure traversal; TURN credentials expire after one hour and are
+refreshed while joined. Missing TURN is shown as direct-only. TURN service deployment,
+bandwidth quotas and acceptance on separate networks remain operator work.
+
+Offscreen owns endpoint leases independently of the worker: every 30 seconds it
+checks worker-owned live endpoints and renews their 90-second leases. Commands alone
+do not renew ownership. Normal cleanup waits for an acknowledgement internally and
+retries up to three times with two-second timeouts. Clear bypasses queued work;
+late hashing and negotiation cannot restore cleared data or publish stale events.
+An expired lease clears partial imports, reservations, transfers and transport cache.
+Browser suspension delays timer execution, so 90 seconds is not a hard wall-clock
+reclamation deadline. Cleanup revokes URLs and drops references; actual memory
+reclamation belongs to browser GC and is not secure erasure.
+
+`node scripts/test-peer-audio.mjs` builds an isolated MV3 extension and exercises the
+real worker/offscreen/server route with two browser pages. It bypasses authentication
+only and uses no production services. A local browser pass does not establish NAT or
+TURN connectivity across networks.
+
+The same isolated harness offers `bun run test:peer:turn` with dedicated
+`LUMEN_TEST_TURN_URLS` / `LUMEN_TEST_TURN_SECRET` environment configuration. A
+test-only offscreen probe forces relay candidates and records selected pair types,
+protocol and bytes without exporting addresses or credentials; production connection
+policy and messages are unchanged. UDP and TCP relay runs plus wrong-secret failure
+passed against temporary WSL coturn on 2026-11-12. Separate access networks,
+TURN/TLS and production quota-saturation acceptance remain unverified. Setup and
+evidence boundaries are in the server README's dedicated TURN acceptance section.
 
 Companion expressions are ephemeral and page-bound:
 
@@ -137,7 +236,7 @@ Client to server:
 { type: "companion_join" }
 { type: "companion_leave" }
 { type: "companion_emoji", emoji, edge: "left" | "right", y }
-{ type: "companion_chat", body }
+{ type: "companion_chat", body, clientId? }
 ```
 
 Server to client:
@@ -147,8 +246,9 @@ Server to client:
 { type: "companion_status", occupied: boolean }
 { type: "companion_joined", userId, users }
 { type: "companion_left", userId, users }
-{ type: "companion_emoji", userId, emoji, edge, y, at }
-{ type: "companion_chat", id, userId, handle, body, at }
+{ type: "companion_emoji", userId, handle, emoji, edge, y, at }
+{ type: "companion_chat", id, userId, handle, body, at, clientId? }
+{ type: "companion_chat_failed", clientId? }
 { type: "companion_chat_history", messages }
 ```
 
@@ -178,17 +278,17 @@ test targets, but companion mode is not limited to an allowlist.
 3. B sees the occupied Orb without joining or receiving names/chat. B can open the panel without joining.
 4. B joins; both windows update `N here now`.
 5. A tosses emoji; both joined windows see edge emoji animation.
-6. A opens chat and sends a few messages.
+6. A sends a few messages in the joined chat; simulate failed sends and retry without losing text.
 7. B leaves and rejoins, then receives recent `companion_chat_history`.
-8. Opening chat collapses non-chat InfoPanel sections smoothly.
-9. Closing chat expands the collapsed sections smoothly.
+8. Open details, then start re-anchor from a Lens; verify the sheet opens at its focused re-anchor hint.
+9. Check receiver Escape/outside dismissal, toss/sheet focus traps, tab arrow keys, mute/unmute, and Orb focus restoration.
 10. Both leave; the Orb returns to idle. Disconnecting B should show an unknown/connecting state, not "no one here".
 11. `Leave companion` clears local chat and removes the user from companion presence.
 12. Reduced-motion mode disables keyframe animations.
 
 ## Watch Items
 
-- The chat focus animation should be checked for jank on smaller laptop viewports.
+- Check chat scrolling and all header controls on short and narrow viewports.
 - The 30-message / 30-minute in-memory backlog is intentionally conservative; tune only after real use.
 - Companion presence now uses a service-worker-hosted WebSocket so HTTPS pages do not directly open `ws://` connections during the no-domain beta.
 - Do not make chat durable without a product review. Durable page memory should remain Lens-shaped.

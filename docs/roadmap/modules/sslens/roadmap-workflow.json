@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-workflow",
+  "title": "Roadmap Work Review and Routing",
+  "responsibility": "Own pure derivation of Feature watch/dependency and module-association review reminders. Persistence, decision handling and Handoff composition remain in the catalog store; human-review storage is separate.",
+  "nonResponsibilities": [
+    "Executing recommended verification",
+    "Defining Feature acceptance success",
+    "Feature and work-ledger canonical persistence",
+    "Module declaration persistence"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/roadmap/impact.ts",
+    "apps/roadmap-studio/src/roadmap/module-routing.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "advisory-work-routing",
+      "promise": "Derive review reminders from explicit work associations and Feature watches without claiming compatibility or test success.",
+      "invariants": [
+        "Module reports route only to explicitly associated active work; project IDs and active/archive state constrain recipients.",
+        "Module Attention identities are stable per project/report/Feature; the store preserves prior handling decisions on reroute.",
+        "Feature watch/dependency routing and module-contract routing remain distinct mechanisms."
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/impact.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-routing.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "feature-work-shapes",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "work-ledger-and-bus",
+      "reason": "Routing consumes Feature status/watch fields and Thread/Changeset/moduleRefs/Attention shapes and active-status constants from model.ts; decision persistence remains in the catalog facade.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "advisory-work-routing"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/impact.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-routing.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/reviews.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        }
+      ]
+    },
+    {
+      "id": "module-report-shapes",
+      "providerModuleId": "roadmap-modules",
+      "contractId": "advisory-impact-and-graph",
+      "reason": "Module routing identifies affected modules from advisory findings; findings and report identities must preserve their declared-only meaning.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "advisory-work-routing"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-routing.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-model.ts"
+        }
+      ]
+    }
+  ]
+}

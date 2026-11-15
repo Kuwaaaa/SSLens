@@ -1,0 +1,110 @@
+{
+  "id": "extension-popup",
+  "title": "Extension Popup Information Architecture and Compact UI",
+  "status": "ongoing",
+  "phase": "Beta Quality",
+  "progress": 90,
+  "kind": "feature",
+  "order": 24,
+  "summary": "Reshape the browser-action popup around its primary current-page controls and entry actions while keeping its established width and avoiding growth in the default window dimensions.",
+  "why": "The popup now hosts page controls, extensive preferences, account actions, and a local PDF entry. A durable hierarchy is needed so adding capabilities does not turn the small popup into a tall settings page.",
+  "currentStage": "Grouped settings trial refined: Classic/Signal removed; persistent brush preview added; isolated acceptance passed; owner visual review pending",
+  "resumePoint": "Review the updated popup and brush settings screenshots in .tmp/popup-review/. Confirm LinusBio/Paper skin scope and whether the always-visible preview placement feels right before final acceptance.",
+  "nextActions": [
+    "Review the two-skin popup and persistent brush preview placement.",
+    "Verify actual browser-action window/native chooser behavior and live registration; isolated Chromium uses mocked Chrome APIs.",
+    "Adjust preview height or settings scroll rhythm based on owner visual feedback."
+  ],
+  "scope": [
+    "Maintain the existing popup width and keep default window dimensions as close as practical to current behavior.",
+    "Organize the signed-in first view around reading mode and current-site control, with PDF opening as a compact prominent action.",
+    "Keep theme, marker style/brush details, interaction bindings, and locale in an explicit collapsed settings area.",
+    "Preserve signed-out registration and PDF access without forcing account creation to open a local PDF.",
+    "Retain LinusBio visual language, bilingual labels, keyboard access, visible focus, and useful error/busy feedback."
+  ],
+  "outOfScope": [
+    "Adding popup features or changing product behavior, APIs, storage keys, or authentication semantics.",
+    "Moving PDF reader/file handoff ownership into the popup module.",
+    "Growing the popup into a general dashboard or adding navigation surfaces unrelated to page-bound Lens use."
+  ],
+  "stages": [
+    {
+      "id": "hierarchy",
+      "title": "Popup information hierarchy and state inventory",
+      "status": "done"
+    },
+    {
+      "id": "compact-shell",
+      "title": "Compact popup layout and progressive disclosure",
+      "status": "done"
+    },
+    {
+      "id": "acceptance",
+      "title": "Browser-popup interaction and dimension acceptance",
+      "status": "now"
+    }
+  ],
+  "links": [
+    {
+      "label": "Popup HTML visual prototype",
+      "href": "docs/popup-ui-preview.html"
+    },
+    {
+      "label": "Extension popup implementation",
+      "href": "apps/extension/src/popup.tsx"
+    },
+    {
+      "label": "PDF Lens Surface",
+      "href": "./pdf-lens-surface/feature.json"
+    },
+    {
+      "label": "Extension Release Readiness",
+      "href": "./extension-internationalization/feature.json"
+    },
+    {
+      "label": "LinusBio theme design",
+      "href": "docs/superpowers/specs/2026-10-10-linusbio-theme-design.md"
+    }
+  ],
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "extension-api-client",
+      "extension-localization",
+      "extension-popup",
+      "extension-preferences",
+      "extension-theme",
+      "pdf-reader"
+    ],
+    "analysisIds": []
+  },
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "images": [],
+  "notePath": "./roadmap/features/extension-popup/note.md",
+  "updatedAt": "2026-11-13",
+  "modifiedAt": "2026-11-13T11:08:59.795Z",
+  "lastWorkedAt": "2026-11-13",
+  "updates": [
+    {
+      "date": "2026-11-13",
+      "kind": "progress",
+      "text": "Implemented owner-requested LinusBio popup trial with a 292 x 354px home/settings shell, grouped appearance/page controls/language, nested brush tuning and Back/Escape focus restoration. TypeScript and 187 extension tests pass. Isolated Chromium of actual popup source passes bilingual signed-in/out, four themes, preference writes/errors, invalid PDF validation, simulated same-origin File handoff and dimensions. Chrome APIs mocked; actual toolbar/native chooser and live signup remain pending. Screenshots: .tmp/popup-review/. Dependency maintenance: extension-popup presentation invariant/checks updated; existing provider contracts inspected, no new dependency."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "progress",
+      "text": "Refined the trial per owner direction: removed Classic and Signal skin profiles/options; LinusBio remains default and Paper remains available, with old Classic/Signal stored values normalizing to LinusBio. Brush tuning now keeps a live preview at the top for every variant, including original lettering, while controls scroll below. TypeScript, 187 extension tests, production build and isolated Chromium popup acceptance pass. Owner review remains open."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "progress",
+      "text": "Adjusted settings IA per owner feedback: settings now has three navigation items—Appearance, Page controls, Language. Brush is intentionally not a sibling navigation item; its controls and always-present live preview remain inside Appearance. Preview mounts without requiring a brush subpage click."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "progress",
+      "text": "Moved language out of settings navigation into the footer utility row and removed the popup privacy link. Settings navigation now contains only Appearance and Page controls; language remains available on both home and settings views. Privacy is deferred to the store listing as requested."
+    }
+  ]
+}

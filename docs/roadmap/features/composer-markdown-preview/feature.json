@@ -90,6 +90,15 @@
       "href": "./roadmap.md#composer-authoring-refresh"
     }
   ],
-  "updatedAt": "2026-09-25",
-  "order": 5
+  "updatedAt": "2026-11-12",
+  "order": 5,
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "lens-authoring",
+      "lens-card-presentation"
+    ],
+    "analysisIds": []
+  },
+  "modifiedAt": "2026-11-12T06:43:02.509Z"
 }

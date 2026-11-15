@@ -1,0 +1,43 @@
+{
+  "id": "thread-roadmap-programs-v1",
+  "status": "completed",
+  "primaryFocus": {
+    "featureId": "roadmap-programs-and-feature-extraction",
+    "objective": "交付总纲、关联特性与迭代拆分第一版，同时关注跨项目兼容和后续结构重整"
+  },
+  "relatedFeatures": [
+    {
+      "featureId": "roadmap-studio-refactoring",
+      "relation": "explicit-follow-up",
+      "reason": "本次交付属于该总纲，后续继续 UI/领域边界收敛"
+    }
+  ],
+  "scope": {
+    "primaryPaths": [
+      "apps/roadmap-studio",
+      "docs/roadmap.html"
+    ],
+    "observedPaths": [
+      "scripts/roadmap",
+      "E:/ue/fishman 5.7 5.8/docs/roadmap"
+    ],
+    "changedPaths": [
+      "apps/roadmap-studio/src/roadmap/relations.ts",
+      "apps/roadmap-studio/src/roadmap/model.ts",
+      "apps/roadmap-studio/src/roadmap/store.ts",
+      "apps/roadmap-studio/src/roadmap/projection.ts",
+      "apps/roadmap-studio/src/http.ts",
+      "apps/roadmap-studio/src/mcp.ts",
+      "apps/roadmap-studio/test/programs.test.ts",
+      "apps/roadmap-studio/test/programs-mcp.test.ts",
+      "apps/roadmap-studio/README.md",
+      "docs/roadmap.html",
+      "docs/technical/roadmap-programs-plan.zh-CN.md",
+      "scripts/test-roadmap-programs-browser.mjs",
+      "package.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "createdAt": "2026-10-29",
+  "updatedAt": "2026-10-29"
+}

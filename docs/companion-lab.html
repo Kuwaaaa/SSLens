@@ -249,6 +249,105 @@
       .host-hint { font-size:9px; left:12px; max-width:calc(100% - 48px); }
       .panel-dock { right:20px; bottom:18px; max-width:calc(100% - 32px); }
     }
+    /* =====================================================================
+       Entry: waveform + lurk. A separate prototype view; nothing above
+       depends on it. Skin tokens mirror apps/extension/src/styles/00-tokens.css.
+       ===================================================================== */
+    .view-switch button { font-size:11.5px; padding:4px 8px; }
+    .ent-root { --e-ease:cubic-bezier(.4,0,.2,1); }
+    .ent-root[data-skin="classic"] { --p-bg:#fff; --p-text:#1a1a1a; --p-muted:#6b6b6b; --p-primary:#4a1a7a; --p-soft:#f1e8ff; --p-border:rgba(107,33,168,.18); --p-border-strong:rgba(107,33,168,.3); --p-radius:14px; --p-shadow:0 20px 50px rgba(80,60,130,.22); --p-accent:#f59e0b; --p-tip:#1f1630; --p-tip-text:#f1e8ff;
+      --e-ink-l:#4a1a7a; --e-strong-l:#2b153d; --e-ink-d:#f1e8ff; --e-strong-d:#fff; --e-halo:rgba(139,92,246,.75); }
+    .ent-root[data-skin="signal"] { --p-bg:#0b1622; --p-text:#dbeafe; --p-muted:#8aa7b5; --p-primary:#22d3ee; --p-soft:rgba(34,211,238,.12); --p-border:rgba(34,211,238,.22); --p-border-strong:rgba(34,211,238,.42); --p-radius:14px; --p-shadow:0 22px 58px rgba(2,6,23,.58),0 0 36px rgba(34,211,238,.12); --p-accent:#f97316; --p-tip:#e0f2fe; --p-tip-text:#0b1622;
+      --e-ink-l:#0b1622; --e-strong-l:#0b1622; --e-ink-d:#22d3ee; --e-strong-d:#7dd3fc; --e-halo:rgba(34,211,238,.8); }
+    .ent-root[data-skin="paper"] { --p-bg:#fffaf0; --p-text:#292721; --p-muted:#6b6a61; --p-primary:#2f6f73; --p-soft:#e8efeb; --p-border:rgba(47,111,115,.2); --p-border-strong:rgba(47,111,115,.34); --p-radius:14px; --p-shadow:0 16px 38px rgba(70,58,40,.18); --p-accent:#a66a2c; --p-tip:#234b50; --p-tip-text:#fffdf8;
+      --e-ink-l:#2f6f73; --e-strong-l:#234b50; --e-ink-d:#e8efeb; --e-strong-d:#fffdf8; --e-halo:rgba(232,239,235,.55); }
+    .ent-root[data-skin="linusbio"] { --p-bg:#fbfcfc; --p-text:#161616; --p-muted:rgba(23,23,23,.62); --p-primary:#317ea6; --p-soft:#e8f2f6; --p-border:rgba(49,126,166,.18); --p-border-strong:rgba(49,126,166,.34); --p-radius:8px; --p-shadow:0 18px 42px rgba(22,55,70,.18); --p-accent:#cf6b3c; --p-tip:#173746; --p-tip-text:#e8f2f6;
+      --e-ink-l:#317ea6; --e-strong-l:color-mix(in srgb,#317ea6 62%,#161616); --e-ink-d:#e8f2f6; --e-strong-d:#fbfcfc; --e-halo:rgba(232,242,246,.55); }
+    .ent-root[data-tone="light"] { --e-ink:var(--e-ink-l); --e-strong:var(--e-strong-l); }
+    .ent-root[data-tone="dark"] { --e-ink:var(--e-ink-d); --e-strong:var(--e-strong-d); }
+    .ent-host { height:calc(100dvh - var(--ent-chrome,170px)); }
+    .ent-readout { font:10.5px/1.5 var(--mono); color:var(--bright); }
+    .ent-note { font-size:11px; color:var(--bright); max-width:46em; margin:0; }
+    .ent-notes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 28px; padding:12px 0 4px; }
+    .ent-notes-grid h2 { font-size:11.5px; margin:0 0 3px; }
+    .ent-notes-grid p { font-size:11px; margin:0; color:var(--bright); }
+    /* The entry: one hairline, a 32px hit box, no object. */
+    .ent-entry { position:absolute; right:6px; bottom:22px; z-index:3; width:124px; height:32px; padding:0; border-radius:6px; color:var(--e-ink); background:transparent; cursor:pointer; }
+    .ent-entry:hover { background:transparent; }
+    .ent-entry:focus-visible { outline:1.5px solid var(--e-strong); outline-offset:0; }
+    .ent-svg { position:absolute; left:12px; top:0; width:100px; height:32px; overflow:visible; color:var(--e-strong); opacity:1; transition:opacity 300ms var(--e-ease); }
+    .ent-svg path { fill:none; stroke-linecap:butt; stroke-linejoin:round; }
+    .ent-svg .ln { stroke:var(--e-ink); stroke-width:var(--w,1); opacity:var(--o,.35); transition:opacity 420ms var(--e-ease),stroke-width 240ms var(--e-ease),stroke 300ms var(--e-ease); }
+    .ent-svg .halo { stroke:var(--e-halo); stroke-width:3; opacity:0; filter:blur(3px); transition:opacity 600ms var(--e-ease); }
+    .ent-svg .pl { stroke:url(#ent-pulse-grad); stroke-width:1.75; opacity:0; }
+    .ent-svg[data-state="idle"] { --o:.35; --w:1; }
+    .ent-svg[data-state="present"] { --o:.62; --w:1.25; }
+    .ent-svg[data-state="listening"] { --o:.82; --w:1.25; }
+    .ent-svg[data-state="connecting"] { --o:.5; --w:1; }
+    .ent-svg[data-state="present"] .ln,.ent-svg[data-state="listening"] .ln { stroke:var(--e-strong); }
+    .ent-svg[data-state="connecting"] .ln { stroke-dasharray:4 4; animation:ent-shimmer 2.8s var(--e-ease) infinite; }
+    .ent-root[data-tone="dark"] .ent-svg[data-state="present"] .halo { opacity:.42; }
+    .ent-root[data-tone="dark"] .ent-svg[data-state="listening"] .halo { opacity:.55; }
+    .ent-root[data-tone="dark"] .ent-svg .pl { filter:drop-shadow(0 0 3px var(--e-halo)); }
+    .ent-entry:hover .ent-svg,.ent-entry:focus-visible .ent-svg,.ent-entry.force-hover .ent-svg { --o:.8; --w:1.75; }
+    .ent-root[data-tone="dark"] .ent-entry:hover .halo,.ent-root[data-tone="dark"] .ent-entry.force-hover .halo { opacity:.5; }
+    .ent-entry:hover .ln,.ent-entry:focus-visible .ln,.ent-entry.force-hover .ln { stroke:var(--e-strong); }
+    .ent-entry.scrolling .ent-svg { opacity:.15; transition-duration:260ms; }
+    .ent-entry[aria-expanded="true"] .ent-svg { opacity:.5; }
+    .ent-dot { position:absolute; left:115px; top:13.5px; width:6px; height:6px; background:var(--p-accent); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); transition:opacity 300ms var(--e-ease); }
+    .ent-entry.scrolling .ent-dot { opacity:.3; }
+    .ent-tip { position:absolute; right:8px; bottom:calc(100% + 1px); padding:3px 8px; font:11px/1.5 var(--ui); white-space:nowrap; color:var(--p-tip-text); background:var(--p-tip); border-radius:3px; box-shadow:0 0 0 1px color-mix(in srgb,var(--p-tip-text) 16%,transparent); opacity:0; transform:translateY(2px); transition:opacity 180ms var(--e-ease),transform 180ms var(--e-ease); pointer-events:none; }
+    .ent-entry:hover .ent-tip,.ent-entry:focus-visible .ent-tip,.ent-entry.force-hover .ent-tip { opacity:1; transform:none; }
+    .ent-entry[aria-expanded="true"] .ent-tip { opacity:0; }
+    @keyframes ent-shimmer { 0%,100% { opacity:.34; } 50% { opacity:.62; } }
+    @keyframes ent-msg-in { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }
+    /* Panel: the lab's typographic rhythm on the selected skin's surface. */
+    .ent-panel { position:absolute; right:18px; bottom:62px; z-index:4; width:330px; max-width:calc(100% - 36px); max-height:calc(100% - 80px); display:flex; flex-direction:column; padding:10px 14px 12px; background:var(--p-bg); color:var(--p-text); border:1px solid var(--p-border); border-radius:var(--p-radius); box-shadow:var(--p-shadow); font:12.5px/1.6 var(--ui); transform-origin:right bottom; animation:panel-in 240ms var(--ease); }
+    .ent-panel:focus { outline:none; }
+    .ent-panel :focus-visible { outline:1.5px solid var(--p-primary); outline-offset:1px; }
+    .ent-head { display:flex; align-items:center; gap:10px; min-height:28px; }
+    .ent-title { margin:0; font-size:12.5px; font-weight:600; }
+    .ent-status { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--p-muted); }
+    .ent-glyph { width:10px; height:10px; flex:0 0 auto; overflow:visible; color:var(--p-muted); transition:color 320ms var(--e-ease); }
+    .ent-glyph circle { fill:currentColor; fill-opacity:0; stroke:currentColor; stroke-width:1.2; transition:fill-opacity 320ms var(--e-ease); }
+    .ent-status-text { display:grid; }
+    .ent-status-text span { grid-area:1/1; white-space:nowrap; transition:opacity 320ms var(--e-ease),transform 320ms var(--e-ease),color 320ms var(--e-ease); }
+    .ent-status-text .s-here { opacity:0; transform:translateY(3px); transition-delay:0s; }
+    .ent-status[data-presence="here"] .s-here { transition-delay:180ms; }
+    .ent-status[data-presence="here"] .ent-glyph { color:var(--p-primary); }
+    .ent-status[data-presence="here"] .ent-glyph circle { fill-opacity:1; }
+    .ent-status[data-presence="here"] .s-here { opacity:1; transform:none; color:var(--p-text); }
+    .ent-status[data-presence="here"] .s-lurk { opacity:0; transform:translateY(-3px); }
+    .ent-actions { margin-left:auto; display:flex; align-items:center; }
+    .ent-icon { position:relative; width:28px; height:28px; padding:0; display:grid; place-items:center; border-radius:4px; color:var(--p-muted); }
+    .ent-icon:hover { color:var(--p-text); background:color-mix(in srgb,var(--p-primary) 10%,transparent); }
+    .ent-icon svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:butt; stroke-linejoin:miter; }
+    .ent-icon svg circle { fill:currentColor; stroke:none; }
+    .ent-icon::after { content:attr(data-tip); position:absolute; top:calc(100% + 3px); right:0; z-index:5; padding:2px 7px; font:10.5px/1.5 var(--ui); white-space:nowrap; color:var(--p-tip-text); background:var(--p-tip); border-radius:3px; opacity:0; transform:translateY(-2px); pointer-events:none; transition:opacity 160ms var(--e-ease) 0ms,transform 160ms var(--e-ease) 0ms; }
+    .ent-icon:hover::after,.ent-icon:focus-visible::after { opacity:1; transform:none; transition-delay:350ms; }
+    .ent-leave { opacity:0; visibility:hidden; transform:translateX(5px); transition:opacity 320ms var(--e-ease),transform 320ms var(--e-ease),visibility 0s linear 320ms; }
+    .ent-panel[data-membership="visible"] .ent-leave { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+    .ent-menu { position:absolute; right:12px; top:44px; z-index:6; width:190px; padding:5px; background:var(--p-bg); border:1px solid var(--p-border-strong); border-radius:calc(var(--p-radius) / 2); box-shadow:var(--p-shadow); }
+    .ent-menu button { display:block; width:100%; text-align:left; font-size:11.5px; padding:5px 7px; color:var(--p-text); }
+    .ent-menu button:hover { background:color-mix(in srgb,var(--p-primary) 10%,transparent); }
+    .ent-log { margin-top:8px; height:184px; overflow-y:auto; padding-right:3px; scrollbar-width:thin; scrollbar-color:var(--p-border-strong) transparent; }
+    .ent-msg { margin-bottom:9px; font-size:12px; line-height:1.6; animation:ent-msg-in 260ms var(--e-ease); }
+    .ent-msg-head { font:9.5px/1.5 var(--mono); color:var(--p-muted); margin-bottom:2px; }
+    .ent-msg p { margin:0; overflow-wrap:anywhere; }
+    .ent-msg.mine p { width:fit-content; padding:3px 7px; border-radius:3px; background:var(--p-soft); }
+    .ent-chip { font:10px/1.6 var(--mono); padding:2px 5px; background:var(--p-soft); border-radius:2px; }
+    .ent-composer { margin-top:6px; }
+    .ent-compose-line { display:flex; gap:4px; align-items:center; }
+    .ent-composer input[type="text"] { font-size:12px; padding:8px 9px; border-radius:3px; background:color-mix(in srgb,var(--p-primary) 8%,transparent); color:var(--p-text); }
+    .ent-composer input::placeholder { color:var(--p-muted); }
+    .ent-send { color:var(--p-muted); font-size:13px; }
+    .ent-tools { display:flex; align-items:center; gap:10px; margin-top:5px; }
+    .ent-tools button { font-size:12px; padding:2px 0; color:var(--p-muted); }
+    .ent-tools button:hover { color:var(--p-text); background:none; text-decoration:underline; text-underline-offset:3px; }
+    .ent-quiet { margin:9px 0 0; font-size:10.5px; line-height:1.5; color:var(--p-muted); opacity:.9; }
+    .ent-root.reduce *,.ent-root.reduce *::before,.ent-root.reduce *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .ent-root.reduce .ent-svg[data-state="connecting"] .ln { opacity:var(--o); }
+    @media (max-width:700px) { .ent-notes-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -256,6 +355,7 @@
   <header class="lab" id="lab">
     <div class="lab-top">
       <div class="lab-name"><strong>lumen</strong><span>companion / interaction lab</span></div>
+      <div class="control-group"><span class="control-label">view</span><div class="segments view-switch" aria-label="Prototype view"><button type="button" data-view="lab" aria-pressed="true">rail + panel</button><button type="button" data-view="entry" aria-pressed="false">entry: waveform + lurk</button></div></div>
       <div class="control-group"><span class="control-label">host</span><div class="segments" id="host-switch" aria-label="Host background"><button data-host="paper" aria-pressed="true">paper</button><button data-host="dark" aria-pressed="false">dark</button><button data-host="blue-gradient" aria-pressed="false">blue-gradient</button></div></div>
       <div class="control-group"><span class="control-label">presence</span><div class="segments" id="presence-switch" aria-label="Presence texture"><button data-presence="idle" aria-pressed="false">idle</button><button data-presence="sparse" aria-pressed="true">someone here</button><button data-presence="busy" aria-pressed="false">busy</button></div></div>
       <label class="control-group small"><input type="checkbox" id="reduce-motion"> reduced motion</label><label class="control-group small"><input type="checkbox" id="simulate-hidden"> simulate tab hidden</label>
@@ -354,6 +454,83 @@
       </div>
     </aside>
   </main>
+  <!-- ===== Entry: waveform + lurk. Own header, own host; independent of the lab above. ===== -->
+  <div class="ent-root" id="entry-view" data-skin="paper" data-tone="light" hidden>
+    <header class="lab" id="ent-lab">
+      <div class="lab-top">
+        <div class="lab-name"><strong>lumen</strong><span>companion / entry: waveform + lurk</span></div>
+        <div class="control-group"><span class="control-label">view</span><div class="segments view-switch" aria-label="Prototype view"><button type="button" data-view="lab" aria-pressed="false">rail + panel</button><button type="button" data-view="entry" aria-pressed="true">entry: waveform + lurk</button></div></div>
+        <div class="control-group"><span class="control-label">skin</span><div class="segments" id="ent-skins" aria-label="Skin"><button type="button" data-ent-skin="classic" aria-pressed="false">classic</button><button type="button" data-ent-skin="signal" aria-pressed="false">signal</button><button type="button" data-ent-skin="paper" aria-pressed="true">paper</button><button type="button" data-ent-skin="linusbio" aria-pressed="false">linusbio</button></div></div>
+        <div class="control-group"><span class="control-label">host</span><div class="segments" id="ent-hosts" aria-label="Host background"><button type="button" data-ent-host="paper" aria-pressed="true">paper</button><button type="button" data-ent-host="dark" aria-pressed="false">dark</button><button type="button" data-ent-host="blue-gradient" aria-pressed="false">blue-gradient</button></div></div>
+        <label class="control-group small"><input type="checkbox" id="ent-reduce"> reduced motion</label>
+      </div>
+      <div class="lab-bottom">
+        <div class="control-group"><span class="control-label">line state</span><div class="segments" id="ent-states" aria-label="Line state"><button type="button" data-ent-force="auto" aria-pressed="true">auto (walk the flow)</button><button type="button" data-ent-force="idle" aria-pressed="false">idle</button><button type="button" data-ent-force="present" aria-pressed="false">someone here</button><button type="button" data-ent-force="listening" aria-pressed="false">listening</button><button type="button" data-ent-force="connecting" aria-pressed="false">connecting</button></div></div>
+        <button type="button" id="ent-pulse">new message pulse</button>
+        <button type="button" id="ent-hover" aria-pressed="false">hover look</button>
+        <button type="button" id="ent-scroll-demo">scroll the article</button>
+      </div>
+      <div class="lab-bottom">
+        <div class="control-group"><span class="control-label">simulate second reader</span><button type="button" id="ent-sim-join">someone joins</button><button type="button" id="ent-sim-msg">incoming message</button><button type="button" id="ent-reset">reset flow</button></div>
+        <span class="ent-readout" id="ent-readout" aria-live="off"></span>
+        <span class="lab-feedback" id="ent-feedback" role="status">walk it: someone joins, click the line (you lurk), read, send, hide, incoming message, reopen, leave.</span>
+      </div>
+      <details class="notes"><summary>field notes · entry, replacing the orb</summary><div class="ent-notes-grid">
+        <section><h2>a hairline, not an object</h2><p>One 1px stroke, 100px wide, where the orb sat. The hit box is 32px tall and invisible. Idle is flat and faint; it never glows.</p></section>
+        <section><h2>state is texture</h2><p>Someone here is a slow breath of 2px. A new message is one pass of light, left to right, then a dot at the end. No headcount, ever. Light skins carry state in ink weight, not glow.</p></section>
+        <section><h2>lurk by default</h2><p>The click joins invisibly. Reading costs nothing and shows nothing. Sending anything makes you visible; hiding while only reading counts as leaving.</p></section>
+      </div></details>
+    </header>
+    <main class="host ent-host" id="ent-host" data-host="paper" aria-label="Mock host viewport">
+      <div class="host-scroll" id="ent-scroll"><article class="article">
+        <div class="article-meta"><span>FIELD LETTERS</span><span>on margins</span><span>no. 015</span></div>
+        <h1>The margin is where<br>a page breathes.</h1>
+        <p class="deck">A longer note, so that the page has somewhere to scroll.</p>
+        <p>Printed books keep a strip of white around every block of text. It is not wasted. It is where a thumb rests, where a pencil leaves a small question mark, where the eye steps back for a moment before the next line. Nobody designs the margin to be noticed; it is noticed only when it is missing.</p>
+        <p>The web mostly forgot this. Pages run to the edge, and whatever wants attention is laid over the words: a banner, a badge, a chat bubble with a number on it. Each one is reasonable alone. Together they teach us to read with one hand ready to dismiss something.</p>
+        <p>我们读一篇长文章的时候，视线会在页边停留。那里不需要任何东西来打断阅读，只需要一点点余地。如果有人也在读，也许一条很细的线，轻轻起伏一下，就已经足够。</p>
+        <p>Consider a single fine line near the corner of the screen. At rest it is straight and pale, a ruled mark you would take for part of the page. When someone else is reading it begins, very slowly, to breathe. It does not ask to be clicked. It does not count anyone. It is simply there when you look, and absent when you do not.</p>
+        <p>Scroll, and it steps back. The page is the artifact; the line is a guest. A few moments after your hand stops, it returns to where it was, as unhurried as a tide table.</p>
+        <p>There is a second courtesy. To open the panel and read along should not announce you. A library lets you sit at the long table without introducing yourself; you become part of the room only when you speak. The same rule can hold here: read quietly for as long as you like, and be seen only when you choose to add something.</p>
+        <p>When a message does arrive while the panel is closed, a single pulse of light crosses the line once and is gone. If you missed it, a small mark at the end of the line remains until you look. Nothing blinks. Nothing asks twice.</p>
+        <p>我们不需要一个醒目的按钮来证明这里有人。页面是读者的，线只是在页边轻轻地说：有人在，你可以过来，也可以继续读。</p>
+        <p>Keep reading, or leave the line alone. Either way the words have not moved, and the margin is still white.</p>
+        <p>A few more paragraphs follow so the column is tall enough to scroll in a small window. The meaning of a page does not live in its last line, but the last line is where most of us decide whether to stay. A hairline waits at the corner, a little pale, a little patient, for the next time you want to find someone.</p>
+        <p>Some pages are long because their subject is long. Others are long because they were padded to hold advertisements. A reader can tell the difference within a screen, and so can a quiet overlay: the more the host fills the margin, the less any guest should ask of it.</p>
+        <footer>End of a fictional host article.<br>Scroll with the wheel, or use the scroll button above.</footer>
+      </article></div>
+      <div class="host-hint">fictional host article · scroll and the line steps back · the page stays yours</div>
+      <button type="button" class="ent-entry" id="ent-entry" aria-expanded="false" aria-controls="ent-panel" aria-label="companion, quiet here">
+        <svg class="ent-svg" id="ent-svg" width="100" height="32" viewBox="0 0 100 32" aria-hidden="true" focusable="false" data-state="idle">
+          <defs><linearGradient id="ent-pulse-grad" gradientUnits="userSpaceOnUse" x1="-16" y1="0" x2="16" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor" stop-opacity="1"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <path class="halo" id="ent-halo" d="M0 16.5H100"/><path class="ln" id="ent-ln" d="M0 16.5H100"/><path class="pl" id="ent-pl" d="M0 16.5H100"/>
+        </svg>
+        <i class="ent-dot" id="ent-dot" hidden aria-hidden="true"></i>
+        <span class="ent-tip" id="ent-tip" aria-hidden="true">companion · quiet here</span>
+      </button>
+      <aside class="ent-panel" id="ent-panel" aria-label="Companion" tabindex="-1" data-membership="lurk" hidden>
+        <div class="ent-head">
+          <h2 class="ent-title">companion</h2>
+          <div class="ent-status" id="ent-status" data-presence="lurk">
+            <svg class="ent-glyph" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4"/></svg>
+            <span class="ent-status-text"><span class="s-lurk" id="ent-s-lurk">reading quietly</span><span class="s-here" id="ent-s-here" aria-hidden="true">here</span></span>
+          </div>
+          <div class="ent-actions">
+            <button type="button" class="ent-icon ent-leave" id="ent-leave" aria-label="Leave companion" data-tip="leave companion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.5H3.5v11h3"/><path d="M7.5 8h6M11 5.25 13.75 8 11 10.75"/></svg></button>
+            <button type="button" class="ent-icon" id="ent-hide" aria-label="Hide panel" data-tip="hide panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></button>
+            <button type="button" class="ent-icon" id="ent-more" aria-label="More" aria-expanded="false" aria-controls="ent-menu" data-tip="more"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12.5" cy="8" r="1.1"/></svg></button>
+          </div>
+        </div>
+        <div class="ent-menu" id="ent-menu" hidden><button type="button" id="ent-mute" aria-pressed="false">mute @mira</button><button type="button" id="ent-effects">effects · all</button></div>
+        <div class="ent-log" id="ent-log" role="log" aria-live="polite" aria-label="Companion messages"></div>
+        <form class="ent-composer" id="ent-form">
+          <div class="ent-compose-line"><input type="text" id="ent-input" maxlength="280" placeholder="say something small" aria-label="Chat message" autocomplete="off"><button type="submit" class="ent-send" aria-label="Send message">↵</button></div>
+          <div class="ent-tools"><button type="button" data-ent-act="sticker">sticker</button><button type="button" data-ent-act="fx">fx</button><button type="button" data-ent-act="point">point</button></div>
+        </form>
+        <p class="ent-quiet">anyone on this page can open companion and read along</p>
+      </aside>
+    </main>
+  </div>
   <script>
     "use strict";
     /* State and small DOM helpers. No network, framework or persistence. */
@@ -1196,6 +1373,265 @@
     renderPresence();
     renderListening();
     resizeChrome();
+  </script>
+  <script>
+    /* Entry: waveform + lurk. Self-contained; no network, no persistence. */
+    (() => {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const root = $('entry-view'), stage = $('ent-host'), scroller = $('ent-scroll'), entry = $('ent-entry');
+      const svgEl = $('ent-svg'), ln = $('ent-ln'), halo = $('ent-halo'), pl = $('ent-pl'), grad = $('ent-pulse-grad');
+      const panel = $('ent-panel'), logEl = $('ent-log'), input = $('ent-input');
+      const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
+      const DEFAULT_HOST = { classic:'dark', signal:'dark', paper:'paper', linusbio:'paper' };
+      const S = { membership:'none', others:false, panelOpen:false, unread:0, force:null, pulseAt:-1, muted:false, policy:0, incoming:0, tosses:0 };
+      const POLICY = ['all','stickers only','off'];
+      const HISTORY = [
+        ['mira','this sentence feels like a room.','2m'],
+        ['rowan','a little hello from the margin','1m'],
+        ['mira','no need to say anything. just reading.','now']
+      ];
+      const INCOMING = [
+        ['rowan','the third paragraph again. i keep rereading it'],
+        ['mira','anyone else stuck on the library line?'],
+        ['rowan','just passing through. hi'],
+        ['mira','this deck is lovely']
+      ];
+      const TOSSES = ['👋','👀','🤔'];
+      const reduced = () => root.classList.contains('reduce');
+      const say = (text) => { $('ent-feedback').textContent = text; };
+
+      /* ---- view switch ---- */
+      function showView(name) {
+        const on = name === 'entry';
+        $('lab').hidden = on; $('host').hidden = on; root.hidden = !on;
+        document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
+        try { history.replaceState(null, '', on ? '#entry' : location.pathname + location.search); } catch {}
+        window.dispatchEvent(new Event('resize'));
+        if (on) sizeChrome();
+      }
+      document.addEventListener('click', (event) => {
+        const b = event.target.closest('[data-view]');
+        if (b) showView(b.dataset.view);
+      });
+      function sizeChrome() {
+        const h = $('ent-lab').getBoundingClientRect().height;
+        if (h > 0) document.documentElement.style.setProperty('--ent-chrome', h + 'px');
+      }
+      new ResizeObserver(sizeChrome).observe($('ent-lab'));
+
+      /* ---- skin / host / reduced motion ---- */
+      function press(group, attr, value) {
+        group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
+      }
+      function setHost(name) {
+        stage.dataset.host = name;
+        root.dataset.tone = name === 'paper' ? 'light' : 'dark';
+        press($('ent-hosts'), 'entHost', name);
+      }
+      function setSkin(name) {
+        root.dataset.skin = name;
+        press($('ent-skins'), 'entSkin', name);
+        setHost(DEFAULT_HOST[name]);
+      }
+      $('ent-skins').addEventListener('click', (e) => { const b = e.target.closest('[data-ent-skin]'); if (b) setSkin(b.dataset.entSkin); });
+      $('ent-hosts').addEventListener('click', (e) => { const b = e.target.closest('[data-ent-host]'); if (b) setHost(b.dataset.entHost); });
+      $('ent-reduce').addEventListener('change', (e) => { root.classList.toggle('reduce', e.target.checked); S.pulseAt = -1; });
+      $('ent-reduce').checked = reduceQuery.matches;
+      root.classList.toggle('reduce', reduceQuery.matches);
+
+      /* ---- derived presentation ---- */
+      const baseState = () => S.force || (S.others ? 'present' : 'idle');
+      function tipText() {
+        if (S.unread > 0) return 'companion · ' + S.unread + ' new';
+        const b = baseState();
+        if (b === 'connecting') return 'companion · connecting';
+        if (b === 'present' || b === 'listening') return "companion · someone's reading";
+        return 'companion · quiet here';
+      }
+      function render() {
+        svgEl.dataset.state = baseState();
+        const tip = tipText();
+        $('ent-tip').textContent = tip;
+        entry.setAttribute('aria-label', tip.replace(' · ', ', ') + (S.panelOpen ? ', panel open' : ''));
+        entry.setAttribute('aria-expanded', String(S.panelOpen));
+        $('ent-dot').hidden = S.unread === 0;
+        const visible = S.membership === 'visible';
+        $('ent-readout').textContent = 'what another reader’s line shows: ' + (visible ? 'someone here (you)' : 'flat — you are ' + (S.membership === 'lurk' ? 'lurking' : 'not here'));
+        $('ent-sim-join').textContent = S.others ? 'someone leaves' : 'someone joins';
+        panel.dataset.membership = visible ? 'visible' : 'lurk';
+        const status = $('ent-status');
+        status.dataset.presence = visible ? 'here' : 'lurk';
+        $('ent-s-lurk').setAttribute('aria-hidden', String(visible));
+        $('ent-s-here').setAttribute('aria-hidden', String(!visible));
+        press($('ent-states'), 'entForce', S.force || 'auto');
+      }
+
+      /* ---- the waveform ---- */
+      const W = 100, BASE = 16.5, STEP = 2, TAU = Math.PI * 2;
+      const amp = { breath:0, listen:0 };
+      const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      let last = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (root.hidden) { last = now; return; }
+        const dt = Math.min(0.1, Math.max(0, (now - (last || now)) / 1000)); last = now;
+        const t = now / 1000, state = baseState(), rm = reduced();
+        const tb = rm ? 0 : state === 'present' ? 2.1 : 0, tl = rm ? 0 : state === 'listening' ? 1 : 0;
+        if (rm) { amp.breath = 0; amp.listen = 0; }
+        else {
+          amp.breath += (tb - amp.breath) * (1 - Math.exp(-dt / 0.7));
+          amp.listen += (tl - amp.listen) * (1 - Math.exp(-dt / 0.5));
+        }
+        let p = -1;
+        if (!rm && S.pulseAt >= 0) { p = (now - S.pulseAt) / 900; if (p >= 1) { S.pulseAt = -1; p = -1; } }
+        const moving = amp.breath > 0.01 || amp.listen > 0.01 || p >= 0;
+        let d;
+        if (!moving) d = 'M0 ' + BASE + 'H' + W;
+        else {
+          const cx = p >= 0 ? -10 + (W + 20) * (0.5 - 0.5 * Math.cos(Math.PI * p)) : 0;
+          const env = 0.5 + 0.5 * Math.abs(Math.sin(t * 1.9) * Math.sin(t * 0.73 + 0.8));
+          let s = '';
+          for (let x = 0; x <= W; x += STEP) {
+            const e = smooth(0, 14, x) * smooth(0, 14, W - x);
+            let y = 0;
+            if (amp.breath > 0.01) y += amp.breath * Math.sin(TAU * (x / 54 - t / 5.2)) * (0.82 + 0.18 * Math.sin(TAU * t / 7.4));
+            if (amp.listen > 0.01) y += amp.listen * 2.8 * env * Math.sin(Math.PI * x / W) * (0.62 * Math.sin(TAU * (x / 26 - t * 1.1)) + 0.16 * Math.sin(TAU * (x / 13 + t * 1.5)) + 0.5 * Math.sin(TAU * (x / 44 - t * 0.5)));
+            if (p >= 0) y -= 3.2 * Math.exp(-(((x - cx) / 7) ** 2));
+            s += (x ? 'L' : 'M') + x + ' ' + (BASE + y * e).toFixed(2);
+          }
+          d = s;
+        }
+        ln.setAttribute('d', d); halo.setAttribute('d', d); pl.setAttribute('d', d);
+        if (p >= 0) {
+          const cx = -10 + (W + 20) * (0.5 - 0.5 * Math.cos(Math.PI * p));
+          grad.setAttribute('x1', (cx - 16).toFixed(1)); grad.setAttribute('x2', (cx + 16).toFixed(1));
+          pl.style.opacity = String(Math.min(1, p / 0.1, (1 - p) / 0.15));
+        } else if (pl.style.opacity !== '0') pl.style.opacity = '0';
+        if (state === 'connecting' && !rm) ln.style.strokeDashoffset = String(-((t * 5) % 8));
+        else if (ln.style.strokeDashoffset) ln.style.strokeDashoffset = '';
+      }
+      requestAnimationFrame(frame);
+      const firePulse = () => { if (!reduced()) S.pulseAt = performance.now(); };
+
+      /* ---- scroll: the line steps back and returns 600ms after the last scroll event ---- */
+      let scrollTimer;
+      scroller.addEventListener('scroll', () => {
+        if (entry.matches(':hover') || entry.matches(':focus-visible')) return;
+        entry.classList.add('scrolling');
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => entry.classList.remove('scrolling'), 600);
+      }, { passive:true });
+      const unfade = () => { clearTimeout(scrollTimer); entry.classList.remove('scrolling'); };
+      entry.addEventListener('pointerenter', unfade);
+      entry.addEventListener('focus', unfade);
+      $('ent-scroll-demo').addEventListener('click', () => {
+        const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8;
+        scroller.scrollTo({ top: atEnd ? 0 : scroller.scrollTop + 460, behavior: reduced() ? 'auto' : 'smooth' });
+        say('scrolling: the line steps back to .15, then returns about 600ms after the last scroll.');
+      });
+
+      /* ---- panel + membership ---- */
+      function addMsg(author, text, mine, tag) {
+        const m = document.createElement('div'); m.className = 'ent-msg' + (mine ? ' mine' : '');
+        const head = document.createElement('div'); head.className = 'ent-msg-head'; head.textContent = author + (tag ? ' · ' + tag : '');
+        const body = document.createElement('p');
+        if (mine && text.startsWith('chip:')) { const c = document.createElement('span'); c.className = 'ent-chip'; c.textContent = text.slice(5); body.append(c); }
+        else body.textContent = text;
+        m.append(head, body); logEl.append(m); logEl.scrollTop = logEl.scrollHeight;
+      }
+      function openPanel() {
+        if (S.panelOpen) return;
+        if (S.membership === 'none') {
+          S.membership = 'lurk';
+          logEl.replaceChildren(); HISTORY.forEach(([a, t, g]) => addMsg(a, t, false, g));
+          say('you joined invisibly. you can read; nobody sees you, and the line for others stays as it was.');
+        } else say('panel open. you are still ' + (S.membership === 'visible' ? 'here' : 'reading quietly') + '.');
+        S.panelOpen = true; S.unread = 0; panel.hidden = false;
+        logEl.scrollTop = logEl.scrollHeight;
+        render(); panel.focus({ preventScroll:true });
+      }
+      function closePanel() {
+        S.panelOpen = false; panel.hidden = true; $('ent-menu').hidden = true; $('ent-more').setAttribute('aria-expanded', 'false');
+      }
+      function hidePanel() {
+        if (!S.panelOpen) return;
+        if (S.membership === 'lurk') { leave(true); return; }
+        closePanel(); render(); entry.focus({ preventScroll:true });
+        say('panel hidden. you are still here; a new message will pass once along the line.');
+      }
+      function leave(fromHide) {
+        S.membership = 'none'; logEl.replaceChildren(); closePanel(); S.unread = 0; render();
+        entry.focus({ preventScroll:true });
+        say(fromHide ? 'hiding while only reading counts as leaving. the line is back to ' + baseLabel() + '.' : 'you left. the line is back to ' + baseLabel() + '.');
+      }
+      const baseLabel = () => ({ idle:'flat', present:'breathing', listening:'listening', connecting:'connecting' })[baseState()];
+      function becomeVisible() {
+        if (S.membership !== 'lurk') return;
+        S.membership = 'visible'; render();
+        say('you sent something, so you are visible now: the status reads here, and others’ lines show someone here.');
+      }
+      entry.addEventListener('click', () => (S.panelOpen ? hidePanel() : openPanel()));
+      $('ent-hide').addEventListener('click', hidePanel);
+      $('ent-leave').addEventListener('click', () => leave(false));
+      $('ent-more').addEventListener('click', () => {
+        const menu = $('ent-menu'); menu.hidden = !menu.hidden;
+        $('ent-more').setAttribute('aria-expanded', String(!menu.hidden));
+      });
+      $('ent-mute').addEventListener('click', (e) => { S.muted = !S.muted; e.target.setAttribute('aria-pressed', String(S.muted)); e.target.textContent = S.muted ? 'unmute @mira' : 'mute @mira'; });
+      $('ent-effects').addEventListener('click', (e) => { S.policy = (S.policy + 1) % 3; e.target.textContent = 'effects · ' + POLICY[S.policy]; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || root.hidden || !S.panelOpen) return;
+        if (!$('ent-menu').hidden) { $('ent-menu').hidden = true; $('ent-more').setAttribute('aria-expanded', 'false'); $('ent-more').focus(); return; }
+        hidePanel();
+      });
+      input.addEventListener('focus', () => { if (S.membership === 'lurk') input.placeholder = 'say something · you’ll show as here'; });
+      input.addEventListener('blur', () => { input.placeholder = 'say something small'; });
+      $('ent-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim(); if (!text) return;
+        addMsg('you', text, true, 'now'); input.value = ''; becomeVisible();
+      });
+      document.querySelectorAll('[data-ent-act]').forEach((b) => b.addEventListener('click', () => {
+        const kind = b.dataset.entAct;
+        if (kind === 'sticker') addMsg('you', TOSSES[S.tosses++ % TOSSES.length], true, 'tossed');
+        if (kind === 'fx') addMsg('you', 'chip:▷ bloom', true, 'fx');
+        if (kind === 'point') addMsg('you', 'chip:⌜ pointed at the library line', true, 'point');
+        becomeVisible();
+      }));
+
+      /* ---- lab controls ---- */
+      function incoming() {
+        const [author, text] = INCOMING[S.incoming++ % INCOMING.length];
+        if (S.membership === 'none') return say('you have not joined, so nothing arrives. open the line first.');
+        if (S.muted && author === 'mira') return say('@mira is muted. this message is hidden.');
+        addMsg(author, text, false, 'now');
+        if (!S.panelOpen && S.membership === 'visible') {
+          S.unread++; render(); firePulse();
+          say('message arrived while hidden: one pulse crosses the line, and a small mark waits at its end until you open.');
+        } else say('message arrived in the open panel. the line does not move.');
+      }
+      $('ent-sim-msg').addEventListener('click', incoming);
+      $('ent-sim-join').addEventListener('click', () => {
+        S.others = !S.others; render();
+        say(S.others ? 'a second reader is here and visible: the line starts to breathe, with no count.' : 'the second reader left: the line settles flat.');
+      });
+      $('ent-pulse').addEventListener('click', () => { S.unread++; render(); firePulse(); say('demo: one pulse, then a dot at the end of the line until the panel is opened.'); });
+      $('ent-hover').addEventListener('click', (e) => { const on = !entry.classList.contains('force-hover'); entry.classList.toggle('force-hover', on); e.target.setAttribute('aria-pressed', String(on)); });
+      $('ent-states').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ent-force]'); if (!b) return;
+        S.force = b.dataset.entForce === 'auto' ? null : b.dataset.entForce; render();
+      });
+      $('ent-reset').addEventListener('click', () => {
+        S.membership = 'none'; S.others = false; S.unread = 0; S.force = null; S.pulseAt = -1; S.muted = false; S.policy = 0;
+        $('ent-mute').textContent = 'mute @mira'; $('ent-effects').textContent = 'effects · all';
+        logEl.replaceChildren(); closePanel(); scroller.scrollTo({ top:0 }); render();
+        say('flow reset: nobody here, you are not joined.');
+      });
+
+      render();
+      if (location.hash === '#entry') showView('entry');
+    })();
   </script>
 </body>
 </html>

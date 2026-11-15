@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "shared-schema",
+  "title": "Shared lumen wire schema",
+  "responsibility": "Own framework-independent public Lens, anchor, Companion and peer metadata types, sanitizers and shared value limits used by extension and server. Contracts describe existing source behavior, not exhaustive protocol coverage.",
+  "nonResponsibilities": [
+    "Room identity hashing",
+    "Authentication and membership authorization",
+    "Database migrations and storage",
+    "DOM/PDF anchor resolution",
+    "Media bytes and transport execution"
+  ],
+  "paths": [
+    "packages/schema/src/index.ts",
+    "packages/schema/src/companion.ts",
+    "packages/schema/src/peer.ts",
+    "packages/schema/src/region.ts",
+    "packages/schema/src/image-annotation.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "lens-target-anchor-schema",
+      "promise": "Expose Lens public shapes and validate/sanitize creation, target and anchor input with consistent webpage, PDF, image and region discriminants.",
+      "invariants": [
+        "PDF targets carry a 64-hex document identity and positive safe-integer page count; page anchor versions, coordinate space and target bounds are validated.",
+        "Region and image anchors are distinct from text quote selectors; incompatible target/anchor combinations are rejected.",
+        "Creation sanitizes body, tags, references and anonymity; validation alone does not authorize publishing or establish room identity."
+      ],
+      "checks": [
+        {
+          "id": "lens-schema",
+          "instruction": "Run bun run test:schema and bun run test:pdf; inspect consumers when changing public Lens or anchor fields.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "packages/schema/src/index.ts"
+        },
+        {
+          "source": "packages/schema/src/region.ts"
+        },
+        {
+          "source": "packages/schema/src/image-annotation.ts"
+        },
+        {
+          "source": "packages/schema/src/validation.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "companion-state-schema",
+      "promise": "Expose bounded Companion expressions, visibility, listening commands/state and shared server-timestamp playback position semantics.",
+      "invariants": [
+        "Expressions accept bounded declarative primitives and supported static WebP stickers rather than arbitrary code or remote image payloads.",
+        "Listening supports direct HTTPS audio and sanitized peer metadata; play/pause/skip commands carry an integer revision.",
+        "Missing join visibility preserves legacy visible joins; invalid visibility is rejected.",
+        "Listening state carries a bounded queue and server timestamp; local consent and room authority belong to consumers."
+      ],
+      "checks": [
+        {
+          "id": "companion-schema",
+          "instruction": "Run bun test packages/schema/src/companion.test.ts packages/schema/src/peer.test.ts and inspect server/client state consumers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "packages/schema/src/companion.ts"
+        },
+        {
+          "source": "packages/schema/src/companion.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "peer-metadata-limits",
+      "promise": "Expose peer file/ICE/signal shapes, bounded audio-file metadata and file/cache/TTL constants shared by transport consumers.",
+      "invariants": [
+        "A peer file describes digest, size, audio MIME and socket-scoped source UUID; the sanitized published form excludes filename and arbitrary fields.",
+        "Signals select exactly one description, ICE candidate or rejection and validate routing UUIDs and bounded payload fields.",
+        "Current limits are 20 MiB per file, 60 MiB cache and 30-minute TTL; applying limits, expiry and resource authorization remains consumer-owned."
+      ],
+      "checks": [
+        {
+          "id": "peer-schema",
+          "instruction": "Run bun test packages/schema/src/peer.test.ts; run scoped peer/cache consumers when metadata or limits change.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "packages/schema/src/peer.ts"
+        },
+        {
+          "source": "packages/schema/src/peer.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

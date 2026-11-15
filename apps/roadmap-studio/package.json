@@ -1,0 +1,29 @@
+{
+  "name": "@lumen/roadmap-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Portable local Roadmap Studio for feature-owned project context.",
+  "bin": {
+    "roadmap-studio": "src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun src/server.ts",
+    "cli": "bun src/cli.ts",
+    "mcp": "bun src/mcp.ts",
+    "test": "bun test test/**/*.test.ts",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.12.1",
+    "elkjs": "^0.12.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "roadmap-module-dependency-graph",
+  "title": "Module Dependency Graph Visualization",
+  "status": "now",
+  "progress": 85,
+  "summary": "Make long-lived module contracts and consumer-owned dependency assumptions inspectable through a derived, project-scoped dependency graph. Preserve uncertainty and link every relationship to its declaration and advisory evidence.",
+  "phase": "Roadmap Studio Agent Organization",
+  "order": 36,
+  "scope": [
+    "Read-only project-scoped graph derived from canonical modules; consumer-to-provider edges carry contract and reason",
+    "Select a module to inspect upstream/downstream relationships, declared contracts, assumptions and inert verification recommendations",
+    "Show missing or archived providers, cycles, stale review evidence and declared-only coverage without implying safety",
+    "Overlay a selected advisory analysis and its reason chains; retain a keyboard-accessible list alternative"
+  ],
+  "outOfScope": [
+    "A second editable relationship database",
+    "Automatic contract inference or safety verdicts",
+    "Automatic execution, merge gates or enforcement",
+    "Full-language code knowledge graph"
+  ],
+  "stages": [
+    {
+      "id": "graph-projection",
+      "title": "Define deterministic graph projection and edge semantics",
+      "status": "done",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "graph-review-ui",
+      "title": "Build accessible relationship exploration and advisory overlays",
+      "status": "done",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "graph-pilot",
+      "title": "Verify graph fixtures, browser interaction and fresh-agent pilot",
+      "status": "now",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "graph-canvas-navigation",
+      "title": "Compact overview and zoomable full-graph workspace",
+      "status": "done",
+      "updatedAt": "2026-11-12"
+    },
+    {
+      "id": "react-flow-canvas",
+      "title": "Replace custom SVG mechanics with React Flow and ELK",
+      "status": "done",
+      "updatedAt": "2026-11-12"
+    }
+  ],
+  "links": [
+    {
+      "label": "Canonical module contracts and workflow integration",
+      "href": "./roadmap/features/roadmap-module-contracts/note.md"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "canonical-projection",
+      "statement": "Graph nodes and consumer-to-provider edges derive only from canonical project modules; stable identities and deterministic fixtures prevent divergent relationship data.",
+      "status": "verified",
+      "evidenceIds": [
+        "graph-react-flow-2026-11-12"
+      ],
+      "notes": "Reverified against React Flow/ELK implementation and current domain/browser suites; dirty-checkout evidence."
+    },
+    {
+      "id": "traceable-review",
+      "statement": "Selecting an edge exposes the consumer assumption, provider contract, trigger, review evidence and advisory reason chain when available.",
+      "status": "verified",
+      "evidenceIds": [
+        "graph-react-flow-2026-11-12"
+      ],
+      "notes": "Reverified against React Flow/ELK implementation and current domain/browser suites; dirty-checkout evidence."
+    },
+    {
+      "id": "uncertainty-visible",
+      "statement": "Missing/archived references, cycles, stale evidence and declared-only coverage are visible and never imply complete or safe coverage.",
+      "status": "verified",
+      "evidenceIds": [
+        "graph-react-flow-2026-11-12"
+      ],
+      "notes": "Reverified against React Flow/ELK implementation and current domain/browser suites; dirty-checkout evidence."
+    },
+    {
+      "id": "accessible-pilot",
+      "statement": "Keyboard/list navigation and browser tests cover project isolation, module selection and impact overlays; a fresh-agent pilot can locate relevant contracts.",
+      "status": "pending",
+      "notes": "Browser acceptance passed; fresh-agent contract-discovery pilot remains pending."
+    },
+    {
+      "id": "graph-canvas-navigation",
+      "statement": "Compact entry opens a modal with zoom/pan/fit, complete overview, context-preserving search, bidirectional neighborhoods, stable camera and desktop/mobile keyboard access.",
+      "status": "verified",
+      "evidenceIds": [
+        "graph-react-flow-2026-11-12"
+      ],
+      "notes": "Reverified against React Flow/ELK implementation and current domain/browser suites; dirty-checkout evidence."
+    }
+  ],
+  "nextActions": [
+    "Run the pending fresh-context contract-discovery pilot without treating browser fixtures as pilot evidence.",
+    "Review usability with real project declarations and retain explicit declared-only coverage.",
+    "Keep Git snapshot collection and executable compatibility checks in roadmap-module-contracts."
+  ],
+  "resumePoint": "React Flow owns module nodes/ports, edge selection and pan/zoom; ELK supplies layered layout and orthogonal routes. Custom SVG viewport/router removed. HTML retains search/focus, grouped-contract details, advisory overlays and accessible list. Same-origin JS/CSS is bundled lazily by Bun with no CDN; restart Studio after graph source changes. 114 Studio tests / 604 assertions, both typechecks and graph/category/project-navigation/main Roadmap browser suites pass. Real-project visual inspection: 31 nodes / 101 assumptions in 84 connections on desktop/mobile before new declaration maintenance. Module declarations updated for canvas embedding/local assets; canonical graph API and persistence unchanged. Fresh-agent pilot and advisory-only diagnostic backlog remain pending.",
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "currentStage": "React Flow and ELK canvas delivered; fresh-agent pilot pending",
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-11-05",
+      "kind": "planning",
+      "text": "Owner requested a dependency visualization feature. Registered separately, derived from long-lived module contracts and consumer assumptions, with explicit uncertainty and advisory-only impact overlays. Implementation follows module persistence and workflow integration."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Delivered canonical graph projection and read-only API, SVG/list exploration, contract and assumption details, uncertainty diagnostics and revision-labeled advisory overlays. Verified 104 Studio tests / 500 assertions, both typechecks and browser keyboard/mobile/project-isolation/error checks. Fresh-agent pilot remains pending."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "implementation",
+      "text": "Delivered compact overview entry and modal dependency canvas with zoom/pan/fit, layered cycle-aware layout, search highlighting, bidirectional focus/expansion and camera-preserving details. Graph browser acceptance includes 45-node desktop/390px full-graph fit. Studio 112 tests / 575 assertions, both typechecks and category browser regression passed. Dependency declarations updated: roadmap-overview navigation contract and consumer assumption; roadmap-transports existing read-only graph contract. No API/persistence shape change. Fresh-agent pilot pending."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "implementation",
+      "text": "Fixed stacked arrowheads and unclear routes reported by the owner. Grouped same-direction module pairs into one counted connection, retained individual contract selection, introduced hollow/filled endpoint ports and separate rounded outside channels, and replaced default arrow markers with contextual direction cues. Graph browser tests cover three-contract bundles, distinct ports/channels, no node-body crossings or collinear overlaps, skip layers, cycles, self-loops, high-degree nodes and existing zoom/mobile navigation. Graph, category, project-navigation and main Roadmap browser suites passed. Updated roadmap-overview dependency-navigation guarantees; transport API/persistence inspected/no change needed."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "implementation",
+      "text": "At owner request, replaced custom SVG viewport/routing with React Flow and ELK. Retained compact modal entry, grouped contracts, search/focus, details, reports, camera and keyboard controls. Added lazy same-origin Bun browser assets with fallback/retry and no CDN. Verified 114 Studio tests / 604 assertions, both typechecks and graph/category/navigation/main Roadmap browser suites. Real-project visual check loaded 31 nodes / 101 assumptions / 84 connections before declaration maintenance. Module maintenance updated: new roadmap-graph-canvas embedding declaration and overview/transport consumer contracts; canonical graph API/persistence preserved. Existing isolated-contract diagnostics Bus request and fresh-agent pilot remain pending."
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-module-dependency-graph/note.md",
+  "updatedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T08:51:31.480Z",
+  "lastWorkedAt": "2026-11-12",
+  "evidence": [
+    {
+      "id": "graph-browser-and-projection-2026-11-05",
+      "kind": "test",
+      "status": "stale",
+      "summary": "Studio: 104 passed / 500 assertions; both Roadmap typechecks passed. Graph browser checks passed for diagram, keyboard, dependency details, stale overlays, filtering, desktop/390px, project isolation, empty declarations and API failure.",
+      "command": "bun run test:roadmap:studio && bun run typecheck:roadmap:studio && bun run typecheck:roadmap && bun run test:roadmap:graph:browser",
+      "limitations": [
+        "Uncommitted working tree; no commit-bound verification is claimed.",
+        "Browser fixtures do not complete the fresh-agent pilot or validate large production graphs.",
+        "Git snapshot authenticity and executable application compatibility checks are not implemented by this graph."
+      ],
+      "featureId": "roadmap-module-dependency-graph",
+      "capturedAt": "2026-11-05T11:51:00.946Z",
+      "staleReason": "Feature roadmap-module-dependency-graph changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T06:02:07.486Z"
+    },
+    {
+      "id": "graph-canvas-browser-2026-11-12",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Expanded graph browser suite passes compact entry, pointer-centered zoom, pan, fit, stable camera, neighborhoods, search, keyboard/modal focus, stale overlays and project/error states. All 45 fixture nodes fit desktop/390px. Studio: 112 tests / 575 assertions; both Roadmap typechecks and category browser suite pass.",
+      "command": "bun run test:roadmap:graph:browser; bun run test:roadmap:studio; bun run typecheck:roadmap:studio; bun run typecheck:roadmap; bun run test:roadmap:categories:browser",
+      "limitations": [
+        "Uncommitted checkout; synthetic Chromium fixtures do not establish complete real-project dependency coverage.",
+        "Fresh-context agent pilot remains pending; no executable compatibility checks or production performance claim."
+      ],
+      "featureId": "roadmap-module-dependency-graph",
+      "capturedAt": "2026-11-12T06:02:07.521Z",
+      "staleReason": "Feature roadmap-module-dependency-graph changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T08:51:31.387Z"
+    },
+    {
+      "id": "graph-wire-routing-2026-11-12",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Graph browser suite passes grouped three-contract connections with original-contract access, distinct ports/channels, sampled route avoidance of node bodies, no shared collinear wire segments, contextual direction cues, skip-layer/cycle/self-loop/high-degree cases and 45-node desktop/mobile fit. Category, project-navigation and main Roadmap browser regression suites also pass.",
+      "command": "bun run test:roadmap:graph:browser; bun run test:roadmap:categories:browser; bun run test:roadmap:navigation:browser; bun run test:roadmap:browser",
+      "limitations": [
+        "Synthetic Chromium geometry/interaction fixtures and uncommitted working tree; no claim of optimal routing or zero crossings for arbitrary graphs.",
+        "Canonical dependency coverage remains declared-only; the fresh-agent pilot remains pending."
+      ],
+      "featureId": "roadmap-module-dependency-graph",
+      "capturedAt": "2026-11-12T06:47:44.922Z",
+      "staleReason": "Feature roadmap-module-dependency-graph changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T08:51:31.387Z"
+    },
+    {
+      "id": "graph-react-flow-2026-11-12",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "React Flow/ELK browser suite passes grouped-contract selection, original dependency access, node/edge keyboard/mouse interaction, pan/zoom/fit, search centering, stable camera, historical overlays, 45-node desktop/mobile fit, project isolation, asset failure/retry and no CDN requests. ELK fixtures cover missing/isolated/cyclic/self-loop/high-degree nodes and node-body route geometry. Studio: 114 tests / 604 assertions; both typechecks and graph/category/navigation/main Roadmap browser regressions pass.",
+      "command": "bun run test:roadmap:studio; bun run typecheck:roadmap:studio; bun run typecheck:roadmap; bun run test:roadmap:graph:browser; bun run test:roadmap:categories:browser; bun run test:roadmap:navigation:browser; bun run test:roadmap:browser",
+      "limitations": [
+        "Uncommitted working tree; fixture route geometry and real-project screenshots do not establish optimal arbitrary-graph routing or complete declaration coverage.",
+        "Fresh-agent pilot remains pending; isolated-contract diagnostic summary follow-up remains separate."
+      ],
+      "featureId": "roadmap-module-dependency-graph",
+      "capturedAt": "2026-11-12T08:51:31.424Z"
+    }
+  ],
+  "categoryId": "ui-interaction",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-module-storage",
+      "roadmap-modules",
+      "roadmap-overview",
+      "roadmap-transports",
+      "roadmap-graph-canvas"
+    ],
+    "analysisIds": []
+  }
+}

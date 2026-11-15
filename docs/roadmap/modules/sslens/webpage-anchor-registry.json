@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "webpage-anchor-registry",
+  "title": "Webpage anchor registry and authoring adapter",
+  "lifecycle": "active",
+  "responsibility": "Own transient webpage Lens-to-Range registry, text-anchor orphan state and the webpage AuthoringSurface adapter. Core matching and shared publication semantics remain external providers.",
+  "nonResponsibilities": [
+    "Text matching algorithms",
+    "PDF/image/region restoration",
+    "Persistent Lens state and network transport",
+    "Marker painting"
+  ],
+  "paths": [
+    "apps/extension/src/content/lens-room/anchor-registry.ts",
+    "apps/extension/src/content/surface/webpage-authoring.ts"
+  ],
+  "contracts": [
+    {
+      "id": "registered-page-anchors",
+      "promise": "Expose recovered text ranges/orphans and a webpage authoring adapter that serializes current selection only at publication.",
+      "invariants": [
+        "Batch and single recovery skip image/region anchors; successful recovery removes orphan state and failed text recovery records it.",
+        "Fallback reanchor clones a supplied Range if selector recovery fails. Registry data is transient and clearing ranges does not itself reset every orphan flag.",
+        "The surface adapter uses host ranges/orphans for overlap and creates fresh selectors from the selected Range at getTarget."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-room/anchor-registry.ts"
+        },
+        {
+          "source": "apps/extension/src/content/surface/webpage-authoring.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-anchor-integration",
+          "instruction": "Run bun run test:anchoring and bun run test:extension; separately inspect recovery, orphan and reanchor browser behavior.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "selector-algorithms",
+      "providerModuleId": "web-anchoring",
+      "contractId": "web-text-selectors",
+      "reason": "Registry restoration and surface target creation use the package public anchor API; matching changes affect orphan and publication behavior.",
+      "exposesContracts": [
+        "registered-page-anchors"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-room/anchor-registry.ts"
+        },
+        {
+          "source": "apps/extension/src/content/surface/webpage-authoring.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "selector-algorithms",
+          "instruction": "Run bun run test:anchoring and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "surface-publication",
+      "providerModuleId": "lens-authoring",
+      "contractId": "surface-authoring",
+      "reason": "The webpage adapter implements AuthoringSurface and supplies selection target/overlap behavior to shared publication.",
+      "exposesContracts": [
+        "registered-page-anchors"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/surface/webpage-authoring.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "surface-publication",
+          "instruction": "Run bun run test:authoring:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "serialized-lens-anchors",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Registry accepts Lens/anchor discriminants and tracks only text selectors.",
+      "exposesContracts": [
+        "registered-page-anchors"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-room/anchor-registry.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "serialized-lens-anchors",
+          "instruction": "Run bun run test:schema and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

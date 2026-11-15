@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-graph-canvas",
+  "title": "Roadmap React Flow Canvas",
+  "lifecycle": "active",
+  "responsibility": "Embed the read-only React Flow module canvas, adapt canonical graph declarations to ELK layout/ports/routes and preserve graph selection, viewport and existing visual conventions.",
+  "nonResponsibilities": [
+    "Canonical dependency inference or persistence",
+    "HTTP asset serving and Feature/project orchestration",
+    "Contract detail, advisory report or accessible-list ownership"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/graph/canvas.tsx",
+    "apps/roadmap-studio/src/graph/layout.ts",
+    "apps/roadmap-studio/src/graph/canvas.css"
+  ],
+  "contracts": [
+    {
+      "id": "module-canvas-embedding",
+      "promise": "Expose a locally bundled mountGraph(host, props) React Flow embedding with selection/camera callbacks and fit/zoom/destroy commands.",
+      "invariants": [
+        "Accept the canonical project graph without mutating or persisting declarations; each visual connection retains all original dependency identities.",
+        "React Flow owns viewport and node/edge interaction; ELK owns layout and routes, with missing/disconnected nodes and cycles retained.",
+        "Restore supplied camera for selection/report redraws; initialize viewport before search centering, and dispose React roots and listeners on teardown.",
+        "The entry imports React Flow base and application CSS for same-origin Bun browser bundling; runtime imports do not require a CDN."
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/graph/canvas.tsx"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/layout.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "canonical-graph-shape",
+      "providerModuleId": "roadmap-modules",
+      "contractId": "advisory-impact-and-graph",
+      "reason": "The ELK adapter consumes the graph projection node/edge identities, states and consumer/provider direction; the browser never recomputes authoritative impact or inferred dependencies.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "module-canvas-embedding"
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/graph/canvas.tsx"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/layout.ts"
+        }
+      ]
+    }
+  ]
+}

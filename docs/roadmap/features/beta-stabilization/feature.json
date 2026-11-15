@@ -4,18 +4,17 @@
   "status": "ongoing",
   "phase": "Phase A",
   "progress": 62,
-  "currentStage": "Dogfood and verification",
+  "currentStage": "Dogfood and operational follow-up",
   "summary": "Keep the current page-bound Lens loop stable before inviting more users.",
   "why": "The current beta hypothesis depends on reliable Lens creation, anchoring, reading modes, and companion opt-in behavior.",
   "notePath": "./roadmap/features/beta-stabilization/note.md",
-  "resumePoint": "Continue with manual smoke testing and backup/observability review before inviting more beta users.",
+  "resumePoint": "Continue manual dogfood and decide an always-on offsite backup destination/alert delivery; the deployed host/backup/HTTP diagnostics baseline and limits are in docs/operations/README.md.",
   "nextActions": [
-    "Run focused automated tests",
-    "Run the manual smoke checklist from project status",
-    "Review open reports",
-    "Decide the backup and observability minimum for broader beta use"
+    "Run the manual smoke checklist from project status and review open reports",
+    "Choose an offsite backup destination and operator alert channel if needed; local Windows backup/public-health automation was canceled by the owner",
+    "Continue scoped WS auth/abuse guards and callback error/close-code instrumentation; keep existing single-process SQLite topology"
   ],
-  "lastWorkedAt": "2026-09-22",
+  "lastWorkedAt": "2026-11-13",
   "scope": [
     "Keep production API-base build guard working",
     "Keep canonicalization tests passing",
@@ -44,13 +43,14 @@
     {
       "id": "backup",
       "title": "Backup and observability review",
-      "status": "next"
+      "status": "done",
+      "updatedAt": "2026-11-13"
     },
     {
       "id": "ops-hardening",
-      "title": "Ops hardening plan recorded",
+      "title": "Ops hardening follow-up",
       "status": "next",
-      "updatedAt": "2026-09-22"
+      "updatedAt": "2026-11-13"
     }
   ],
   "updates": [
@@ -73,6 +73,21 @@
       "date": "2026-09-25",
       "kind": "priority",
       "text": "Moved from now to the new ongoing category so continuous stabilization work is not ranked against the three active Lens content tracks. This is not a deprioritization and not a pause: stabilization stays always-active work, it simply no longer competes for a now slot."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "verification",
+      "text": "Owner-authorized VPS health work deployed 20261113-ops-hardening. Disk 93% -> ~82% (~6.8 GiB free after retaining candidate); bounded journal/proxy logs, inactive cache/dangling-image removal, orphaned interactive Hermes termination, 1 GiB swap and persistent service memory limits. Hourly WAL-safe DB/key/config archives retain 168 completed snapshots; five-minute host checks and restricted Windows off-box/public checks every 30 minutes are installed. Workstation/login availability limits off-box freshness; no push alert delivery is configured. Main SQLite committed-write status, bounded five-minute HTTP errors and sanitized >=500ms request logs are deployed. Verification: 3 backup tests on Windows/VPS; 34 focused local server tests, 187 extension tests, source/extension typechecks and isolated approved-base production build pass; VPS candidate 18 tests/source typecheck pass. Actual archive restore preserves 46 Lens with authenticated two-user Companion, cleanup, restart/token verification and reconnect; final live status, container, HTTPS/WS and both monitors pass. First activation auto-rolled back on premature Docker health; final activation waits for healthy. Dependencies updated: server-api diagnostic contract/paths/consumer assumptions and new server-operations recovery/check contracts with inferred schema/auth/HTTP dependencies; server-database/auth/websocket inspected, provider behavior unchanged. The broader ops plan, always-on remote storage and WS instrumentation remain open; no media relay/proxy/extension deployment or business migration."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "operations",
+      "text": "At the owner's request, stopped and unregistered the combined Windows task 'lumen VPS backup and public health'. Automatic local archive downloads and its bundled external health checks are canceled; previously downloaded private archives are retained. VPS hourly backup and five-minute host monitor timers are unchanged. Verified that the Windows task is no longer registered. Dependency declarations inspected: no code/API/persistence contract changed; optional client tooling remains available but uninstalled as automation."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "operations",
+      "text": "Owner requested no backups without changes. VPS hourly task now compares logical business DB content, signing keys, backed-up config and active release against the verified latest archive; unchanged checks skip archive publication and retention. WAL/checkpoint churn and lumen_healthcheck probe writes are excluded. Changed backups remain complete recovery archives; keep 168 changed versions, not fixed hourly duplicates. Host monitor now checks successful last-check.json heartbeat (created/unchanged) within two hours rather than archive age. Existing archives retained and Windows task remains canceled. Verification: six backup tests pass on Windows and VPS (WAL restore, failed-run preservation, scoped retention, no-change/checkpoint skipping, ignored diagnostic writes/real business delta, key/config/release changes); two live runs skip unchanged with no new archive; monitor succeeds. Dependency maintenance updated server-operations contracts; inspected server-database, no schema/provider change."
     }
   ],
   "links": [
@@ -81,6 +96,18 @@
       "href": "./project-status.md"
     }
   ],
-  "updatedAt": "2026-09-25",
-  "order": 0
+  "updatedAt": "2026-11-13",
+  "order": 0,
+  "modifiedAt": "2026-11-13T09:21:38.032Z",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "server-api",
+      "server-database",
+      "server-auth",
+      "server-websocket",
+      "server-operations"
+    ],
+    "analysisIds": []
+  }
 }

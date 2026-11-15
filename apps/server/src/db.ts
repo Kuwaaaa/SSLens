@@ -149,6 +149,51 @@ runMigration(5, "image annotation vector content", () => {
   addColumnIfMissing("lenses", "image_annotation", "TEXT");
 });
 
+runMigration(6, "operator evidence and audit trail", () => {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS deleted_lens_evidence (
+      lens_id TEXT PRIMARY KEY,
+      snapshot TEXT NOT NULL,
+      deleted_by TEXT NOT NULL,
+      deleted_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS operator_audit (
+      id TEXT PRIMARY KEY,
+      operator_id TEXT NOT NULL,
+      action TEXT NOT NULL,
+      target_id TEXT NOT NULL,
+      note TEXT,
+      details TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_operator_audit_created ON operator_audit(created_at, id);
+  `);
+});
+
+// Early databases shared migration IDs 3 and 4 with Roadmap Studio.
+// Repair their Lens schema without rewriting historical migration records.
+runMigration(7, "repair legacy Lens columns after roadmap migration ID collision", () => {
+  addColumnIfMissing("lenses", "page_title", "TEXT");
+  addColumnIfMissing("lenses", "target", "TEXT");
+});
+
+// Daily action totals contain no Lens, page, author, or browsing identifiers.
+runMigration(8, "durable operator activity counters", () => {
+  db.exec(`
+    CREATE TABLE operator_activity_days (
+      day TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      count INTEGER NOT NULL CHECK (count >= 0),
+      PRIMARY KEY (day, kind)
+    );
+    CREATE TABLE operator_activity_coverage (
+      singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+      started_at INTEGER NOT NULL
+    );
+  `);
+  db.query("INSERT INTO operator_activity_coverage VALUES (1, ?)").run(Date.now());
+});
+
 if (import.meta.main) {
   console.log(`DB ready at ${DB_PATH}`);
 }

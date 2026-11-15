@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-peer-signaling",
+  "title": "Server peer sessions and ICE credentials",
+  "responsibility": "Own the server-local peer session registry, destination-only scoped signal relay and expiring ICE configuration. The WebSocket caller supplies Companion resource authorization.",
+  "nonResponsibilities": [
+    "Selecting authorized Companion tracks",
+    "Authenticated socket upgrade",
+    "Media transfer or storage",
+    "TURN service deployment, capacity or quota policy"
+  ],
+  "paths": [
+    "apps/server/src/peer-sessions.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "scoped-peer-routing",
+      "promise": "Assign random session IDs independent of account identity and relay validated signals only between distinct live sessions in the same scope with caller-approved resources.",
+      "invariants": [
+        "Invalid signals, self-targeting, missing sessions, cross-scope routes and denied resources do not relay.",
+        "The sender identity comes from the registry call, not untrusted payload fields; only the destination receives peer_signal.",
+        "Leaving deletes the registry entry and notifies remaining same-scope sessions with peer_left; the registry is process-local and ephemeral."
+      ],
+      "checks": [
+        {
+          "id": "peer-routing",
+          "instruction": "Run bun test apps/server/src/peer-sessions.test.ts apps/server/src/companion-status.test.ts for scoped registry behavior and actual room/resource authorization.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/peer-sessions.ts"
+        },
+        {
+          "source": "apps/server/src/peer-sessions.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "expiring-ice-config",
+      "promise": "Build STUN/TURN ICE configuration from server environment and mint one-hour HMAC TURN credentials without returning the shared secret.",
+      "invariants": [
+        "Only accepted stun/stuns and turn/turns URL schemes are emitted; TURN URLs without a shared secret do not enable relay configuration.",
+        "expiresAt is returned for worker refresh; configuration availability is not proof of relay reachability or forced-relay acceptance."
+      ],
+      "checks": [
+        {
+          "id": "ice-config",
+          "instruction": "Run bun test apps/server/src/peer-sessions.test.ts; use dedicated relay acceptance separately when credential or ICE behavior changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/peer-sessions.ts"
+        },
+        {
+          "source": "apps/server/src/peer-sessions.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "validated-peer-signals",
+      "providerModuleId": "shared-schema",
+      "contractId": "peer-metadata-limits",
+      "reason": "PeerSessions delegates validation and sanitization of relay inputs to validatePeerSignal and exposes IceServer configuration using shared field shapes. Changed validation or ICE shapes alter registry acceptance and client-facing session configuration.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "scoped-peer-routing",
+        "expiring-ice-config"
+      ],
+      "checks": [
+        {
+          "id": "peer-schema-consumer",
+          "instruction": "Run bun test packages/schema/src/peer.test.ts apps/server/src/peer-sessions.test.ts and inspect WorkerPeerBridge.handle session/ICE consumption.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/peer-sessions.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        }
+      ]
+    }
+  ]
+}

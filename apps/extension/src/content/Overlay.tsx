@@ -23,11 +23,11 @@ import { BloomLayer } from "../shapes";
 import { useBloomRuntime } from "./bloom/useBloomRuntime";
 import { createAnchor, restoreAnchor } from "@lumen/anchoring";
 import type { CompanionExpressionRecord, ListeningCommand } from "@lumen/schema";
+import { usePeerAudio } from "./companion/usePeerAudio";
 import { useCompanionAudio } from "./companion/useCompanionAudio";
 import { CompanionExpressionLayer } from "./components/CompanionExpressionLayer";
 import { useCompanionRoom } from "./companion/useCompanionRoom";
 import {
-  ClusterHeatOverlay,
   CompanionEmojiLayer,
   Composer as ComposerPanel,
   CreateButton,
@@ -55,13 +55,13 @@ import { keepLens, listKept, removeKept } from "../shared/kept-shelf-proxy";
 import { lensReferenceDisplayLabel } from "../reference-token";
 import type { PendingLensLanding } from "../shared/pending-lens-landings";
 import { useLensRoom } from "./lens-room/useLensRoom";
-import { buildClusterHeatRects, buildClusterHeatSegments } from "./surface/clusters";
 import { scrollRangeIntoView } from "./surface/anchors";
 import { rangeIntersectsViewport } from "./surface/viewport";
 import { useLayoutTick } from "./surface/useLayoutTick";
 import { useMarkerClicks } from "./surface/useMarkerClicks";
 import { useMarkerHighlights } from "./surface/useMarkerHighlights";
 import { usePageSelection } from "./surface/usePageSelection";
+import { usePageInteraction } from "../shared/usePageInteraction";
 import { useRoomEventDispatcher } from "./ws/useRoomEventDispatcher";
 import { useWsBridge } from "./ws/useWsBridge";
 import { useHiddenRuntimeReset } from "./visibility/useHiddenRuntimeReset";
@@ -82,6 +82,7 @@ const COMPANION_EMOJI_CHOICES = [
 ] as const;
 
 export function Overlay({ url, roomId, canonical }: { url: string; roomId: string; canonical: string }) {
+  const pageInteraction = usePageInteraction();
   const {
     token,
     currentUser,
@@ -315,24 +316,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
     resetBlooms,
   });
 
-  const visibleLensIds = useMemo(
-    () => new Set(visibleLenses.map((lens) => lens.id)),
-    [visibleLenses],
-  );
-
-  const clusterHeatSegments = useMemo(
-    () => buildClusterHeatSegments(clusterableLenses, visibleLensIds, getRange),
-    [clusterableLenses, visibleLensIds, getRange],
-  );
-
-  const clusterHeatRects = useMemo(
-    () => buildClusterHeatRects(clusterHeatSegments, layoutTick),
-    [clusterHeatSegments, layoutTick],
-  );
-
   useMarkerHighlights({
     visibleLenses,
-    clusterHeatSegments,
     getRange,
     layoutTick,
   });
@@ -432,7 +417,8 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
       try { wsBridge.send({type:"companion_listening", command}); } catch { /* Reconnect will refresh listening state. */ }
     }
   }, [companionActive, wsBridge.connected, wsBridge.send]);
-  const companionAudio = useCompanionAudio(companionExpressions.listening, companionActive && !lumenHidden, wsBridge.connected, companionExpressions.serverOffset, sendListening);
+  const peerAudio = usePeerAudio(companionExpressions.listening, companionActive && !lumenHidden, wsBridge.connected, wsBridge, sendListening);
+  const companionAudio = useCompanionAudio(companionExpressions.listening, companionActive && !lumenHidden, wsBridge.connected, companionExpressions.serverOffset, sendListening, peerAudio.source, peerAudio.requestCurrent, peerAudio.cancel, peerAudio.retainSource);
   const selectionAnchor = useMemo(() => {
     if (!draft || !companionActive || draft.text.length > 2000) return null;
     try { return createAnchor(draft.range); } catch { return null; }
@@ -522,7 +508,6 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
         expanded={panelOpen}
         onToggle={() => panelOpen ? closeCompanionPanel() : setPanelOpen(true)}
       />
-      <ClusterHeatOverlay rects={clusterHeatRects} />
       <RegionLensSurface key={`region:${roomId}`} adapter={regionAdapter} lenses={lenses} roomId={roomId} token={token}
         authorHandle={currentUser?.handle} readingMode={readingMode} draftScope={webpageDraftScope}
         layoutTick={layoutTick} keptItems={keptItems}
@@ -559,7 +544,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
             onReplay: companionExpressions.replay, onLocate: locatePoint, onSeen: acknowledgePoint,
             onPreview: fx => companionExpressions.replay({kind:"fx", fx, id:crypto.randomUUID(), userId:currentUser?.userId ?? "local", handle:"you", at:Date.now()}),
             listening: companionExpressions.listening, listeningError: companionExpressions.listeningError,
-            onListening: sendListening, audio: companionAudio,
+            onListening: sendListening, audio: companionAudio, peerAudio,
           }}
           total={lenses.length}
           orphanLenses={lenses.filter((l) => orphanIds.has(l.id))}
@@ -598,7 +583,7 @@ export function Overlay({ url, roomId, canonical }: { url: string; roomId: strin
           unavailableLensIds={new Set(keptItems.filter((item) => !knownLenses.some((lens) => lens.id === item.lensId)).map((item) => item.lensId))}
         />
       )}
-      {draft && !composerOpen && !reanchorTargetId && (
+      {draft && pageInteraction.isActive && !composerOpen && !reanchorTargetId && (
         <CreateButton draft={draft} onClick={() => setComposerOpen(true)} />
       )}
       {reanchorTargetId && draft && (

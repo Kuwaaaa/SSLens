@@ -1,4 +1,3 @@
-export { ClusterHeatOverlay } from "./ClusterHeatOverlay";
 export { CompanionChat } from "./CompanionChat";
 export { CompanionPanel } from "./CompanionPanel";
 export { CompanionEmojiLayer } from "./CompanionEmojiLayer";

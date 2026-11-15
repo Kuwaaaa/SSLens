@@ -2,6 +2,28 @@
 
 你正在处理 **lumen**：一个浏览器扩展和小型后端，用来在真实网页上留下上下文 Lens 卡片。先读这份文件。它是 AI 入口和阅读路由，不是当前实现快照。
 
+## 每位 agent 的 Roadmap 工作流程
+
+Roadmap 同时组织 agent 工作和供人类审阅。首次使用或恢复旧会话时，阅读
+[agent 操作指南](apps/roadmap-studio/README.md#agent-operating-guide)，了解项目选择、
+Feature、工作记录、模块契约、提醒和验收证据。
+
+- 开始或恢复任务时，读取 `docs/project-status.md`、`docs/roadmap.md` 和对应 Feature
+  的正式记录及 note。使用 MCP 时，先用 `list_projects` 选择项目，再读取
+  `read_agent_bus_summary` 和相关 Feature 的 Attention。
+- 修改代码前，通过 `list_modules`/`get_module` 检查受影响模块的职责、提供方契约和
+  消费方依赖；无 MCP 时读取 `docs/roadmap/modules/<projectId>/`。声明为空表示覆盖
+  未知，不代表没有依赖。
+- 新增长期模块、跨模块依赖，或改变公共结构、行为、持久化契约时，维护对应声明。
+  先读实际代码和调用方，依赖假设由消费方维护；只补当前任务涉及的范围。不能确认
+  的关系标为 `declared` 或 `inferred`，不得编造审阅证据或测试通过结果。
+- 使用 Feature、Thread、Changeset、Handoff 时，通过 `moduleRefs` 关联相关的已有
+  模块和报告；它不替代 Feature 依赖。范围变化和阶段交接前再次检查 Bus 与
+  Attention；进行中的会话也需要重读此流程。
+- 阶段完成时更新正式 Feature，并说明依赖维护结果：已更新、检查后无需修改，或
+  尚未解决及原因。实际验证单独记录。图和分析只提供提醒，建议检查不会自动执行，
+  也不构成安全结论。
+
 ## 权威来源
 
 - 当前实现、发布状态、验证清单、近期计划：`docs/project-status.md`。
@@ -13,7 +35,7 @@
 
 ## 产品中心
 
-lumen 通过持久、上下文相关的 Lens 卡片，让网页变得像有人来过。用户可以在真实网页上留下玩笑、问题、解释和引用。Companion 是同页用户的显式 opt-in 实时层。Lounge 和 Atlas 是未来生态层，但当前 beta 的中心仍然是绑定网页的 Lens 卡片。
+lumen 通过持久、上下文相关的 Lens 卡片，让网页变得像有人来过。用户可以在真实网页上留下玩笑、问题、解释和引用。Companion 是同页用户的显式 opt-in 实时层。Prism 是更大的未来产品与生态；Lounge 是其中的社交层，Atlas 是其中负责技能树与路径的模块。当前 beta 的中心仍然是绑定网页的 Lens 卡片。
 
 北极星：
 
@@ -27,7 +49,7 @@ lumen 通过持久、上下文相关的 Lens 卡片，让网页变得像有人�
 4. **默认单人阅读。** Companion 和 Lounge 都必须显式进入。
 5. **阅读模式是用户控制。** 不要因为某条 Lens “重要”就绕过 Quiet / Thinking / Full。
 6. **没有默认可见 AI 内容。** AI 未来可以是用户主动调用的草稿助手，但不能是默认公开评论者或解释者。
-7. **当前 beta 没有知识图谱 UI。** Atlas 是真实的长期方向，但除非某个功能也能独立服务页面 Lens 体验，否则不要提前塞进 lumen。
+7. **当前 beta 没有知识图谱 UI。** Prism 是真实的长期方向，Atlas 是其中负责技能树与路径的模块；除非某个功能也能独立服务页面 Lens 体验，否则不要提前塞进 lumen。
 8. **没有声望、karma、排行榜。** 保持小群体语气。
 9. **默认安静 marker。** 原网页是 artifact；lumen 是克制的 overlay。
 10. **不要优化 Lens 总量。** 成功指标是定性和累积性的。
@@ -94,7 +116,6 @@ scripts/            CLI 和共享工具脚本
 - 优先编辑已有文件，不要轻易创建新文档。
 - 除非用户要求，不要创建新文档；文档越多，信号越容易被稀释。
 - 如果修改了有中文镜像的英文文档，也同步更新中文镜像。
-- 除非用户明确要求，不要 commit。
 - Commit message 使用祈使句、现在时，不加 AI co-author tag，除非用户要求。
 - 不要回退无关的用户改动。dirty worktree 是正常情况。
 - 除非明确要求，代码、文档、commit message 不使用 emoji。
@@ -113,7 +134,7 @@ bun run dev:extension
 
 - 0.x 在验证参与之前过早建设了知识基础设施；当前 beta 是刻意收窄。
 - 旧文档里可能把 scheduled co-reading 或浮动弹幕写成中心机制。这个框架已经被异步卡片累积、opt-in companion mode、reading modes 取代。
-- Atlas 是长期愿景的一部分，但当前 beta 应先验证 Lens 参与。
+- Prism 是长期愿景，Atlas 是其中的一个模块，但当前 beta 应先验证 Lens 参与。
 - Lens body 是 Markdown。`[[lens:id]]` 和 `[[url:...]]` 引用是一等能力。
 - Per-Lens anonymity 是 moderation-aware：UI 可以隐藏作者，但 server 记录真实作者。
 - 视觉识别应延展现有的安静 marker、card、popover、几何 bloom 语言，而不是引入全新的动效词汇。

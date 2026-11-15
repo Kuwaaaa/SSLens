@@ -1,16 +1,19 @@
-export const LUMEN_THEME_IDS = ["classic", "signal", "paper", "linusbio"] as const;
+export const LUMEN_THEME_IDS = ["paper", "linusbio"] as const;
+const LEGACY_THEME_IDS = ["brush"] as const;
 
-export type LumenThemeId = (typeof LUMEN_THEME_IDS)[number];
+export type LumenThemeId = (typeof LUMEN_THEME_IDS)[number] | (typeof LEGACY_THEME_IDS)[number];
+export const MARKER_STYLE_IDS = ["inherit", "underline", "brush"] as const;
+export type MarkerStyleId = (typeof MARKER_STYLE_IDS)[number];
+export type MarkerRenderMode = "underline" | "lettering";
 
 export interface LumenThemeProfile {
   id: LumenThemeId;
   label: string;
   description: string;
   marker: {
+    renderMode: "underline" | "lettering";
     primary: string;
-    cluster2: string;
-    cluster3: string;
-    cluster4: string;
+    brushHighlight: string;
   };
   bloom: {
     colors: string[];
@@ -27,49 +30,14 @@ export interface LumenThemeProfile {
 export const DEFAULT_THEME_ID: LumenThemeId = "linusbio";
 
 export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
-  classic: {
-    id: "classic",
-    label: "Classic",
-    description: "Editorial paper Lens surfaces with a soft teal hierarchy; legacy chrome is unchanged.",
-    marker: {
-      primary: "#6b21a8",
-      cluster2: "#b45309",
-      cluster3: "#b45309",
-      cluster4: "#92400e",
-    },
-    bloom: {
-      colors: ["hsl(194 54% 24%)", "hsl(194 54% 40%)", "hsl(194 54% 58%)"],
-      spread: 55,
-      cardOpenCount: { top: 4, bottom: 4, side: 2 },
-      markerCount: 4,
-    },
-  },
-  signal: {
-    id: "signal",
-    label: "Signal",
-    description: "Editorial paper Lens surfaces with sharper teal rules; existing night chrome remains.",
-    marker: {
-      primary: "#0891b2",
-      cluster2: "#d97706",
-      cluster3: "#ea580c",
-      cluster4: "#c2410c",
-    },
-    bloom: {
-      colors: ["hsl(194 54% 24%)", "hsl(194 54% 40%)", "hsl(194 54% 58%)", "hsl(194 54% 78%)"],
-      spread: 64,
-      cardOpenCount: { top: 3, bottom: 3, side: 2 },
-      markerCount: 3,
-    },
-  },
   paper: {
     id: "paper",
     label: "Paper",
     description: "Warm annotated paper surfaces with deep teal rules and restrained bloom.",
     marker: {
+      renderMode: "underline",
       primary: "#2f6f73",
-      cluster2: "#a66a2c",
-      cluster3: "#8b4f2a",
-      cluster4: "#6f3e2b",
+      brushHighlight: "#e4bf72",
     },
     bloom: {
       colors: ["hsl(194 42% 26%)", "hsl(194 42% 38%)", "hsl(194 42% 52%)"],
@@ -83,10 +51,9 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
     label: "LinusBio",
     description: "Blue-field research surfaces with white-sheet cards, strict rules, and restrained coral accents.",
     marker: {
+      renderMode: "underline",
       primary: "#317ea6",
-      cluster2: "#4d91ad",
-      cluster3: "#c97852",
-      cluster4: "#cf6b3c",
+      brushHighlight: "#e3fcaf",
     },
     bloom: {
       colors: ["hsl(198 55% 32%)", "hsl(198 55% 46%)", "hsl(18 58% 54%)"],
@@ -95,12 +62,43 @@ export const LUMEN_THEMES: Record<LumenThemeId, LumenThemeProfile> = {
       markerCount: 3,
     },
   },
+  brush: {
+    id: "brush",
+    label: "Brush",
+    description: "Blue brush lettering with pale dry-ink highlights and a quiet paper surface.",
+    marker: {
+      renderMode: "lettering",
+      primary: "#0b88bc",
+      brushHighlight: "#e3fcaf",
+    },
+    bloom: {
+      colors: ["hsl(198 76% 38%)", "hsl(198 76% 52%)", "hsl(27 68% 58%)"],
+      spread: 52,
+      cardOpenCount: { top: 3, bottom: 3, side: 1 },
+      markerCount: 3,
+    },
+  },
 };
 
 export function normalizeThemeId(value: unknown): LumenThemeId {
-  return LUMEN_THEME_IDS.includes(value as LumenThemeId)
+  return [...LUMEN_THEME_IDS, ...LEGACY_THEME_IDS].includes(value as LumenThemeId)
     ? (value as LumenThemeId)
     : DEFAULT_THEME_ID;
+}
+
+export function normalizeMarkerStyleId(value: unknown): MarkerStyleId {
+  return MARKER_STYLE_IDS.includes(value as MarkerStyleId) ? value as MarkerStyleId : "inherit";
+}
+
+export function resolveMarkerRenderMode(themeId: LumenThemeId, markerStyle: MarkerStyleId): MarkerRenderMode {
+  if (markerStyle === "brush") return "lettering";
+  if (markerStyle === "underline") return "underline";
+  return LUMEN_THEMES[themeId].marker.renderMode;
+}
+
+export function resolveMarkerPalette(themeId: LumenThemeId, markerStyle: MarkerStyleId) {
+  const profile = LUMEN_THEMES[themeId].marker;
+  return { ...profile, renderMode: resolveMarkerRenderMode(themeId, markerStyle) };
 }
 
 

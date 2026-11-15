@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "web-anchoring",
+  "title": "Webpage text anchoring",
+  "responsibility": "Own @lumen/anchoring text selector creation and DOM Range restoration without UI, network or persistence coupling.",
+  "nonResponsibilities": [
+    "PDF text layers and coordinates",
+    "Image and region anchor algorithms",
+    "Marker styling and paint",
+    "Room/network lifecycle and Lens persistence"
+  ],
+  "paths": [
+    "packages/anchoring/src/**"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "web-text-selectors",
+      "promise": "Create serializable text quote/position anchors and recover DOM Ranges against current page text without modifying page content.",
+      "invariants": [
+        "Validate a position match against the exact quote before trusting offsets; then try quote/context and bounded fuzzy recovery.",
+        "Restoration returns null for failure and image annotations. Callers decide which anchor kinds to send; the package is not a PDF/region resolver.",
+        "Selectors are serializable; returned DOM Ranges and text indexes are transient and do not mutate the page."
+      ],
+      "checks": [
+        {
+          "id": "anchoring-regression",
+          "instruction": "Run bun run test:anchoring and bun run test:extension; inspect offset/quote recovery, repeated quotes and webpage orphan handling.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "packages/anchoring/src/index.ts"
+        },
+        {
+          "source": "packages/anchoring/src/quote.ts"
+        },
+        {
+          "source": "packages/anchoring/src/match.ts"
+        },
+        {
+          "source": "packages/anchoring/src/anchoring.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "lens-anchor-shape",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "The package and registry consume LensAnchor selectors and Lens anchor discriminants. Changes to serialized selectors or kinds can change recovery and orphan handling.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "web-text-selectors"
+      ],
+      "checks": [
+        {
+          "id": "extension-regression",
+          "instruction": "Run bun run test:extension; inspect the changed public shapes and cross-surface callers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "packages/anchoring/src/index.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/anchor-registry.ts"
+        }
+      ]
+    }
+  ]
+}

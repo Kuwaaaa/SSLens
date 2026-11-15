@@ -1,3 +1,4 @@
+import { usePageInteraction } from "../../shared/usePageInteraction";
 import { useEffect, useRef, useState } from "react";
 import { TextLayer, type PDFDocumentProxy, type PDFPageProxy, type RenderTask } from "pdfjs-dist/legacy/build/pdf.mjs";
 import type { Lens } from "@lumen/schema";
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function PdfPage({ pdf, pageIndex, scale, rotation, surface, lenses, activeId, onOpen, onChange, initialSize, onSize }: Props) {
+  const interaction = usePageInteraction();
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), text = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false), [ready, setReady] = useState(false);
   const [size, setSize] = useState(initialSize ?? { width: 612, height: 792 });
@@ -75,20 +77,20 @@ export function PdfPage({ pdf, pageIndex, scale, rotation, surface, lenses, acti
   }, [pdf, pageIndex, scale, rotation, near, surface, onChange, onSize]);
 
   return <div className="pdf-page" id={`pdf-page-${pageIndex}`} ref={root} style={{ width: (rotation % 180 ? size.height : size.width) * scale, height: (rotation % 180 ? size.width : size.height) * scale }} onClick={event => {
-    if (!window.getSelection()?.isCollapsed || !text.current) return;
+    if (!interaction.accepts(event) || !window.getSelection()?.isCollapsed || !text.current) return;
     const origin = text.current.getBoundingClientRect();
     const x = event.clientX - origin.left, y = event.clientY - origin.top;
     const lens = lenses.find(lens => surface.getRects(lens.anchor).some(rect => x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height));
-    if (lens) onOpen(lens);
+    if (lens) { event.preventDefault(); event.stopPropagation(); onOpen(lens); }
   }}>
     {near && <><canvas key={`${scale}-${rotation}`} ref={canvas} aria-label={`PDF page ${pageIndex + 1}`} /><div key={`text-${scale}-${rotation}`} ref={text} className="textLayer" /></>}
     {!ready && <div className="pdf-page-status" role="status">{error ? `Page ${pageIndex + 1}: ${error}` : `Page ${pageIndex + 1}`}</div>}
-    {ready && !hasText && <div className="pdf-page-note">No selectable text on this page. Use Select region to leave a Lens.</div>}
+    {ready && !hasText && <div className="pdf-page-note">No selectable text on this page. Hold the region shortcut and drag to leave a Lens.</div>}
     {ready && <div className="pdf-markers">{lenses.map(lens => surface.getRects(lens.anchor).map((rect, index) =>
       <button key={`${lens.id}-${index}`} type="button" className={`pdf-marker${activeId === lens.id ? " active" : ""}`}
         aria-label={`Open Lens: ${lens.anchor.quote.exact.slice(0, 80)}`} title={lens.anchor.quote.exact}
         style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }}
-        onPointerDown={event => event.preventDefault()} onClick={() => onOpen(lens)} />
+        onPointerDown={event => { if (interaction.accepts(event)) event.preventDefault(); }} onClick={event => { if (interaction.accepts(event, true)) { event.preventDefault(); event.stopPropagation(); onOpen(lens); } }} />
     ))}</div>}
   </div>;
 }

@@ -1,7 +1,7 @@
 import type { ReadingMode } from "@lumen/schema";
 
-import { injectMarkerStyles, setMarkerTheme } from "../marker";
-import type { LumenThemeId } from "../theme";
+import { injectMarkerStyles, setMarkerStyle, setMarkerTheme } from "../marker";
+import { type LumenThemeId, type MarkerStyleId } from "../theme";
 
 let lumenHost: HTMLElement | null = null;
 
@@ -9,8 +9,9 @@ export function setThemeHostElement(host: HTMLElement): void {
   lumenHost = host;
 }
 
-export function initializeMarkerTheme(themeId: LumenThemeId): void {
+export function initializeMarkerTheme(themeId: LumenThemeId, markerStyle: MarkerStyleId = "inherit"): void {
   injectMarkerStyles(themeId);
+  setMarkerStyle(markerStyle);
 }
 
 export function applyThemeAttributes(themeId: LumenThemeId, mode?: ReadingMode): void {
@@ -25,7 +26,8 @@ export function applyThemeAttributes(themeId: LumenThemeId, mode?: ReadingMode):
   if (currentHost) lumenHost = currentHost;
 }
 
-export function applyRuntimeTheme(themeId: LumenThemeId, mode?: ReadingMode): void {
+export function applyRuntimeTheme(themeId: LumenThemeId, markerStyle: MarkerStyleId = "inherit", mode?: ReadingMode): void {
   applyThemeAttributes(themeId, mode);
   setMarkerTheme(themeId);
+  setMarkerStyle(markerStyle);
 }

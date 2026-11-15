@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "lens-card-presentation",
+  "title": "Shared Lens reading presentation",
+  "responsibility": "Own the shared Lens card/panel/thread/body/reference presentation and transient card navigation state used by webpage and PDF surfaces.",
+  "nonResponsibilities": [
+    "Fetching, publishing, reacting and moderation authorization",
+    "Kept shelf persistence and cross-tab landing transport",
+    "Image/region surface adapters",
+    "Complete shared stylesheet ownership"
+  ],
+  "paths": [
+    "apps/extension/src/content/components/LensCard.tsx",
+    "apps/extension/src/content/components/LensCard.test.ts",
+    "apps/extension/src/content/components/LensPanel.tsx",
+    "apps/extension/src/content/components/LensPanel.test.ts",
+    "apps/extension/src/content/components/LensThreadView.tsx",
+    "apps/extension/src/content/components/LensBody.tsx",
+    "apps/extension/src/content/components/LensPeek.tsx",
+    "apps/extension/src/content/lens-room/view-stack.ts",
+    "apps/extension/src/content/lens-room/view-stack.test.ts",
+    "apps/extension/src/content/lens-room/passage-thread.ts",
+    "apps/extension/src/content/lens-room/passage-thread.test.ts",
+    "apps/extension/src/refs.tsx",
+    "apps/extension/src/refs.test.ts",
+    "apps/extension/src/reference-token.tsx",
+    "apps/extension/src/styles/45-thread-entry-contract.css"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "shared-lens-reading",
+      "promise": "Render supplied Lens data and safe Markdown/reference presentation with bounded card navigation, explicit unavailable references and host-owned actions.",
+      "invariants": [
+        "Cards use host Range/AnchorGeometry for placement and visibility rather than persisting screen coordinates.",
+        "Long bodies start clipped and expand with an internal reading boundary.",
+        "Lens/URL reference tokens preserve labels and unavailable states; URL activation rejects unsafe protocols.",
+        "React/report/re-anchor/keep/reference lookup effects are callbacks or external bridges, not authorization owned by the card."
+      ],
+      "checks": [
+        {
+          "id": "extension-regression",
+          "instruction": "Run bun run test:extension; inspect the changed public shapes and cross-surface callers.",
+          "evidence": []
+        },
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/LensCard.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/components/LensPanel.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/components/LensBody.tsx"
+        },
+        {
+          "source": "apps/extension/src/refs.tsx"
+        },
+        {
+          "source": "apps/extension/src/reference-token.tsx"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "lens-view-shapes",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Reading components consume Lens author/anonymity, anchor, target, body and reaction shapes supplied by webpage/PDF hosts.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "shared-lens-reading"
+      ],
+      "checks": [
+        {
+          "id": "extension-regression",
+          "instruction": "Run bun run test:extension; inspect the changed public shapes and cross-surface callers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/LensCard.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/components/LensPanel.tsx"
+        },
+        {
+          "source": "apps/extension/src/reference-token.tsx"
+        }
+      ]
+    },
+    {
+      "id": "reading-theme",
+      "providerModuleId": "extension-theme",
+      "contractId": "theme-profiles-and-tokens",
+      "reason": "Reading panels use shared reading/chrome tokens through the theme contract styles. Token or selector changes can alter both webpage and PDF presentation.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "shared-lens-reading"
+      ],
+      "checks": [
+        {
+          "id": "theme-regression",
+          "instruction": "Run bun test apps/extension/src/theme.test.ts apps/extension/src/content/theme-host.test.ts and bun run test:authoring:browser; verify both overlay hosts and live skin changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/styles/40-references-and-theme-contract.css"
+        },
+        {
+          "source": "apps/extension/src/styles/45-thread-entry-contract.css"
+        }
+      ]
+    },
+    {
+      "id": "localized-reading-actions",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "LensPanel consumes useLocale for reading action labels and accessible controls.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "shared-lens-reading"
+      ],
+      "checks": [
+        {
+          "id": "extension-regression",
+          "instruction": "Run bun run test:extension; inspect the changed public shapes and cross-surface callers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/LensPanel.tsx"
+        }
+      ]
+    }
+  ]
+}

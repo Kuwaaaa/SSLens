@@ -1,4 +1,5 @@
-import { validateCompanionExpression, validateListeningCommand } from "@lumen/schema";
+import { PeerSessions, peerIceConfig } from "./peer-sessions";
+import { validateCompanionExpression, validateListeningCommand, validateCompanionVisibility } from "@lumen/schema";
 import { expressionHistory, rememberExpression, listeningState, changeListening, clearCompanionSession, pruneExpressions } from "./companion-session";
 import type { Server, ServerWebSocket } from "bun";
 import { verifyToken, type TokenPayload } from "./auth.ts";
@@ -8,8 +9,10 @@ export interface WSData {
   user: TokenPayload;
   roomId: string | null;
   companionRoomId: string | null;
+  peerSessionId?: string;
 }
 
+const peerSessions = new PeerSessions<ServerWebSocket<WSData>>();
 let serverRef: Server<WSData> | null = null;
 let wsConnectionCount = 0;
 export function setServerRef(s: Server<WSData>) {
@@ -19,6 +22,8 @@ export function setServerRef(s: Server<WSData>) {
 // roomId -> userId -> open connection count (server-local presence map)
 const presence = new Map<string, Map<string, number>>();
 const companionPresence = new Map<string, Map<string, number>>();
+// Visibility belongs to the user for the lifetime of their joined connections.
+const companionVisible = new Map<string, Set<string>>();
 const companionChatHistory = new Map<string, CompanionChatRecord[]>();
 const wsRateBuckets = new Map<string, { count: number; resetAt: number }>();
 const COMPANION_CHAT_HISTORY_LIMIT = 30;
@@ -28,6 +33,8 @@ const WS_RATE_RULES = {
   companion_emoji: { limit: 5, windowMs: 1000 },
   companion_expression: { limit: 3, windowMs: 1000 },
   companion_point_seen: { limit: 5, windowMs: 1000 },
+  peer_signal: { limit: 80, windowMs: 1000 },
+  peer_refresh: { limit: 2, windowMs: 10000 },
   companion_listening: { limit: 5, windowMs: 1000 },
 } as const;
 const COMPANION_EMOJI_CHOICES = new Set([
@@ -42,6 +49,7 @@ const findUserHandle = db.query<{ handle: string }, [string]>("SELECT handle FRO
 
 interface CompanionChatRecord {
   id: string;
+  clientId?: string;
   userId: string;
   handle: string;
   body: string;
@@ -76,7 +84,7 @@ function presenceList(roomId: string): string[] {
   return [...(presence.get(roomId)?.keys() ?? [])];
 }
 
-function companionJoin(roomId: string, userId: string): boolean {
+function companionJoin(roomId: string, userId: string): void {
   let room = companionPresence.get(roomId);
   if (!room) {
     room = new Map();
@@ -84,7 +92,17 @@ function companionJoin(roomId: string, userId: string): boolean {
   }
   const current = room.get(userId) ?? 0;
   room.set(userId, current + 1);
-  return current === 0;
+}
+
+function revealCompanion(roomId: string, userId: string): void {
+  let visible = companionVisible.get(roomId);
+  if (!visible) { visible = new Set(); companionVisible.set(roomId, visible); }
+  if (visible.has(userId)) return;
+  visible.add(userId);
+  serverRef?.publish(companionTopic(roomId), JSON.stringify({
+    type: "companion_joined", userId, users: companionList(roomId),
+  }));
+  publishCompanionStatus(roomId);
 }
 
 function companionLeave(roomId: string, userId: string): boolean {
@@ -94,14 +112,16 @@ function companionLeave(roomId: string, userId: string): boolean {
   if (current <= 1) {
     room.delete(userId);
     if (room.size === 0) companionPresence.delete(roomId);
-    return current === 1;
+    const wasVisible = companionVisible.get(roomId)?.delete(userId) ?? false;
+    if (companionVisible.get(roomId)?.size === 0) companionVisible.delete(roomId);
+    return current === 1 && wasVisible;
   }
   room.set(userId, current - 1);
   return false;
 }
 
 function companionList(roomId: string): string[] {
-  return [...(companionPresence.get(roomId)?.keys() ?? [])];
+  return [...(companionVisible.get(roomId) ?? [])];
 }
 
 function companionTopic(roomId: string): string {
@@ -198,11 +218,11 @@ function companionHandle(userId: string): string {
 function leaveCompanion(ws: ServerWebSocket<WSData>, connectionOpen = true) {
   if (!ws.data.companionRoomId) return;
   const roomId = ws.data.companionRoomId;
+  if (ws.data.peerSessionId) { peerSessions.leave(ws.data.peerSessionId); delete ws.data.peerSessionId; }
   ws.data.companionRoomId = null;
   if (connectionOpen) ws.unsubscribe(companionTopic(roomId));
   if (companionLeave(roomId, ws.data.user.sub) && serverRef) {
     const users = companionList(roomId);
-    if (users.length === 0) { pruneCompanionChatHistory(roomId); clearCompanionSession(roomId); }
     serverRef.publish(companionTopic(roomId), JSON.stringify({
       type: "companion_left",
       userId: ws.data.user.sub,
@@ -210,6 +230,7 @@ function leaveCompanion(ws: ServerWebSocket<WSData>, connectionOpen = true) {
     }));
     publishCompanionStatus(roomId);
   }
+  if (!companionPresence.has(roomId)) { pruneCompanionChatHistory(roomId); clearCompanionSession(roomId); }
 }
 
 export async function handleUpgrade(req: Request, server: Server<WSData>): Promise<Response | undefined> {
@@ -279,12 +300,15 @@ export const websocket = {
 
     if (msg.type === "companion_join") {
       if (!ws.data.roomId) return;
+      const visibility = validateCompanionVisibility(msg.visibility);
+      if (!visibility) return;
       const roomId = ws.data.roomId;
       const sendSession = () => {
         ws.send(JSON.stringify({ type: "companion_expression_history", events: expressionHistory(roomId) }));
         ws.send(JSON.stringify({ type: "companion_listening_state", state: listeningState(roomId), serverAt: Date.now() }));
       };
       if (ws.data.companionRoomId === roomId) {
+        if (visibility === "visible") revealCompanion(roomId, ws.data.user.sub);
         ws.send(JSON.stringify({
           type: "companion_presence",
           users: companionList(roomId),
@@ -299,7 +323,10 @@ export const websocket = {
       if (ws.data.companionRoomId) leaveCompanion(ws);
       ws.data.companionRoomId = roomId;
       ws.subscribe(companionTopic(roomId));
-      const newToCompanion = companionJoin(roomId, ws.data.user.sub);
+      ws.data.peerSessionId = peerSessions.join(roomId, ws, event => ws.send(JSON.stringify(event)));
+      ws.send(JSON.stringify({type:"peer_session", id:ws.data.peerSessionId, ...peerIceConfig()}));
+      companionJoin(roomId, ws.data.user.sub);
+      if (visibility === "visible") revealCompanion(roomId, ws.data.user.sub);
       const users = companionList(roomId);
       ws.send(JSON.stringify({ type: "companion_presence", users }));
       ws.send(JSON.stringify({
@@ -307,15 +334,22 @@ export const websocket = {
         messages: pruneCompanionChatHistory(roomId),
       }));
       sendSession();
-      if (newToCompanion) {
-        ws.publish(companionTopic(roomId), JSON.stringify({
-          type: "companion_joined",
-          userId: ws.data.user.sub,
-          users,
-        }));
-        publishCompanionStatus(roomId);
-      }
-      ws.send(JSON.stringify({ type: "companion_status", occupied: true }));
+      ws.send(JSON.stringify({ type: "companion_status", occupied: users.length > 0 }));
+      return;
+    }
+
+    if (msg.type === "peer_refresh" && ws.data.peerSessionId && ws.data.companionRoomId && checkWsRateLimit("peer_refresh",ws.data.companionRoomId,ws.data.user.sub)) {
+      ws.send(JSON.stringify({type:"peer_session",id:ws.data.peerSessionId,...peerIceConfig()})); return;
+    }
+    if (msg.type === "peer_signal") {
+      const room = ws.data.companionRoomId, from = ws.data.peerSessionId;
+      if (!room || room !== ws.data.roomId || !from || !checkWsRateLimit("peer_signal",room,ws.data.user.sub)) return;
+      const state = listeningState(room);
+      const ok = peerSessions.relay(from,msg.signal,(resource,a,b) => {
+        const track = [state.current,...state.queue].find(t=>t?.id===resource);
+        return !!track?.peer && (track.peer.source === a || track.peer.source === b);
+      });
+      if (!ok) ws.send(JSON.stringify({type:"peer_unavailable",resource:(msg.signal as {resource?:unknown})?.resource}));
       return;
     }
 
@@ -337,17 +371,21 @@ export const websocket = {
       if (action === "companion_expression") {
         const expression = validateCompanionExpression(msg.expression);
         if (!expression) return;
+        revealCompanion(roomId, ws.data.user.sub);
         const event = { ...expression, id: crypto.randomUUID(), userId: ws.data.user.sub, handle: companionHandle(ws.data.user.sub), at: Date.now() };
         rememberExpression(roomId, event);
         broadcast({ type: "companion_expression", event });
       } else if (action === "companion_point_seen") {
         if (typeof msg.pointId !== "string" || !expressionHistory(roomId).some(x => x.id === msg.pointId && x.kind === "point")) return;
+        revealCompanion(roomId, ws.data.user.sub);
         broadcast({ type: "companion_point_seen", pointId: msg.pointId, userId: ws.data.user.sub, handle: companionHandle(ws.data.user.sub) });
       } else {
         const command = validateListeningCommand(msg.command);
         if (!command) return;
+        if (command.action === "add-peer" && command.peer.source !== ws.data.peerSessionId) return;
         const state = changeListening(roomId, command, companionHandle(ws.data.user.sub));
         if (!state) { ws.send(JSON.stringify({ type: "companion_listening_state", state: listeningState(roomId), serverAt: Date.now(), error: "Queue full or state changed. Try again." })); return; }
+        if (command.action !== "add-peer") revealCompanion(roomId, ws.data.user.sub);
         broadcast({ type: "companion_listening_state", state, serverAt: Date.now() });
       }
       return;
@@ -366,23 +404,31 @@ export const websocket = {
       const payload = JSON.stringify({
         type: "companion_emoji",
         userId: ws.data.user.sub,
+        handle: companionHandle(ws.data.user.sub),
         emoji: msg.emoji,
         edge,
         y,
         at: Date.now(),
       });
+      revealCompanion(roomId, ws.data.user.sub);
       ws.send(payload);
       ws.publish(companionTopic(roomId), payload);
       return;
     }
 
     if (msg.type === "companion_chat") {
+      const clientId = typeof msg.clientId === "string" ? msg.clientId.slice(0, 100) : undefined;
+      const reject = () => ws.send(JSON.stringify({ type: "companion_chat_failed", clientId }));
       const roomId = ws.data.companionRoomId;
-      if (!roomId || roomId !== ws.data.roomId) return;
-      if (!checkWsRateLimit("companion_chat", roomId, ws.data.user.sub)) return;
+      if (!roomId || roomId !== ws.data.roomId) { reject(); return; }
+      const previous = clientId && pruneCompanionChatHistory(roomId).find(message => message.clientId === clientId && message.userId === ws.data.user.sub);
+      if (previous) { ws.send(JSON.stringify({ type: "companion_chat", ...previous })); return; }
+      if (!checkWsRateLimit("companion_chat", roomId, ws.data.user.sub)) { reject(); return; }
       const body = typeof msg.body === "string" ? msg.body.trim().slice(0, 280) : "";
-      if (!body) return;
+      if (!body) { reject(); return; }
+      revealCompanion(roomId, ws.data.user.sub);
       const message = {
+        clientId,
         id: `chat-${Date.now()}-${crypto.randomUUID()}`,
         userId: ws.data.user.sub,
         handle: companionHandle(ws.data.user.sub),

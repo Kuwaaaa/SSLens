@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "companion-client",
+  "title": "Companion client session and panel",
+  "lifecycle": "active",
+  "responsibility": "Own opt-in client Companion participation, visibility, chat/expressions and incoming listening state, plus the parent panel and control interface. Audio playback, transport and server membership authority remain external.",
+  "nonResponsibilities": [
+    "Audio playback and file cache lifetime",
+    "Server queue authority and resource authorization",
+    "Room port/socket implementation",
+    "Marker, point and expression rendering effects"
+  ],
+  "paths": [
+    "apps/extension/src/content/companion/useCompanionRoom.ts",
+    "apps/extension/src/content/companion/useCompanionExpressions.ts",
+    "apps/extension/src/content/companion/companion-events.ts",
+    "apps/extension/src/content/companion/companion-controls.ts",
+    "apps/extension/src/content/companion/useCompanionFocus.ts",
+    "apps/extension/src/content/companion-model.ts",
+    "apps/extension/src/content/components/CompanionPanel.tsx"
+  ],
+  "contracts": [
+    {
+      "id": "opt-in-client-session",
+      "promise": "Expose explicit join/leave, receiver preferences and validated room session state to the overlay and parent panel.",
+      "invariants": [
+        "Client starts inactive and joins in lurk mode; explicit sends, visibility and server membership are separate from opening the panel.",
+        "Only active clients dispatch detailed Companion events. Listening snapshots require validation and finite server time; older revisions are ignored.",
+        "Chat send correlation, pending/failed delivery and echo deduplication stay local; mute/effects policy filters received effects.",
+        "The panel delegates audio controls to the listening module and owns its parent focus behavior; panel dismissal does not itself leave the room."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/useCompanionRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/content/companion/useCompanionExpressions.ts"
+        },
+        {
+          "source": "apps/extension/src/content/components/CompanionPanel.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "opt-in-client-session",
+          "instruction": "Run bun run test:extension and bun run test:companion:browser; separately inspect opt-in, mute and session reset behavior.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "room-event-adapter",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "room-ws-bridge",
+      "reason": "Session commands and event handlers use the bridge send/events wired by Overlay, including close and before-disconnect callbacks.",
+      "exposesContracts": [
+        "opt-in-client-session"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/useCompanionRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "room-event-adapter",
+          "instruction": "Run bun run test:extension and isolated Companion browser acceptance.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "shared-companion-values",
+      "providerModuleId": "shared-schema",
+      "contractId": "companion-state-schema",
+      "reason": "Client validates incoming expression/listening snapshots and uses shared effects policies, revision shapes and empty state.",
+      "exposesContracts": [
+        "opt-in-client-session"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/useCompanionExpressions.ts"
+        },
+        {
+          "source": "apps/extension/src/content/companion/useCompanionRoom.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared-companion-values",
+          "instruction": "Run bun run test:peer and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "receiver-preferences",
+      "providerModuleId": "extension-preferences",
+      "contractId": "account-preference-storage",
+      "reason": "Receiver policy/mute state reads and subscribes to persisted keys and parsers; changed merge or defaults affect active client behavior.",
+      "exposesContracts": [
+        "opt-in-client-session"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/useCompanionExpressions.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "receiver-preferences",
+          "instruction": "Run bun run test:extension, including companion preferences storage cases.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "audio-panel-controls",
+      "providerModuleId": "companion-listening",
+      "contractId": "explicit-page-listening",
+      "reason": "The parent panel embeds CompanionListening and forwards the audio sheet/control interface; changed listening controls affect focus and available session actions.",
+      "exposesContracts": [
+        "opt-in-client-session"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/CompanionPanel.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/components/CompanionListening.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "audio-panel-controls",
+          "instruction": "Run bun run test:companion:audio:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "panel-messages",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "Parent panel labels and accessibility descriptions consume localized text.",
+      "exposesContracts": [
+        "opt-in-client-session"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/CompanionPanel.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "panel-messages",
+          "instruction": "Run bun run test:extension and inspect both supported locales.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

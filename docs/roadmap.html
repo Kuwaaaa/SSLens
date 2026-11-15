@@ -21,9 +21,10 @@
         --shadow: 0 12px 28px rgba(27, 67, 82, .08);
       }
       * { box-sizing: border-box; }
+      html { scrollbar-gutter: stable; }
       body { margin: 0; min-width: 320px; background: linear-gradient(135deg, #f9fbfb 0%, #eef4f5 100%); line-height: 1.5; }
       a { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
-      main { width: min(1240px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 76px; }
+      main { width: min(1520px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 76px; }
       .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 72px; }
       .brand { color: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
       .topbar-note { color: var(--muted); font-size: 12px; }
@@ -34,77 +35,509 @@
       .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
       .meta-pill, .status-pill, .stage-status { display: inline-flex; align-items: center; min-height: 24px; border: 1px solid var(--rule); border-radius: 999px; background: rgba(255,255,255,.7); color: var(--muted); font-size: 11px; font-weight: 750; line-height: 1; }
       .meta-pill { padding: 0 10px; }
-      .roadmap { display: grid; gap: 44px; }
-      .lane { display: grid; gap: 16px; }
-      .lane-header { display: flex; justify-content: space-between; gap: 20px; align-items: end; padding: 0 0 12px; border-bottom: 1px solid var(--rule-strong); }
+      .roadmap { display: grid; width: 100%; min-width: 0; gap: 24px; }
+      .roadmap > * { width: 100%; min-width: 0; }
+      .project-context { display: block; margin: -34px 0 48px; padding: 13px 15px; border: 1px solid var(--rule); border-radius: 8px; background: rgba(255,255,255,.62); box-shadow: 0 8px 22px rgba(27, 67, 82, .04); animation: context-arrive 260ms cubic-bezier(.22,1,.36,1) both; }
+      .project-context[hidden] { display: none; }
+      .project-context-kicker { margin: 0 0 7px; color: var(--coral); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      .project-context-row { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: start; gap: 18px; }
+      .project-context-copy { min-width: 0; grid-column: 2; grid-row: 1; text-align: right; }
+      .project-context-name { display: block; overflow: hidden; color: var(--ink); font-size: 15px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+      .project-context-path { display: block; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+      .project-context-control { display: flex; align-items: flex-start; gap: 9px; min-width: 0; grid-column: 1; grid-row: 1; }
+      .project-nav { display: flex; max-width: min(760px, 58vw); gap: 7px; overflow-x: auto; padding: 2px 1px 5px; overscroll-behavior-x: contain; scrollbar-width: thin; white-space: nowrap; }
+      .project-nav-item { flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--rule); border-radius: 999px; background: rgba(255,255,255,.76); color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 750; }
+      .project-nav-item:hover { border-color: var(--rule-strong); color: var(--ink); }
+      .project-nav-item[aria-current="page"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+      .project-nav-item:focus-visible { outline: 3px solid rgba(207,107,60,.28); outline-offset: 2px; }
+      @keyframes context-arrive { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+
+      .priority-badge, .bus-count-badge { display: inline-flex; align-items: center; min-height: 20px; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+      .feature-title-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; overflow: hidden; }
+      .feature-title-row h3 { flex: 1; min-width: 0; }
+      .priority-badge { flex: 0 0 20px; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; justify-content: center; }
+      .priority-badge svg { width: 18px; height: 18px; }
+      .priority-urgent { color: #a44339; }
+      .priority-high { color: #9a4d2b; }
+      .priority-normal { color: var(--blue); }
+      .priority-low { color: var(--muted); }
+      .feature-signals { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+      .bus-count-badge { padding: 0 7px; border: 1px solid var(--rule); border-radius: 999px; color: #795d1a; border-color: rgba(165,126,35,.26); background: #fff8dc; }
+      .bus-panel { display: grid; gap: 13px; padding: 17px 18px; border: 1px solid rgba(49,126,166,.25); border-radius: 8px; background: linear-gradient(135deg, rgba(232,242,246,.9), rgba(255,255,255,.82)); }
+      .bus-panel-header { display: flex; min-width: 0; justify-content: space-between; align-items: center; gap: 12px; }
+      .bus-panel-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .bus-panel-heading h2 { white-space: nowrap; }
+      .bus-panel-actions { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 7px; }
+      .bus-panel-toggle, .bus-request-open { padding: 5px 8px; border: 1px solid var(--rule-strong); border-radius: 4px; background: rgba(255,255,255,.8); color: var(--blue); cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; }
+      .bus-panel-toggle:hover, .bus-request-open:hover { border-color: var(--blue); background: var(--blue-soft); }
+      .bus-panel-body[hidden] { display: none; }
+      .bus-panel h2 { margin: 0; color: var(--blue); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+      .bus-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .bus-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 11px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(255,255,255,.72); }
+      .bus-item-copy { min-width: 0; }
+      .bus-item-title { display: block; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+      .bus-item-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+      .bus-item-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+      .bus-action, .review-button { padding: 5px 8px; border: 1px solid var(--rule-strong); border-radius: 4px; background: rgba(255,255,255,.8); color: var(--blue); cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; }
+      .bus-action:hover, .review-button:hover { border-color: var(--blue); background: var(--blue-soft); }
+      .review-grid { display: grid; gap: 14px; }
+      .review-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .review-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .review-select, .review-input, .review-textarea { width: 100%; border: 1px solid var(--rule-strong); border-radius: 5px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; }
+      .review-select { width: auto; min-width: 120px; padding: 6px 8px; }
+      .review-input, .review-textarea { padding: 8px 10px; }
+      .review-textarea { min-height: 76px; resize: vertical; }
+      .review-form { display: grid; gap: 8px; }
+      .review-form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+      .review-note, .review-request { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(246,250,248,.62); }
+      .review-note-head, .review-request-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+      .review-note p, .review-request p { margin: 0; color: var(--ink); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .review-request-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+      .review-request-list { display: grid; gap: 8px; }
+      .review-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .acceptance-panel { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(246,250,248,.5); }
+      .acceptance-list, .evidence-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+      .acceptance-item, .evidence-item { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 5px; background: rgba(255,255,255,.72); }
+      .acceptance-item-head, .evidence-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+      .acceptance-statement, .evidence-summary { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.45; }
+      .evidence-meta { display: flex; flex-wrap: wrap; gap: 5px; color: var(--muted); font-size: 11px; }
+      .evidence-status { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+      .evidence-status-passed, .criterion-status-verified { color: #27634d; background: #e1f1e9; }
+      .evidence-status-failed, .criterion-status-failed { color: #8b3d34; background: #f8e2de; }
+      .evidence-status-informational, .criterion-status-pending, .criterion-status-in_progress, .criterion-status-blocked, .criterion-status-stale, .criterion-status-waived { color: #695b36; background: #f5edcf; }
+      .evidence-image-button { width: 100%; max-height: 130px; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; background: #f4f6f3; cursor: zoom-in; }
+      .evidence-image-button img { display: block; width: 100%; max-height: 130px; object-fit: contain; }
+
+      @media (max-width: 680px) { .review-columns { grid-template-columns: 1fr; } .bus-item { grid-template-columns: 1fr; } .bus-item-actions { justify-content: start; } }
+
+      .attention-panel { min-width: 0; max-width: 100%; display: grid; gap: 10px; padding: 16px 18px; border: 1px solid rgba(207,107,60,.28); border-radius: 8px; background: linear-gradient(135deg, rgba(250,238,232,.9), rgba(255,255,255,.78)); }
+      .attention-panel h2 { margin: 0; color: #9a4d2b; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+      .attention-list { min-width: 0; max-width: 100%; display: grid; gap: 6px; margin: 0; padding-left: 18px; color: var(--ink); font-size: 13px; }
+      .attention-list li { min-width: 0; overflow-wrap: anywhere; }
+      .attention-list li::marker { color: var(--coral); }
+      .attention-badge { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 20px; margin-left: 6px; padding: 0 7px; border: 1px solid rgba(207,107,60,.28); border-radius: 999px; color: #9a4d2b; background: var(--coral-soft); font-size: 10px; font-weight: 800; }
+      .lane { display: grid; gap: 12px; }
+      .lane-header { display: flex; justify-content: space-between; gap: 20px; align-items: end; padding: 0 0 9px; border-bottom: 1px solid var(--rule-strong); }
+      .lane-header > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
       .lane-title { margin: 0; color: var(--ink); font-size: 21px; font-weight: 550; letter-spacing: -.025em; }
-      .lane-desc { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+      .lane-desc { margin: 0; color: var(--muted); font-size: 13px; }
       .count { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .08em; white-space: nowrap; text-transform: uppercase; }
-      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-      .feature { display: flex; min-width: 0; min-height: 302px; flex-direction: column; padding: 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); box-shadow: var(--shadow); transition: border-color 150ms cubic-bezier(.4,0,.2,1), transform 150ms cubic-bezier(.4,0,.2,1), box-shadow 150ms cubic-bezier(.4,0,.2,1); }
+      .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+      .feature { display: grid; grid-template-rows: 80px 38px 28px 18px 30px minmax(22px, 1fr); gap: 5px; min-width: 0; height: 274px; cursor: pointer; overflow: hidden; flex-direction: column; padding: 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); box-shadow: var(--shadow); transition: border-color 150ms cubic-bezier(.4,0,.2,1), transform 150ms cubic-bezier(.4,0,.2,1), box-shadow 150ms cubic-bezier(.4,0,.2,1); }
+      .feature:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
       .feature:hover { border-color: var(--rule-strong); box-shadow: 0 16px 34px rgba(27, 67, 82, .12); transform: translateY(-2px); }
-      .feature-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; height: 78px; }
-      .feature h3 { display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-      .feature-head > div { min-width: 0; }
-      .phase { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 7px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+      .feature-head { min-width: 0; min-height: 0; overflow: hidden; }
+      .feature-badges { display: flex; align-items: center; justify-content: flex-start; gap: 5px; min-width: 0; height: 20px; }
+      .feature h3 { display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .feature-head > div { display: grid; grid-template-rows: 20px 38px 12px; gap: 5px; min-width: 0; width: 100%; }
+      .phase { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; line-height: 12px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
       .status-pill { flex: 0 0 auto; padding: 0 9px; color: var(--blue); background: var(--blue-soft); }
       .status-now .status-pill { color: #9a4d2b; background: var(--coral-soft); border-color: rgba(207,107,60,.28); }
       .status-ongoing .status-pill { color: #1d6479; background: #e8f3f4; }
       .status-shipped .status-pill { color: #2d6d58; background: #e7f3ed; }
       .status-deferred .status-pill { color: var(--muted); background: #f1f4f4; }
-      .summary { display: -webkit-box; height: 66px; overflow: hidden; margin: 18px 0 0; color: var(--ink); font-size: 14px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-      .progress-wrap { margin-top: auto; padding-top: 20px; }
+      .iteration-list { display: grid; gap: 10px; }
+      .iteration-item { padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(246,250,248,.62); }
+      .iteration-item p { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+      .iteration-item p + p { display: block; color: var(--muted); font-size: 12px; }
+      .iteration-item ul { margin: 6px 0 0; }
+      .iteration-history { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; color: var(--muted); font-size: 11px; }
+      .iteration-history-item { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid var(--rule); border-radius: 999px; background: rgba(246,250,248,.62); }
+      .card-iteration-slot { min-width: 0; overflow: hidden; }
+      .iteration-summary { display: grid; gap: 3px; height: 28px; min-height: 0; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.2; }
+      .iteration-summary strong { overflow: hidden; color: var(--ink); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+      .iteration-summary.is-empty { visibility: hidden; }
+      .feature-stage { min-width: 0; overflow: hidden; margin: 0; padding: 0; color: var(--muted); font-size: 11px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+      .summary { display: -webkit-box; height: 38px; flex-shrink: 0; overflow: hidden; margin: 0; color: var(--ink); font-size: 13px; line-height: 19px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .progress-wrap { min-width: 0; padding: 0; }
       .progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; color: var(--muted); font-size: 11px; }
       .progress-label span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .progress { height: 4px; overflow: hidden; border-radius: 999px; background: #e5eeee; }
       .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), #73b2c7); }
-      .feature-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 17px; padding-top: 12px; border-top: 1px solid rgba(49,126,166,.12); }
+      .feature-footer { display: flex; flex-shrink: 0; justify-content: space-between; align-items: center; gap: 6px; min-width: 0; margin: 0; padding-top: 5px; border-top: 1px solid rgba(49,126,166,.12); }
       .updated { color: var(--muted); font-size: 11px; }
-      details { margin-top: 12px; }
-      summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-      .details-body { overflow-wrap: anywhere; }
-      .details-body button { justify-self: start; padding: 6px 12px; border: 1px solid var(--rule-strong); background: var(--blue-soft); color: var(--blue); cursor: pointer; }
-      summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 800; list-style: none; }
-      summary::-webkit-details-marker { display: none; }
-      summary::before { display: inline-block; margin-right: 6px; content: "+"; font-size: 14px; font-weight: 400; }
-      details[open] summary::before { content: "−"; }
-      .details-body { display: grid; gap: 13px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--rule); }
-      .details-body h4 { margin: 0 0 5px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-      .details-body p, .details-body ul { margin: 0; color: var(--ink); font-size: 13px; }
-      .details-body ul { padding-left: 18px; }
+      @media (max-width: 560px) { .bus-panel-header { align-items: flex-start; flex-wrap: wrap; } .feature-footer { align-items: flex-start; flex-wrap: wrap; } }
+      button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+      .feature-workspace[hidden] { display: none; }
+      .feature-workspace { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 28px; }
+      .feature-workspace-backdrop { position: absolute; inset: 0; background: rgba(17, 43, 53, .42); opacity: 0; -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); transition: opacity 220ms ease, backdrop-filter 220ms ease, -webkit-backdrop-filter 220ms ease; }
+      .feature-workspace.is-open .feature-workspace-backdrop { opacity: 1; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+      .feature-workspace-dialog { position: relative; display: flex; width: min(1180px, 100%); height: min(820px, calc(100vh - 40px)); max-height: calc(100vh - 40px); flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.6); border-radius: 12px; background: #fff; box-shadow: 0 26px 90px rgba(12, 44, 56, .28); transform: translateY(14px) scale(.985); opacity: 0; transition: transform 220ms cubic-bezier(.22,1,.36,1), opacity 180ms ease; }
+      .feature-workspace.is-open .feature-workspace-dialog { transform: translateY(0) scale(1); opacity: 1; }
+      .workspace-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; padding: 24px 28px 20px; border-bottom: 1px solid var(--rule); background: linear-gradient(135deg, rgba(232,242,246,.78), rgba(255,255,255,.94)); }
+      .workspace-kicker { margin: 0 0 7px; color: var(--coral); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      .workspace-title { margin: 0; color: var(--ink); font-size: clamp(24px, 4vw, 38px); font-weight: 550; letter-spacing: -.045em; line-height: 1.02; }
+      .workspace-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+      .workspace-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--rule-strong); border-radius: 50%; background: rgba(255,255,255,.82); color: var(--ink); cursor: pointer; font-size: 22px; line-height: 1; }
+      .workspace-scroll { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding: 25px 28px 32px; }
+      .markdown-reader { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; background: #fff; transform: translateX(22px); opacity: 0; pointer-events: none; transition: transform 220ms cubic-bezier(.22,1,.36,1), opacity 180ms ease; }
+      .markdown-reader.is-open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+      .markdown-reader[hidden] { display: none; }
+      .feature-workspace-dialog :where(h2, h3, h4, p, span, strong, small, li, figcaption, .workspace-section) { user-select: none; cursor: default; }
+      .markdown-reader-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 28px 18px; border-bottom: 1px solid var(--rule); background: linear-gradient(135deg, rgba(232,242,246,.78), rgba(255,255,255,.94)); }
+      .markdown-reader-kicker { margin: 0 0 6px; color: var(--coral); font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      .markdown-reader-title { margin: 0; color: var(--ink); font-size: clamp(21px, 3vw, 30px); font-weight: 550; letter-spacing: -.04em; line-height: 1.05; }
+      .markdown-reader-scroll { min-height: 0; overflow-y: auto; padding: 28px; }
+      .markdown-reader-scroll .markdown-doc { max-width: 720px; margin: 0 auto; }
+      .markdown-reader-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--rule-strong); border-radius: 50%; background: rgba(255,255,255,.82); color: var(--ink); cursor: pointer; font-size: 22px; line-height: 1; }
+      .markdown-open-button { justify-self: start; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 5px; background: var(--blue-soft); color: var(--blue); cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; }
+      .markdown-reference-button { padding: 0; border: 0; background: transparent; color: var(--blue); cursor: pointer; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: rgba(31, 104, 140, .35); text-underline-offset: 3px; }
+      .markdown-reference-button:hover, .markdown-reference-button:focus-visible { color: var(--coral); text-decoration-color: currentColor; }
+      .markdown-reference-button:disabled { cursor: wait; opacity: .6; }
+      @media (prefers-reduced-motion: reduce) { .markdown-reader { transition: none; transform: none; } }
+      @media (max-width: 680px) { .markdown-reader-header { padding: 20px 18px 17px; } .markdown-reader-scroll { padding: 21px 18px 28px; } }
+      .workspace-content { display: grid; gap: 22px; }
+      .workspace-tabs { display: grid; gap: 18px; }
+      .workspace-tab-list { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+      .workspace-tab { padding: 7px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; }
+      .workspace-tab[aria-selected="true"] { border-bottom-color: var(--coral); color: var(--ink); }
+      .workspace-tab:focus-visible { outline: 3px solid rgba(207,107,60,.28); outline-offset: 2px; }
+      .workspace-tab-panel[hidden] { display: none; }
+      .workspace-panel-back { justify-self: start; padding: 5px 0; border: 0; background: transparent; color: var(--blue); cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; }
+      .workspace-section { display: grid; gap: 9px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+      .workspace-section:last-child { padding-bottom: 0; border-bottom: 0; }
+      .workspace-section h4 { margin: 0; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+      .workspace-section p, .workspace-section ul { margin: 0; color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+      .workspace-section ul { padding-left: 20px; }
+      .workspace-section button { justify-self: start; padding: 7px 12px; border: 1px solid var(--rule-strong); background: var(--blue-soft); color: var(--blue); cursor: pointer; }
+      .feature-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+      .feature-image { margin: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 7px; background: var(--blue-soft); }
+      .image-zoom-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+      .image-zoom-button:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+      .feature-image img { display: block; width: 100%; max-height: 280px; object-fit: contain; background: #edf4f5; }
+      .feature-image figcaption { padding: 8px 10px; color: var(--muted); font-size: 11px; }
+      .image-lightbox { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 0; background: rgba(17,43,53,.72); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+      .image-lightbox.is-open { opacity: 1; pointer-events: auto; }
+      .image-lightbox[hidden] { display: none; }
+      .image-lightbox-backdrop { position: absolute; inset: 0; border: 0; background: transparent; cursor: zoom-out; }
+      .image-lightbox-panel { position: relative; z-index: 1; display: flex; width: 100%; height: 100%; min-height: 0; flex-direction: column; padding: 0; background: transparent; transform: translateY(8px) scale(.98); transition: transform 180ms cubic-bezier(.22,1,.36,1); }
+      .image-lightbox.is-open .image-lightbox-panel { transform: translateY(0) scale(1); }
+      .image-lightbox-stage { position: relative; min-height: 0; flex: 1; overflow: hidden; border-radius: 5px; background: transparent; cursor: default; touch-action: none; }
+      .image-lightbox-stage.is-panning { cursor: grabbing; }
+      .image-lightbox-stage.is-dragging { cursor: grabbing; }
+      .image-lightbox-image, .image-annotation-canvas { position: absolute; left: 50%; top: 50%; display: block; width: auto; height: auto; max-width: none; max-height: none; transform-origin: center center; user-select: none; pointer-events: none; }
+      .image-annotation-canvas { visibility: hidden; }
+      .image-annotation-canvas.is-visible { visibility: visible; }
+      .image-lightbox.is-annotating .image-lightbox-stage { cursor: crosshair; }
+      .image-lightbox.is-annotating .image-lightbox-stage.is-panning { cursor: grabbing; }
+      .image-lightbox.is-annotating .image-annotation-canvas { pointer-events: auto; }
+      .image-annotation-toolbar { position: absolute; z-index: 2; left: 50%; bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: calc(100% - 28px); padding: 8px; border: 1px solid rgba(255,255,255,.22); border-radius: 7px; background: rgba(17,43,53,.92); box-shadow: 0 12px 30px rgba(0,0,0,.2); transform: translateX(-50%); }
+      .image-annotation-toolbar[hidden] { display: none; }
+      .image-annotation-toolbar button, .image-annotation-toolbar label, .image-annotation-toolbar select { min-height: 28px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 4px; background: rgba(255,255,255,.08); color: #f5faf9; cursor: pointer; font: inherit; font-size: 11px; }
+      .image-annotation-toolbar button:hover, .image-annotation-toolbar button[aria-pressed="true"], .image-annotation-toolbar label:hover { border-color: #9ed1db; background: rgba(158,209,219,.2); }
+      .image-annotation-toolbar input[type="color"] { width: 24px; height: 20px; margin: 0 2px 0 5px; padding: 0; border: 0; vertical-align: middle; cursor: pointer; }
+      .image-annotation-toolbar input[type="range"] { width: 80px; vertical-align: middle; }
+      .image-lightbox-caption { position: absolute; z-index: 2; left: 50%; bottom: 18px; max-width: min(720px, calc(100% - 32px)); padding: 8px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; color: #f5faf9; background: rgba(17,43,53,.78); font-size: 12px; line-height: 1.45; text-align: center; transform: translateX(-50%); pointer-events: none; }
+      .image-lightbox-caption:empty { display: none; }
+      .image-annotation-status { position: absolute; z-index: 3; left: 18px; top: 18px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; color: rgba(245,250,249,.88); background: rgba(17,43,53,.72); font-size: 11px; pointer-events: none; }
+      .image-lightbox.is-annotating .image-lightbox-caption { bottom: 76px; }
+      .image-annotation-hint { position: absolute; z-index: 2; left: 50%; top: 18px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.16); border-radius: 4px; color: rgba(245,250,249,.82); background: rgba(17,43,53,.64); font-size: 11px; pointer-events: none; transform: translateX(-50%); }
+      .image-lightbox.is-annotating .image-annotation-hint { display: none; }
+      .image-lightbox.is-annotating .image-annotation-status { color: #fff; border-color: rgba(158,209,219,.55); background: rgba(49,126,166,.78); }
+      @media (prefers-reduced-motion: reduce) { .image-lightbox, .image-lightbox-panel { transition: none; } }
+      .bus-request-overlay[hidden] { display: none; }
+      .bus-request-overlay { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 24px; }
+      .bus-request-backdrop { position: absolute; inset: 0; border: 0; background: rgba(17,43,53,.42); opacity: 0; transition: opacity 180ms ease; }
+      .bus-request-overlay.is-open .bus-request-backdrop { opacity: 1; }
+      .bus-request-dialog { position: relative; width: min(620px, 100%); padding: 24px; border: 1px solid rgba(255,255,255,.68); border-radius: 10px; background: #fff; box-shadow: 0 22px 70px rgba(12,44,56,.26); transform: translateY(10px) scale(.985); opacity: 0; transition: transform 180ms cubic-bezier(.22,1,.36,1), opacity 160ms ease; }
+      .bus-request-overlay.is-open .bus-request-dialog { transform: translateY(0) scale(1); opacity: 1; }
+      .bus-request-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 18px; }
+      .bus-request-title { margin: 0; color: var(--ink); font-size: 26px; font-weight: 550; letter-spacing: -.04em; line-height: 1.05; }
+      .bus-request-close { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--rule-strong); border-radius: 50%; background: #fff; cursor: pointer; font-size: 21px; }
+      .bus-request-form { display: grid; gap: 10px; }
+      .bus-request-form label { display: grid; gap: 5px; }
+      .bus-request-form .review-label { display: block; }
+      @media (prefers-reduced-motion: reduce) { .bus-request-backdrop, .bus-request-dialog { transition: none; } }
+      body.workspace-open { overflow: hidden; }
+      @media (prefers-reduced-motion: reduce) { .feature-workspace, .feature-workspace-backdrop, .feature-workspace-dialog { transition: none; } .feature-workspace-dialog { transform: none; } }
+      @media (max-width: 680px) { .feature-workspace { padding: 0; place-items: stretch; } .feature-workspace-dialog { width: 100%; max-height: 100vh; min-height: 100vh; border: 0; border-radius: 0; } .workspace-header { padding: 20px 18px 17px; } .workspace-scroll { padding: 21px 18px 28px; } }
       .stages { display: grid; gap: 5px; }
       .stage { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+      .stage > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+      .stage-now { color: var(--ink); font-weight: 750; }
       .stage-dot { width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid var(--blue); border-radius: 50%; }
       .stage-now .stage-dot { background: var(--coral); border-color: var(--coral); }
       .stage-done .stage-dot { background: var(--blue); }
-      .stage-status { min-height: 20px; padding: 0 7px; font-size: 10px; }
+      .stage-status { flex: 0 0 auto; min-height: 20px; padding: 0 7px; font-size: 10px; }
       .empty { padding: 24px; border: 1px dashed var(--rule-strong); color: var(--muted); }
       footer { margin-top: 54px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
-      @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 680px) { main { width: min(100% - 24px, 560px); padding-top: 18px; } .topbar { margin-bottom: 50px; } .lane-header { align-items: start; flex-direction: column; gap: 7px; } .cards { grid-template-columns: minmax(0, 1fr); } }
-      @media (prefers-reduced-motion: reduce) { .feature { transition: none; } .feature:hover { transform: none; } }
+      @media (max-width: 1199px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 899px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 680px) { main { width: min(calc(100% - 24px), 560px); padding-top: 18px; } .topbar { margin-bottom: 50px; } .project-context-row { grid-template-columns: 1fr; gap: 10px; } .project-context-copy { grid-column: 1; grid-row: 2; text-align: left; } .project-context-control { grid-column: 1; grid-row: 1; width: 100%; } .project-nav { max-width: none; } .lane-header { align-items: start; flex-direction: column; gap: 7px; } .cards { grid-template-columns: minmax(0, 1fr); } }
+      @media (prefers-reduced-motion: reduce) { .feature { transition: none; } .feature:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+      .feature:hover { transform: none; } }
+
+      .organization-form { display: grid; gap: 12px; margin-top: 12px; max-width: 620px; }
+      .organization-form label { display: grid; gap: 5px; }
+      .organization-toolbar { margin: 14px 0 22px; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+      .organization-toolbar summary, .organization-create summary, .iteration-extract summary { cursor: pointer; font-size: 13px; }
+      .organization-links { display: grid; gap: 8px; padding: 0; list-style: none; }
+      .organization-links li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+      .organization-links button { text-align: left; }
+      .iteration-source-history { width: 100%; font-size: 13px; }
+      .organization-counts { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; line-height: 1.6; }
+      .program-card-counts { font-size: 11px; line-height: 14px; color: var(--muted); }
+      .organization-feedback:empty { display: none; }
+      .organization-feedback { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+      .iteration-extract { margin: 12px 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+      .module-graph { min-width:0; padding:24px; border:1px solid var(--rule); border-radius:12px; background:var(--paper); overflow-wrap:anywhere; }
+      .module-graph pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+      .module-graph h2 { margin:0; font-weight:500; }
+      .module-graph p { color:var(--muted); }
+      .graph-controls { display:flex; flex-wrap:wrap; gap:16px; margin:18px 0; }
+      .graph-controls label { display:grid; gap:4px; font-size:12px; min-width:0; max-width:100%; }
+      .graph-controls input,.graph-controls select { width:100%; min-width:0; max-width:100%; padding:8px; border:1px solid var(--rule-strong); background:white; color:var(--ink); }
+      .graph-summary, .graph-toolbar, .graph-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
+      .graph-summary h2 { font-size:17px; }
+      .graph-summary p { margin:0; font-size:13px; }
+      .graph-summary > button { margin-left:auto; }
+      .module-graph button { color:var(--blue); background:var(--paper); border:1px solid var(--rule-strong); border-radius:4px; padding:7px 10px; cursor:pointer; }
+      .module-graph button:disabled { opacity:.45; cursor:default; }
+      .module-graph :focus-visible { outline:2px solid var(--coral); outline-offset:3px; }
+      .graph-workspace { width:calc(100vw - 32px); max-width:1600px; height:calc(100dvh - 32px); max-height:none; box-sizing:border-box; padding:20px; border:1px solid var(--rule); border-radius:12px; background:#fbfcfc; color:var(--ink); overflow:hidden; }
+      .graph-workspace[open] { display:flex; flex-direction:column; gap:12px; }
+      .graph-workspace::backdrop { background:rgba(12,44,56,.4); }
+      body:has(.graph-workspace[open]) { overflow:hidden; }
+      .graph-heading h2 { font-size:20px; }
+      .graph-heading [data-graph-close] { margin-left:auto; }
+      .graph-workspace .graph-controls { margin:0; gap:10px; }
+      .graph-controls input { max-width:240px; }
+      .graph-controls select { max-width:300px; }
+      .graph-toolbar { gap:8px; font-size:12px; }
+      .graph-toolbar output { min-width:42px; text-align:center; font-variant-numeric:tabular-nums; }
+      .graph-toolbar button[aria-pressed="true"] { background:var(--blue-soft); }
+      .graph-workspace p { margin:0; font-size:12px; }
+      .graph-meta { max-height:22vh; overflow:auto; flex-shrink:0; font-size:12px; }
+      .graph-layout { position:relative; flex:1; min-height:120px; }
+      .graph-layout > * { min-width:0; }
+      .graph-canvas { position:absolute; inset:0; overflow:hidden; border:1px solid var(--rule); background:#f7fafb; touch-action:none; cursor:grab; }
+      .graph-canvas.is-dragging { cursor:grabbing; }
+      .graph-contract-list { display:grid; gap:6px; margin:12px 0; }
+      .graph-relations { max-height:260px; overflow:auto; padding:8px 0; }
+      .graph-relations button { display:block; width:100%; text-align:left; padding:10px; margin:4px 0; border:1px solid var(--rule); background:white; color:var(--blue); cursor:pointer; overflow-wrap:anywhere; }
+      .graph-relations button[aria-pressed="true"] { background:var(--blue-soft); border-color:var(--blue); }
+      .graph-detail { position:absolute; right:8px; top:8px; bottom:8px; width:min(340px,calc(100% - 32px)); padding:16px; box-sizing:border-box; overflow:auto; overflow-wrap:anywhere; background:#fbfcfc; border:1px solid var(--rule); border-radius:8px; box-shadow:0 8px 24px rgba(12,44,56,.1); }
+      .graph-detail [data-graph-dismiss] { float:right; margin:0 0 8px 8px; }
+      .graph-list { max-height:28vh; overflow:auto; flex-shrink:0; font-size:12px; }
+      .graph-detail pre { white-space:pre-wrap; font:12px/1.6 ui-monospace,monospace; }
+      .graph-detail h3 { margin-top:0; }
+      .graph-states { color:var(--coral); font-size:12px; }
+      @media(max-width:700px) { .module-graph { padding:12px; } .graph-workspace { width:100vw; height:100dvh; max-width:none; margin:0; padding:12px; border-radius:0; } .graph-controls label { flex:1; } .graph-controls select { max-width:100%; } .graph-detail { top:auto; max-height:50%; width:calc(100% - 16px); } }
+      .category-toolbar, .category-row { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+      .category-toolbar { padding:18px 0; border-bottom:1px solid var(--rule); margin-bottom:18px; }
+      .category-toolbar label, .category-row label { display:grid; gap:6px; font-size:12px; color:var(--muted); min-width:0; }
+      .category-row { margin:12px 0; }
+      .category-row input { width:100%; min-width:0; }
+      .category-manager { border:1px solid var(--rule); border-radius:8px; padding:16px; background:var(--blue-soft); margin-bottom:24px; }
+      .category-manager > summary { cursor:pointer; color:var(--blue); font-weight:650; }
+      .category-manager fieldset { border:1px solid var(--rule); margin:20px 0 0; min-width:0; }
+      .category-selection { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:8px; max-height:320px; overflow:auto; padding:8px; }
+      .category-selection label { display:flex; align-items:start; gap:8px; font-size:13px; overflow-wrap:anywhere; }
+      .category-selection input { flex-shrink:0; }
+      .category-selection small { display:block; color:var(--muted); }
+      .category-lane > summary { cursor:pointer; list-style:none; }
+      .category-lane > summary::-webkit-details-marker { display:none; }
+      .category-lane > summary h2::before { content:'+'; display:inline-block; width:24px; color:var(--blue); }
+      .category-lane[open] > summary h2::before { content:'-'; }
+      .category-lane > summary:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+      @media (max-width:600px) { .category-row label { flex:1 1 100%; } .category-toolbar label { flex:1; } .category-toolbar select { width:100%; } }
+      .project-dock { position:fixed; z-index:10; left:16px; top:50%; width:112px; transform:translateY(-50%); }
+      .project-dock[hidden] { display:none; }
+      .project-dock-marker { position:absolute; left:0; top:50%; width:2px; height:36px; margin-top:-18px; border-radius:2px; background:var(--rule-strong); transition:opacity 180ms ease; }
+      .project-dock-surface { opacity:0; visibility:hidden; transform:translateX(-6px); pointer-events:none; transition:opacity 200ms ease, transform 200ms cubic-bezier(.22,1,.36,1), visibility 0s linear 200ms; }
+      .project-dock.is-active .project-dock-surface { opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s; }
+      .project-dock.is-active .project-dock-marker { opacity:0; }
+      .project-dock-nav { display:flex; flex-direction:column; gap:6px; max-height:calc(100dvh - 96px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:4px 4px 4px 10px; border-left:1px solid var(--rule); }
+      .project-dock-item { flex:0 0 auto; display:block; width:100%; min-height:40px; padding:9px 8px; border:1px solid transparent; border-radius:4px; background:transparent; color:var(--muted); font:inherit; font-size:12px; text-align:left; cursor:pointer; }
+      .project-dock-item > span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .project-dock-item > small { display:none; }
+      .project-dock-item:hover { color:var(--ink); background:rgba(255,255,255,.72); border-color:var(--rule); }
+      .project-dock-item[aria-current="page"] { color:var(--blue); background:var(--blue-soft); border-color:var(--rule-strong); box-shadow:inset 2px 0 var(--blue); font-weight:750; }
+      .project-dock-item:focus-visible, .project-dock-toggle:focus-visible { outline:2px solid var(--coral); outline-offset:1px; }
+      .project-dock-toggle { display:none; }
+      .project-dock-label { display:none; }
+      .project-dock-tip { position:fixed; z-index:11; max-width:min(360px,calc(100vw - 32px)); padding:10px 12px; border:1px solid var(--rule); border-radius:4px; background:var(--paper); box-shadow:var(--shadow); pointer-events:none; font-size:12px; overflow-wrap:anywhere; }
+      .project-dock-tip strong, .project-dock-tip span { display:block; }
+      .project-dock-tip span { margin-top:3px; color:var(--muted); font-size:11px; }
+      body.workspace-open .project-dock, .project-dock.is-suppressed { visibility:hidden; pointer-events:none; }
+      @media (min-width:1100px) {
+        body.has-project-rail main { width:min(1520px,calc(100% - 240px)); margin-left:max(216px,calc((100% - 1520px + 192px)/2)); margin-right:auto; }
+        .project-dock { left:max(28px,calc((100% - 1520px + 192px)/2 - 188px)); top:0; bottom:0; width:176px; transform:none; display:flex; align-items:flex-start; padding-top:32px; background:rgba(249,251,251,.5); pointer-events:none; }
+        .project-dock-marker { left:auto; right:0; top:0; bottom:0; height:auto; width:1px; margin:0; border-radius:0; background:var(--rule); transition:none; }
+        .project-dock.is-active .project-dock-marker { opacity:1; }
+        .project-dock-surface { width:100%; }
+        .project-dock-label { display:block; margin:0 16px 12px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+        .project-dock-nav { max-height:calc(100dvh - 88px); padding:4px 8px; border-left:0; }
+        .project-dock-item { font-size:13px; }
+      }
+      @media (max-width:1099px) {
+        .project-dock { left:12px; top:auto; bottom:max(12px,env(safe-area-inset-bottom)); width:min(260px,calc(100vw - 24px)); transform:none; }
+        .project-dock-marker { display:none; }
+        .project-dock-toggle { display:flex; align-items:center; gap:10px; max-width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--rule-strong); border-radius:6px; background:var(--paper); color:var(--blue); box-shadow:var(--shadow); font:inherit; font-size:12px; cursor:pointer; }
+        .project-dock-toggle > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .project-dock-toggle::after { content:'⌃'; flex-shrink:0; }
+        .project-dock-toggle[aria-expanded="true"]::after { content:'⌄'; }
+        .project-dock-nav { position:absolute; bottom:calc(100% + 8px); left:0; width:100%; max-height:min(55dvh,360px); padding:6px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); box-shadow:var(--shadow); }
+        .project-dock:not(.is-expanded) .project-dock-nav { display:none; }
+        .project-dock-item { min-height:44px; }
+        .project-dock-item > span { white-space:normal; overflow-wrap:anywhere; }
+        .project-dock-item > small { display:block; margin-top:4px; font-size:10px; font-weight:400; color:var(--muted); overflow-wrap:anywhere; }
+      }
+      @media (prefers-reduced-motion:reduce) { .project-dock-surface, .project-dock-marker { transition:none; transform:none; } }
     </style>
   </head>
   <body>
     <main>
-      <div class="topbar"><a class="brand" href="./index.html">lumen</a><span class="topbar-note">A quiet index of what is moving</span></div>
+      <div class="topbar"><a class="brand" href="./index.html">lumen</a><span class="topbar-note"><a href="./roadmap-thread.html">Thread workspace</a> · A quiet index of what is moving</span></div>
+      <section id="project-context" class="project-context" hidden aria-label="Project context"><p class="project-context-kicker">Project context</p><div class="project-context-row"><div class="project-context-control"><nav id="project-nav" class="project-nav" aria-label="Switch project"></nav></div><div class="project-context-copy"><strong id="project-context-name" class="project-context-name">Current project</strong><span id="project-context-path" class="project-context-path"></span></div></div></section>
       <header class="hero">
-        <p class="eyebrow">Roadmap / 2026</p>
-        <h1>What is becoming next.</h1>
-        <p class="lede">A small, readable view of the work shaping lumen — persistent Lens cards first, with the page still allowed to breathe.</p>
+        <p id="project-eyebrow" class="eyebrow">Roadmap / 2026</p>
+        <h1 id="project-title">What is becoming next.</h1>
+        <p id="project-lede" class="lede">A small, readable view of the work shaping lumen �?persistent Lens cards first, with the page still allowed to breathe.</p>
         <div class="meta-row" id="roadmap-meta"><span class="meta-pill">Loading roadmap</span></div>
       </header>
       <section id="roadmap" class="roadmap" aria-live="polite"><p class="empty">Loading roadmap data...</p></section>
       <footer>Roadmap entries are updated at feature-stage boundaries. The page is a projection of the feature files, not the source of truth.</footer>
     </main>
+    <div id="bus-request-overlay" class="bus-request-overlay" hidden aria-labelledby="bus-request-title">
+      <button type="button" class="bus-request-backdrop" data-close-bus-request aria-label="Close request form"></button>
+      <section class="bus-request-dialog" role="dialog" aria-modal="true">
+        <header class="bus-request-header"><div><p class="workspace-kicker">Roadmap Bus</p><h2 id="bus-request-title" class="bus-request-title">Request a change</h2></div><button type="button" class="bus-request-close" data-close-bus-request aria-label="Close request form">&times;</button></header>
+        <form id="bus-request-form" class="bus-request-form"><label><span class="review-label">Request target</span><select class="review-select" name="targetFeatureId" required></select></label><label><span class="review-label">Title</span><input class="review-input" name="title" required maxlength="180" placeholder="What should another agent notice?"></label><label><span class="review-label">Context and requested action</span><textarea class="review-textarea" name="body" maxlength="10000" placeholder="Describe the change, reason, and expected follow-up."></textarea></label><label><span class="review-label">Priority</span><select class="review-select" name="priority"><option value="normal">Normal</option><option value="urgent">Urgent</option><option value="high">High</option><option value="low">Low</option></select></label><div class="bus-request-actions"><button type="button" class="bus-action" data-close-bus-request>Cancel</button><button type="submit" class="review-button">Send request</button></div></form>
+      </section>
+    </div>
+    <div id="feature-workspace" class="feature-workspace" hidden>
+      <div class="feature-workspace-backdrop" data-close-workspace></div>
+      <section class="feature-workspace-dialog" role="dialog" aria-modal="true" aria-labelledby="workspace-title">
+        <header class="workspace-header">
+          <div><p class="workspace-kicker">Feature thread / review desk</p><h2 id="workspace-title" class="workspace-title">Feature details</h2><div id="workspace-meta" class="workspace-meta"></div></div>
+          <button type="button" id="workspace-close" class="workspace-close" aria-label="Close feature details">&times;</button>
+        </header>
+        <div class="workspace-scroll"><div id="workspace-content" class="workspace-content" aria-live="polite"><p class="empty">Loading details...</p></div></div>
+        <aside id="markdown-reader" class="markdown-reader" hidden aria-labelledby="markdown-reader-title">
+          <header class="markdown-reader-header"><div><p class="markdown-reader-kicker">Feature document</p><h3 id="markdown-reader-title" class="markdown-reader-title">Feature note</h3></div><button type="button" id="markdown-reader-close" class="markdown-reader-close" aria-label="Close feature document">&times;</button></header>
+          <div id="markdown-reader-content" class="markdown-reader-scroll"></div>
+        </aside>
+        <aside id="image-lightbox" class="image-lightbox" hidden aria-label="Enlarged screenshot">
+          <button type="button" class="image-lightbox-backdrop" data-close-image-lightbox aria-label="Close enlarged screenshot"></button>
+          <div class="image-lightbox-panel" role="dialog" aria-modal="true">
+            <div class="image-lightbox-stage" data-image-stage tabindex="0"><img id="image-lightbox-image" class="image-lightbox-image" alt=""><canvas id="image-annotation-canvas" class="image-annotation-canvas" aria-hidden="true"></canvas><span id="image-lightbox-caption" class="image-lightbox-caption"></span><span id="image-annotation-status" class="image-annotation-status">Press A to annotate ? right-drag to pan</span><span class="image-annotation-hint">Press A to annotate</span><div id="image-annotation-toolbar" class="image-annotation-toolbar" hidden role="toolbar" aria-label="Image annotation tools"><button type="button" data-annotation-tool="brush" aria-pressed="true">Brush</button><button type="button" data-annotation-tool="eraser" aria-pressed="false">Eraser</button><label>Color <input type="color" data-annotation-color value="#cf6b3c"></label><label>Size <input type="range" data-annotation-size min="2" max="48" value="8"></label><button type="button" data-annotation-action="undo">Undo</button><button type="button" data-annotation-action="redo">Redo</button><button type="button" data-annotation-action="clear">Clear</button><button type="button" data-annotation-action="export">Save PNG</button><button type="button" data-annotation-action="done">Exit annotation</button></div></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+    <aside id="project-dock" class="project-dock" hidden aria-label="Project navigation">
+      <span class="project-dock-marker" aria-hidden="true"></span>
+      <div id="project-dock-surface" class="project-dock-surface" inert aria-hidden="true">
+        <p class="project-dock-label">Projects</p>
+        <button id="project-dock-toggle" class="project-dock-toggle" type="button" aria-expanded="false" aria-controls="project-dock-nav"><span>Switch project</span></button>
+        <nav id="project-dock-nav" class="project-dock-nav" aria-label="Switch project from side navigation"></nav>
+      </div>
+    </aside>
+    <div id="project-dock-tip" class="project-dock-tip" role="tooltip" hidden></div>
     <script>
       const statusLabels = { now: "Now", ongoing: "Ongoing", next: "Next", planned: "Planned", exploring: "Exploring", deferred: "Deferred", shipped: "Shipped" };
       const statusDescriptions = { now: "The small set of tracks being actively shaped.", ongoing: "Continuous quality work that stays alive without competing for the now slot.", next: "The next deliberate cuts after the active work.", planned: "Clear ideas waiting for the right opening.", exploring: "Questions and possibilities, not commitments.", deferred: "Good ideas intentionally kept out of the current beta.", shipped: "Work that has reached a usable boundary." };
       const roadmapEl = document.querySelector("#roadmap");
+      const projectContextEl = document.querySelector("#project-context");
+      const projectContextNameEl = document.querySelector("#project-context-name");
+      const projectContextPathEl = document.querySelector("#project-context-path");
+      const projectNavEl = document.querySelector("#project-nav");
+      const projectDockEl = document.querySelector('#project-dock');
+      const projectDockSurfaceEl = document.querySelector('#project-dock-surface');
+      const projectDockNavEl = document.querySelector('#project-dock-nav');
+      const projectDockToggleEl = document.querySelector('#project-dock-toggle');
+      const projectDockTipEl = document.querySelector('#project-dock-tip');
+      const projectDockDesktop = window.matchMedia('(min-width:1100px)');
+      let projectDockAway = false;
+      let projectDockHovered = false;
+      let projectDockFrame = 0;
+      const projectEyebrowEl = document.querySelector("#project-eyebrow");
+      const projectTitleEl = document.querySelector("#project-title");
+      const projectLedeEl = document.querySelector("#project-lede");
       const metaEl = document.querySelector("#roadmap-meta");
+      const workspaceEl = document.querySelector("#feature-workspace");
+      const workspaceDialogEl = document.querySelector(".feature-workspace-dialog");
+      const workspaceTitleEl = document.querySelector("#workspace-title");
+      const workspaceMetaEl = document.querySelector("#workspace-meta");
+      const workspaceContentEl = document.querySelector("#workspace-content");
+      const workspaceCloseEl = document.querySelector("#workspace-close");
+      const markdownReaderEl = document.querySelector("#markdown-reader");
+      const markdownReaderTitleEl = document.querySelector("#markdown-reader-title");
+      const markdownReaderContentEl = document.querySelector("#markdown-reader-content");
+      const markdownReaderCloseEl = document.querySelector("#markdown-reader-close");
+      const imageLightboxEl = document.querySelector("#image-lightbox");
+      const imageLightboxImageEl = document.querySelector("#image-lightbox-image");
+      const imageAnnotationCanvasEl = document.querySelector("#image-annotation-canvas");
+      const imageAnnotationToolbarEl = document.querySelector("#image-annotation-toolbar");
+      const imageLightboxCaptionEl = document.querySelector("#image-lightbox-caption");
+      const imageAnnotationStatusEl = document.querySelector("#image-annotation-status");
+      const busRequestOverlayEl = document.querySelector("#bus-request-overlay");
+      const busRequestFormEl = document.querySelector("#bus-request-form");
+      let busRequestSourceFeatureId = "";
+      let markdownReaderOpen = false;
+      let imageLightboxOpen = false;
+      const imageViewer = { scale: 1, fitScale: 1, translateX: 0, translateY: 0, dragging: false, moved: false, pointerId: null, startX: 0, startY: 0, startTranslateX: 0, startTranslateY: 0, annotating: false, drawing: false, drawPointerId: null, strokes: [], redoStrokes: [], activeStroke: null, tool: "brush", color: "#cf6b3c", size: 8 };
+      const imageStageEl = imageLightboxEl.querySelector("[data-image-stage]");
+      let markdownReaderHistoryActive = false;
+      let currentNoteText = "";
+      let workspaceTrigger = null;
+      let currentProjectId = new URLSearchParams(window.location.search).get("project") || "";
+      let registeredProjects = [];
+      let workspaceCloseTimer = null;
+      let roadmapState = { data: null, features: [], bus: [] };
+      let activeFeatureId = "";
+      let workspaceLoadId = 0;
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>\"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" })[char]);
       const listItems = (items) => Array.isArray(items) && items.length ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : "<p>None listed.</p>";
-      const renderStages = (stages) => Array.isArray(stages) && stages.length ? `<div class="stages">${stages.map((stage) => `<div class="stage stage-${escapeHtml(stage.status)}"><span class="stage-dot"></span><span>${escapeHtml(stage.title)}</span><span class="stage-status">${escapeHtml(stage.status)}</span></div>`).join("")}</div>` : "<p>None listed.</p>";
+      const renderStages = (stages) => Array.isArray(stages) && stages.length ? `<div class="stages">${stages.map((stage) => `<div class="stage stage-${escapeHtml(stage.status)}"${stage.status === "now" ? ' aria-current="step"' : ""}><span class="stage-dot"></span><span>${escapeHtml(stage.title)}</span><span class="stage-status">${escapeHtml(stage.status)}</span></div>`).join("")}</div>` : "<p>None listed.</p>";
+      const openAttentionStatuses = new Set(["open", "acknowledged", "reviewing"]);
+      function attentionForFeature(featureId, attentions) { return attentions.filter(item => item.targetFeatureId === featureId && openAttentionStatuses.has(item.status)); }
+      const priorityLabels = { urgent: "Urgent", high: "High", normal: "Normal", low: "Low" };
+      const acceptancePolicyLabels = { optional: "Optional", "handoff-required": "Handoff required", "completion-required": "Completion required" };
+      function featureAcceptancePolicy(feature) { return acceptancePolicyLabels[feature?.acceptancePolicy] ? feature.acceptancePolicy : "optional"; }
+      const busOpenStatuses = new Set(["open", "acknowledged", "in-progress", "blocked"]);
+      const busStatusLabels = { open: "Open", acknowledged: "Acknowledged", "in-progress": "In progress", blocked: "Blocked", completed: "Completed", declined: "Declined" };
+      const authorLabels = { human: "Human", agent: "Agent" };
+      function featurePriority(feature) { return priorityLabels[feature?.priority] ? feature.priority : "normal"; }
+      function priorityBadge(priority) { const value = priorityLabels[priority] ? priority : "normal"; if (value === "normal") return ""; const shape = value === "low" ? '<path d="M12 4v16m-6-6 6 6 6-6"/>' : `<path d="M5 21V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0" ${value === "urgent" ? 'fill="currentColor"' : ''}/>`; return `<span class="priority-badge priority-${value}" role="img" aria-label="${priorityLabels[value]} priority" title="${priorityLabels[value]} priority"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg></span>`; }
+      function busForFeature(featureId, bus, direction) { return (Array.isArray(bus) ? bus : []).filter(item => direction === "incoming" ? item.targetFeatureId === featureId : item.sourceFeatureId === featureId); }
+      function busRequestLabel(item, byId) { const source = item.sourceFeatureId ? byId.get(item.sourceFeatureId)?.title || item.sourceFeatureId : "Human / Agent"; const target = item.targetFeatureId === "__project__" ? "Project-wide" : byId.get(item.targetFeatureId)?.title || item.targetFeatureId; return `${source} -> ${target}`; }
+      async function mutateRoadmap(path, options = {}) { const response = await fetch(scopedPath(path), { cache: "no-store", ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } }); if (!response.ok) { const failure = await response.json().catch(() => ({})); throw new Error(failure.error?.message || failure.error || failure.message || `Roadmap request failed: ${response.status}`); } return response.status === 204 ? null : response.json(); }
+      function renderBusRequest(item, byId, compact = false) { const status = item.status || "open"; const actions = compact ? "" : `<div class="bus-item-actions">${status === "open" ? `<button type="button" class="bus-action" data-bus-action="acknowledged" data-bus-id="${escapeHtml(item.id)}">Acknowledge</button>` : ""}${["open","acknowledged","blocked"].includes(status) ? `<button type="button" class="bus-action" data-bus-action="in-progress" data-bus-id="${escapeHtml(item.id)}">Start</button>` : ""}${["acknowledged","in-progress"].includes(status) ? `<button type="button" class="bus-action" data-bus-action="blocked" data-bus-id="${escapeHtml(item.id)}">Block</button>` : ""}${["acknowledged","in-progress","blocked"].includes(status) ? `<button type="button" class="bus-action" data-bus-action="completed" data-bus-id="${escapeHtml(item.id)}">Complete</button>` : ""}${["open","acknowledged","in-progress"].includes(status) ? `<button type="button" class="bus-action" data-bus-action="declined" data-bus-id="${escapeHtml(item.id)}">Decline</button>` : ""}</div>`; return `<li class="bus-item"><div class="bus-item-copy"><strong class="bus-item-title">${escapeHtml(item.title || "Untitled request")}</strong><span class="bus-item-meta">${escapeHtml(busRequestLabel(item, byId))} | ${escapeHtml(busStatusLabels[status] || status)} | ${escapeHtml(priorityLabels[item.priority] || "Normal")} | ${escapeHtml(authorLabels[item.authorType] || item.authorType || "Human")}</span>${item.body ? `<span class="bus-item-meta">${escapeHtml(item.body)}</span>` : ""}</div>${actions}</li>`; }
+      function renderBusPanel(bus, features) { const byId = new Map(features.map(item => [item.id, item])); const active = (Array.isArray(bus) ? bus : []).filter(item => busOpenStatuses.has(item.status)).sort((a,b) => Date.parse(b.updatedAt || b.createdAt || "") - Date.parse(a.updatedAt || a.createdAt || "")); const summary = active.length ? `${active.length} active request${active.length === 1 ? "" : "s"}` : "No active requests"; return `<section class="bus-panel" aria-labelledby="bus-title"><div class="bus-panel-header"><div class="bus-panel-heading"><h2 id="bus-title">Roadmap Bus</h2><span class="count">${summary}</span></div><div class="bus-panel-actions"><button type="button" class="bus-request-open" data-open-bus-request>New request</button><button type="button" class="bus-panel-toggle" data-toggle-bus-panel aria-expanded="false">Show</button></div></div><div class="bus-panel-body" data-bus-panel-body hidden>${active.length ? `<ul class="bus-list">${active.slice(0, 8).map(item => renderBusRequest(item, byId, true)).join("")}</ul>${active.length > 8 ? `<p class="topbar-note">${active.length - 8} more active requests are available through the Bus feed.</p>` : ""}` : `<p class="topbar-note">Requests from agents and people will appear here for the next worker.</p>`}</div></section>`; }
+      function evidenceStatusLabel(status) { return ({ passed: "Passed", failed: "Failed", informational: "Info", stale: "Stale" })[status] || status || "Info"; }
+      function criterionStatusLabel(status) { return ({ pending: "Pending", in_progress: "In progress", verified: "Verified", failed: "Failed", blocked: "Blocked", waived: "Waived", stale: "Stale" })[status] || status || "Pending"; }
+      function renderEvidenceItem(evidence) {
+        const src = evidence?.src ? assetUrl(evidence.src) : null;
+        const isImage = src && /\.(png|jpe?g|gif|webp|avif)(?:$|\?)/i.test(src);
+        return `<li class="evidence-item"><div class="evidence-item-head"><strong>${escapeHtml(evidence.summary || evidence.id || "Evidence")}</strong><span class="evidence-status evidence-status-${escapeHtml(evidence.status || "informational")}">${escapeHtml(evidenceStatusLabel(evidence.status))}</span></div><div class="evidence-meta"><span>${escapeHtml(evidence.kind || "evidence")}</span><span>${escapeHtml(evidence.capturedAt || "unknown time")}</span>${evidence.revision ? `<span>revision ${escapeHtml(evidence.revision)}</span>` : ""}</div>${evidence.command ? `<pre><code>${escapeHtml(evidence.command)}</code></pre>` : ""}${evidence.staleReason ? `<p class="topbar-note">Stale: ${escapeHtml(evidence.staleReason)}${evidence.invalidatedAt ? ` (${escapeHtml(evidence.invalidatedAt)})` : ""}</p>` : ""}${isImage ? `<button type="button" class="evidence-image-button" data-open-image data-image-src="${escapeHtml(src)}" data-image-alt="${escapeHtml(evidence.summary || evidence.id || "Evidence image")}" data-image-caption="${escapeHtml(evidence.summary || "Acceptance evidence")}"><img loading="lazy" src="${escapeHtml(src)}" alt="${escapeHtml(evidence.summary || evidence.id || "Evidence image")}"></button>` : src ? `<p><a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer">Open evidence artifact</a></p>` : ""}${Array.isArray(evidence.limitations) && evidence.limitations.length ? `<p class="topbar-note">Limitations: ${escapeHtml(evidence.limitations.join("; "))}</p>` : ""}</li>`;
+      }
+      function renderAcceptanceEvidence(full) {
+        const criteria = Array.isArray(full.acceptanceCriteria) ? full.acceptanceCriteria.map((item, index) => typeof item === "string" ? { id: `criterion-${index + 1}`, statement: item, status: "pending", evidenceIds: [] } : item) : [];
+        const iterationCriteria = (Array.isArray(full.iterations) ? full.iterations : []).flatMap(iteration => (Array.isArray(iteration.acceptanceCriteria) ? iteration.acceptanceCriteria : []).map((item, index) => typeof item === "string" ? { id: `${iteration.id || iteration.title || "iteration"}-criterion-${index + 1}`, statement: item, status: "pending", evidenceIds: [] } : item));
+        const allCriteria = [...criteria, ...iterationCriteria];
+        const featureEvidence = Array.isArray(full.evidence) ? full.evidence.map(item => ({ ...item, scopeLabel: "Feature" })) : [];
+        const iterationEvidence = (Array.isArray(full.iterations) ? full.iterations : []).flatMap(iteration => Array.isArray(iteration.evidence) ? iteration.evidence.map(item => ({ ...item, scopeLabel: iteration.title || iteration.id })) : []);
+        const evidence = [...featureEvidence, ...iterationEvidence];
+        const passedEvidenceIds = new Set(evidence.filter(item => item.status === "passed").map(item => item.id));
+        const policy = featureAcceptancePolicy(full);
+        const uncoveredCriteria = allCriteria.filter(item => !(Array.isArray(item.evidenceIds) && item.evidenceIds.some(id => passedEvidenceIds.has(id))));
+        const policyNote = policy === "optional" ? "Evidence is optional for this feature." : `${acceptancePolicyLabels[policy]} | ${uncoveredCriteria.length} acceptance item${uncoveredCriteria.length === 1 ? "" : "s"} still uncovered.`;
+        return `<section class="workspace-section"><h4>Acceptance evidence</h4><div class="acceptance-panel"><div><span class="review-label">Acceptance criteria</span><p class="topbar-note">${escapeHtml(policyNote)}</p>${allCriteria.length ? `<ul class="acceptance-list">${allCriteria.map(item => { const covered = Array.isArray(item.evidenceIds) && item.evidenceIds.some(id => passedEvidenceIds.has(id)); return `<li class="acceptance-item"><div class="acceptance-item-head"><p class="acceptance-statement">${escapeHtml(item.statement || "Unnamed criterion")}</p><span class="evidence-status criterion-status-${escapeHtml(covered ? "verified" : (item.status || "pending"))}">${escapeHtml(covered ? "Verified" : criterionStatusLabel(item.status))}</span></div><div class="evidence-meta"><span>${Array.isArray(item.evidenceIds) ? `${item.evidenceIds.length} evidence item${item.evidenceIds.length === 1 ? "" : "s"}` : "No linked evidence"}</span>${item.notes ? `<span>${escapeHtml(item.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>` : `<p class="topbar-note">No acceptance criteria recorded.</p>`}</div><div><span class="review-label">Evidence artifacts</span>${evidence.length ? `<ul class="evidence-list">${evidence.map(renderEvidenceItem).join("")}</ul>` : `<p class="topbar-note">No evidence artifacts recorded.</p>`}</div></div></section>`;
+      }
+      function renderFeatureReview(full, bus, notes, threads) { const byId = new Map((roadmapState.features || []).map(item => [item.id, item])); const incoming = busForFeature(full.id, bus, "incoming"); const outgoing = busForFeature(full.id, bus, "outgoing"); const noteItems = Array.isArray(notes) ? notes : []; const thread = threadForFeature(full.id, threads); return `${renderAcceptanceEvidence(full)}<section class="workspace-section"><h4>Feature review</h4><div class="review-grid"><div class="review-toolbar"><label><span class="review-label">Priority</span><select class="review-select" data-feature-priority data-feature-id="${escapeHtml(full.id)}"><option value="urgent" ${featurePriority(full)==="urgent"?"selected":""}>Urgent</option><option value="high" ${featurePriority(full)==="high"?"selected":""}>High</option><option value="normal" ${featurePriority(full)==="normal"?"selected":""}>Normal</option><option value="low" ${featurePriority(full)==="low"?"selected":""}>Low</option></select></label><label><span class="review-label">Acceptance policy</span><select class="review-select" data-acceptance-policy data-feature-id="${escapeHtml(full.id)}"><option value="optional" ${featureAcceptancePolicy(full)==="optional"?"selected":""}>Optional</option><option value="handoff-required" ${featureAcceptancePolicy(full)==="handoff-required"?"selected":""}>Handoff required</option><option value="completion-required" ${featureAcceptancePolicy(full)==="completion-required"?"selected":""}>Completion required</option></select></label>${thread ? `<a class="review-button" href="${escapeHtml(reviewTargetUrl(thread))}">Open Thread workspace</a>` : `<span class="topbar-note">No Thread linked yet</span>`}</div><div class="review-columns"><div><span class="review-label">Human notes</span><form class="review-form" data-note-form data-feature-id="${escapeHtml(full.id)}"><textarea class="review-textarea" name="body" placeholder="Add a note for the next human or agent..."></textarea><button type="submit" class="review-button">Add note</button></form><div class="review-request-list">${noteItems.length ? noteItems.map(note => `<article class="review-note"><div class="review-note-head"><span class="topbar-note">${escapeHtml(note.authorType || "human")} | ${escapeHtml(note.status || "open")} | ${escapeHtml(note.createdAt || "")}</span>${note.status === "resolved" ? `<button type="button" class="bus-action" data-note-action="open" data-note-id="${escapeHtml(note.id)}">Reopen</button>` : `<button type="button" class="bus-action" data-note-action="resolved" data-note-id="${escapeHtml(note.id)}">Resolve</button>`}</div><p>${escapeHtml(note.body || "")}</p></article>`).join("") : `<p class="topbar-note">No human notes yet.</p>`}</div></div><div><span class="review-label">Collaboration request</span><button type="button" class="review-button" data-open-feature-bus-request data-feature-id="${escapeHtml(full.id)}">Request another feature or the whole project</button></div></div><div><span class="review-label">Incoming requests</span><ul class="bus-list">${incoming.length ? incoming.map(item => renderBusRequest(item, byId)).join("") : `<li class="topbar-note">No incoming requests.</li>`}</ul></div><div><span class="review-label">Outgoing requests</span><ul class="bus-list">${outgoing.length ? outgoing.map(item => renderBusRequest(item, byId)).join("") : `<li class="topbar-note">No outgoing requests.</li>`}</ul></div></div></section>`; }
+      function renderHandoffPanel(handoffs) {
+        const items = Array.isArray(handoffs) ? handoffs : [];
+        if (!items.length) return "";
+        return `<section class="attention-panel handoff-panel" aria-labelledby="handoff-title"><h2 id="handoff-title">Recent handoffs</h2><ul class="attention-list">${items.slice(0, 6).map(item => { const focus = item.primaryFocus?.featureId || item.threadId || "project"; const next = Array.isArray(item.continueFrom) && item.continueFrom[0] ? item.continueFrom[0] : "Continuation context available in the thread workspace."; return `<li><strong>${escapeHtml(focus)}</strong>: ${escapeHtml(next)} <span class="attention-badge">${escapeHtml(item.createdAt || "")}</span></li>`; }).join("")}</ul></section>`;
+      }
+      function renderAttentionPanel(attentions) {
+        const active = attentions.filter(item => openAttentionStatuses.has(item.status));
+        if (!active.length) return "";
+        return `<section class="attention-panel" aria-labelledby="attention-title"><h2 id="attention-title">Project attention</h2><ul class="attention-list">${active.slice(0, 6).map(item => `<li><strong>${escapeHtml(item.targetFeatureId)}</strong>: ${escapeHtml(item.requiredAction || item.reason.matched)} <span class="attention-badge">${escapeHtml(item.status)}</span></li>`).join("")}</ul>${active.length > 6 ? `<p class="topbar-note">${active.length - 6} more attention items are available through the API.</p>` : ""}</section>`;
+      }
       let sourceMode = "api";
       function safeHref(value) {
         if (typeof value !== "string" || /[\\\s\x00-\x1f]/.test(value) || value.startsWith("//")) return null;
@@ -115,47 +548,845 @@
         const safe = safeHref(href);
         return safe ? `<a href="${escapeHtml(safe)}" rel="noopener noreferrer">${escapeHtml(label)}</a>` : escapeHtml(label);
       }
+      function markdownReferenceUrl(href) {
+        const safe = safeHref(href);
+        if (!safe) return null;
+        try {
+          const url = new URL(safe);
+          if (url.origin !== window.location.origin || !/\.(?:md|markdown)$/i.test(url.pathname)) return null;
+          return url;
+        } catch { return null; }
+      }
+      function renderReferenceLink(label, href) {
+        const markdownUrl = markdownReferenceUrl(href);
+        if (!markdownUrl) return renderLink(label, href);
+        return `<button type="button" class="markdown-reference-button" data-open-markdown-reference data-reference-label="${escapeHtml(label)}" data-reference-href="${escapeHtml(href)}">${escapeHtml(label)}</button>`;
+      }
+      function scopedPath(path) {
+        if (sourceMode !== "api" || !currentProjectId || !path.startsWith("/api/roadmap") || path === "/api/roadmap/projects") return path;
+        const separator = path.includes("?") ? "&" : "?";
+        return `${path}${separator}project=${encodeURIComponent(currentProjectId)}`;
+      }
+      function scopedDocumentPath(href) {
+        const url = markdownReferenceUrl(href);
+        if (!url) return null;
+        if (sourceMode === "api" && currentProjectId) url.searchParams.set("project", currentProjectId);
+        url.hash = "";
+        return `${url.pathname}${url.search}`;
+      }
       async function jsonRequest(path) {
-        const response = await fetch(path, { cache: "no-store" });
+        const response = await fetch(scopedPath(path), { cache: "no-store" });
         if (!response.ok) throw new Error(`Roadmap request failed: ${response.status}`);
         return response.json();
       }
-      async function loadDetails(feature, container) {
-        if (container.dataset.loaded || container.dataset.loading) return;
-        container.dataset.loading = "true";
-        try {
-          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(feature.id)) throw new Error("Invalid feature ID");
-          const full = await jsonRequest(sourceMode === "api" ? `/api/roadmap/features/${feature.id}` : `./roadmap/features/${feature.id}/feature.json`);
-          container.innerHTML = `<h4>Full overview</h4><p>${escapeHtml(full.title)}</p><p>${escapeHtml(full.summary)}</p><h4>Phase / current stage</h4><p>${escapeHtml(full.phase)} / ${escapeHtml(full.currentStage)}</p><h4>Why</h4><p>${escapeHtml(full.why || "Not recorded.")}</p><h4>Resume point</h4><p>${escapeHtml(full.resumePoint || "Not recorded.")}</p><h4>Next actions</h4>${listItems(full.nextActions)}<h4>Scope</h4>${listItems(full.scope)}<h4>Out of scope</h4>${listItems(full.outOfScope)}<h4>Stages</h4>${renderStages(full.stages)}<h4>Updates</h4>${listItems((full.updates || []).map(item => `${item.date} / ${item.kind}: ${item.text}`))}<h4>Links</h4><ul>${(full.links || []).map(link => `<li>${renderLink(link.label, link.href)}</li>`).join("")}</ul>${full.notePath ? `<p>${renderLink("Open feature note", full.notePath)}</p>` : ""}`;
-          container.dataset.loaded = "true";
-        } catch (error) {
-          container.innerHTML = '<p>Details unavailable. Please retry.</p><button type="button">Retry details</button>';
-          container.querySelector("button").addEventListener("click", () => loadDetails(feature, container));
-          console.error(error);
-        } finally { delete container.dataset.loading; }
+      function markdownAnchor(value, index) {
+        const slug = String(value || "block").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "block";
+        return `md-${index}-${slug}`;
       }
-      function renderFeature(feature) {
-        const progress = Math.max(0, Math.min(100, Number(feature.progress) || 0));
-        return `<article class="feature status-${escapeHtml(feature.status)}" data-feature-id="${escapeHtml(feature.id)}"><div class="feature-head"><div><h3 title="${escapeHtml(feature.title)}">${escapeHtml(feature.title)}</h3><div class="phase" title="${escapeHtml(feature.phase)}">${escapeHtml(feature.phase || "Unphased")}</div></div><span class="status-pill">${escapeHtml(statusLabels[feature.status] || feature.status)}</span></div><p class="summary">${escapeHtml(feature.summary)}</p><div class="progress-wrap"><div class="progress-label"><span>${escapeHtml(feature.currentStage || "Not started")}</span><span>${progress}%</span></div><div class="progress" role="progressbar" aria-label="${escapeHtml(feature.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width: ${progress}%"></span></div></div><div class="feature-footer"><span class="updated">Updated ${escapeHtml(feature.updatedAt || "unknown")}</span></div><details><summary>Details</summary><div class="details-body" aria-live="polite"><p>Loading details?</p></div></details></article>`;
+      function renderMarkdown(markdown) {
+        const lines = String(markdown || "").replace(/\r/g, "").split("\n");
+        const out = []; let paragraph = []; let list = null; let quote = []; let code = false; let codeLines = [];
+        const flushParagraph = () => { if (paragraph.length) { const text = paragraph.join(" ").trim(); out.push(`<p id="${markdownAnchor(text, out.length)}">${escapeHtml(text)}</p>`); paragraph = []; } };
+        const flushList = () => { if (list) { out.push(`<${list.tag}>${list.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</${list.tag}>`); list = null; } };
+        const flushQuote = () => { if (quote.length) { flushParagraph(); flushList(); out.push(`<blockquote id="${markdownAnchor(quote.join(" "), out.length)}">${escapeHtml(quote.join(" "))}</blockquote>`); quote = []; } };
+        for (const line of lines) {
+          if (line.trim().startsWith("```")) { flushParagraph(); flushList(); flushQuote(); if (code) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`); code = !code; codeLines = []; continue; }
+          if (code) { codeLines.push(line); continue; }
+          const heading = line.match(/^\s*(#{1,4})\s+(.+?)\s*#*\s*$/); if (heading) { flushParagraph(); flushList(); flushQuote(); const level = heading[1].length; const text = heading[2]; out.push(`<h${level} id="${markdownAnchor(text, out.length)}">${escapeHtml(text)}</h${level}>`); continue; }
+          const item = line.match(/^\s*([-*+] |\d+\. )(.+)$/); if (item) { flushParagraph(); flushQuote(); const tag = /^\d/.test(item[1]) ? "ol" : "ul"; if (!list || list.tag !== tag) { flushList(); list = { tag, items: [] }; } list.items.push(item[2]); continue; }
+          if (/^\s*>/.test(line)) { flushParagraph(); flushList(); quote.push(line.replace(/^\s*>\s?/, "")); continue; }
+          if (!line.trim()) { flushParagraph(); flushList(); flushQuote(); continue; }
+          paragraph.push(line.trim());
+        }
+        if (code) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`); flushParagraph(); flushList(); flushQuote();
+        return out.join("") || "<p class=\"empty\">No Markdown content.</p>";
       }
-      function renderRoadmap(data) {
-        const order = data.statusOrder || Object.keys(statusLabels);
-        const features = (Array.isArray(data.features) ? data.features : []).filter(feature => !feature.archivedAt);
-        const byId = new Map(features.map(feature => [feature.id, feature]));
-        metaEl.innerHTML = `<span class="meta-pill">Updated ${escapeHtml(data.updatedAt || "unknown")}</span><span class="meta-pill">${features.length} feature tracks</span><span class="meta-pill">Feature folders are the source</span>`;
-        roadmapEl.innerHTML = order.map(status => {
-          const laneFeatures = features.filter(feature => feature.status === status);
-          if (!laneFeatures.length) return "";
-          return `<section class="lane" aria-labelledby="lane-${escapeHtml(status)}"><div class="lane-header"><div><h2 id="lane-${escapeHtml(status)}" class="lane-title">${escapeHtml(statusLabels[status] || status)}</h2><p class="lane-desc">${escapeHtml(statusDescriptions[status] || "")}</p></div><div class="count">${laneFeatures.length} tracks</div></div><div class="cards">${laneFeatures.map(renderFeature).join("")}</div></section>`;
-        }).join("");
-        roadmapEl.querySelectorAll("details").forEach(details => details.addEventListener("toggle", () => {
-          if (details.open) loadDetails(byId.get(details.closest("article").dataset.featureId), details.querySelector(".details-body"));
+      function activeIteration(iterations) {
+        const items = Array.isArray(iterations) ? iterations : (iterations ? [iterations] : []);
+        return items.find(item => ["ongoing", "active", "in_progress"].includes(item.status));
+      }
+      function renderIterationSummary(iterations, detailed = false) {
+        const items = Array.isArray(iterations) ? iterations : (iterations ? [iterations] : []);
+        if (!items.length) return detailed ? "<p>No iterations recorded.</p>" : "";
+        const current = activeIteration(items);
+        if (!detailed) {
+          if (!current) return "";
+          return `<div class="iteration-summary" aria-label="Active iteration"><span>In progress</span><strong>${escapeHtml(current.title || current.id)}</strong></div>`;
+        }
+        const history = items.filter(item => item !== current);
+        const active = current ? (() => { const value = Math.max(0, Math.min(100, Number(current.progress) || 0)); return `<div class="iteration-item"><p><strong>${escapeHtml(current.title || current.id)}</strong><span class="meta-pill">${escapeHtml(current.status || "ongoing")}</span></p><p>${escapeHtml(current.goal || "No goal recorded.")}</p><div class="progress" role="progressbar" aria-label="${escapeHtml(current.title || current.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width: ${value}%"></span></div></div>`; })() : "<p>No active iteration recorded.</p>";
+        const historyMarkup = history.length ? `<p class="iteration-history" aria-label="Iteration history">${history.map(item => `<span class="iteration-history-item">${escapeHtml(item.title || item.id)} <span class="meta-pill">${escapeHtml(item.status || "planned")}</span></span>`).join("")}</p>` : "";
+        return `<div class="iteration-list">${active}${historyMarkup}</div>`;
+      }
+      function assetUrl(src) {
+        const safe = safeHref(src);
+        if (!safe) return null;
+        try { const url = new URL(safe, window.location.href); if (sourceMode === "api" && currentProjectId && url.origin === window.location.origin) url.searchParams.set("project", currentProjectId); return url.href; } catch { return null; }
+      }
+      function renderFeatureImages(images) {
+        if (!Array.isArray(images) || !images.length) return "";
+        const items = images.map(image => { const src = assetUrl(image.src); if (!src) return ""; return `<figure class="feature-image"><button type="button" class="image-zoom-button" data-open-image data-image-src="${escapeHtml(src)}" data-image-alt="${escapeHtml(image.alt || "Feature screenshot")}" data-image-caption="${escapeHtml(image.caption || "")}"><img loading="lazy" src="${escapeHtml(src)}" alt="${escapeHtml(image.alt || "Feature screenshot")}"></button>${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ""}</figure>`; }).filter(Boolean);
+        return items.length ? `<section class="workspace-section"><h4>Screenshots</h4><div class="feature-images">${items.join("")}</div></section>` : "";
+      }
+      function relatedFeatureButton(feature) {
+        return `<button type="button" class="markdown-open-button" data-open-related-feature="${escapeHtml(feature.id)}">${escapeHtml(feature.title || feature.id)}</button>${feature.archivedAt ? ' <span class="meta-pill">Archived</span>' : ''}`;
+      }
+      function localRelations(full) {
+        const features = roadmapState.data?.features || [];
+        return { program: features.find(item => item.id === full.programId), origin: features.find(item => item.id === full.origin?.featureId), members: features.filter(item => item.programId === full.id), programSummary: full.programSummary || features.find(item => item.id === full.id)?.programSummary, extractedIterations: features.filter(item => item.origin?.featureId === full.id && item.origin.iterationId).map(item => ({ iterationId: item.origin.iterationId, feature: item })) };
+      }
+      function organizationCreateForm(kind, programId = "") {
+        return `<details class="organization-create"><summary>${kind === "program" ? "New program" : "New feature"}</summary><form class="organization-form" data-create-organized-feature data-kind="${kind}" data-program-id="${escapeHtml(programId)}"><label>Title<input class="review-input" name="title" maxlength="180" required></label><label>ID<input class="review-input" name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="lowercase-kebab-id" required></label><label>${kind === "program" ? "Direction and shared constraints" : "Deliverable overview"}<textarea class="review-textarea" name="summary" maxlength="600" required></textarea></label><button type="submit" class="review-button">Create ${kind}</button><p class="organization-feedback" role="status"></p></form></details>`;
+      }
+      function renderOrganization(full) {
+        const relations = full._relations || localRelations(full);
+        const program = full.kind === "program";
+        const counts = relations.programSummary;
+        const summary = counts ? `<p class="organization-counts"><span>${counts.total} current features</span><span>${counts.active} active</span><span>${counts.shipped} shipped</span><span>${counts.deferred} deferred</span><span>${counts.needsAttention} need attention</span><span>${counts.archived} archived</span></p>` : "";
+        const programs = roadmapState.features.filter(item => item.kind === "program" && item.id !== full.id);
+        const membership = !program && sourceMode === "api" && !full.archivedAt ? `<form class="organization-form" data-program-membership><label>Program<select class="review-select" name="programId"><option value="">Independent feature</option>${programs.map(item => `<option value="${escapeHtml(item.id)}" ${item.id === full.programId ? "selected" : ""}>${escapeHtml(item.title)}</option>`).join("")}${relations.program?.archivedAt ? `<option value="${escapeHtml(full.programId)}" selected>${escapeHtml(relations.program.title)} (archived)</option>` : ""}</select></label><button class="review-button" type="submit">Save membership</button><p class="organization-feedback" role="status"></p></form>` : "";
+        return `<section class="workspace-section" data-organization><h4>${program ? "Program" : "Organization"}</h4>${program ? `<p>Shared direction and constraints. Deliverables keep their own progress and acceptance.</p><p class="topbar-note">Live member state below may be newer than the historical program notes. Use the current feature record for acceptance status.</p>${summary}<ul class="organization-links">${relations.members.length ? relations.members.map(item => `<li>${relatedFeatureButton(item)} <span>${escapeHtml(statusLabels[item.status] || item.status)}</span></li>`).join("") : "<li>No features linked yet.</li>"}</ul>${sourceMode === "api" && !full.archivedAt ? organizationCreateForm("feature", full.id) : ""}` : `${relations.program ? `<p>Program: ${relatedFeatureButton(relations.program)}</p>${relations.program.scope?.length ? `<h4>Shared scope</h4>${listItems(relations.program.scope)}` : ""}${relations.program.resumePoint ? `<p>${escapeHtml(relations.program.resumePoint)}</p>` : ""}` : "<p>Independent feature</p>"}${relations.origin ? `<p>Origin: ${relatedFeatureButton(relations.origin)}${full.origin?.iterationId ? ` / ${escapeHtml(full.origin.iterationId)}` : ""}</p>` : ""}${membership}`}</section>`;
+      }
+      function renderOrganizedIterations(full) {
+        if (full.kind === "program") return "";
+        const extracted = (full._relations || localRelations(full)).extractedIterations;
+        const iterations = full.iterations || [];
+        const remaining = iterations.filter(item => !extracted.some(target => target.iterationId === item.id));
+        return `<h4>Iterations</h4>${renderIterationSummary(remaining, true)}${sourceMode === "api" && !full.archivedAt ? remaining.map(item => `<details class="iteration-extract"><summary>Extract ${escapeHtml(item.title)} to a feature</summary><p>The original iteration becomes read-only history. The new feature starts at 0% with pending acceptance and no copied evidence.</p><form class="organization-form" data-extract-iteration="${escapeHtml(item.id)}"><label>New feature ID<input class="review-input" name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label><label>Title<input class="review-input" name="title" value="${escapeHtml(item.title)}" maxlength="180" required></label><label>Overview<textarea class="review-textarea" name="summary" maxlength="600" required>${escapeHtml((item.goal || "").slice(0, 600))}</textarea></label><button class="review-button" type="submit">Extract iteration</button><p class="organization-feedback" role="status"></p></form></details>`).join("") : ""}${extracted.length ? `<h4>Extracted history</h4><ul class="organization-links">${extracted.map(item => `<li><span>${escapeHtml(iterations.find(iteration => iteration.id === item.iterationId)?.title || item.iterationId)} &rarr;</span>${relatedFeatureButton(item.feature)}<span>Read-only source</span><details class="iteration-source-history"><summary>Historical goal and evidence</summary>${(() => { const original = iterations.find(iteration => iteration.id === item.iterationId); return original ? `<p>${escapeHtml(original.goal)}</p><p>${escapeHtml(original.status)} / ${escapeHtml(original.progress)}% at extraction. Historical evidence does not verify the new feature.</p>${listItems((original.acceptanceCriteria || []).map(criterion => typeof criterion === "string" ? criterion : criterion.statement))}${listItems((original.evidence || []).map(evidence => `${evidence.kind} / ${evidence.status}: ${evidence.summary}`))}` : "<p>Source iteration unavailable.</p>"; })()}</details></li>`).join("")}</ul>` : ""}`;
+      }
+      function bindOrganizationControls(root, full = null) {
+        root.querySelectorAll("[data-open-related-feature]").forEach(button => button.addEventListener("click", async () => {
+          button.disabled = true;
+          try { const id = button.dataset.openRelatedFeature; const feature = roadmapState.features.find(item => item.id === id) || await jsonRequest(sourceMode === "api" ? `/api/roadmap/features/${id}` : `./roadmap/features/${id}/feature.json`); await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message); } finally { button.disabled = false; }
+        }));
+        root.querySelectorAll("form[data-create-organized-feature], form[data-program-membership], form[data-extract-iteration]").forEach(form => form.addEventListener("submit", async event => {
+          event.preventDefault();
+          const button = form.querySelector('[type="submit"]'); const feedback = form.querySelector(".organization-feedback");
+          const values = Object.fromEntries(new FormData(form));
+          button.disabled = true; feedback.textContent = "Saving...";
+          try {
+            let path = "/api/roadmap/features"; let method = "POST"; let payload = values; let reopenId = full?.id;
+            if (form.hasAttribute("data-program-membership")) { path += `/${full.id}`; method = "PATCH"; payload = { programId: values.programId || null }; }
+            else if (form.hasAttribute("data-extract-iteration")) { path += `/${full.id}/iterations/${form.dataset.extractIteration}/extract`; }
+            else { payload = { ...values, kind: form.dataset.kind, status: "planned", ...(form.dataset.programId ? { programId: form.dataset.programId } : {}) }; }
+            const result = await mutateRoadmap(path, { method, headers: full?._revision && !form.hasAttribute("data-create-organized-feature") ? { "If-Match": full._revision } : {}, body: JSON.stringify(payload) });
+            if (!form.hasAttribute("data-program-membership")) reopenId = result.id;
+            await refreshRoadmapView();
+            const next = roadmapState.features.find(item => item.id === reopenId);
+            if (next) await openWorkspace(next, workspaceTrigger);
+          } catch (error) { feedback.textContent = error.message || "Could not save. Reload the feature and retry."; }
+          finally { button.disabled = false; }
         }));
       }
-      async function loadRoadmap() {
-        try { return await jsonRequest("/api/roadmap"); }
-        catch { sourceMode = "static"; return jsonRequest("./roadmap.json"); }
+      function renderFeatureDetails(full, noteText = "", notes = [], bus = [], threads = []) {
+        const stage = full.currentStage || "Not started";
+        const overview = `<section class="workspace-section"><h4>Stages</h4>${renderStages(full.stages)}</section>
+          <section class="workspace-section"><h4>Execution</h4><p><strong>${escapeHtml(full.phase || "Unphased")}</strong> / ${escapeHtml(stage)}</p><p>${escapeHtml(full.resumePoint || "No resume point recorded.")}</p><h4>Next actions</h4>${listItems(full.nextActions)}${renderOrganizedIterations(full)}</section>
+          <section class="workspace-section"><h4>Overview</h4><p>${escapeHtml(full.summary || "No summary recorded.")}</p>${full.why ? `<p>${escapeHtml(full.why)}</p>` : ""}</section>
+          ${renderFeatureImages(full.images)}${renderCategoryDetail(full)}
+          <section class="workspace-section"><h4>Scope</h4><h4>Included</h4>${listItems(full.scope)}<h4>Out of scope</h4>${listItems(full.outOfScope)}</section>
+          <section class="workspace-section"><h4>Updates</h4>${listItems((full.updates || []).map(item => `${item.date} / ${item.kind}: ${item.text}`))}</section>
+          ${noteText ? `<section class="workspace-section"><h4>Feature note</h4><p>The full document opens in this workspace so the roadmap overview stays compact.</p><button type="button" class="markdown-open-button" data-open-markdown>Read feature document</button></section>` : ""}
+          <section class="workspace-section"><h4>References</h4>${(full.links || []).length ? `<ul>${full.links.map(link => `<li>${renderReferenceLink(link.label, link.href)}</li>`).join("")}</ul>` : "<p>No links recorded.</p>"}${full.notePath ? `<p>${renderReferenceLink("Open feature note", full.notePath)}</p>` : ""}</section>`;
+        const review = sourceMode === "api" ? renderFeatureReview(full, bus, notes, threads) : `<section class="workspace-section"><h4>Feature review</h4><p class="topbar-note">Review controls require the roadmap API.</p></section>`;
+        return `<div class="workspace-tabs"><div class="workspace-tab-list" role="tablist" aria-label="Feature workspace views"><button type="button" class="workspace-tab" role="tab" aria-selected="true" aria-controls="feature-overview-panel" data-workspace-tab="overview">Overview</button><button type="button" class="workspace-tab" role="tab" aria-selected="false" aria-controls="feature-organization-panel" data-workspace-tab="organization">Organization</button><button type="button" class="workspace-tab" role="tab" aria-selected="false" aria-controls="feature-review-panel" data-workspace-tab="review">Feature review</button></div>
+          <div id="feature-overview-panel" class="workspace-tab-panel" role="tabpanel" data-workspace-tab-panel="overview">${overview}</div>
+          <div id="feature-organization-panel" class="workspace-tab-panel" role="tabpanel" data-workspace-tab-panel="organization" hidden><button type="button" class="workspace-panel-back" data-workspace-tab="overview">Back to Overview</button>${renderOrganization(full)}</div>
+          <div id="feature-review-panel" class="workspace-tab-panel" role="tabpanel" data-workspace-tab-panel="review" hidden><button type="button" class="workspace-panel-back" data-workspace-tab="overview">Back to Overview</button>${review}</div></div>`;
       }
+      function closeMarkdownReader(fromHistory = false) {
+        if (!markdownReaderOpen) return;
+        if (!fromHistory && markdownReaderHistoryActive) {
+          markdownReaderHistoryActive = false;
+          window.history.back();
+        } else {
+          markdownReaderHistoryActive = false;
+        }
+        markdownReaderOpen = false;
+        markdownReaderEl.classList.remove("is-open");
+        const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
+        window.setTimeout(() => { if (!markdownReaderOpen) markdownReaderEl.hidden = true; }, delay);
+        workspaceCloseEl.focus();
+      }
+      function openMarkdownReader(title, noteText, kicker = "Feature document") {
+        if (!markdownReaderHistoryActive) {
+          window.history.pushState({ ...(window.history.state || {}), roadmapMarkdownReader: true }, "", window.location.href);
+          markdownReaderHistoryActive = true;
+        }
+        currentNoteText = noteText || "";
+        markdownReaderEl.querySelector(".markdown-reader-kicker").textContent = kicker;
+        markdownReaderTitleEl.textContent = title || "Markdown document";
+        markdownReaderContentEl.innerHTML = `<article class="markdown-doc">${renderMarkdown(currentNoteText)}</article>`;
+        markdownReaderEl.hidden = false;
+        markdownReaderEl.classList.remove("is-open");
+        markdownReaderEl.getBoundingClientRect();
+        markdownReaderOpen = true;
+        markdownReaderEl.classList.add("is-open");
+        markdownReaderCloseEl.focus();
+      }
+      function applyImageTransform() { const transform = `translate(calc(-50% + ${imageViewer.translateX}px), calc(-50% + ${imageViewer.translateY}px)) scale(${imageViewer.scale})`; imageLightboxImageEl.style.transform = transform; imageAnnotationCanvasEl.style.transform = transform; }
+      function resizeAnnotationCanvas() { if (!imageLightboxImageEl.naturalWidth || !imageLightboxImageEl.naturalHeight) return; imageAnnotationCanvasEl.width = imageLightboxImageEl.naturalWidth; imageAnnotationCanvasEl.height = imageLightboxImageEl.naturalHeight; imageAnnotationCanvasEl.style.width = `${imageLightboxImageEl.naturalWidth}px`; imageAnnotationCanvasEl.style.height = `${imageLightboxImageEl.naturalHeight}px`; redrawAnnotations(); }
+      function fitImageToStage() { if (!imageLightboxImageEl.naturalWidth || !imageStageEl.clientWidth || !imageStageEl.clientHeight) return; imageViewer.fitScale = Math.min(imageStageEl.clientWidth / imageLightboxImageEl.naturalWidth, imageStageEl.clientHeight / imageLightboxImageEl.naturalHeight, 1); imageViewer.scale = imageViewer.fitScale; imageViewer.translateX = 0; imageViewer.translateY = 0; resizeAnnotationCanvas(); applyImageTransform(); }
+      function zoomImage(factor) { imageViewer.scale = Math.max(imageViewer.fitScale, Math.min(imageViewer.fitScale * 6, imageViewer.scale * factor)); applyImageTransform(); }
+      function redrawAnnotations() { const context = imageAnnotationCanvasEl.getContext("2d"); if (!context) return; context.clearRect(0, 0, imageAnnotationCanvasEl.width, imageAnnotationCanvasEl.height); for (const stroke of imageViewer.strokes) { context.save(); context.globalCompositeOperation = stroke.tool === "eraser" ? "destination-out" : "source-over"; context.strokeStyle = stroke.color; context.lineWidth = stroke.size; context.lineCap = "round"; context.lineJoin = "round"; context.beginPath(); stroke.points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y)); context.stroke(); context.restore(); } }
+      function setAnnotationMode(active) { imageViewer.annotating = active; imageLightboxEl.classList.toggle("is-annotating", active); imageAnnotationToolbarEl.hidden = !active; imageAnnotationCanvasEl.classList.toggle("is-visible", active || imageViewer.strokes.length > 0); if (imageAnnotationStatusEl) imageAnnotationStatusEl.textContent = active ? "Annotating ? click Exit annotation or press A / Escape" : "Press A to annotate ? right-drag to pan"; if (active) imageAnnotationToolbarEl.querySelector(`[data-annotation-tool="${imageViewer.tool}"]`)?.focus(); }
+      function resetAnnotations() { imageViewer.annotating = false; imageViewer.strokes = []; imageViewer.redoStrokes = []; imageViewer.activeStroke = null; imageAnnotationCanvasEl.getContext("2d")?.clearRect(0, 0, imageAnnotationCanvasEl.width, imageAnnotationCanvasEl.height); setAnnotationMode(false); }
+      function closeImageLightbox() { if (!imageLightboxOpen) return; imageLightboxOpen = false; resetAnnotations(); imageLightboxEl.classList.remove("is-open"); const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180; window.setTimeout(() => { if (!imageLightboxOpen) { imageLightboxEl.hidden = true; imageLightboxImageEl.removeAttribute("src"); } }, delay); }
+      function openImageLightbox(button) { imageLightboxImageEl.onload = fitImageToStage; resetAnnotations(); imageLightboxImageEl.src = button.getAttribute("data-image-src") || ""; imageLightboxImageEl.alt = button.getAttribute("data-image-alt") || "Feature screenshot"; if (imageLightboxCaptionEl) imageLightboxCaptionEl.textContent = button.getAttribute("data-image-caption") || imageLightboxImageEl.alt || ""; imageViewer.scale = 1; imageViewer.fitScale = 1; imageViewer.translateX = 0; imageViewer.translateY = 0; imageViewer.moved = false; imageLightboxEl.hidden = false; imageLightboxEl.classList.remove("is-open"); imageLightboxEl.getBoundingClientRect(); imageLightboxOpen = true; imageLightboxEl.classList.add("is-open"); if (imageLightboxImageEl.complete) fitImageToStage(); imageStageEl.focus(); }
+      function annotationPoint(event) { const rect = imageAnnotationCanvasEl.getBoundingClientRect(); return { x: (event.clientX - rect.left) * imageAnnotationCanvasEl.width / rect.width, y: (event.clientY - rect.top) * imageAnnotationCanvasEl.height / rect.height }; }
+      function finishAnnotationStroke(event) { if (!imageViewer.drawing || event.pointerId !== imageViewer.drawPointerId) return; imageViewer.drawing = false; imageAnnotationCanvasEl.releasePointerCapture?.(event.pointerId); if (imageViewer.activeStroke?.points.length) { imageViewer.strokes.push(imageViewer.activeStroke); imageViewer.redoStrokes = []; } imageViewer.activeStroke = null; redrawAnnotations(); }
+      function exportAnnotatedImage() { const exportCanvas = document.createElement("canvas"); exportCanvas.width = imageLightboxImageEl.naturalWidth; exportCanvas.height = imageLightboxImageEl.naturalHeight; const context = exportCanvas.getContext("2d"); context.drawImage(imageLightboxImageEl, 0, 0); context.drawImage(imageAnnotationCanvasEl, 0, 0); const link = document.createElement("a"); link.download = `${(imageLightboxImageEl.alt || "screenshot").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "screenshot"}-annotated.png`; link.href = exportCanvas.toDataURL("image/png"); link.click(); }
+      function bindFeatureImages() {
+        workspaceContentEl.querySelectorAll("[data-open-image]").forEach(button => button.addEventListener("click", () => openImageLightbox(button)));
+      }
+      function bindWorkspaceTabs() {
+        const tabs = workspaceContentEl.querySelectorAll('[role="tab"][data-workspace-tab]');
+        const panels = workspaceContentEl.querySelectorAll("[data-workspace-tab-panel]");
+        const selectTab = (name, focus = false) => {
+          tabs.forEach(tab => { const selected = tab.dataset.workspaceTab === name; tab.setAttribute("aria-selected", String(selected)); if (focus && selected) tab.focus(); });
+          panels.forEach(panel => { panel.hidden = panel.dataset.workspaceTabPanel !== name; });
+        };
+        workspaceContentEl.querySelectorAll("[data-workspace-tab]").forEach(control => control.addEventListener("click", () => selectTab(control.dataset.workspaceTab, control.getAttribute("role") !== "tab")));
+      }
+      function closeWorkspace() {
+        workspaceLoadId += 1;
+        if (workspaceEl.hidden) return;
+        closeMarkdownReader();
+        if (workspaceCloseTimer) clearTimeout(workspaceCloseTimer);
+        workspaceEl.classList.remove("is-open");
+        document.body.classList.remove("workspace-open");
+        if (workspaceTrigger && typeof workspaceTrigger.focus === "function") workspaceTrigger.focus();
+        workspaceTrigger = null;
+        const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
+        workspaceCloseTimer = setTimeout(() => {
+          workspaceEl.hidden = true;
+          workspaceContentEl.innerHTML = "";
+          workspaceMetaEl.innerHTML = "";
+          workspaceCloseTimer = null;
+        }, delay);
+      }
+      async function refreshRoadmapView() {
+        const project = currentProjectId;
+        const data = sourceMode === 'api' ? await loadApiRoadmap(project) : await loadRoadmap();
+        if (project === currentProjectId) renderRoadmap(data);
+        return data;
+      }
+      function bindFeatureReviewControls(featureId) {
+        if (sourceMode !== "api") return;
+        workspaceContentEl.querySelector("[data-feature-priority]")?.addEventListener("change", async (event) => {
+          try { await mutateRoadmap(`/api/roadmap/features/${featureId}`, { method: "PATCH", body: JSON.stringify({ priority: event.target.value }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not update priority"); }
+        });
+        workspaceContentEl.querySelector("[data-acceptance-policy]")?.addEventListener("change", async (event) => {
+          try { await mutateRoadmap(`/api/roadmap/features/${featureId}`, { method: "PATCH", body: JSON.stringify({ acceptancePolicy: event.target.value }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not update acceptance policy"); }
+        });
+        workspaceContentEl.querySelector("[data-note-form]")?.addEventListener("submit", async (event) => {
+          event.preventDefault(); const body = new FormData(event.currentTarget); const text = String(body.get("body") || "").trim(); if (!text) return;
+          try { await mutateRoadmap(`/api/roadmap/features/${featureId}/notes`, { method: "POST", body: JSON.stringify({ body: text, authorType: "human" }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not add note"); }
+        });
+        workspaceContentEl.querySelectorAll("[data-note-action]").forEach(button => button.addEventListener("click", async () => {
+          try { await mutateRoadmap(`/api/roadmap/features/${featureId}/notes/${encodeURIComponent(button.dataset.noteId)}`, { method: "PATCH", body: JSON.stringify({ status: button.dataset.noteAction }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not update note"); }
+        }));
+        workspaceContentEl.querySelectorAll("[data-bus-action]").forEach(button => button.addEventListener("click", async () => {
+          try { await mutateRoadmap(`/api/roadmap/bus/${encodeURIComponent(button.dataset.busId)}`, { method: "PATCH", body: JSON.stringify({ status: button.dataset.busAction }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not update request"); }
+        }));
+        workspaceContentEl.querySelector("[data-open-feature-bus-request]")?.addEventListener("click", event => openBusRequestOverlay(event.currentTarget.dataset.featureId, event.currentTarget.dataset.featureId));
+         workspaceContentEl.querySelector("[data-bus-form]")?.addEventListener("submit", async (event) => {
+          event.preventDefault(); const body = new FormData(event.currentTarget); const title = String(body.get("title") || "").trim(); const requestBody = String(body.get("body") || "").trim(); const targetFeatureId = String(body.get("targetFeatureId") || ""); const priority = String(body.get("priority") || "normal"); if (!title || !targetFeatureId) return;
+          try { await mutateRoadmap("/api/roadmap/bus", { method: "POST", body: JSON.stringify({ title, body: requestBody, targetFeatureId, sourceFeatureId: featureId, priority, authorType: "human" }) }); await refreshRoadmapView(); const feature = roadmapState.features.find(item => item.id === featureId); if (feature) await openWorkspace(feature, workspaceTrigger); }
+          catch (error) { window.alert(error.message || "Could not create request"); }
+        });
+      }
+      async function openWorkspace(feature, trigger) {
+        const loadId = ++workspaceLoadId;
+        const previousTab = activeFeatureId === feature.id && workspaceEl.classList.contains("is-open") ? workspaceContentEl.querySelector('[role="tab"][aria-selected="true"]')?.dataset.workspaceTab : null;
+        workspaceTrigger = trigger;
+        activeFeatureId = feature.id;
+        if (workspaceCloseTimer) { clearTimeout(workspaceCloseTimer); workspaceCloseTimer = null; }
+        workspaceEl.hidden = false;
+        workspaceEl.classList.remove("is-open");
+        document.body.classList.add("workspace-open");
+        // Resolve the hidden-to-visible start state before beginning the transition.
+        workspaceEl.getBoundingClientRect();
+        workspaceEl.classList.add("is-open");
+        workspaceTitleEl.textContent = feature.title;
+        workspaceMetaEl.innerHTML = `<span class="meta-pill">${escapeHtml(statusLabels[feature.status] || feature.status)}</span><span class="meta-pill">${escapeHtml(feature.currentStage || "Not started")}</span><span class="meta-pill">${feature.kind === "program" ? "Program" : `${escapeHtml(feature.progress ?? 0)}% progress`}</span><span class="meta-pill">Updated ${escapeHtml(feature.updatedAt || "unknown")}</span>`;
+        workspaceContentEl.innerHTML = '<p class="empty">Loading details...</p>';
+        workspaceCloseEl.focus();
+        try {
+          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(feature.id)) throw new Error("Invalid feature ID");
+          const projectAtOpen = currentProjectId;
+          const fullResponse = await fetch(scopedPath(sourceMode === "api" ? `/api/roadmap/features/${feature.id}` : `./roadmap/features/${feature.id}/feature.json`), { cache: "no-store" });
+          if (!fullResponse.ok) throw new Error(`Roadmap request failed: ${fullResponse.status}`);
+          const full = await fullResponse.json(); full._revision = fullResponse.headers.get("ETag");
+          if (sourceMode === "api") full._relations = await jsonRequest(`/api/roadmap/features/${full.id}/relations`);
+          let noteText = "";
+          if (full.notePath) {
+            const noteUrl = sourceMode === "api" ? `/api/roadmap/features/${feature.id}/note` : `./roadmap/features/${feature.id}/note.md`;
+            const noteResponse = await fetch(scopedPath(noteUrl), { cache: "no-store" });
+            if (noteResponse.ok) noteText = await noteResponse.text();
+          }
+          currentNoteText = noteText;
+          let notes = [];
+          let bus = roadmapState.bus || [];
+          if (sourceMode === "api") {
+            try { notes = await jsonRequest(`/api/roadmap/features/${full.id}/notes`); } catch { notes = []; }
+            try { bus = await jsonRequest("/api/roadmap/bus"); } catch { bus = roadmapState.bus || []; }
+          }
+          if (loadId !== workspaceLoadId || activeFeatureId !== feature.id || currentProjectId !== projectAtOpen || !document.body.classList.contains("workspace-open")) return;
+          workspaceContentEl.innerHTML = renderFeatureDetails(full, noteText, notes, bus, roadmapState.data?.threads || []);
+          bindOrganizationControls(workspaceContentEl, full);
+          bindCategoryDetail(full);
+          bindWorkspaceTabs();
+          if (previousTab) workspaceContentEl.querySelector(`[data-workspace-tab="${previousTab}"]`)?.click();
+          else workspaceEl.querySelector(".workspace-scroll").scrollTop = 0;
+          bindFeatureImages();
+          bindFeatureReviewControls(full.id);
+          workspaceContentEl.querySelector("[data-open-markdown]")?.addEventListener("click", () => openMarkdownReader(full.title || feature.title, noteText, "Feature document"));
+          workspaceContentEl.querySelectorAll("[data-open-markdown-reference]").forEach(button => button.addEventListener("click", async () => {
+            const label = button.getAttribute("data-reference-label") || "Referenced document";
+            const href = button.getAttribute("data-reference-href") || "";
+            const documentPath = scopedDocumentPath(href);
+            if (!documentPath) return;
+            button.disabled = true;
+            try {
+              const response = await fetch(documentPath, { cache: "no-store" });
+              if (!response.ok) throw new Error(`Document request failed: ${response.status}`);
+              openMarkdownReader(label, await response.text(), "Referenced document");
+            } catch (error) {
+              console.error(error);
+            } finally {
+              button.disabled = false;
+            }
+          }));
+        } catch (error) {
+          if (loadId !== workspaceLoadId) return;
+          workspaceContentEl.innerHTML = '<p>Details unavailable. Please retry.</p><button type="button" data-retry-details>Retry details</button>';
+          workspaceContentEl.querySelector("[data-retry-details]").addEventListener("click", () => openWorkspace(feature, workspaceTrigger));
+          console.error(error);
+        }
+      }
+      workspaceCloseEl.addEventListener("click", closeWorkspace);
+       busRequestFormEl?.addEventListener("submit", submitBusRequest);
+      markdownReaderCloseEl.addEventListener("click", closeMarkdownReader);
+      imageLightboxEl.querySelectorAll("[data-close-image-lightbox]").forEach(button => button.addEventListener("click", closeImageLightbox));
+       document.querySelectorAll("[data-close-bus-request]").forEach(button => button.addEventListener("click", closeBusRequestOverlay));
+       document.querySelector("[data-close-workspace]")?.addEventListener("click", closeWorkspace);
+      imageStageEl.addEventListener("wheel", event => { event.preventDefault(); zoomImage(event.deltaY < 0 ? 1.12 : 0.89); }, { passive: false });
+      imageStageEl.addEventListener("contextmenu", event => event.preventDefault());
+      imageStageEl.addEventListener("pointerdown", event => { if (event.button === 0 && !imageViewer.annotating) imageViewer.moved = false; });
+       imageStageEl.addEventListener("pointerdown", event => { if (event.button !== 2) return; imageViewer.moved = false; imageViewer.dragging = true; imageViewer.pointerId = event.pointerId; imageViewer.startX = event.clientX; imageViewer.startY = event.clientY; imageViewer.startTranslateX = imageViewer.translateX; imageViewer.startTranslateY = imageViewer.translateY; imageStageEl.setPointerCapture(event.pointerId); imageStageEl.classList.add("is-dragging"); imageStageEl.classList.add("is-panning"); });
+      imageStageEl.addEventListener("pointermove", event => { if (!imageViewer.dragging || event.pointerId !== imageViewer.pointerId) return; imageViewer.translateX = imageViewer.startTranslateX + event.clientX - imageViewer.startX; imageViewer.translateY = imageViewer.startTranslateY + event.clientY - imageViewer.startY; imageViewer.moved = Math.hypot(event.clientX - imageViewer.startX, event.clientY - imageViewer.startY) > 4; applyImageTransform(); });
+      function stopImageDrag(event) { if (event.pointerId !== imageViewer.pointerId) return; imageViewer.dragging = false; imageStageEl.classList.remove("is-dragging", "is-panning"); imageStageEl.releasePointerCapture?.(event.pointerId); }
+      imageStageEl.addEventListener("pointerup", stopImageDrag); imageStageEl.addEventListener("pointercancel", stopImageDrag); imageStageEl.addEventListener("click", event => { if (event.target === imageStageEl && !imageViewer.moved) closeImageLightbox(); });      imageAnnotationCanvasEl.addEventListener("pointerdown", event => { if (!imageViewer.annotating || event.button !== 0) return; imageViewer.drawing = true; imageViewer.drawPointerId = event.pointerId; imageViewer.activeStroke = { tool: imageViewer.tool, color: imageViewer.color, size: imageViewer.size, points: [annotationPoint(event)] }; imageAnnotationCanvasEl.setPointerCapture(event.pointerId); redrawAnnotations(); });
+      imageAnnotationCanvasEl.addEventListener("pointermove", event => { if (!imageViewer.drawing || event.pointerId !== imageViewer.drawPointerId) return; imageViewer.activeStroke.points.push(annotationPoint(event)); redrawAnnotations(); const context = imageAnnotationCanvasEl.getContext("2d"); const points = imageViewer.activeStroke.points; const last = points[points.length - 1]; const previous = points[points.length - 2] || last; context.save(); context.globalCompositeOperation = imageViewer.activeStroke.tool === "eraser" ? "destination-out" : "source-over"; context.strokeStyle = imageViewer.activeStroke.color; context.lineWidth = imageViewer.activeStroke.size; context.lineCap = "round"; context.beginPath(); context.moveTo(previous.x, previous.y); context.lineTo(last.x, last.y); context.stroke(); context.restore(); });
+      imageAnnotationCanvasEl.addEventListener("pointerup", finishAnnotationStroke); imageAnnotationCanvasEl.addEventListener("pointercancel", finishAnnotationStroke);
+      imageAnnotationToolbarEl.addEventListener("click", event => { const tool = event.target.closest("[data-annotation-tool]"); const action = event.target.closest("[data-annotation-action]"); if (tool) { imageViewer.tool = tool.dataset.annotationTool; imageAnnotationToolbarEl.querySelectorAll("[data-annotation-tool]").forEach(button => button.setAttribute("aria-pressed", String(button === tool))); return; } if (!action) return; if (action.dataset.annotationAction === "undo") { const stroke = imageViewer.strokes.pop(); if (stroke) imageViewer.redoStrokes.push(stroke); redrawAnnotations(); } else if (action.dataset.annotationAction === "redo") { const stroke = imageViewer.redoStrokes.pop(); if (stroke) imageViewer.strokes.push(stroke); redrawAnnotations(); } else if (action.dataset.annotationAction === "clear") { if (imageViewer.strokes.length) imageViewer.redoStrokes = imageViewer.strokes.splice(0); redrawAnnotations(); } else if (action.dataset.annotationAction === "export") exportAnnotatedImage(); else if (action.dataset.annotationAction === "done") setAnnotationMode(false); });
+      imageAnnotationToolbarEl.querySelector("[data-annotation-color]").addEventListener("input", event => { imageViewer.color = event.target.value; });
+      imageAnnotationToolbarEl.querySelector("[data-annotation-size]").addEventListener("input", event => { imageViewer.size = Number(event.target.value) || 8; });
+      document.addEventListener("keydown", event => { if (!imageLightboxOpen || event.target.matches("input,select,textarea,button")) return; if (event.key.toLowerCase() === "a") { event.preventDefault(); setAnnotationMode(!imageViewer.annotating); } if (event.key === "Escape" && imageViewer.annotating) { event.preventDefault(); setAnnotationMode(false); } });
+      workspaceEl.querySelector("[data-close-workspace]").addEventListener("click", closeWorkspace);
+      window.addEventListener("popstate", () => { if (markdownReaderOpen && markdownReaderHistoryActive) closeMarkdownReader(true); });
+      document.addEventListener("keydown", event => { if (event.key !== "Escape") return; if (imageLightboxOpen) { if (imageViewer.annotating) setAnnotationMode(false); else closeImageLightbox(); } else if (markdownReaderOpen) closeMarkdownReader(); else if (!workspaceEl.hidden) closeWorkspace(); });
+
+      function featureUpdatedTime(feature) {
+        const value = feature?.modifiedAt || feature?.updatedAt || feature?.lastWorkedAt || "";
+        const time = Date.parse(value);
+        return Number.isFinite(time) ? time : 0;
+      }
+      function threadUpdatedTime(thread) {
+        const time = Date.parse(thread?.updatedAt || thread?.createdAt || "");
+        return Number.isFinite(time) ? time : 0;
+      }
+      function threadForFeature(featureId, threads) {
+        return (Array.isArray(threads) ? threads : [])
+          .filter(thread => thread?.primaryFocus?.featureId === featureId)
+          .sort((a, b) => threadUpdatedTime(b) - threadUpdatedTime(a) || String(b.id).localeCompare(String(a.id)))[0] || null;
+      }
+      function reviewTargetUrl(thread) {
+        const url = new URL("./roadmap-thread.html", window.location.href);
+        if (thread?.id) url.searchParams.set("id", thread.id);
+        if (currentProjectId) url.searchParams.set("project", currentProjectId);
+        return url.href;
+      }
+      function sortFeaturesByRecentUpdate(features) {
+        return [...features].sort((a, b) => featureUpdatedTime(b) - featureUpdatedTime(a) || (a.order ?? 9999) - (b.order ?? 9999) || String(a.id).localeCompare(String(b.id)));
+      }
+      function renderFeature(feature, attentions, threads) {
+        const featureAttentions = attentionForFeature(feature.id, attentions);
+        const attentionBadge = featureAttentions.length ? `<span class="attention-badge" title="${featureAttentions.length} attention items">${featureAttentions.length} attention</span>` : "";
+        const progress = Math.max(0, Math.min(100, Number(feature.progress) || 0));
+        return `<article class="feature status-${escapeHtml(feature.status)}" data-feature-id="${escapeHtml(feature.id)}" tabindex="0" role="button" aria-label="Open details for ${escapeHtml(feature.title)}"><div class="feature-head"><div><div class="feature-badges"><span class="status-pill">${escapeHtml(statusLabels[feature.status] || feature.status)}</span>${busForFeature(feature.id, roadmapState.bus, "incoming").filter(item => busOpenStatuses.has(item.status)).length ? `<span class="bus-count-badge">${busForFeature(feature.id, roadmapState.bus, "incoming").filter(item => busOpenStatuses.has(item.status)).length} bus</span>` : ""}</div><div class="feature-title-row"><h3 title="${escapeHtml(feature.title)}">${escapeHtml(feature.title)}</h3>${priorityBadge(featurePriority(feature))}</div><div class="phase" title="${escapeHtml(feature.phase)}">${escapeHtml(feature.kind === "program" ? "Program" : feature.programId ? `Program / ${roadmapState.features.find(item => item.id === feature.programId)?.title || feature.programId}` : feature.phase || "Unphased")}</div></div></div><p class="summary">${escapeHtml(feature.summary)}</p><div class="card-iteration-slot">${renderIterationSummary(feature.iterations || feature.currentIteration)}</div><div class="feature-stage">${escapeHtml(feature.currentStage || "Not started")}</div>${feature.kind === "program" ? `<div class="progress-wrap program-card-counts">${feature.programSummary?.total || 0} features / ${feature.programSummary?.active || 0} active / ${feature.programSummary?.shipped || 0} shipped<br>${feature.programSummary?.needsAttention || 0} need attention</div>` : `<div class="progress-wrap"><div class="progress-label"><span>Feature progress</span><span>${progress}%</span></div><div class="progress" role="progressbar" aria-label="${escapeHtml(feature.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width: ${progress}%"></span></div></div>`}<div class="feature-footer"><span class="updated">Updated ${escapeHtml(feature.updatedAt || "unknown")}</span>${attentionBadge}</div></article>`;
+      }
+      function openBusRequestOverlay(sourceFeatureId = "", targetFeatureId = "__project__") {
+         busRequestSourceFeatureId = sourceFeatureId || "";
+         const targetSelect = busRequestFormEl?.querySelector("[name=targetFeatureId]");
+         if (!busRequestFormEl || !targetSelect) return;
+         targetSelect.innerHTML = `<option value="__project__">Project-wide</option>${roadmapState.features.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`).join("")}`;
+         targetSelect.value = targetFeatureId || "__project__";
+         busRequestFormEl.reset();
+         targetSelect.value = targetFeatureId || "__project__";
+         busRequestOverlayEl.hidden = false; busRequestOverlayEl.classList.remove("is-open"); busRequestOverlayEl.getBoundingClientRect(); busRequestOverlayEl.classList.add("is-open");
+         busRequestFormEl.querySelector("[name=title]")?.focus();
+       }
+       function closeBusRequestOverlay() { if (!busRequestOverlayEl || busRequestOverlayEl.hidden) return; busRequestOverlayEl.classList.remove("is-open"); const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180; window.setTimeout(() => { if (!busRequestOverlayEl.classList.contains("is-open")) busRequestOverlayEl.hidden = true; }, delay); }
+       async function submitBusRequest(event) { event.preventDefault(); const body = new FormData(busRequestFormEl); const targetFeatureId = String(body.get("targetFeatureId") || "__project__"); const title = String(body.get("title") || "").trim(); const requestBody = String(body.get("body") || "").trim(); const priority = String(body.get("priority") || "normal"); if (!title) return; try { await mutateRoadmap("/api/roadmap/bus", { method: "POST", body: JSON.stringify({ title, body: requestBody, targetFeatureId, ...(busRequestSourceFeatureId ? { sourceFeatureId: busRequestSourceFeatureId } : {}), priority, authorType: "human" }) }); closeBusRequestOverlay(); await refreshRoadmapView(); } catch (error) { window.alert(error.message || "Could not create request"); } }
+       function bindHomepageBusActions() {
+        roadmapEl.querySelectorAll("[data-open-bus-request]").forEach(button => button.addEventListener("click", () => openBusRequestOverlay()));
+        roadmapEl.querySelectorAll("[data-toggle-bus-panel]").forEach(button => button.addEventListener("click", () => { const body = roadmapEl.querySelector("[data-bus-panel-body]"); const expanded = button.getAttribute("aria-expanded") === "true"; button.setAttribute("aria-expanded", String(!expanded)); button.textContent = expanded ? "Show" : "Hide"; if (body) body.hidden = expanded; }));
+        roadmapEl.querySelectorAll("[data-bus-action]").forEach(button => button.addEventListener("click", async () => {
+          try {
+            await mutateRoadmap(`/api/roadmap/bus/${encodeURIComponent(button.dataset.busId)}`, { method: "PATCH", body: JSON.stringify({ status: button.dataset.busAction }) });
+            await refreshRoadmapView();
+          } catch (error) {
+            window.alert(error.message || "Could not update request");
+          }
+        }));
+      }
+      function newGraphSelection(project = null) {
+        return { project, node:null, edge:null, filter:'', reportId:'', report:null, error:'', open:false, camera:null, locateId:null, focusIds:null, listOpen:false, diagnosticsOpen:false };
+      }
+      function groupModuleEdges(edges) {
+        const groups=new Map();
+        for (const edge of edges) {
+          const key=JSON.stringify([edge.consumerModuleId,edge.providerModuleId]);
+          if (!groups.has(key)) groups.set(key,{consumer:edge.consumerModuleId,provider:edge.providerModuleId,edges:[]});
+          groups.get(key).edges.push(edge);
+        }
+        return [...groups.values()].sort((a,b)=>a.consumer.localeCompare(b.consumer)||a.provider.localeCompare(b.provider));
+      }
+      let graphSelection = newGraphSelection();
+      let graphClient = null, graphLoad = null, graphMountVersion = 0, graphLoadAttempt = 0;
+      function loadGraphCanvas() {
+        if (!graphLoad) {
+          const cssReady = document.querySelector('[data-graph-styles]') ? Promise.resolve() : new Promise((resolve,reject)=>{
+            const css=document.createElement('link');css.rel='stylesheet';css.href='/roadmap-assets/canvas.css';css.dataset.graphStyles='';
+            css.onload=resolve;css.onerror=()=>{css.remove();reject(new Error('Canvas stylesheet could not load.'));};document.head.append(css);
+          });
+          graphLoad=Promise.all([import('/roadmap-assets/canvas.js?attempt='+ ++graphLoadAttempt),cssReady]).then(([module])=>module).catch(error=>{graphLoad=null;throw error;});
+        }
+        return graphLoad;
+      }
+      let graphRequest = 0;
+      function renderModuleGraph(data) {
+        const graph = data.moduleGraph;
+        if (!graph) return '<section class="module-graph"><h2>Module dependencies</h2><p>' + (sourceMode === 'api' ? 'Graph unavailable. The module API could not be loaded.' : 'Open Roadmap Studio to explore canonical module declarations.') + '</p></section>';
+        if (graphSelection.project !== graph.projectId) { graphRequest++; graphSelection = newGraphSelection(graph.projectId); }
+        const s = graphSelection, h = escapeHtml;
+        const findings = s.report?.brief?.findings || [];
+        const nodes = graph.nodes.filter(n => (n.id + ' ' + n.title + ' ' + n.responsibility).toLowerCase().includes(s.filter.toLowerCase()));
+        const allIds=[...new Set([...graph.nodes.map(n=>n.id),...graph.edges.flatMap(e=>[e.consumerModuleId,e.providerModuleId])])];
+        const ids = allIds.filter(id => !s.focusIds || s.focusIds.includes(id));
+        const visible = new Set(ids), matches = new Set(s.filter ? nodes.map(n => n.id) : []);
+        const edges = graph.edges.filter(e => visible.has(e.consumerModuleId) && visible.has(e.providerModuleId));
+        const links = groupModuleEdges(edges);
+        const related = e => findings.filter(f => f.moduleId === e.consumerModuleId && f.providerModuleId === e.providerModuleId && (!f.dependencyId || f.dependencyId === e.dependencyId));
+        const describe = value => '<pre>' + h(JSON.stringify(value,null,2)) + '</pre>';
+        const edge = graph.edges.find(e => e.id === s.edge), node = graph.nodes.find(n => n.id === s.node);
+        const missingNode = s.node && !node && allIds.includes(s.node);
+        let detail = '<p>Select a module or dependency to inspect its declaration.</p>';
+        if (missingNode) detail = '<h3>'+h(s.node)+'</h3><p class="graph-states">Missing provider declaration</p><p>This provider is referenced by a consumer but has no canonical module declaration.</p><h4>Consumers</h4>'+describe(graph.edges.filter(e => e.providerModuleId === s.node));
+        if (edge) detail = '<h3>' + h(edge.consumerModuleId) + ' &rarr; ' + h(edge.providerModuleId) + '</h3><p>' + h(edge.reason) + '</p><p class="graph-states">' + h(edge.states.join(' / ') || 'Reviewed declaration; checkout not verified') + '</p><h4>Consumer assumption and provider contract</h4>' + describe(edge) + '<h4>Advisory findings and reason chains</h4>' + describe(related(edge));
+        else if (node) detail = '<h3>' + h(node.title) + '</h3><p>' + h(node.responsibility) + '</p><p class="graph-states">' + h([node.lifecycle,...node.states].join(' / ')) + '</p><h4>Canonical declaration</h4>' + describe(node) + '<h4>Consumers</h4>' + describe(graph.edges.filter(e => e.providerModuleId === node.id).map(e => ({moduleId:e.consumerModuleId,dependencyId:e.dependencyId,reason:e.reason}))) + '<h4>Advisory findings</h4>' + describe(findings.filter(f => f.moduleId === node.id || f.providerModuleId === node.id));
+        const status = s.error || (s.report ? 'Historical advisory report / source ' + s.report.input.revision + ' / declarations ' + s.report.declarationsRevision + ' / ' + (s.report.declarationsRevision === graph.declarationsRevision ? 'declarations match' : 'STALE declarations') + '. Current checkout not verified.' : s.reportId ? 'Loading advisory report...' : data.moduleAnalyses === null ? 'Report list unavailable.' : 'No advisory overlay selected.');
+        const selectedLink=links.find(link=>link.edges.some(e=>e.id===s.edge));
+        if(selectedLink?.edges.length>1) detail=`<h3>${selectedLink.edges.length} declared dependencies</h3><p>One connection groups this consumer/provider pair. Select a contract to inspect its original declaration.</p><div class="graph-contract-list">${selectedLink.edges.map(e=>`<button data-graph-edge="${h(e.id)}" aria-pressed="${s.edge===e.id}">${h(e.contractId)} / ${h(e.dependencyId)}</button>`).join('')}</div>`+detail;
+        const list = graph.nodes.filter(n => visible.has(n.id)).map(n => '<button data-graph-node="'+h(n.id)+'" aria-pressed="'+(s.node===n.id)+'">'+h(n.title)+' ('+h(n.id)+') / '+n.consumerCount+' consumers</button>').join('') + edges.map(e => '<button data-graph-edge="'+h(e.id)+'" aria-pressed="'+(s.edge===e.id)+'">'+h(e.consumerModuleId)+' &rarr; '+h(e.providerModuleId)+' / '+h(e.contractId)+'<span class="graph-states"> '+h(e.states.join(' / '))+'</span></button>').join('');
+        return `<section class="module-graph" aria-labelledby="module-graph-title">
+          <div class="graph-summary"><h2 id="module-graph-title">Module dependencies</h2><p>Declared-only / ${graph.nodes.length} modules / ${graph.edges.length} assumptions</p><button data-graph-open>View full graph</button></div>
+          <dialog class="graph-workspace" aria-labelledby="graph-workspace-title">
+            <header class="graph-heading"><h2 id="graph-workspace-title">Module dependencies</h2><button data-graph-close>Close</button></header>
+            <div class="graph-controls"><label>Find module<input data-graph-filter type="search" value="${h(s.filter)}"></label><label>Advisory report<select data-graph-report><option value="">No report overlay</option>${(data.moduleAnalyses || []).map(r=>`<option value="${h(r.id)}" ${s.reportId===r.id?'selected':''}>${h(r.id)} (${h(r.createdAt)})</option>`).join('')}</select></label></div>
+            <div class="graph-toolbar"><button data-graph-overview aria-pressed="${!s.focusIds}">Overview</button><button data-graph-focus ${!s.node?'disabled':''} aria-pressed="${!!s.focusIds}">Focus selected</button><button data-graph-expand ${!s.focusIds?'disabled':''}>Expand neighbors</button><button data-graph-zoom-out aria-label="Zoom out">−</button><output data-graph-scale aria-label="Zoom level">100%</output><button data-graph-zoom-in aria-label="Zoom in">+</button><button data-graph-fit>Fit graph</button></div>
+            <p data-graph-counts role="status">Showing ${ids.length}/${allIds.length} nodes · ${edges.length}/${graph.edges.length} dependencies in ${links.length} connections${s.filter ? ` · ${matches.size} search matches` : ''} · ○ consumer → ● provider</p>
+            <details class="graph-meta" ${s.diagnosticsOpen?'open':''}><summary>Declared-only coverage · diagnostics (${graph.diagnostics.length})</summary><p>Missing edges do not establish independence. Evidence consistency does not verify this checkout. Checks are recommendations only. Dashed nodes belong to a cycle. Connections group consumer/provider pairs; badges count their original dependencies. Hollow ports are consumers; filled ports are providers.</p>${describe({declarationsRevision:graph.declarationsRevision,diagnostics:graph.diagnostics})}</details>
+            <p data-graph-report-status role="status">${h(status)}</p>
+            ${graph.nodes.length ? `<div class="graph-layout"><div class="graph-canvas" role="region" aria-label="Dependency diagram. Drag to pan, scroll to zoom; use plus, minus, arrows or zero to fit." tabindex="0"><p role="status">Loading graph canvas...</p></div>${node || edge || missingNode ? `<aside class="graph-detail" aria-label="Declaration details"><button data-graph-dismiss aria-label="Close declaration details">Close</button>${detail}</aside>` : ''}</div><details class="graph-list" ${s.listOpen?'open':''}><summary>Accessible module and dependency list</summary><div class="graph-relations">${list}</div></details><p>Drag to pan · Scroll to zoom · + / − to zoom · Arrow keys to pan · 0 to fit</p>` : '<p>No module declarations yet. Agents can register long-lived modules through the module API or MCP.</p>'}
+          </dialog></section>`;
+      }
+      function bindModuleGraph() {
+        graphMountVersion++; graphClient?.destroy(); graphClient=null;
+        const redraw = () => { graphClient?.destroy(); graphClient=null; const old=roadmapEl.querySelector('.module-graph'); if (!old) return; old.outerHTML=renderModuleGraph(roadmapState.data); bindModuleGraph(); };
+        const section = roadmapEl.querySelector('.module-graph'), dialog = section?.querySelector('dialog');
+        if (!dialog) return;
+        const s = graphSelection, canvas = dialog.querySelector('.graph-canvas');
+        const close = () => { s.open=false; graphMountVersion++; graphClient?.destroy(); graphClient=null; dialog.close(); section.querySelector('[data-graph-open]')?.focus({preventScroll:true}); };
+        section.querySelector('[data-graph-open]').addEventListener('click', () => { s.open=true; dialog.showModal(); mountCanvas(); });
+        dialog.querySelector('[data-graph-close]').addEventListener('click', close);
+        dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+        dialog.addEventListener('keydown', event => {
+          if (event.key==='Escape') { event.preventDefault(); event.stopPropagation(); close(); }
+          if (event.key==='Tab') {
+            const stops=[...dialog.querySelectorAll('button:not([disabled]),input,select,summary,[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length&&(!el.closest('details:not([open])')||el.tagName==='SUMMARY'));
+            const first=stops[0],last=stops.at(-1);
+            if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus({preventScroll:true});}
+            else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus({preventScroll:true});}
+          }
+        });
+        dialog.addEventListener('close', () => { s.open=false; });
+        dialog.querySelector('.graph-list')?.addEventListener('toggle', event => { s.listOpen=event.target.open; });
+        dialog.querySelector('.graph-meta')?.addEventListener('toggle', event => { s.diagnosticsOpen=event.target.open; });
+        dialog.querySelector('[data-graph-dismiss]')?.addEventListener('click', () => { s.node=null; s.edge=null; redraw(); roadmapEl.querySelector('.graph-canvas')?.focus(); });
+        async function mountCanvas() {
+          if (!canvas) return;
+          const mountVersion=++graphMountVersion;
+          try {
+            const {mountGraph}=await loadGraphCanvas();
+            if (!s.open || !canvas.isConnected || mountVersion!==graphMountVersion) return;
+            graphClient?.destroy();
+            canvas.replaceChildren();
+            const graph=roadmapState.data.moduleGraph, findings=s.report?.brief?.findings || [];
+            graphClient=mountGraph(canvas, {
+              graph, node:s.node, edge:s.edge, filter:s.filter, focusIds:s.focusIds, camera:s.camera, locateId:s.locateId,
+              affected:findings.flatMap(f=>[f.moduleId,f.providerModuleId,...(f.chains||[]).flat()]),
+              affectedEdges:graph.edges.filter(e=>findings.some(f=>f.moduleId===e.consumerModuleId && f.providerModuleId===e.providerModuleId && (!f.dependencyId||f.dependencyId===e.dependencyId))).map(e=>e.id),
+              onCamera(camera) { s.camera=camera; dialog.querySelector('[data-graph-scale]').textContent=Math.round(camera.scale*100)+'%'; },
+              onSelect(node,edge) {
+                s.node=node;s.edge=edge;redraw();
+                requestAnimationFrame(()=>roadmapEl.querySelector('.graph-detail [data-graph-dismiss]')?.focus({preventScroll:true}));
+              }
+            });
+            s.locateId=null;
+          } catch(error) { if(canvas.isConnected) { canvas.replaceChildren(); const message=document.createElement('p');message.setAttribute('role','alert');message.textContent='Graph canvas could not load. Close and reopen to retry. '+error.message;canvas.append(message); } }
+        }
+        const fit=()=>graphClient?.fit();
+        function neighborhood(seeds) {
+          const ids=new Set(seeds);
+          for (const e of roadmapState.data.moduleGraph.edges) if (seeds.includes(e.consumerModuleId) || seeds.includes(e.providerModuleId)) { ids.add(e.consumerModuleId); ids.add(e.providerModuleId); }
+          return [...ids];
+        }
+        dialog.querySelector('[data-graph-fit]').addEventListener('click', fit);
+        dialog.querySelector('[data-graph-zoom-in]').addEventListener('click', () => { if (canvas) graphClient?.zoom(1.2); });
+        dialog.querySelector('[data-graph-zoom-out]').addEventListener('click', () => { if (canvas) graphClient?.zoom(1/1.2); });
+        dialog.querySelector('[data-graph-overview]').addEventListener('click', () => { s.focusIds=null; s.camera=null; redraw(); roadmapEl.querySelector('[data-graph-overview]')?.focus(); });
+        dialog.querySelector('[data-graph-focus]').addEventListener('click', () => { s.focusIds=neighborhood([s.node]); s.camera=null; redraw(); roadmapEl.querySelector('[data-graph-focus]')?.focus(); });
+        dialog.querySelector('[data-graph-expand]').addEventListener('click', () => { s.focusIds=neighborhood(s.focusIds); s.camera=null; redraw(); roadmapEl.querySelector('[data-graph-expand]')?.focus(); });
+        if (s.open) { dialog.showModal(); mountCanvas(); }
+        roadmapEl.querySelectorAll('[data-graph-node],[data-graph-edge]').forEach(button => {
+          const select = () => { graphSelection.node=button.dataset.graphNode || null; graphSelection.edge=button.dataset.graphEdge || null; const attr=button.hasAttribute('data-graph-node')?'data-graph-node':'data-graph-edge', value=button.getAttribute(attr), fromList=!!button.closest('.graph-relations'); redraw(); [...roadmapEl.querySelectorAll('['+attr+']')].find(el=>el.getAttribute(attr)===value && !!el.closest('.graph-relations')===fromList)?.focus({preventScroll:true}); };
+          button.addEventListener('click',select);
+          if (button.tagName.toLowerCase()!=='button') button.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}});
+        });
+        roadmapEl.querySelector('[data-graph-filter]')?.addEventListener('input',event=>{
+          const position=event.target.selectionStart; s.filter=event.target.value;
+          const match=roadmapState.data.moduleGraph.nodes.find(n=>(n.id+' '+n.title+' '+n.responsibility).toLowerCase().includes(s.filter.toLowerCase()));
+          s.locateId=s.filter&&match ? match.id : null;
+          if (s.filter && match && canvas) { if (s.focusIds && !s.focusIds.includes(match.id)) s.focusIds=null; }
+          redraw(); const input=roadmapEl.querySelector('[data-graph-filter]'); input.focus(); input.setSelectionRange(position,position);
+        });
+        roadmapEl.querySelector('[data-graph-report]')?.addEventListener('change',async event=>{
+          const id=event.target.value, request=++graphRequest, project=currentProjectId;
+          graphSelection.reportId=id;graphSelection.report=null;graphSelection.error='';redraw();if(!id)return;
+          try { const url=new URL('/api/roadmap/module-analyses/'+encodeURIComponent(id),location.href);if(project)url.searchParams.set('project',project);const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('Report could not be loaded.');const report=await response.json();if(request!==graphRequest||project!==currentProjectId)return;graphSelection.report=report; }
+          catch(error){if(request!==graphRequest||project!==currentProjectId)return;graphSelection.error=error.message;}
+          redraw();
+        });
+      }
+      function categoryPreferences() {
+        try { const value = JSON.parse(localStorage.getItem('roadmap-categories:' + currentProjectId) || '{}'); return { group: value.group === 'status' ? 'status' : 'category', status: typeof value.status === 'string' ? value.status : '', collapsed: Array.isArray(value.collapsed) ? value.collapsed : [] }; }
+        catch { return { group: 'category', status: '', collapsed: [] }; }
+      }
+      function saveCategoryPreferences(value) {
+        try { localStorage.setItem('roadmap-categories:' + currentProjectId, JSON.stringify(value)); } catch { /* Browsing still works without storage. */ }
+      }
+      function categoryOptions(selected = '') {
+        return `<option value="">Uncategorized</option>${(roadmapState.data.categories || []).map(item => `<option value="${escapeHtml(item.id)}" ${item.id === selected ? 'selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}`;
+      }
+      function renderCategoryDetail(full) {
+        const name = (roadmapState.data.categories || []).find(item => item.id === full.categoryId)?.name || 'Uncategorized';
+        return `<section class="workspace-section"><h4>Category</h4>${sourceMode === 'api' && roadmapState.data.categoryRevision ? `<form class="organization-form" data-feature-category><label>Primary category<select class="review-select" name="categoryId">${categoryOptions(full.categoryId)}</select></label><button type="submit" class="review-button">Save category</button><p role="status"></p></form>` : `<p>${escapeHtml(name)}</p>`}</section>`;
+      }
+      function bindCategoryDetail(full) {
+        const form = workspaceContentEl.querySelector('[data-feature-category]');
+        form?.addEventListener('submit', async event => {
+          event.preventDefault(); const button = form.querySelector('button'); button.disabled = true;
+          const project = currentProjectId;
+          try {
+            await mutateRoadmap(`/api/roadmap/features/${encodeURIComponent(full.id)}`, { method: 'PATCH', headers: { 'If-Match': full._revision }, body: JSON.stringify({ categoryId: new FormData(form).get('categoryId') || null }) });
+            if (project !== currentProjectId) return;
+            await refreshRoadmapView();
+            if (project === currentProjectId && activeFeatureId === full.id) await openWorkspace(roadmapState.features.find(item => item.id === full.id) || full, workspaceTrigger);
+          } catch (error) { form.querySelector('[role=status]').textContent = error.message; }
+          finally { button.disabled = false; }
+        });
+      }
+      function renderCategoryToolbar(data, features, order) {
+        const prefs = categoryPreferences(), categories = data.categories || [];
+        return `<div class="category-toolbar"><label>Group by <select class="review-select" data-category-group><option value="category" ${prefs.group === 'category' ? 'selected' : ''}>Category</option><option value="status" ${prefs.group === 'status' ? 'selected' : ''}>Status</option></select></label><label>Status <select class="review-select" data-category-status><option value="">All statuses</option>${order.map(status => `<option value="${escapeHtml(status)}" ${prefs.status === status ? 'selected' : ''}>${escapeHtml(statusLabels[status] || status)}</option>`).join('')}</select></label></div>${sourceMode === 'api' && data.categoryRevision ? `<details class="category-manager"><summary>Manage categories and batch assignment</summary><p class="topbar-note">One primary category per feature. Categories group work; Programs describe shared goals. Deleting a category moves its features to Uncategorized, including archived features.</p><div class="category-editor">${categories.map((item, index) => `<form data-category-edit="${escapeHtml(item.id)}" class="category-row"><label>Name<input class="review-input" name="name" value="${escapeHtml(item.name)}" maxlength="80" required></label><button class="review-button" type="submit">Rename</button><button class="review-button" type="button" data-category-move="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${escapeHtml(item.name)} up">Up</button><button class="review-button" type="button" data-category-move="1" ${index === categories.length - 1 ? 'disabled' : ''} aria-label="Move ${escapeHtml(item.name)} down">Down</button><button class="review-button" type="button" data-category-delete>Delete</button></form>`).join('')}</div><form data-category-create class="category-row"><label>Stable ID<input class="review-input" name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="100" placeholder="ui-interaction" required></label><label>Name<input class="review-input" name="name" maxlength="80" required></label><button class="review-button" type="submit">Create category</button></form><form data-category-batch><fieldset><legend>Batch assign features</legend><div class="category-selection">${features.map(feature => `<label><input type="checkbox" name="featureId" value="${escapeHtml(feature.id)}"> <span>${escapeHtml(feature.title)} <small>${escapeHtml(categories.find(item => item.id === feature.categoryId)?.name || 'Uncategorized')}</small></span></label>`).join('')}</div><div class="category-row"><label>Assign to<select class="review-select" name="categoryId">${categoryOptions()}</select></label><button class="review-button" type="submit">Assign selected</button></div></fieldset></form><p data-category-feedback role="status"></p></details>` : ''}`;
+      }
+      function bindCategoryControls() {
+        for (const [selector, key] of [['[data-category-group]', 'group'], ['[data-category-status]', 'status']]) {
+          roadmapEl.querySelector(selector)?.addEventListener('change', event => { const prefs = categoryPreferences(); prefs[key] = event.target.value; saveCategoryPreferences(prefs); renderRoadmap(roadmapState.data); roadmapEl.querySelector(selector)?.focus(); });
+        }
+        const projectAtBind = currentProjectId;
+        roadmapEl.querySelectorAll('[data-category-lane]').forEach(lane => {
+          const remember = open => {
+            if (!lane.isConnected || projectAtBind !== currentProjectId) return;
+            const prefs = categoryPreferences(), id = lane.dataset.categoryLane;
+            prefs.collapsed = prefs.collapsed.filter(item => item !== id); if (!open) prefs.collapsed.push(id); saveCategoryPreferences(prefs);
+          };
+          // Native toggle events are queued. Persist clicks immediately so a
+          // subsequent filter change or reload cannot lose the latest choice.
+          lane.querySelector('summary').addEventListener('click', () => remember(!lane.open));
+          lane.addEventListener('toggle', () => remember(lane.open));
+        });
+        const manager = roadmapEl.querySelector('.category-manager'); if (!manager) return;
+        let saving = false;
+        const run = async operation => {
+          if (saving) return; saving = true;
+          const project = currentProjectId, feedback = manager.querySelector('[data-category-feedback]');
+          const buttons = [...manager.querySelectorAll('button')].map(button => [button, button.disabled]);
+          feedback.textContent = 'Saving...'; buttons.forEach(([button]) => button.disabled = true);
+          try {
+            await operation();
+            if (project !== currentProjectId) return;
+            await refreshRoadmapView();
+            if (project !== currentProjectId) return;
+            const next = roadmapEl.querySelector('.category-manager'); if (next) { next.open = true; next.querySelector('[data-category-feedback]').textContent = 'Saved.'; }
+          } catch (error) { feedback.textContent = error.message + ' Close this panel and reload before retrying a conflict.'; }
+          finally { saving = false; buttons.forEach(([button, disabled]) => button.disabled = disabled); }
+        };
+        const replace = items => mutateRoadmap('/api/roadmap/categories', { method: 'PUT', headers: { 'If-Match': roadmapState.data.categoryRevision }, body: JSON.stringify({ items }) });
+        manager.querySelector('[data-category-create]').addEventListener('submit', event => {
+          event.preventDefault(); const values = Object.fromEntries(new FormData(event.target));
+          run(() => replace([...(roadmapState.data.categories || []), { id: values.id, name: values.name.trim() }]));
+        });
+        manager.querySelectorAll('[data-category-edit]').forEach(form => {
+          const id = form.dataset.categoryEdit;
+          form.addEventListener('submit', event => { event.preventDefault(); const name = String(new FormData(form).get('name')).trim(); run(() => replace(roadmapState.data.categories.map(item => item.id === id ? { ...item, name } : item))); });
+          form.querySelectorAll('[data-category-move]').forEach(button => button.addEventListener('click', () => {
+            const items = [...roadmapState.data.categories], index = items.findIndex(item => item.id === id), target = index + Number(button.dataset.categoryMove);
+            if (target < 0 || target >= items.length) return;
+            [items[index], items[target]] = [items[target], items[index]]; run(() => replace(items));
+          }));
+          form.querySelector('[data-category-delete]').addEventListener('click', () => { if (window.confirm('Delete this category and move all its features to Uncategorized?')) run(() => replace(roadmapState.data.categories.filter(item => item.id !== id))); });
+        });
+        manager.querySelector('[data-category-batch]').addEventListener('submit', event => {
+          event.preventDefault(); const values = new FormData(event.target), ids = values.getAll('featureId');
+          if (!ids.length) { manager.querySelector('[data-category-feedback]').textContent = 'Select at least one feature.'; return; }
+          const assignments = ids.map(featureId => ({ featureId, categoryId: values.get('categoryId') || null, revision: roadmapState.data.categoryFeatureRevisions[featureId] }));
+          run(() => mutateRoadmap('/api/roadmap/categories/assign', { method: 'POST', body: JSON.stringify({ assignments }) }));
+        });
+      }
+      function renderFeatureGroups(data, features, attentions, threads, order) {
+        const prefs = categoryPreferences(), filtered = features.filter(item => !prefs.status || item.status === prefs.status);
+        const groups = prefs.group === 'status' ? order.map(status => ({ id: status, name: statusLabels[status] || status, description: statusDescriptions[status] || '', features: sortFeaturesByRecentUpdate(filtered.filter(item => item.status === status)) })) : [...(data.categories || []), { id: '', name: 'Uncategorized' }].map(category => ({ ...category, features: sortFeaturesByRecentUpdate(filtered.filter(item => (item.categoryId || '') === category.id)).sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)) }));
+        const rendered = groups.filter(group => group.features.length).map(group => {
+          const content = `<div class="cards">${group.features.map(feature => renderFeature(feature, attentions, threads)).join('')}</div>`;
+          if (prefs.group === 'category') return `<details class="lane category-lane" data-category-lane="${escapeHtml(group.id)}" ${prefs.collapsed.includes(group.id) ? '' : 'open'}><summary class="lane-header"><h2 class="lane-title">${escapeHtml(group.name)}</h2><span class="count">${group.features.length} tracks</span></summary>${content}</details>`;
+          return `<section class="lane" aria-labelledby="lane-${escapeHtml(group.id)}"><div class="lane-header"><div><h2 id="lane-${escapeHtml(group.id)}" class="lane-title">${escapeHtml(group.name)}</h2><p class="lane-desc">${escapeHtml(group.description)}</p></div><div class="count">${group.features.length} tracks</div></div>${content}</section>`;
+        }).join('');
+        return rendered || '<p class="empty">No features match this status.</p>';
+      }
+      function renderRoadmap(data) {
+        const attentions = Array.isArray(data.attentions) ? data.attentions : [];
+        const threads = Array.isArray(data.threads) ? data.threads : [];
+        const order = data.statusOrder || Object.keys(statusLabels);
+        const features = (Array.isArray(data.features) ? data.features : []).filter(feature => !feature.archivedAt);
+        roadmapState = { data, features, bus: Array.isArray(data.bus) ? data.bus : [] };
+        const byId = new Map(features.map(feature => [feature.id, feature]));
+        metaEl.innerHTML = `<span class="meta-pill">Updated ${escapeHtml(data.updatedAt || "unknown")}</span><span class="meta-pill">${features.length} feature tracks</span><span class="meta-pill">Feature folders are the source</span>`;
+        roadmapEl.innerHTML = (sourceMode === "api" ? `<div class="organization-toolbar">${organizationCreateForm("program")}</div>` : "") + renderModuleGraph(data) + renderHandoffPanel(data.handoffs) + renderAttentionPanel(attentions) + renderBusPanel(roadmapState.bus, features) + renderCategoryToolbar(data, features, order) + renderFeatureGroups(data, features, attentions, threads, order);
+        bindCategoryControls();
+        bindOrganizationControls(roadmapEl);
+        bindHomepageBusActions();
+        bindModuleGraph();
+        roadmapEl.querySelectorAll("article[data-feature-id]").forEach(card => {
+          const open = () => { const feature = byId.get(card.dataset.featureId); if (feature) openWorkspace(feature, card); };
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+          });
+        });
+      }
+      function syncProjectUrl() {
+        const url = new URL(window.location.href);
+        if (currentProjectId) url.searchParams.set("project", currentProjectId);
+        else url.searchParams.delete("project");
+        window.history.replaceState({}, "", url);
+      }
+      function renderProjectContext(projects) {
+        registeredProjects = Array.isArray(projects) ? projects : [];
+        if (sourceMode !== "api" || !registeredProjects.length) { projectContextEl.hidden = true; renderProjectDock(); return; }
+        if (!registeredProjects.some(project => project.id === currentProjectId)) currentProjectId = registeredProjects[0].id;
+        const current = registeredProjects.find(project => project.id === currentProjectId) || registeredProjects[0];
+        currentProjectId = current.id;
+        projectNavEl.innerHTML = registeredProjects.map(project => `<button type="button" class="project-nav-item" data-project-id="${escapeHtml(project.id)}" aria-current="${project.id === currentProjectId ? "page" : "false"}">${escapeHtml(project.name)}</button>`).join("");
+        projectContextNameEl.textContent = current.name;
+        projectContextPathEl.textContent = current.projectRoot || "Local project";
+        projectEyebrowEl.textContent = current.header?.eyebrow || "Roadmap";
+        projectTitleEl.textContent = current.header?.title || `What is becoming next in ${current.name}.`;
+        projectLedeEl.textContent = current.header?.lede || `A readable view of the work shaping ${current.name}.`;
+        projectContextEl.hidden = registeredProjects.length <= 1;
+        renderProjectDock();
+        syncProjectUrl();
+      }
+      function renderProjectDock() {
+        const available = sourceMode === 'api' && registeredProjects.length > 1;
+        projectDockEl.hidden = !available;
+        document.body.classList.toggle('has-project-rail', available);
+        const current = registeredProjects.find(project => project.id === currentProjectId);
+        projectDockToggleEl.querySelector('span').textContent = current?.name || 'Switch project';
+        projectDockToggleEl.setAttribute('aria-label', `Switch project, current project: ${current?.name || 'unknown'}`);
+        // Preserve the buttons across selection changes so keyboard focus and
+        // pointer operation survive an asynchronous project switch.
+        const buttons = [...projectDockNavEl.querySelectorAll('[data-project-id]')];
+        if (buttons.length !== registeredProjects.length || buttons.some((button, index) => button.dataset.projectId !== registeredProjects[index].id)) {
+          projectDockNavEl.innerHTML = registeredProjects.map(project => `<button class="project-dock-item" type="button" data-project-id="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.name)}"><span>${escapeHtml(project.name)}</span><small>${escapeHtml(project.projectRoot || 'Local project')}</small></button>`).join('');
+        }
+        projectDockNavEl.querySelectorAll('[data-project-id]').forEach(button => button.setAttribute('aria-current', button.dataset.projectId === currentProjectId ? 'page' : 'false'));
+        if (!available) { projectDockAway = false; closeProjectChooser(); }
+        updateProjectDock();
+      }
+      function hideProjectDockTip() {
+        projectDockTipEl.hidden = true;
+        projectDockNavEl.querySelectorAll('[aria-describedby]').forEach(button => button.removeAttribute('aria-describedby'));
+      }
+      function showProjectDockTip(button) {
+        const project = registeredProjects.find(item => item.id === button?.dataset.projectId);
+        if (!project || projectDockSurfaceEl.inert || !projectDockDesktop.matches) return;
+        hideProjectDockTip();
+        projectDockTipEl.innerHTML = `<strong>${escapeHtml(project.name)}</strong><span>${escapeHtml(project.projectRoot || 'Local project')}</span>`;
+        projectDockTipEl.hidden = false;
+        button.setAttribute('aria-describedby', 'project-dock-tip');
+        const rect = button.getBoundingClientRect(), tip = projectDockTipEl.getBoundingClientRect();
+        const left = rect.right + 12;
+        const top = rect.top;
+        projectDockTipEl.style.left = `${Math.max(8, Math.min(left, innerWidth - tip.width - 8))}px`;
+        projectDockTipEl.style.top = `${Math.max(8, Math.min(top, innerHeight - tip.height - 8))}px`;
+      }
+      function closeProjectChooser(restoreFocus = false) {
+        if (restoreFocus) projectDockToggleEl.focus({ preventScroll:true });
+        projectDockEl.classList.remove('is-expanded');
+        projectDockToggleEl.setAttribute('aria-expanded', 'false');
+        projectDockNavEl.inert = !projectDockDesktop.matches;
+        hideProjectDockTip();
+      }
+      function updateProjectDock() {
+        projectDockFrame = 0;
+        const available = !projectDockEl.hidden && sourceMode === 'api';
+        const blocked = document.body.classList.contains('workspace-open') || !busRequestOverlayEl.hidden || !!document.querySelector('dialog[open]');
+        const bottom = projectNavEl.getBoundingClientRect().bottom;
+        if (available && !projectContextEl.hidden) {
+          if (bottom <= -16) projectDockAway = true;
+          else if (bottom >= 16) projectDockAway = false;
+        } else projectDockAway = false;
+        const engaged = projectDockSurfaceEl.contains(document.activeElement) || projectDockHovered;
+        const active = available && !blocked && (projectDockAway || engaged);
+        projectDockEl.classList.toggle('is-suppressed', blocked);
+        projectDockEl.classList.toggle('is-active', active);
+        projectDockSurfaceEl.inert = !active;
+        projectDockSurfaceEl.setAttribute('aria-hidden', String(!active));
+        if (!active) closeProjectChooser();
+        else projectDockNavEl.inert = !projectDockDesktop.matches && !projectDockEl.classList.contains('is-expanded');
+      }
+      function scheduleProjectDock() {
+        if (!projectDockFrame) projectDockFrame = requestAnimationFrame(updateProjectDock);
+      }
+      window.addEventListener('scroll', scheduleProjectDock, { passive:true });
+      window.addEventListener('resize', () => { hideProjectDockTip(); scheduleProjectDock(); });
+      new ResizeObserver(scheduleProjectDock).observe(projectContextEl);
+      new MutationObserver(scheduleProjectDock).observe(document.body, { attributes:true, attributeFilter:['class'] });
+      new MutationObserver(scheduleProjectDock).observe(busRequestOverlayEl, { attributes:true, attributeFilter:['hidden'] });
+      new MutationObserver(scheduleProjectDock).observe(roadmapEl, { attributes:true, attributeFilter:['open'], subtree:true });
+      projectDockDesktop.addEventListener('change', () => { closeProjectChooser(); scheduleProjectDock(); });
+      projectDockSurfaceEl.addEventListener('pointerenter', () => { if (!projectDockSurfaceEl.inert) projectDockHovered = true; });
+      projectDockSurfaceEl.addEventListener('pointerleave', () => { projectDockHovered = false; hideProjectDockTip(); scheduleProjectDock(); });
+      projectDockSurfaceEl.addEventListener('focusout', () => { hideProjectDockTip(); scheduleProjectDock(); });
+      projectDockNavEl.addEventListener('focusin', event => showProjectDockTip(event.target.closest('[data-project-id]')));
+      projectDockNavEl.addEventListener('pointerover', event => showProjectDockTip(event.target.closest('[data-project-id]')));
+      projectDockNavEl.addEventListener('pointerout', hideProjectDockTip);
+      projectDockNavEl.addEventListener('scroll', hideProjectDockTip, { passive:true });
+      projectDockToggleEl.addEventListener('click', () => {
+        const expanded = projectDockEl.classList.toggle('is-expanded');
+        projectDockToggleEl.setAttribute('aria-expanded', String(expanded));
+        projectDockNavEl.inert = !expanded;
+        if (expanded) projectDockNavEl.querySelector('[aria-current="page"]')?.focus({ preventScroll:true });
+        else hideProjectDockTip();
+      });
+      projectDockEl.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { event.preventDefault(); closeProjectChooser(!projectDockDesktop.matches); }
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!projectDockEl.contains(event.target) && projectDockEl.classList.contains('is-expanded')) { closeProjectChooser(); scheduleProjectDock(); }
+      });
+      async function loadProjects() {
+        try { return await jsonRequest("/api/roadmap/projects"); }
+        catch { return []; }
+      }
+      async function loadApiRoadmap(projectId) {
+        // Capture the project before awaiting so concurrent navigation cannot mix projects.
+        const read = async path => {
+          const url = new URL(path, window.location.href);
+          if (projectId) url.searchParams.set("project", projectId);
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) throw new Error(`Roadmap request failed: ${response.status}`);
+          return response.json();
+        };
+        const [data, threads, bus, moduleGraph, moduleAnalyses] = await Promise.all([read("/api/roadmap"), read("/api/roadmap/threads"), read("/api/roadmap/bus"), read("/api/roadmap/modules/graph?includeArchived=true").catch(() => null), read("/api/roadmap/module-analyses").catch(() => null)]);
+        return { ...data, threads, bus, moduleGraph, moduleAnalyses };
+      }
+      let backgroundRefreshPending = false;
+      async function refreshInBackground() {
+        if (sourceMode !== "api" || document.hidden || backgroundRefreshPending || !roadmapState.data || graphSelection.open || roadmapEl.querySelector(".category-manager[open]")) return;
+        backgroundRefreshPending = true;
+        const projectId = currentProjectId;
+        const previousData = roadmapState.data;
+        try {
+          const data = await loadApiRoadmap(projectId);
+          if (currentProjectId !== projectId || roadmapState.data !== previousData || JSON.stringify(data) === JSON.stringify(previousData)) return;
+          if (graphSelection.open || roadmapEl.querySelector(".category-manager[open]")) return;
+          const expanded = roadmapEl.querySelector("[data-toggle-bus-panel]")?.getAttribute("aria-expanded") === "true";
+          const focusedFeature = document.activeElement?.closest("article[data-feature-id]")?.dataset.featureId;
+          renderRoadmap(data);
+          if (expanded) roadmapEl.querySelector("[data-toggle-bus-panel]")?.click();
+          // Leave open details and unfinished forms intact while updating the overview.
+          if (workspaceTrigger?.dataset.featureId) workspaceTrigger = [...roadmapEl.querySelectorAll("article[data-feature-id]")].find(card => card.dataset.featureId === workspaceTrigger.dataset.featureId) || null;
+          if (focusedFeature) [...roadmapEl.querySelectorAll("article[data-feature-id]")].find(card => card.dataset.featureId === focusedFeature)?.focus({ preventScroll: true });
+        } catch { /* Keep the current view when the local service is temporarily unavailable. */ }
+        finally { backgroundRefreshPending = false; }
+      }
+      window.setInterval(refreshInBackground, 5000);
+      window.addEventListener("focus", refreshInBackground);
+      document.addEventListener("visibilitychange", refreshInBackground);
+      async function loadRoadmap() {
+        try {
+          sourceMode = "api";
+          renderProjectContext(await loadProjects());
+          return await loadApiRoadmap(currentProjectId);
+        }
+        catch (error) {
+          sourceMode = "static";
+          projectContextEl.hidden = true;
+          renderProjectDock();
+          const data = await jsonRequest("./roadmap.json");
+          try { data.attentions = await jsonRequest("./roadmap-attentions.json"); } catch { data.attentions = []; }
+          return data;
+        }
+      }
+      async function switchProject(projectId, fromDock = false) {
+        if (!registeredProjects.some(project => project.id === projectId)) return;
+        if (projectId === currentProjectId) { if (fromDock && !projectDockDesktop.matches) closeProjectChooser(true); return; }
+        currentProjectId = projectId;
+        hideProjectDockTip();
+        if (fromDock && !projectDockDesktop.matches) closeProjectChooser(true);
+        renderProjectContext(registeredProjects);
+        closeWorkspace();
+        roadmapEl.innerHTML = '<p class="empty">Loading project roadmap...</p>';
+        try {
+          const data = await loadApiRoadmap(projectId);
+          if (currentProjectId === projectId) renderRoadmap(data);
+        }
+        catch (error) { if (currentProjectId !== projectId) return; roadmapEl.innerHTML = '<p class="empty">This project roadmap could not be loaded.</p>'; console.error(error); }
+        scheduleProjectDock();
+      }
+      projectNavEl.addEventListener('click', event => { const button = event.target.closest('[data-project-id]'); if (button) switchProject(button.dataset.projectId); });
+      projectDockNavEl.addEventListener('click', event => { const button = event.target.closest('[data-project-id]'); if (button) switchProject(button.dataset.projectId, true); });
       loadRoadmap().then(renderRoadmap).catch(error => {
         roadmapEl.innerHTML = '<p class="empty">Roadmap data could not be loaded. View this page through the local server or a static HTTP server; file:// fetch is not supported.</p>';
         metaEl.innerHTML = '<span class="meta-pill">Roadmap unavailable</span>';

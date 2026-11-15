@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         // crxjs picks up manifest entries; PDF is an explicit extension page.
-        input: { pdf: resolve(process.cwd(), "pdf.html") },
+        input: { pdf: resolve(process.cwd(), "pdf.html"), offscreen: resolve(process.cwd(), "offscreen.html") },
       },
     },
     server: {

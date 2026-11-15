@@ -1,0 +1,13 @@
+{
+  "targetFeatureId": "roadmap-module-contracts",
+  "authorType": "agent",
+  "author": "Codex dependency baseline",
+  "priority": "normal",
+  "title": "MCP work-record schemas disagree with shared domain validation",
+  "body": "During authorized dependency baseline work, create_thread's exposed MCP schema accepts relatedFeatures?: Array<string>, but the shared validator requires relatedFeature objects with featureId/relation/reason (model.ts RoadmapThread and validateThread). Passing ['roadmap-module-dependency-graph', ...] is accepted by the tool schema and returns 'relatedFeature must be an object'. Workaround: create the thread without relatedFeatures; no runtime implementation changes in this task.\n\nAlso inspect create_handoff: the MCP schema exposes verification: Array<string> while RoadmapHandoff/validateHandoff use structured {command,status,exitCode?,note?} records. Recommend aligning create/update_thread and create_handoff MCP shapes with domain records and adding boundary tests that pass valid nonempty relatedFeatures/verification arrays. Keep optimistic revisions and shared validation semantics. Thread created successfully after omitting relatedFeatures: dependency-baseline-20261112.",
+  "schemaVersion": 1,
+  "id": "bus-1794464754541-96682dcf",
+  "status": "open",
+  "createdAt": "2026-11-12",
+  "updatedAt": "2026-11-12"
+}

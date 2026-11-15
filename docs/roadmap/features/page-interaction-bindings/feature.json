@@ -1,0 +1,71 @@
+{
+  "id": "page-interaction-bindings",
+  "title": "Page Interaction Bindings",
+  "status": "ongoing",
+  "phase": "Beta Quality",
+  "progress": 95,
+  "currentStage": "Image entrance visibility maintenance implemented and browser verified; loaded-extension smoke testing pending",
+  "summary": "Provide configurable modifier plus left-click bindings for Lens and Companion entrances, text Create Lens visibility, and independent region selection while preserving quiet page browsing.",
+  "scope": [
+    "Persist page interaction and independent region selection bindings locally and synchronize them across open tabs",
+    "Apply exact modifier matching and click-through to Lens markers, Companion and image/PDF Lens entry points",
+    "Keep native text selection, keyboard access, Composer behavior and ordinary webpage interactions unaffected",
+    "Start region Lens authoring only from the configured modifier plus left-button drag"
+  ],
+  "nextActions": [
+    "Complete loaded-extension smoke testing and PDF browser acceptance"
+  ],
+  "resumePoint": "Image Lens entrance visibility now follows the configured pageInteraction modifiers, including hiding entries on release while leaving active panel/editor controls unaffected. Plain-click and existing hover eligibility are preserved. Extension typecheck, 153 tests and the full image browser acceptance pass using installed Playwright and Chrome. Webpage region browser acceptance previously passed. Loaded-extension smoke testing and PDF browser acceptance remain pending.",
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "outOfScope": [],
+  "stages": [],
+  "links": [],
+  "images": [],
+  "updates": [
+    {
+      "kind": "implementation",
+      "text": "修复 Companion Orb 绕过快捷键绑定的问题：无论面板是否已展开，Orb 都必须匹配当前修饰键绑定才接收鼠标点击；不匹配时保持 pointer-events: none，让普通左键继续操作网页。面板可通过自身关闭按钮或 Escape 关闭。专用浏览器验收、TypeScript 检查和 152 项扩展测试均通过。",
+      "date": "2026-11-04"
+    },
+    {
+      "kind": "scope",
+      "date": "2026-11-05",
+      "text": "Scope expanded and clarified: gate only lumen interaction entrances. Companion checks its configured modifier + left click; text selection remains native while the Create Lens entry is shown only when the configured modifier is active. Select region is excluded from the page gate and will use a separate hold-modifier + left-drag shortcut. Composer and ordinary webpage interactions remain unaffected."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-11-05",
+      "text": "Implemented the expanded interaction boundary. pageInteraction and independent regionSelection bindings are persisted and synchronized through storage; Companion, marker, image and PDF Lens entrances require the configured modifier state plus left click. Native text selection remains available, while Create Lens appears only while pageInteraction is active and disappears on modifier release without clearing the selection. Region authoring now starts only from the region shortcut plus primary left-button drag; releasing the modifier after capture does not cancel the active drag. Composer and ordinary webpage interactions remain outside the gate."
+    },
+    {
+      "kind": "verification",
+      "date": "2026-11-05",
+      "text": "Verification passed: extension TypeScript typecheck, 153 extension tests, interaction-binding integration checks, and region/PDF browser-script syntax checks. Browser acceptance commands for region and PDF could not start because the environment has no playwright-core package and no configured Playwright module/executable; no browser assertion result is available yet."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "修复网页区域框选入口：区域捕获层在快捷键修饰键匹配后覆盖整个视口，网页 adapter 使用 web-page/page-pixels 页面锚点，不再要求起始位置命中文本或媒体元素。框选支持从页面空白处开始、跨越多个元素，以及任意拖动方向；嵌套滚动和已有 element-fraction 锚点兼容逻辑保留。区域与交互绑定单测、扩展 TypeScript 检查、153 项扩展测试和浏览器脚本语法检查通过。浏览器验收因当前环境缺少 playwright-core 尚未执行。"
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "verification",
+      "text": "Region browser acceptance now passes using the existing system Python Playwright JavaScript driver with installed Chrome; no new dependency was installed. Verified whitespace starts without text selection, all four drag directions, cross-element capture, shortcut release during drag, native drag exclusion, publication and restoration, document-scroll projection, and native text selection, with no browser errors. Replaced stale element-relative assertions in the browser script with page-pixel anchor expectations. The previous missing-Playwright environment blocker was an incomplete dependency lookup, not an actual absence of Playwright."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "maintenance",
+      "text": "Added pending image Lens entrance visibility maintenance: image Lens entrance buttons must only appear when the user's configured pageInteraction modifiers match, rather than remaining visible with only click activation gated. With Ctrl + left click configured, hold Ctrl to reveal eligible image buttons and release Ctrl to hide them. Keep existing hover and image eligibility conditions, retain normal visibility for plain-left-click bindings, and leave active image editor/Composer controls unaffected. Recorded only; implementation pending."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Completed image Lens entrance visibility maintenance. Image entrance buttons and the unplaced-image entrance now render only while configured pageInteraction modifiers match. Existing image hover/eligibility rules and plain-left-click behavior are preserved; active panels, annotation artwork and editor controls remain independent of the entry gate. Reused usePageInteraction without introducing a new abstraction. Verification passed: extension TypeScript check, 153 extension tests, image browser acceptance covering Ctrl reveal/release hide, extra-modifier rejection, live preference changes, editor use without Ctrl, original drawing/rotation/undo/redo/publication/mobile flows, and script syntax/diff checks. Browser acceptance used the installed Python Playwright driver and Chrome. Updated stale test locators and refreshed canvas geometry in the existing browser script."
+    }
+  ],
+  "notePath": "./roadmap/features/page-interaction-bindings/note.md",
+  "updatedAt": "2026-11-05",
+  "modifiedAt": "2026-11-05T09:28:18.897Z",
+  "lastWorkedAt": "2026-11-05"
+}

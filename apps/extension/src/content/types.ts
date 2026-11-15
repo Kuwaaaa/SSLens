@@ -14,32 +14,20 @@ export interface CardPosition {
   left: number;
 }
 
-export interface ClusterHeatSegment {
-  key: string;
-  range: Range;
-  depth: number;
-}
-
-export interface ClusterHeatRect {
-  key: string;
-  depth: number;
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-  rotate: number;
-  radius: number;
-}
-
 export interface CompanionEmojiBurst {
   id: string;
+  userId?: string;
   emoji: string;
   edge: "left" | "right";
   y: number;
 }
 
 export interface CompanionChatMessage {
+  run?: number;
   id: string;
+  clientId?: string;
+  delivery?: "pending" | "failed";
+  history?: boolean;
   userId: string;
   handle: string;
   body: string;

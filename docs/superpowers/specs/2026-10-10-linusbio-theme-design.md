@@ -100,3 +100,26 @@ bun run build:extension
 ```
 
 The build may require local execution if the sandbox blocks Vite/esbuild.
+
+## Operator Console Adaptation (2026-10-25)
+
+The standalone server console uses the same primary blue, near-white sheets,
+blue hairline rules, 8px panels, 4px controls, and restrained coral accent. Its
+blue navigation rail and light headings adapt the captured reference to dense
+moderation work. Arial/Helvetica body text and Segoe UI light headings use local
+system fonts; no proprietary reference fonts or third-party brand assets load.
+The original paired Lens-card mark replaces the previous gradient tile.
+
+Tables scroll within their panels. At narrow widths, navigation scrolls
+horizontally, inspection stacks below results, and the signed-in account strip
+hides signup fields. Focus remains visible, active navigation exposes
+`aria-current`, fields have associated labels, and reduced motion disables
+transitions. Reading modes, moderation workflows, API contracts, and auth storage
+retain their behavior. Glass is unnecessary for this full-page surface.
+
+Verified against real fixture data across all seven views at 390, 768, 1024 and
+1440px, with existing moderation browser acceptance. The static console was
+published to the existing VPS release; external HTTPS checks with the authorized
+Daze account verified all seven views and management APIs at desktop/mobile
+widths. Before publishing, the previous HTML was backed up under
+`/opt/lumen/backups/20261025145542-console-style/index.html`.

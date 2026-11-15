@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-module-storage",
+  "title": "Roadmap Module and Report Storage",
+  "responsibility": "Own project-local module lifecycle/revisions and durable immutable advisory analysis snapshots using injected atomic writes and writer serialization.",
+  "nonResponsibilities": [
+    "Defining graph/impact semantics",
+    "Collecting Git identities",
+    "Choosing Feature Attention recipients",
+    "Owning the injected project writer lock"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/roadmap/module-store.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "revisioned-modules-and-reports",
+      "promise": "Persist validated module declarations and integrity-checked historical analysis snapshots independently of Feature lifecycle.",
+      "invariants": [
+        "Replacement requires the exact current module revision; archived records remain available for inspection.",
+        "Analysis snapshots preserve original declarations and input; replay reports changed declarations explicitly rather than silently substituting new records.",
+        "Snapshot content/hash identity and validation are checked on read; analysis persistence precedes the optional routing callback.",
+        "IO serialization and atomic writes are injected by the project store; multi-record operations are not a crash-atomic transaction."
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "validated-advisory-core",
+      "providerModuleId": "roadmap-modules",
+      "contractId": "module-declarations",
+      "reason": "Create, replacement and snapshot replay require canonical module/input validators before accepting persisted records.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "revisioned-modules-and-reports"
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-validation.ts"
+        }
+      ]
+    },
+    {
+      "id": "advisory-analysis",
+      "providerModuleId": "roadmap-modules",
+      "contractId": "advisory-impact-and-graph",
+      "reason": "Stored analyses execute the pure impact analyzer against captured declarations on creation and replay.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "revisioned-modules-and-reports"
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-impact.ts"
+        }
+      ]
+    },
+    {
+      "id": "injected-project-writer",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "project-store-persistence",
+      "reason": "The catalog store injects locked and writeJson callbacks that serialize module writes with other project writers. This callback dependency reflects current composition; module-store does not import the catalog store.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "revisioned-modules-and-reports"
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        }
+      ]
+    }
+  ]
+}

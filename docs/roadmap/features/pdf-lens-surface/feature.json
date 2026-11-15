@@ -4,7 +4,7 @@
   "status": "now",
   "phase": "Future Surface",
   "progress": 85,
-  "currentStage": "MVP implemented; real-document and multi-user acceptance",
+  "currentStage": "Real-document corpus and multi-user acceptance; isolated MV3 smoke passed",
   "summary": "Independent PDF.js reader with sampled document identity, local/HTTP byte-range loading, virtualized pages and default-on public Lens with non-blocking disclosure. Existing webpage/Companion layout is unchanged.",
   "why": "PDFs are a natural reading surface for papers, manuals, and exported books, but they need a surface adapter instead of PDF branches throughout the webpage content script.",
   "scope": [
@@ -49,6 +49,12 @@
       "title": "Real-document corpus and multi-user acceptance; isolated MV3 smoke passed",
       "status": "now",
       "updatedAt": "2026-10-11"
+    },
+    {
+      "id": "popup-local-open",
+      "title": "Popup native PDF chooser and local file drop handoff",
+      "status": "done",
+      "updatedAt": "2026-11-05"
     }
   ],
   "updates": [
@@ -106,6 +112,16 @@
       "date": "2026-10-17",
       "kind": "plan",
       "text": "Revised the shared authoring direction after a code audit. Draft persistence and publish error copy are already shared through Composer. The real divergences are PDF reference lookup (no-op body callback, separate knownRefs), overlap, re-anchor errors and 401 handling, plus a zoom/rotation draft-loss defect (clearInteraction unmount, unflushed 450 ms debounce). Plan reordered: fix divergences (Phase A/B), checkpoint, then extract controller and adapters (Phase C/D). No code changed."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Integrated the independent shared Region Lens module. Scan-only pages can select a rectangle and use the same Composer/LensCard as webpages; PDF list entries restore page navigation. PDF-user-space geometry survives zoom/rotation. Full MV3 regression and a local 234-page image-only sample pass, including region draft replacement failure. No OCR or file upload added. Shared module ownership/remaining acceptance is tracked by region-lens; PDF progress remains 85 because broad text corpus, long-scroll memory and live two-user acceptance are still pending."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Implemented PopupPdfOpen inside the independent PDF module: native local chooser, shared file-drop area, one-PDF validation, busy guard and localized hints for signed-in/out popup states. local-open.ts hands a structured-cloned File through a random short-lived same-extension BroadcastChannel to an inactive reader; the reader owns the File before foreground activation dismisses popup. No upload, persistent copy, full-byte serialization or new size cap; existing File.slice/PDF.js range loading is reused. Typecheck, 153 extension tests, 12 PDF and 5 backend tests, and the full isolated MV3 browser suite pass. Headed Chromium additionally verifies the real toolbar popup, native chooser event, popup dismissal and surviving reader; a 54,763,368-byte/600-page local fixture preserves bounded JS reads. File drops use browser DataTransfer fixtures, not manual OS drag validation. Set LUMEN_PDF_HEADED=1 for real toolbar-popup acceptance. Broad corpus/memory/live two-user acceptance remains pending; progress stays 85."
     }
   ],
   "links": [
@@ -118,7 +134,7 @@
       "href": "https://github.com/Kuwaaaa/SSLens/blob/main/apps/extension/README.md"
     }
   ],
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-11-12",
   "notePath": "./roadmap/features/pdf-lens-surface/note.md",
   "resumePoint": "Range loading, sampled fingerprint v1, page windowing and incremental Lens events are implemented and isolated MV3 smoke passes. Initial/reconnect Lens snapshots still load the whole room. Continue with paginated summaries/page bodies, real corpus/memory/cancellation and live multi-user acceptance.",
   "nextActions": [
@@ -126,6 +142,20 @@
     "Dogfood real CJK, embedded-font and double-column PDFs; verify long-scroll memory and range/cancellation failures",
     "Verify two-user live Lens sync, repair and moderation against a disposable backend"
   ],
-  "lastWorkedAt": "2026-10-17",
-  "order": 13
+  "lastWorkedAt": "2026-11-05",
+  "order": 13,
+  "modifiedAt": "2026-11-12T06:43:02.471Z",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "extension-runtime-bridge",
+      "lens-authoring",
+      "lens-card-presentation",
+      "pdf-reader",
+      "room-identity",
+      "server-api",
+      "shared-schema"
+    ],
+    "analysisIds": []
+  }
 }

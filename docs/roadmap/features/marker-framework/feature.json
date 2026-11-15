@@ -1,0 +1,142 @@
+{
+  "id": "marker-framework",
+  "title": "Marker 框架重构",
+  "status": "ongoing",
+  "kind": "feature",
+  "phase": "Beta Quality",
+  "progress": 45,
+  "currentStage": "Replacement lettering 实验模式第一步：逐字测量、逐行 SVG text 与安全回退",
+  "summary": "把页内 marker 重构为统一管线（surface adapter → MarkerModel/State/Scheduler/HitIndex → 可替换的 skin 和 painter），并换掉荧光笔式底色和在大段选区上失效的三角形：视觉成本只跟行数或端点数挂钩，分 rest / intent / active / unread 四层状态，品牌色风格做成可选主题。",
+  "why": "lumen 面向年轻极客，marker 需要一眼吸引人。纯色底色像荧光笔，显得低幼；三角形铺满区域，成本跟选区面积成正比，大段文字时很吵。现有 ClusterHeatOverlay 仍是旧紫琥珀配色，各 surface 的 marker 也没有共享模型。",
+  "scope": [
+    "P0 审计当前网页文字、重叠热度、region、图片、PDF 的 marker 代码路径",
+    "P1 网页文字接入 MarkerModel / State / Scheduler / HitIndex，视觉保持不变",
+    "P2 默认视觉：rest 层（Signal 或 Brush）+ Phosphor 悬停 + Bounds 激活 + unread 暖色 + 按视口密度自动降级",
+    "P3 Brush 品牌色主题（参考图取样 #0B88BC / #E3FCAF）及宿主背景回退；其余候选主题视 owner 决定",
+    "P4 PDF、region、图片接入同一管线"
+  ],
+  "outOfScope": [
+    "锚点恢复与 re-anchor 流程",
+    "Composer 与 authoring 边界",
+    "服务端 schema 和 API",
+    "Canvas 渲染器（等真实高密度页面出现性能问题再评估）",
+    "reading mode 的 UI 入口"
+  ],
+  "nextActions": [
+    "在真实网页上验证 Latin 单文本节点的视觉效果和开关入口",
+    "增加字体度量误差、缩放、滚动、resize 和跨行稳定性检查",
+    "解决跨 Text 节点与中英文混排的行文本重建，再评估 glyph path",
+    "保留混合脚本、中文字形不足和高密度场景的整段 underline fallback",
+    "后续再拆分 MarkerModel / State / Scheduler / HitIndex 与其他 surface adapter"
+  ],
+  "resumePoint": "2026-11-03：owner 确认 replacement lettering 是当前最有前景的方向。已在 marker.ts 增加显式实验开关 setMarkerLetteringEnabled，并通过 theme-host 接入 localStorage `lumen.marker.lettering=1` 或 URL 查询参数 `lumen-marker-lettering=1`。实验模式用 SVG <text> 按字符 Range rect 分组逐行重绘，使用 textLength 对齐宿主行宽，并在跨节点或无法提取逐字 rect 时自动回退 Brush underline。默认开关关闭，CSS Highlight、Range、点击命中和正文语义保持不变。专项测试、扩展全量测试、类型检查和构建通过。",
+  "links": [
+    {
+      "label": "Marker 框架计划",
+      "href": "./technical/marker-framework-plan.md"
+    },
+    {
+      "label": "视觉方向原型",
+      "href": "./highlight-geek-explorations.html"
+    },
+    {
+      "label": "第一轮方案与架构图",
+      "href": "./highlight-refactor-options.html"
+    },
+    {
+      "label": "UI 设计语言",
+      "href": "./product/ui-design-language.md"
+    }
+  ],
+  "priority": "urgent",
+  "acceptancePolicy": "optional",
+  "stages": [],
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-11-01",
+      "kind": "design",
+      "text": "两轮视觉探索完成。核心原则：marker 视觉成本只跟行数或端点数挂钩。候选方向为 Signal、Brush（含覆盖率×亮线×飞沫变体）、Bounds、Diagnostic、Hatch、Phosphor、Sketch。推荐组合：rest 用 Signal 或 Brush，intent 用 Phosphor，active 用 Bounds，unread 用暖色。owner 同意默认 marker 用宿主文字色，品牌色 Brush 风格做成主题。参考图取样：墨 #0B88BC（色相 198°），亮线 #E3FCAF。"
+    },
+    {
+      "date": "2026-11-01",
+      "kind": "design",
+      "text": "Added the independent 1c diagonal Brush fork and refined its density against the supplied reference. Defaults: 24-degree highlight angle, 32-degree droplet angle, 35% highlight density, 28% droplet density, 28px highlight length and 7px droplet length. Highlights form sparse clusters of fine strokes and tiny fragments; exterior droplets are reduced. Sampling spans the whole Lens rather than restarting on each wrapped line. Independent controls, reset, clipping, density endpoints and text clearance passed browser checks in Chinese/English at desktop/mobile widths and extreme angles. Production marker behavior remains unchanged."
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "implementation",
+      "text": "网页文字 marker 第一版已实现：保留 CSS Custom Highlight、原始 Range、复制/选中/可访问性和点击命中；新增固定 SVG overlay，按 Range.getClientRects() 每行绘制主刷痕、少量亮色飞白和短收笔。相同几何行去重，渲染成本跟行数挂钩，不跟选区面积挂钩。LinusBio 主题使用 #e3fcaf 亮线，其他主题提供对应暖色回退。marker 专项测试、extension 全量测试（147 pass）、TypeScript 检查和生产构建通过。真实浏览器视觉截图仍待补充，完整 MarkerModel/State/Scheduler/HitIndex 和其他 surface 接入留在后续阶段。"
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "direction",
+      "text": "Owner confirmed replacement lettering is currently the most promising visual direction and asked to overcome its technical constraints incrementally. Production-safe first step added: an explicit experimental SVG <text> overlay mode that reconstructs single-text-node selections character by character, groups them by visual line, applies exact textLength alignment, hides the CSS highlight text only in experiment mode, and falls back to the existing Brush underline for mixed-node or metric-unsafe ranges. Default marker behavior remains unchanged."
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "implementation",
+      "text": "完成 replacement lettering 实验模式第一步收口：为 marker 的 style、Range、Text node 和 detached node 场景增加 DOM 防御；补充可测量文本节点生成 SVG <text>、不可测量 Range 统一回退 Brush underline 的专项测试。真实扩展入口支持通过 localStorage `lumen.marker.lettering=1` 或页面查询参数 `lumen-marker-lettering=1` 开启，默认关闭。验证通过：marker 5 tests、extension 149 tests、TypeScript 检查和 extension build。"
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "implementation",
+      "text": "将 Brush lettering 作为 `brush` 主题接入扩展主题模型：popup 新增设置按钮，设置面板内可切换皮肤和语言；选中 Brush 后通过现有 theme-host 初始化/运行时主题路径开启 lettering，其余主题保持 underline。补充 popup Brush 配色和主题枚举测试。extension 全量测试 149 pass，类型检查、构建和 diff 检查通过。"
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "implementation",
+      "text": "移除网页文本 Lens 的 cluster-heat 荧光色块渲染及其专属 overlay、样式和区间分段计算；保留 CSS Custom Highlight、replacement lettering/underline marker、Range 点击命中和重叠 Lens 卡片栈。验证：扩展 TypeScript 检查通过；扩展全量测试 148 pass。草稿选区和当前 Lens 的短暂提示样式未改。"
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "implementation",
+      "text": "Replacement lettering now uses uniform full opacity, and its sentence-end flourish path has been removed. Brush underline fallback remains unchanged. Verified with 6 marker tests and extension TypeScript check."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "implementation",
+      "text": "Follow-up after visual review: removed per-line randomized SVG text stroke, which caused inconsistent apparent weight despite opacity being fixed. Replacement lettering now uses solid theme-color fill at opacity 1 with no sentence-end path or variable stroke. Marker tests (6) and extension TypeScript check pass."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "implementation",
+      "text": "Per owner request, restored the randomized per-line SVG text stroke removed in the previous visual-review follow-up. Uniform text opacity (1) and removal of the sentence-end flourish remain. Marker tests (6) and extension TypeScript check pass."
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "implementation",
+      "text": "公开 Marker 组件偏好已取代默认实验入口：主题作为整体 preset，Marker 可独立选择“跟随皮肤 / 下划线 / 笔刷字迹”。Brush 只改变绘制模式并继承当前主题 Marker 颜色，因此 LinusBio + Brush 使用 #317ea6。选择“跟随皮肤”会删除独立覆盖项；旧 setMarkerLetteringEnabled 与旧 brush 主题值仍保留兼容，旧 brush 全局主题会迁移为 LinusBio + Marker Brush。popup 已提供皮肤与 Marker 两级选择器，运行时覆盖接入 storage、theme-host 和 overlay settings。验证：extension 全量测试 158 pass，类型检查通过，生产构建通过。"
+    },
+    {
+      "kind": "plan",
+      "text": "Implement the 1c diagonal dry-brush fork and Ink Lab v2 as Brush variants. Keep theme-owned colors; persist independent per-variant tuning. Popup reveals common controls only for Brush, with advanced controls collapsed and a per-variant reset. Port deterministic Lens-wide accents and size-aware ink cracks without modifying page text or hit-testing.",
+      "date": "2026-11-05"
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "implementation",
+      "text": "Implemented Brush variants from the 1c diagonal dry-brush fork and Ink Lab v2. Popup now provides a variant selector, theme-colored live preview, three common controls, collapsed advanced controls, and reset for the active variant. Fork and Ink tuning persist independently in local storage and update page markers live. Ink supports dry, shadow, and reverse treatments; fork preserves original glyphs. Corrected SVG boosted outlines and Popup selector/range CSS conflicts. Validation: extension TypeScript check; 162 extension tests passing (including four new settings/geometry cases); isolated Chromium smoke for 360px Popup layout, parameter persistence, active-variant reset, advanced disclosure, fork plus all three Ink treatments, finite SVG geometry and pointer-events none; extension production build passes. Real extension tabs with varied fonts, mixed scripts and zoom remain a manual acceptance step."
+    },
+    {
+      "date": "2026-11-06",
+      "kind": "implementation",
+      "text": "Corrected the 1c Fork background brush: raised the dry band through host glyphs and reduced excessive gaps. The root marker SVG uses multiply only for Fork, preserving original page text visually without replacement glyphs; Ink restores normal compositing. Browser fixture verifies no Fork text elements, original text retention, variant compositing and popup persistence. Reviewed screenshots of wrapped host text and popup preview. Extension typecheck and 162 tests pass. Real extension tab and dark-page visual acceptance remain unverified."
+    },
+    {
+      "date": "2026-11-08",
+      "kind": "implementation",
+      "text": "Added explicit marker skin capabilities in marker-skins.ts: only lettering/Ink may replace host text; underline/Fork remain decorative. Skins declare merge versus stack overlap policy. Replacement skins merge intersecting DOM Range copies before measuring text; decorative skins merge horizontal line coverage, with Fork retaining connected multi-line groups. Original per-Lens ranges and hit testing are preserved. Added coverage for partial overlap, containment, adjacent ranges, Fork deduplication/grouping, and explicit stacking. Verification: extension tests 168/168, extension TypeScript check, and targeted diff whitespace check passed. Real-page visual acceptance remains pending."
+    },
+    {
+      "date": "2026-11-08",
+      "kind": "implementation",
+      "text": "Added the independent 'Redraw page text' switch to Popup Brush settings. The persisted redrawText preference defaults to true for legacy settings, survives variant changes/resets, and is applied through existing live brush-setting storage updates. Lettering/Ink use underline decoration with original glyphs when disabled; Fork remains decorative and exposes a disabled switch with explanation. Ink preview reflects the off state. Verification: 171 extension tests pass, extension typecheck passes, and Chromium fixture checks preference persistence across reload, switching variants, disabled Fork control, preview and actual marker on/off rendering at 360px without browser errors. Real installed-extension acceptance remains pending."
+    }
+  ],
+  "notePath": "./roadmap/features/marker-framework/note.md",
+  "updatedAt": "2026-11-08",
+  "modifiedAt": "2026-11-08T07:02:44.592Z",
+  "lastWorkedAt": "2026-11-08",
+  "programId": null
+}

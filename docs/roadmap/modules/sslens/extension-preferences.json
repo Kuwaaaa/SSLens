@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-preferences",
+  "title": "Extension account and preference storage",
+  "responsibility": "Own typed chrome.storage.local keys, normalization, account-token helpers and existing preference migrations in shared/storage.ts. Draft and shelf storage remain separate.",
+  "nonResponsibilities": [
+    "Server authentication and token issuance",
+    "Composer drafts and Kept shelf storage",
+    "Theme profile definitions and dictionary rendering",
+    "Marker brush and interaction matching algorithms beyond their persisted settings"
+  ],
+  "paths": [
+    "apps/extension/src/shared/storage.ts",
+    "apps/extension/src/shared/storage.test.ts",
+    "apps/extension/src/shared/companion-preferences.test.ts",
+    "apps/extension/src/shared/useAuthRejected.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "account-preference-storage",
+      "promise": "Expose stable account/preference keys and normalized async accessors that callers can observe through chrome.storage.onChanged.",
+      "invariants": [
+        "Logout removes token and user; logoutIfCurrent skips already-stale rejected tokens but is not a storage compare-and-swap.",
+        "Reading mode currently accepts quiet/full and falls back to full; site-hidden keys normalize hostnames.",
+        "Legacy stored brush skin migrates to the default skin plus brush marker style; locale is initialized from the browser when absent.",
+        "Companion effects/mute, interaction bindings and brush settings have separate keys; normalization helpers outside this module remain an explicitly incomplete boundary."
+      ],
+      "checks": [
+        {
+          "id": "storage-regression",
+          "instruction": "Run bun test apps/extension/src/shared/storage.test.ts apps/extension/src/shared/companion-preferences.test.ts; inspect popup, PDF and overlay storage listeners.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/storage.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/useAuthRejected.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "normalized-theme-values",
+      "providerModuleId": "extension-theme",
+      "contractId": "theme-profiles-and-tokens",
+      "reason": "Storage normalizes theme/marker IDs and migrates legacy brush using the provider default. ID/default changes can affect persisted preferences and caller rendering.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "account-preference-storage"
+      ],
+      "checks": [
+        {
+          "id": "theme-regression",
+          "instruction": "Run bun test apps/extension/src/theme.test.ts apps/extension/src/content/theme-host.test.ts and bun run test:authoring:browser; verify both overlay hosts and live skin changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/storage.ts"
+        },
+        {
+          "source": "apps/extension/src/theme.ts"
+        }
+      ]
+    }
+  ]
+}

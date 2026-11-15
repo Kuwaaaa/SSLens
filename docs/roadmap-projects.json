@@ -1,0 +1,35 @@
+{
+    "version":  1,
+    "projects":  [
+                     {
+                         "id":  "sslens",
+                         "name":  "SSLens",
+                         "projectRoot":  "..",
+                         "header":  {
+                                        "eyebrow":  "Roadmap / 2026",
+                                        "title":  "What is becoming next.",
+                                        "lede":  "A small, readable view of the work shaping lumen ? persistent Lens cards first, with the page still allowed to breathe."
+                                    }
+                     },
+                     {
+                         "id":  "fishman",
+                         "name":  "FishMan 5.7 5.8",
+                         "projectRoot":  "E:/ue/fishman 5.7 5.8",
+                         "header":  {
+                                        "eyebrow":  "FishMan / Roadmap",
+                                        "title":  "What is taking shape next.",
+                                        "lede":  "A compact view of the current FishMan work, milestones, and review context."
+                                    }
+                     },
+                     {
+                         "id":  "drug-manager",
+                         "name":  "DrugManager",
+                         "projectRoot":  "E:/src/DrugManager",
+                         "header":  {
+                                        "eyebrow":  "DrugManager / Roadmap",
+                                        "title":  "药品入库与库存管理",
+                                        "lede":  "扫码建档、批次入库及历史商品资料接入的实施路线图。"
+                                    }
+                     }
+                 ]
+}

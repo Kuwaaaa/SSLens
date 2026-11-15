@@ -11,5 +11,6 @@ export interface CompanionControls {
   onSeen: (id: string) => void;
   listening: CompanionListeningState; listeningError: string;
   onListening: (command: ListeningCommand) => void;
+  peerAudio?: {share:(file:File,title:string)=>Promise<void>;busy:boolean;status:string;error:string;shareError?:string};
   audio: { enabled: boolean; playing: boolean; start: (playImmediately?: boolean) => void; stop: () => void; volume: number; setVolume: (volume: number) => void; error: string; position: number };
 }

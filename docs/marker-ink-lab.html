@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Marker 替换文字 · 墨水纹理实验</title>
+<style>
+  :root{
+    --ink:#1A7FB8; --streak:#F3EA6A; --mis-color:#E8C51E;
+    --boost:0.02em; --tile:2.2em; --mis:0.05em; --noise-op:0.6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#e9e9ec;color:#222}
+  header.ctl{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ccc;padding:10px 20px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:13px}
+  header.ctl h1{font-size:15px;margin:0 12px 0 0}
+  header.ctl label{display:flex;align-items:center;gap:6px}
+  header.ctl input[type=range]{width:110px}
+  header.ctl output{font-variant-numeric:tabular-nums;color:#666;min-width:46px}
+  main{padding:20px;display:grid;gap:20px}
+  section.panel{border-radius:8px;padding:22px 26px;overflow:auto}
+  .light{background:#fff;color:#1d1d1f}
+  .paper{background:#f5efe3;color:#2a2620}
+  .dark{background:#16181c;color:#d9dce1;--ink:#5BB8E8;--streak:#FFF27A;--mis-color:#C9A800}
+  h2.ptitle{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin:0 0 14px;font-weight:600}
+  table.grid{border-collapse:collapse}
+  table.grid td,table.grid th{padding:8px 14px;text-align:left;vertical-align:baseline;white-space:nowrap}
+  table.grid th{font-size:11px;font-weight:500;opacity:.55}
+  table.grid td.name{font-size:12px;opacity:.8;width:190px;white-space:normal}
+  table.grid td.name small{display:block;opacity:.6;margin-top:2px}
+  table.grid tr+tr td{border-top:1px solid rgba(127,127,127,.15)}
+  article{max-width:720px}
+  article h1{font-size:34px;line-height:1.3;margin:0 0 6px;font-weight:700}
+  article .meta{font-size:13px;opacity:.55;margin-bottom:18px}
+  article h3{font-size:22px;margin:22px 0 8px}
+  article p{font-size:16px;line-height:1.8;margin:0 0 12px}
+  article p.en{font-family:Georgia,"Times New Roman",serif;font-size:17px}
+  article p.small{font-size:13px;opacity:.85}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1300px){.row3{grid-template-columns:1fr}}
+
+  /* ---------- 替换文字 ---------- */
+  .ink{display:inline-block;white-space:nowrap;position:relative;isolation:isolate;cursor:help}
+  .bolder .ink{font-weight:bolder}
+
+  /* A 纯蓝 */
+  .t-solid .ink{color:var(--ink)}
+
+  /* B 浓淡 */
+  .t-density .ink{color:transparent;
+    background-image:var(--noise);background-color:var(--ink);background-size:5em 5em;
+    background-position:var(--bx) var(--by);
+    -webkit-background-clip:text;background-clip:text}
+
+  /* C 错版阴影 */
+  .t-mis .ink{color:var(--ink);text-shadow:var(--mis) var(--mis) 0 var(--mis-color)}
+
+  /* D / E 加粗 + 内纹：背后一层带描边的实色字撑出轮廓，上层字芯填纹理 */
+  .t-boost .ink,.t-boostmis .ink{color:transparent;
+    background-image:var(--tex);background-color:var(--ink);background-size:var(--tile) var(--tile);
+    background-position:var(--bx) var(--by);
+    -webkit-background-clip:text;background-clip:text}
+  .t-boost .ink::before,.t-boostmis .ink::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;
+    color:var(--ink);-webkit-text-stroke:var(--boost) var(--ink)}
+  .t-boostmis .ink::before{text-shadow:var(--mis) var(--mis) 0 var(--mis-color)}
+
+  /* F 底纹带：字保持纯蓝，纹理放在字下方 */
+  .t-under .ink{color:var(--ink);
+    background-image:var(--tex-under);background-repeat:repeat-x;
+    background-size:var(--tile) .42em;background-position:var(--bx) 92%}
+
+  .sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+  .note{font-size:12px;opacity:.6;margin-top:10px;max-width:900px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="ctl">
+  <h1>墨水纹理实验</h1>
+  <label>文章方案
+    <select id="artTech"></select>
+  </label>
+  <label>加粗描边 <input type="range" id="boost" min="0" max="0.06" step="0.0025" value="0.02"><output></output></label>
+  <label>纹理尺度 <input type="range" id="tile" min="0.8" max="6" step="0.1" value="2.2"><output></output></label>
+  <label>黄痕数量 <input type="range" id="density" min="2" max="40" step="1" value="12"><output></output></label>
+  <label>黄痕粗细 <input type="range" id="thick" min="0.4" max="4" step="0.1" value="1.6"><output></output></label>
+  <label>错版偏移 <input type="range" id="mis" min="0" max="0.12" step="0.005" value="0.05"><output></output></label>
+  <label>浓淡强度 <input type="range" id="noise" min="0" max="1" step="0.05" value="0.55"><output></output></label>
+  <label><input type="checkbox" id="bolder"> 真实加粗 (font-weight: bolder)</label>
+</header>
+
+<main>
+  <div class="row3">
+    <section class="panel light" data-grid></section>
+    <section class="panel paper" data-grid></section>
+    <section class="panel dark" data-grid></section>
+  </div>
+
+  <div class="row3">
+    <section class="panel light" data-art>
+      <h2 class="ptitle">白底 · 新闻正文</h2>
+      <article>
+        <h1>城市更新计划将于<span class="ink" data-orig="明年春季">今年秋季</span>正式启动</h1>
+        <div class="meta">2026-11-04 · 记者 本报</div>
+        <p>据市住建部门介绍，首批改造范围覆盖<span class="ink" data-orig="12">27</span>个老旧小区，涉及居民约<span class="ink" data-orig="八千户">一万四千户</span>。项目资金将由市级财政与社会资本共同承担，其中<span class="ink" data-orig="社会资本占比较低">财政负担比例超过七成</span>。</p>
+        <h3>居民意见<span class="ink" data-orig="普遍支持">分歧明显</span></h3>
+        <p class="en">Officials said the program would be <span class="ink" data-orig="fully funded">only partially funded</span> in its first phase, with further budget decisions expected next year.</p>
+        <p class="small">注：本文数据来源于<span class="ink" data-orig="官方发布会">内部会议纪要</span>，以最终公告为准。</p>
+      </article>
+    </section>
+    <section class="panel paper" data-art>
+      <h2 class="ptitle">米色底 · 阅读站</h2>
+      <article>
+        <h1>关于<span class="ink" data-orig="效率">注意力</span>的三条笔记</h1>
+        <div class="meta">长读 · 约 8 分钟</div>
+        <p>我们常把专注当作一种<span class="ink" data-orig="天赋">可以训练的习惯</span>。真正决定产出的，并不是投入时间的长短，而是<span class="ink" data-orig="工具">被打断的次数</span>。</p>
+        <h3>第一条：<span class="ink" data-orig="少做">先删除</span></h3>
+        <p class="en">The fastest way to finish a task is to <span class="ink" data-orig="automate">abandon</span> it before it starts.</p>
+        <p class="small">脚注里的<span class="ink" data-orig="小字">替换</span>同样需要可读。</p>
+      </article>
+    </section>
+    <section class="panel dark" data-art>
+      <h2 class="ptitle">深色底 · 技术文档</h2>
+      <article>
+        <h1>升级到 v3 前<span class="ink" data-orig="可以跳过">必须阅读</span></h1>
+        <div class="meta">Docs · Migration</div>
+        <p>新版本移除了<span class="ink" data-orig="部分">全部</span>旧版配置项，默认超时时间从 30 秒调整为<span class="ink" data-orig="60 秒">10 秒</span>。如果你的服务依赖长连接，请<span class="ink" data-orig="忽略此项">提前调整网关设置</span>。</p>
+        <h3>兼容性<span class="ink" data-orig="良好">有限</span></h3>
+        <p class="en">The legacy API is <span class="ink" data-orig="still supported">deprecated</span> and will be removed in the next major release.</p>
+        <p class="small">已知问题请参考<span class="ink" data-orig="FAQ">变更日志</span>。</p>
+      </article>
+    </section>
+  </div>
+
+  <p class="note">鼠标悬停替换文字可看原文（静态 title，无动效）。D/E 的原理：背后叠一层带描边的实色字，把字形轮廓撑粗（不影响排版），上层字芯用 background-clip:text 填入蓝底黄痕纹理，所以黄痕落在“字芯”里，边缘始终是干净的蓝色。纹理按每个 marker 的 seed 偏移，彼此不同但稳定。</p>
+</main>
+
+<script>
+const TECH=[
+  {id:'solid',name:'A 纯蓝',note:'基线，只有颜色'},
+  {id:'density',name:'B 浓淡',note:'蓝色深浅起伏，无黄'},
+  {id:'mis',name:'C 错版阴影',note:'黄影右下偏移，像套印'},
+  {id:'boost',name:'D 加粗 + 内纹',note:'描边撑粗轮廓，字芯黄痕'},
+  {id:'boostmis',name:'E 加粗 + 内纹 + 黄影',note:'D 叠加 C'},
+  {id:'under',name:'F 底纹带',note:'字纯蓝，黄痕在字下方'},
+];
+const SIZES=[13,15,17,22,30,48];
+const SAMPLE='替换文字 Lumen';
+
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function streakSVG(color,count,thick,seed){
+  const r=rng(seed);let s='';
+  for(let i=0;i<count;i++){
+    const x=r()*100,y=r()*100,len=8+r()*26,ang=(-28+(r()-.5)*20)*Math.PI/180;
+    const dx=Math.cos(ang)*len,dy=Math.sin(ang)*len,w=thick*(0.5+r()*0.8),op=(0.65+r()*0.35).toFixed(2);
+    for(const ox of [-100,0,100])for(const oy of [-100,0,100])
+      s+=`<line x1='${(x+ox).toFixed(1)}' y1='${(y+oy).toFixed(1)}' x2='${(x+ox+dx).toFixed(1)}' y2='${(y+oy+dy).toFixed(1)}' stroke='${color}' stroke-width='${w.toFixed(2)}' stroke-linecap='round' opacity='${op}'/>`;
+  }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'>${s}</svg>`)}")`;
+}
+function noiseSVG(strength){
+  const a=(1.6*strength).toFixed(2),b=(-0.55*strength).toFixed(2);
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0.05  0 0 0 0 0.15  ${a} 0 0 0 ${b}'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+// build grids
+document.querySelectorAll('[data-grid]').forEach(p=>{
+  const label={light:'白底',paper:'米色底',dark:'深色底'}[[...p.classList].find(c=>c!=='panel')];
+  let h=`<h2 class="ptitle">${label} · 字号对比</h2><table class="grid"><tr><th></th>${SIZES.map(s=>`<th>${s}px</th>`).join('')}</tr>`;
+  for(const t of TECH){
+    h+=`<tr class="t-${t.id}"><td class="name">${t.name}<small>${t.note}</small></td>${SIZES.map(s=>`<td style="font-size:${s}px">正文 <span class="ink" data-orig="原始文字">${s>=30?'替换':SAMPLE}</span></td>`).join('')}</tr>`;
+  }
+  p.innerHTML=h+'</table>';
+});
+
+// tech selector for articles
+const sel=document.getElementById('artTech');
+TECH.forEach(t=>sel.add(new Option(t.name,t.id,false,t.id==='boost')));
+function applyArtTech(){document.querySelectorAll('[data-art]').forEach(a=>{TECH.forEach(t=>a.classList.remove('t-'+t.id));a.classList.add('t-'+sel.value)})}
+sel.onchange=applyArtTech;applyArtTech();
+
+// per-marker seed + original text
+document.querySelectorAll('.ink').forEach((el,i)=>{
+  el.dataset.t=el.textContent;
+  el.title='原文：'+el.dataset.orig;
+  const r=rng(i*977+13);
+  el.style.setProperty('--bx',(r()*100).toFixed(1)+'%');
+  el.style.setProperty('--by',(r()*100).toFixed(1)+'%');
+});
+
+const $=id=>document.getElementById(id);
+function update(){
+  document.querySelectorAll('header.ctl input[type=range]').forEach(i=>i.nextElementSibling.value=i.value);
+  const root=document.documentElement.style;
+  root.setProperty('--boost',$('boost').value+'em');
+  root.setProperty('--tile',$('tile').value+'em');
+  root.setProperty('--mis',$('mis').value+'em');
+  const n=+$('density').value,th=+$('thick').value;
+  document.querySelectorAll('.panel').forEach(p=>{
+    const dark=p.classList.contains('dark');
+    const y=dark?'#FFF27A':'#F3EA6A';
+    p.style.setProperty('--tex',streakSVG(y,n,th,42));
+    p.style.setProperty('--tex-under',streakSVG(dark?'#E6D23A':'#EBCB1F',Math.max(n,10),th*1.4,9));
+    p.style.setProperty('--noise',noiseSVG(+$('noise').value));
+  });
+  document.body.classList.toggle('bolder',$('bolder').checked);
+}
+document.querySelectorAll('header.ctl input').forEach(i=>i.oninput=update);
+update();
+</script>
+</body>
+</html>

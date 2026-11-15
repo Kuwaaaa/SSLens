@@ -1,0 +1,97 @@
+{
+  "id": "agent-workflow-template",
+  "title": "Portable Agent Workflow Template",
+  "status": "now",
+  "phase": "Tools / Reusable Workflow",
+  "progress": 55,
+  "currentStage": "Template scaffold and validation",
+  "summary": "Extract lumen's agent collaboration protocol into a portable tools subproject that can be copied into other repositories as a quick-start template.",
+  "why": "The current project has a working pattern for context recovery, feature-led planning, bounded agent execution, durable handoff, and evidence-based verification. Making that pattern a small tools subproject will turn it into a repeatable starting point for other projects.",
+  "notePath": "./roadmap/features/agent-workflow-template/note.md",
+  "resumePoint": "The copyable template, minimal adoption example, and validation script are implemented and pass local validation. Next, apply the template to a second repository and refine the adoption contract.",
+  "nextActions": [
+    "Apply the template to a second repository",
+    "Check whether the copy instructions work on Windows PowerShell and a Unix shell",
+    "Refine placeholders and validation based on dogfooding",
+    "Add generated roadmap tooling only if a second project needs it"
+  ],
+  "scope": [
+    "Provide a portable AGENTS.md entry protocol and document routing pattern",
+    "Provide current-status, feature, stage, handoff, and verification templates",
+    "Provide a feature-led roadmap structure with canonical data and generated agent-readable projection",
+    "Document bounded delegation, scope control, meaningful updates, and honest verification",
+    "Make adoption possible by copying the template into another repository and filling project-specific values"
+  ],
+  "outOfScope": [
+    "Turning the template into a hosted multi-user project-management service",
+    "Adding remote collaboration, cloud persistence, or GitHub synchronization",
+    "Encoding lumen-specific product rules into the portable core",
+    "Replacing each adopting project's own product and architecture documentation"
+  ],
+  "stages": [
+    {
+      "id": "registration",
+      "title": "Register reusable workflow as a tools feature",
+      "status": "done",
+      "updatedAt": "2026-10-22"
+    },
+    {
+      "id": "template-boundary",
+      "title": "Define portable template boundary and repository shape",
+      "status": "done",
+      "updatedAt": "2026-10-22"
+    },
+    {
+      "id": "scaffold",
+      "title": "Create copyable files and minimal example project",
+      "status": "done",
+      "updatedAt": "2026-10-22"
+    },
+    {
+      "id": "validation",
+      "title": "Validate template structure and generated views",
+      "status": "now",
+      "updatedAt": "2026-10-22"
+    },
+    {
+      "id": "dogfood",
+      "title": "Apply template to a second project and refine",
+      "status": "next"
+    },
+    {
+      "id": "release",
+      "title": "Mark the reusable quick template as shipped",
+      "status": "planned"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-22",
+      "kind": "status",
+      "text": "Registered the reusable agent workflow as a tools feature. The first implementation slice will define a copyable template boundary and separate generic collaboration rules from lumen-specific product constraints."
+    },
+    {
+      "date": "2026-10-22",
+      "kind": "implementation",
+      "text": "Created tools/agent-workflow-template with copyable AGENTS.md, project status, user context, roadmap, feature and note templates, a minimal adoption example, and scripts/validate-template.ts. Local validation passes for 13 required files."
+    }
+  ],
+  "links": [
+    {
+      "label": "Reusable Agent Roadmap design",
+      "href": "./technical/agent-roadmap-design.md"
+    },
+    {
+      "label": "Roadmap Studio operating procedure",
+      "href": "./technical/roadmap-studio-design.md"
+    },
+    {
+      "label": "Project agent entry rules",
+      "href": "../AGENTS.md"
+    }
+  ],
+  "updatedAt": "2026-11-12",
+  "order": 90,
+  "categoryId": "workflow",
+  "modifiedAt": "2026-11-12T04:37:53.023Z"
+}

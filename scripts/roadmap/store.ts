@@ -4,14 +4,16 @@ import { dirname, join, resolve } from "node:path";
 import {
   ACTIVE_FEATURE_STATUSES, FEATURE_STATUSES, STAGE_STATUSES, PATCH_FIELDS, RoadmapError,
   assertOneCurrentStage, assertStageStatus, date, findFeature, knownFields, record, text,
-  todayIsoDate, validateFeature, validateFeatureId, validateUpdate,
-  type RoadmapDocument, type RoadmapFeature, type RoadmapStage, type RoadmapUpdate,
+  todayIsoDate, validateFeature, validateFeatureId, validateUpdate, validateContextId, validateThread, validateChangeset, validateProjectEvent, validateAttention, validateHandoff,
+  type RoadmapDocument, type RoadmapFeature, type RoadmapStage, type RoadmapUpdate, type RoadmapThread, type RoadmapChangeset, type RoadmapProjectEvent, type RoadmapAttention, type RoadmapHandoff,
 } from "./model.ts";
-import { projectIndex, renderRoadmapMarkdown } from "./projection.ts";
+import { projectAttentions, projectIndex, renderRoadmapMarkdown } from "./projection.ts";
+import { deriveAttentions } from "./impact.ts";
 
 export function featureRevision(feature: RoadmapFeature): string {
   return `"${createHash("sha256").update(JSON.stringify(feature)).digest("hex")}"`;
 }
+export function contextRevision(value: unknown): string { return `"${createHash("sha256").update(JSON.stringify(value)).digest("hex")}"`; }
 
 // Both the HTTP process and stdio MCP process share this filesystem lock.
 // Single-feature commits are atomic; index/Markdown are recoverable projections.
@@ -21,7 +23,13 @@ export function createRoadmapStore(docsDirectory: string) {
   const featuresRoot = join(root, "features");
   const indexPath = join(docsRoot, "roadmap.json");
   const markdownPath = join(docsRoot, "roadmap.md");
+  const attentionsIndexPath = join(docsRoot, "roadmap-attentions.json");
   const lockPath = join(root, ".write-lock");
+  const threadsRoot = join(root, "threads");
+  const changesetsRoot = join(root, "changesets");
+  const eventsRoot = join(root, "events");
+  const attentionsRoot = join(root, "attentions");
+  const handoffsRoot = join(root, "handoffs");
   function atomicWrite(path: string, value: string) {
     mkdirSync(dirname(path), { recursive: true });
     const temp = `${path}.${randomUUID()}.tmp`;
@@ -38,6 +46,16 @@ export function createRoadmapStore(docsDirectory: string) {
     }
     try { return operation(); } finally { rmdirSync(lockPath); }
   }
+  function contextPath(rootPath: string, id: string, extension = ".json") { validateContextId(id); return join(rootPath, `${id}${extension}`); }
+  function readJsonFile<T>(path: string, validator: (value: unknown) => asserts value is T): T {
+    const value: unknown = JSON.parse(readFileSync(path, "utf8")); validator(value); return value;
+  }
+  function readContextDirectory<T>(rootPath: string, validator: (value: unknown) => asserts value is T): T[] {
+    if (!existsSync(rootPath)) return [];
+    return readdirSync(rootPath, { withFileTypes: true }).filter((entry) => entry.isFile() && entry.name.endsWith(".json")).map((entry) => readJsonFile(join(rootPath, entry.name), validator));
+  }
+  function writeContext(rootPath: string, id: string, value: unknown) { writeJson(contextPath(rootPath, id), value); }
+  function assertAvailable(rootPath: string, id: string) { if (existsSync(contextPath(rootPath, id))) throw new RoadmapError(`context already exists: ${id}`, 409, "duplicate_context"); }
   function featurePath(id: string) { validateFeatureId(id); return join(featuresRoot, id, "feature.json"); }
   function notePath(id: string) { validateFeatureId(id); return join(featuresRoot, id, "note.md"); }
   function read(): RoadmapDocument {
@@ -62,11 +80,18 @@ export function createRoadmapStore(docsDirectory: string) {
   }
   function rebuildUnlocked() {
     const data = read();
+    const attentions = projectAttentions(readAttentions());
     writeJson(indexPath, projectIndex(data));
-    atomicWrite(markdownPath, renderRoadmapMarkdown(data));
+    writeJson(attentionsIndexPath, attentions);
+    atomicWrite(markdownPath, renderRoadmapMarkdown(data, attentions));
     return data;
   }
   function commit(feature: RoadmapFeature) {
+    // Called under the shared writer lock. Persisted project timestamps keep rapid
+    // writes ordered across features/processes, even within one clock millisecond.
+    const latest = read().features.reduce((time, item) => Math.max(time, item.modifiedAt ? Date.parse(item.modifiedAt) : 0), 0);
+    feature.modifiedAt = new Date(Math.max(Date.now(), latest + 1)).toISOString();
+    feature.updatedAt = todayIsoDate();
     validateFeature(feature);
     writeJson(featurePath(feature.id), feature);
     try { rebuildUnlocked(); }
@@ -77,7 +102,7 @@ export function createRoadmapStore(docsDirectory: string) {
     return locked(() => {
       const feature = findFeature(read(), id);
       if (expectedRevision !== undefined && expectedRevision !== "*" && expectedRevision !== featureRevision(feature)) throw new RoadmapError("Feature changed since it was read. Reload before saving.", 412, "revision_conflict");
-      change(feature); feature.updatedAt = todayIsoDate(); return commit(feature);
+      change(feature); return commit(feature);
     });
   }
   function list(options: { status?: string; includeArchived?: boolean } = {}) {
@@ -149,8 +174,41 @@ export function createRoadmapStore(docsDirectory: string) {
       feature.lastWorkedAt = feature.lastWorkedAt && feature.lastWorkedAt > updatedAt ? feature.lastWorkedAt : updatedAt;
     }, revision);
   }
+  function readThreads() { return readContextDirectory<RoadmapThread>(threadsRoot, validateThread); }
+  function readChangesets() { return readContextDirectory<RoadmapChangeset>(changesetsRoot, validateChangeset); }
+  function readEvents() { return readContextDirectory<RoadmapProjectEvent>(eventsRoot, validateProjectEvent).sort((a, b) => a.createdAt.localeCompare(b.createdAt)); }
+  function readAttentions() { return readContextDirectory<RoadmapAttention>(attentionsRoot, validateAttention); }
+  function readHandoffs() { return readContextDirectory<RoadmapHandoff>(handoffsRoot, validateHandoff); }
+  function createThread(value: unknown) {
+    const input = record(value, "thread"); knownFields(input, ["schemaVersion", "id", "status", "primaryFocus", "relatedFeatures", "scope", "createdAt", "updatedAt"]);
+    const now = todayIsoDate(); const thread = { ...input, schemaVersion: 1, status: input.status ?? "active", scope: input.scope, createdAt: input.createdAt ?? now, updatedAt: input.updatedAt ?? now } as RoadmapThread;
+    validateThread(thread); if (thread.primaryFocus?.featureId) findFeature(read(), thread.primaryFocus.featureId); return locked(() => { assertAvailable(threadsRoot, thread.id); writeContext(threadsRoot, thread.id, thread); return thread; });
+  }
+  function updateThread(id: string, patch: unknown, expectedRevision?: string) {
+    return locked(() => { const current = readThreads().find((item) => item.id === id); if (!current) throw new RoadmapError(`thread not found: ${id}`, 404, "not_found"); if (expectedRevision && expectedRevision !== "*" && contextRevision(current) !== expectedRevision) throw new RoadmapError("Thread changed since it was read. Reload before saving.", 412, "revision_conflict"); const input = record(patch, "patch"); knownFields(input, ["status", "primaryFocus", "relatedFeatures", "scope"]); const next = { ...current, ...input, updatedAt: todayIsoDate() }; validateThread(next); writeContext(threadsRoot, id, next); return next; });
+  }
+  function createChangeset(value: unknown) {
+    const input = record(value, "changeset"); const now = todayIsoDate(); const changeset = { ...input, schemaVersion: 1, status: input.status ?? "draft", createdAt: input.createdAt ?? now } as RoadmapChangeset;
+    validateChangeset(changeset); if (!readThreads().some((item) => item.id === changeset.threadId)) throw new RoadmapError(`thread not found: ${changeset.threadId}`, 404, "not_found"); if (changeset.source?.featureId) findFeature(read(), changeset.source.featureId);
+    return locked(() => { assertAvailable(changesetsRoot, changeset.id); writeContext(changesetsRoot, changeset.id, changeset); const event: RoadmapProjectEvent = { schemaVersion: 1, eventId: `event-${changeset.id}`, type: "feature.changeset.created", source: { threadId: changeset.threadId, changesetId: changeset.id, ...changeset.source }, scope: { changedPaths: changeset.scope.changedPaths, changedContracts: changeset.scope.changedContracts }, summary: changeset.summary, impactPolicy: "review-dependent-features", createdAt: now }; const result = recordProjectEventUnlocked(event); rebuildUnlocked(); return { changeset, event: result.event, attentions: result.attentions }; });
+  }
+  function recordProjectEventUnlocked(event: RoadmapProjectEvent) {
+    validateProjectEvent(event); assertAvailable(eventsRoot, event.eventId); writeContext(eventsRoot, event.eventId, event); const attentions = deriveAttentions(event, read().features, event.createdAt, readAttentions()); for (const attention of attentions) writeContext(attentionsRoot, attention.attentionId, attention); return { event, attentions };
+  }
+  function recordProjectEvent(value: unknown) { const event = value as RoadmapProjectEvent; validateProjectEvent(event); return locked(() => { const result = recordProjectEventUnlocked(event); rebuildUnlocked(); return result; }); }
+  function listEvents() { return readEvents(); }
+  function listAttentions(options: { featureId?: string; status?: string } = {}) { return readAttentions().filter((item) => (!options.featureId || item.targetFeatureId === options.featureId) && (!options.status || item.status === options.status)); }
+  function updateAttention(id: string, status: RoadmapAttention["status"], expectedRevision?: string) {
+    return locked(() => { const current = readAttentions().find((item) => item.attentionId === id); if (!current) throw new RoadmapError(`attention not found: ${id}`, 404, "not_found"); if (expectedRevision && expectedRevision !== "*" && contextRevision(current) !== expectedRevision) throw new RoadmapError("Attention changed since it was read. Reload before saving.", 412, "revision_conflict"); const next = { ...current, status, updatedAt: todayIsoDate() }; validateAttention(next); writeContext(attentionsRoot, id, next); rebuildUnlocked(); return next; });
+  }
+  function createHandoff(value: unknown) { const input = record(value, "handoff"); const handoff = { ...input, schemaVersion: 1, id: input.id ?? `handoff-${Date.now()}`, createdAt: input.createdAt ?? todayIsoDate() } as RoadmapHandoff; validateHandoff(handoff); if (!readThreads().some((item) => item.id === handoff.threadId)) throw new RoadmapError(`thread not found: ${handoff.threadId}`, 404, "not_found"); return locked(() => { assertAvailable(handoffsRoot, handoff.id); writeContext(handoffsRoot, handoff.id, handoff); return handoff; }); }
   return {
     read, list, get: (id: string) => findFeature(read(), id), create, patch, appendUpdate, setStage,
+    createThread, updateThread, readThreads,
+    createChangeset, readChangesets,
+    recordProjectEvent, listEvents,
+    listAttentions, updateAttention,
+    createHandoff, readHandoffs,
     archive: (id: string, revision?: string) => mutation(id, feature => { feature.archivedAt = todayIsoDate(); }, revision),
     restore: (id: string, revision?: string) => mutation(id, feature => { delete feature.archivedAt; }, revision),
     reindex: () => locked(rebuildUnlocked),

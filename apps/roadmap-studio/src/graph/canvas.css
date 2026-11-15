@@ -1,0 +1,23 @@
+.graph-canvas .react-flow { background:#f7fafb; --xy-edge-stroke:var(--blue); --xy-node-border-radius:6px; }
+.graph-canvas .react-flow__node { width:280px; border:0; background:none; }
+.graph-canvas .module-flow-node { position:relative; width:100%; height:100%; box-sizing:border-box; display:flex; align-items:center; gap:8px; padding:12px; border:1.5px solid var(--blue); border-radius:6px; background:#fff; color:var(--ink); font:13px system-ui; }
+.module-flow-node span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.module-flow-node small { font-size:10px; color:var(--muted); }
+.graph-canvas .module-flow-node.cycle { border-style:dashed; }
+.graph-canvas .module-flow-node.match, .graph-canvas .selected .module-flow-node { background:var(--blue-soft); border-width:2px; }
+.graph-canvas .module-flow-node.affected { border-color:var(--coral); }
+.graph-canvas .react-flow__handle { min-width:0; min-height:0; width:6px; height:6px; background:#fbfcfc; border:1.5px solid var(--blue); transform:translate(-50%,-50%); pointer-events:none; }
+.graph-canvas .react-flow__handle.target { background:var(--blue); }
+.graph-canvas .react-flow__edge-path { stroke-width:1.6; vector-effect:non-scaling-stroke; }
+.graph-canvas .graph-link { color:var(--blue); }
+.graph-canvas .graph-link.affected { color:var(--coral); }
+.graph-canvas .graph-edge.affected { stroke:var(--coral); }
+.graph-canvas .graph-direction { fill:none; stroke:currentColor; stroke-width:1.8; vector-effect:non-scaling-stroke; opacity:0; pointer-events:none; }
+.graph-canvas .graph-link-count { pointer-events:none; }
+.graph-canvas .graph-link-count rect { fill:#fbfcfc; stroke:currentColor; stroke-width:1; vector-effect:non-scaling-stroke; }
+.graph-canvas .graph-link-count text { fill:currentColor; font:11px system-ui; text-anchor:middle; }
+.graph-canvas .react-flow__edge:hover .graph-edge, .graph-canvas .react-flow__edge:focus-visible .graph-edge, .graph-canvas .react-flow__edge.selected .graph-edge { stroke:var(--coral); stroke-width:2.4; }
+.graph-canvas .react-flow__edge:hover .graph-direction, .graph-canvas .react-flow__edge:focus-visible .graph-direction, .graph-canvas .react-flow__edge.selected .graph-direction { opacity:1; stroke:var(--coral); }
+.graph-canvas .react-flow__edges:has(.react-flow__edge:hover) .react-flow__edge:not(:hover) { opacity:.2; }
+.graph-canvas .react-flow__node:focus-visible, .graph-canvas .react-flow__edge:focus-visible { outline:2px solid var(--coral); outline-offset:3px; }
+.graph-canvas .react-flow__attribution { font:10px system-ui; }

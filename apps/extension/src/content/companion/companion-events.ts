@@ -4,7 +4,7 @@ import type { WsRoomEvent } from "../ws/useWsBridge";
 
 function stringList(input: unknown): string[] | null {
   return Array.isArray(input)
-    ? input.filter((item): item is string => typeof item === "string")
+    ? [...new Set(input.filter((item): item is string => typeof item === "string"))]
     : null;
 }
 
@@ -45,7 +45,7 @@ export function companionEmojiForEvent(
   const emoji = typeof message.emoji === "string" ? message.emoji : null;
   const edge = message.edge === "left" || message.edge === "right" ? message.edge : null;
   const y = typeof message.y === "number" ? message.y : 0.5;
-  return emoji && edge ? { emoji, edge, y } : null;
+  return emoji && edge ? { emoji, edge, y, userId: typeof message.userId === "string" ? message.userId : undefined } : null;
 }
 
 export function companionMessagesForEvent(
@@ -54,7 +54,7 @@ export function companionMessagesForEvent(
 ): CompanionChatMessage[] | null {
   if (message.type === "companion_chat_history") {
     return Array.isArray(message.messages)
-      ? message.messages.filter(isCompanionChatMessage)
+      ? message.messages.filter(isCompanionChatMessage).map(item => ({ ...item, history: true }))
       : [];
   }
   if (message.type !== "companion_chat") return null;
@@ -64,6 +64,6 @@ export function companionMessagesForEvent(
   const body = typeof message.body === "string" ? message.body : "";
   const at = typeof message.at === "number" ? message.at : now();
   return id && body.trim()
-    ? [{ id, userId, handle, body, at }]
+    ? [{ id, userId, handle, body, at, clientId: typeof message.clientId === "string" ? message.clientId : undefined }]
     : [];
 }

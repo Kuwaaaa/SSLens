@@ -1,0 +1,78 @@
+{
+  "id": "region-lens",
+  "title": "Shared Region Lens",
+  "status": "now",
+  "phase": "Shared Lens surfaces",
+  "progress": 80,
+  "currentStage": "Backend deployed; dynamic-page field validation pending",
+  "summary": "Shared region authoring for webpages and PDF pages, including scanned pages without selectable text. One gesture, existing Composer/LensCard, and host-specific geometry adapters.",
+  "why": "Scanned scores, images and diagrams need a visual Lens anchor without OCR. Region authoring should stay consistent across webpages and PDF.",
+  "scope": [
+    "Shared pointer selection, preview, cancellation, quiet markers and existing Composer/LensCard",
+    "Versioned region schema and existing Lens JSON persistence with host/page/author validation",
+    "Web element fractions and PDF user-space geometry, with zoom/rotation projection and PDF list navigation",
+    "Disposable browser/backend acceptance including a local image-only PDF"
+  ],
+  "outOfScope": [
+    "OCR, screenshots and file uploads",
+    "Replacing immutable image drawing annotations",
+    "Fuzzy DOM recovery, region repair UI and object-fit/crop-aware image mapping",
+    "Keyboard rectangle manipulation and live multi-user release acceptance"
+  ],
+  "stages": [
+    {
+      "id": "shared-prototype",
+      "title": "Shared module, host adapters and isolated acceptance",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "field-validation",
+      "title": "Dynamic real pages and live multi-user acceptance",
+      "status": "next",
+      "updatedAt": "2026-10-25"
+    }
+  ],
+  "resumePoint": "Minimal region backend support is deployed as 20261026161332-region-lens. Actual public HTTPS create/read/anonymity/author-repair permissions pass for webpage/PDF regions and legacy text using temporary author/viewer accounts. Shared browser and local scanned-PDF acceptance already pass. Continue with dynamic real-page stability and concurrent two-browser event/render checks; cropping, DOM recovery and repair UI remain limitations.",
+  "nextActions": [
+    "Dogfood responsive/cropped media and changing DOM on real webpages; decide recovery UX",
+    "Verify concurrent two-browser region event delivery, rendering and interactions against the deployed backend",
+    "Decide keyboard rectangle authoring and region repair scope after first-version feedback"
+  ],
+  "links": [
+    {
+      "label": "Implementation and verification notes",
+      "href": "./features/pdf-lens-surface.md"
+    }
+  ],
+  "order": 14,
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Implemented independent features/region-lens with shared gesture/preview/cancel/marker, existing Composer/LensCard, webpage and PDF adapters. Server validates versioned geometry, host/page boundaries and author repair permission using existing JSON storage. No screenshot/OCR/PDF bytes are posted. Existing Companion and image drawing modules retain ownership."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "verification",
+      "text": "Passed webpage browser acceptance for publish/reload/resize/nested clipping/reading modes/replaced media/missing targets, full MV3 PDF regression including scan-only publication/zoom/rotation/list reopen and region draft replacement failure, and local 234-page image-only PDF acceptance. Schema and 143 extension tests pass; focused region/backend suite passes 9 tests/72 assertions. Schema/extension typechecks pass; global typecheck still reports unrelated implicit-any icon scripts and a stale roadmap mock. Real multi-user and dynamic-page release acceptance remain pending."
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "verification",
+      "text": "Diagnosed Publish failures against the actual extension API endpoint: the remote backend still runs release 20261025220805-activity and lacks region anchor validation. Read-only execution inside the running container rejected both webpage/PDF region payloads while accepting legacy text. Prepared a minimal three-file backend compatibility patch against that deployed release; patched schema accepts both region hosts and rejects cross-host/out-of-page input. Local region/backend tests pass (9 tests, 72 assertions) and extension TypeScript passes. Remote deployment and live publication remain pending; isolated browser acceptance did not verify deployed backend compatibility."
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "deployment",
+      "text": "Owner-authorized minimal three-file backend compatibility patch deployed as /opt/lumen/releases/20261026161332-region-lens, based on existing 20261025220805-activity. Database snapshot: /opt/lumen/backups/20261026161332-region-lens-161903/data/lumen.db. Isolated candidate and live reverse-proxy tests passed webpage/PDF region and legacy-text create/list/lookup/author repair, anonymity/permissions, cross-host and out-of-page rejection. External workstation HTTPS tests independently passed region/text publish/read/anonymity/repair permissions with temporary author/viewer accounts; temporary users and Lens records were removed. Earlier loopback verification failures triggered automatic rollback before the successful deployment; server-to-public HTTPS loopback is unreliable, so final public checks ran externally. Dynamic real-page/browser and concurrent two-browser acceptance remain pending."
+    }
+  ],
+  "notePath": "./roadmap/features/region-lens/note.md",
+  "updatedAt": "2026-10-27",
+  "lastWorkedAt": "2026-10-26",
+  "priority": "normal",
+  "modifiedAt": "2026-10-27T12:21:00.479Z",
+  "acceptancePolicy": "optional"
+}

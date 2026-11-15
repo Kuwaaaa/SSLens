@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · 高亮方向对比 A / B / C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --ink:#25272b; --muted:#7c7f87; --line:#e3ded3; --card:#fffdf8;
+  --blue:#2a9fd6; --hl-ink:#15719e; --spark:#f5d90a;
+  --lat-font:"Caveat Brush"; --cjk-font:"ZCOOL KuaiLe";
+}
+[data-theme=dark]{
+  --bg:#15171c; --ink:#d9dce2; --muted:#8a8f99; --line:#2c3038; --card:#1f2229;
+  --blue:#46b2ea; --hl-ink:#78c6ee; --spark:#ffe94d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.9 "Source Serif 4","Noto Serif SC",Georgia,"Songti SC",serif}
+
+/* ---------- lab chrome ---------- */
+.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  padding:10px 24px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font:13px/1.4 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted)}
+.bar b{color:var(--ink);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:var(--card);color:var(--ink);padding:5px 14px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--blue);color:#fff}
+.bar .plain{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.bar label{display:flex;gap:6px;align-items:center}
+.explain{max-width:720px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  font:13.5px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted)}
+.explain b{color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:26px 24px 140px}
+.kicker{font:600 12px/1 -apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:18px}
+h1{font-size:34px;line-height:1.3;margin:10px 0 6px;font-weight:600}
+.meta{color:var(--muted);font:13px/1.6 -apple-system,"Segoe UI",sans-serif;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+p{margin:0 0 1.15em}
+
+/* ---------- base highlight = direction A "重描" ---------- */
+.hl{position:relative;cursor:pointer}
+.hl-ghost{
+  color:var(--hl-ink);
+  text-shadow:.012em 0 0 currentColor;              /* faux-bold: no width change, no reflow */
+  background-image:
+    radial-gradient(circle,var(--spark) 0 1.1px,transparent 1.6px),
+    radial-gradient(circle,var(--spark) 0 .8px,transparent 1.2px),
+    var(--swash-svg);
+  background-repeat:repeat-x,repeat-x,no-repeat;
+  background-size:41px .5em,67px .5em,100% .34em;
+  background-position:7px 100%,29px calc(100% - .08em),0 100%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding-bottom:.04em;
+  transition:color .12s}
+.hl:hover .hl-ghost{color:var(--blue)}
+
+/* ---------- graffiti state (B active, C hot+short) ---------- */
+.hl-art{display:none;position:absolute;left:50%;top:50%;white-space:nowrap;pointer-events:none;
+  font-size:1.12em;line-height:1;
+  transform:translate(-50%,-54%) rotate(-2deg) skewX(-3deg) scale(var(--fit,1));
+  filter:url(#rough) drop-shadow(0 0 1px var(--bg));z-index:2}
+.hl.graffiti .hl-art{display:block}
+.hl.graffiti .hl-ghost{color:transparent;text-shadow:none;background-image:none;padding:0 .06em}
+.word{position:relative;display:inline-block;isolation:isolate}
+.ch{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+  padding:.32em .22em;margin:-.32em -.22em;
+  background-image:
+    radial-gradient(circle,var(--spark) 0 .9px,transparent 1.5px),
+    radial-gradient(circle,var(--spark) 0 .6px,transparent 1.1px),
+    linear-gradient(var(--blue),var(--blue));
+  background-size:37px 29px,47px 53px,100% 100%;
+  -webkit-text-stroke:.018em var(--blue);paint-order:stroke fill}
+.ch.lat{font-family:var(--lat-font),cursive}
+.ch.cjk{font-family:var(--cjk-font),cursive}
+.ch.cjk + .ch.cjk{margin-left:-.08em}
+.ch.sp{padding:0;margin:0;width:.26em}
+.swash{position:absolute;left:4%;right:-4%;bottom:-.12em;height:.3em;fill:var(--blue);opacity:.55;z-index:-1;overflow:visible}
+
+/* ---------- wash state (B active long, C hot long) ---------- */
+.hl.wash .hl-ghost{
+  color:var(--ink);text-shadow:none;
+  background-image:
+    radial-gradient(circle,var(--spark) 0 1.1px,transparent 1.7px),
+    radial-gradient(circle,var(--spark) 0 .7px,transparent 1.2px),
+    var(--wash-svg);
+  background-size:37px 29px,23px 41px,100% 100%;
+  background-position:3px 9px,11px 4px,0 0;
+  background-repeat:repeat,repeat,no-repeat;
+  padding:.04em .16em;margin:0 -.1em}
+
+/* ---------- C: heat levels ---------- */
+.mode-c .hl.lv0 .hl-ghost{color:inherit;text-shadow:none;background-image:var(--swash-svg);background-size:100% .26em;background-repeat:no-repeat;opacity:1}
+.mode-c .hl.lv0 .hl-ghost{--dummy:0}
+.mode-c .hl.lv2 .hl-ghost{background-size:31px .55em,47px .55em,100% .44em}
+.mode-c .hl[data-count]::after{content:attr(data-count);position:absolute;right:-.2em;top:-.95em;
+  font:600 10px/1 -apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:2px 5px;
+  pointer-events:none;display:none}
+.mode-c .hl.lv2::after,.mode-c .hl.lv3::after{display:block}
+
+/* ---------- boom + composer ---------- */
+.boom-layer{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:90}
+.boom-layer svg{position:absolute;left:0;top:0;overflow:visible}
+.boom-layer .p{position:absolute;left:0;top:0;border-radius:50%}
+.composer{position:fixed;z-index:100;width:330px;background:var(--card);border:1.5px solid var(--blue);
+  border-radius:12px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.16);
+  font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;transform-origin:var(--ox,50%) 0}
+.c-quote{color:var(--hl-ink);font-size:13px;margin-bottom:8px;border-left:3px solid var(--blue);padding-left:8px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.composer textarea{width:100%;height:72px;resize:none;font:inherit;color:var(--ink);background:transparent;
+  border:1px solid var(--line);border-radius:8px;padding:6px 8px;outline:none}
+.composer textarea:focus{border-color:var(--blue)}
+.c-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.c-row button{font:600 13px/1 inherit;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+</style>
+</head>
+<body class="mode-a">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-20%" y="-40%" width="140%" height="180%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="bar">
+  <b>高亮方向</b>
+  <div class="seg" id="seg">
+    <button data-m="a" class="on">A · 重描</button>
+    <button data-m="b">B · 点开才涂鸦</button>
+    <button data-m="c">C · 按热度</button>
+  </div>
+  <button class="plain" id="themeBtn">浅色 / 深色</button>
+  <label><input type="checkbox" id="boomChk" checked> composer boom</label>
+</div>
+
+<div class="explain" id="explain"></div>
+
+<main>
+  <div class="kicker">Economics · Long read</div>
+  <h1>利率的回声：为什么政策总是来得太晚</h1>
+  <div class="meta">示例严肃文章 · 2026 年 11 月 · 阅读约 6 分钟</div>
+
+  <p>经济学家米尔顿·弗里德曼曾指出，货币政策的影响存在<span class="hl" data-heat="2" data-count="17">长而多变的时滞</span>。央行今天的决定，往往要在六到十八个月之后才完全体现在物价与就业上。这意味着决策者实际上是在<span class="hl" data-heat="3" data-count="63">看着后视镜开车</span>：他们看到的永远是经济过去的样子，而不是它此刻的位置。</p>
+
+  <p>更棘手的是，<span class="hl" data-heat="2" data-count="21">市场预期本身就会改变政策的传导路径，让同样的利率调整在不同时期产生截然不同的效果</span>。当投资者提前消化了加息的可能，长期利率会在央行行动之前就开始上行；反之，<span class="hl" data-heat="1" data-count="4">一次措辞上的失误</span>也可能引发远超政策本身的波动。</p>
+
+  <p>Central banks have responded by investing heavily in communication. <span class="hl" data-heat="3" data-count="48">Forward guidance</span> is now a policy instrument in its own right, yet <span class="hl" data-heat="3" data-count="35">its credibility depends on a track record that takes years to build and moments to lose</span>. Critics argue that <span class="hl" data-heat="0" data-count="1">the models themselves</span> remain the weakest link, since they were calibrated on decades in which inflation barely moved.</p>
+
+  <p>数据层面的问题同样常被低估。<span class="hl" data-heat="1" data-count="6">实时数据的修订幅度</span>可能大得惊人：2008 年第三季度的初值显示美国经济仍在温和增长，而多年后的修订数据表明，衰退在当时早已开始。<span class="hl" data-heat="3" data-count="52">这不是失败，而是不确定性的代价</span>。承认这一点，或许比任何一个更精巧的模型都更重要。</p>
+
+  <p>So what should a careful reader take from this? Perhaps simply that <span class="hl" data-heat="0" data-count="2">humility is a policy tool too</span>, and that the most dangerous number in any forecast is the one presented without a range.</p>
+</main>
+
+<script>
+(() => {
+const root=document.documentElement, body=document.body;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isCJK=ch=>/[⺀-鿿　-〿＀-￯]/.test(ch);
+const units=t=>[...t].reduce((a,c)=>a+(isCJK(c)?1:c===' '?0.3:0.55),0);
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
+
+const EXPLAIN={
+  a:'<b>A · 重描</b>：保留网页原字体，不换字形、不倾斜。文字改成 Lumen 蓝，用阴影模拟加粗（不改变字宽），底下拖一笔细甩尾，甩尾上点缀几个黄点。长短高亮都是同一个样子，适合任何文章。',
+  b:'<b>B · 点开才涂鸦</b>：平时和 A 一样。鼠标悬停或打开 composer 时，短高亮切换成涂鸦字，长高亮切换成笔刷底。阅读时不打扰，互动时才有表现力。',
+  c:'<b>C · 按热度</b>：冷门高亮只有一笔淡甩尾，回复多的高亮甩尾更粗、黄点更多，右上角显示回复数。最热的高亮（≥ 30 条回复）在短时变成涂鸦字、在长时变成笔刷底。风格本身成了"这里很热闹"的信号。'
+};
+
+function setSvgVars(){
+  const c=css('--blue');
+  const swash=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 12" preserveAspectRatio="none"><path fill="${c}" fill-opacity="0.55" d="M1 6.5 C 50 3.5 120 3 199 4.5 C 130 7 60 9.5 2 10.5 Z"/></svg>`;
+  const wash=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" preserveAspectRatio="none"><path fill="${c}" fill-opacity="0.26" d="M3 10 C 30 4 70 8 110 5 S 180 4 198 9 C 199 16 196 24 197 31 C 160 36 120 32 80 35 S 20 36 2 32 C 4 24 1 17 3 10 Z"/></svg>`;
+  root.style.setProperty('--swash-svg',`url("data:image/svg+xml,${encodeURIComponent(swash)}")`);
+  root.style.setProperty('--wash-svg',`url("data:image/svg+xml,${encodeURIComponent(wash)}")`);
+}
+
+function build(el){
+  const text=el.textContent; el.dataset.text=text;
+  const r=rng(hash(text));
+  el.innerHTML='';
+  const ghost=document.createElement('span'); ghost.className='hl-ghost'; ghost.textContent=text;
+  const art=document.createElement('span'); art.className='hl-art'; art.setAttribute('aria-hidden','true');
+  const word=document.createElement('span'); word.className='word';
+  for(const ch of text){
+    const s=document.createElement('span');
+    if(ch===' '){s.className='ch sp';word.appendChild(s);continue;}
+    s.className='ch '+(isCJK(ch)?'cjk':'lat'); s.textContent=ch;
+    const o=()=>`${(r()*40)|0}px ${(r()*40)|0}px`;
+    s.style.backgroundPosition=`${o()}, ${o()}, 0 0`;
+    word.appendChild(s);
+  }
+  const sw=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  sw.setAttribute('class','swash');sw.setAttribute('viewBox','0 0 100 20');sw.setAttribute('preserveAspectRatio','none');
+  sw.innerHTML='<path d="M0 12 C 26 22, 62 21, 100 0 C 68 14, 30 14, 0 12 Z"/>';
+  word.appendChild(sw); art.appendChild(word);
+  el.append(ghost,art);
+}
+
+/* try to put el into graffiti state; returns false if it doesn't fit */
+function tryGraffiti(el){
+  const ghost=el.querySelector('.hl-ghost'), art=el.querySelector('.hl-art');
+  if(ghost.getClientRects().length!==1 || units(el.dataset.text)>12) return false;
+  el.classList.add('graffiti'); art.style.setProperty('--fit',1);
+  const fit=Math.min(1.05, ghost.getBoundingClientRect().width/art.offsetWidth);
+  if(fit<.72){el.classList.remove('graffiti');return false;}
+  art.style.setProperty('--fit',fit.toFixed(3)); return true;
+}
+
+function apply(el){
+  const mode=body.dataset.mode||'a', heat=+el.dataset.heat||0;
+  el.classList.remove('graffiti','wash','lv0','lv1','lv2','lv3');
+  let express=false;
+  if(mode==='b') express = el.matches(':hover') || el.classList.contains('open');
+  if(mode==='c'){ el.classList.add('lv'+heat); express = heat>=3; }
+  if(express && !tryGraffiti(el)) el.classList.add('wash');
+}
+
+const all=()=>[...document.querySelectorAll('.hl')];
+const applyAll=()=>all().forEach(apply);
+
+all().forEach(build); setSvgVars();
+document.fonts.ready.then(async()=>{
+  const txt=all().map(e=>e.dataset.text).join('');
+  try{await Promise.all([document.fonts.load('32px "Caveat Brush"',txt),document.fonts.load('32px "ZCOOL KuaiLe"',txt)]);}catch(e){}
+  applyAll();
+});
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(applyAll,80)});
+
+function setMode(m){
+  body.dataset.mode=m; body.className='mode-'+m;
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  document.getElementById('explain').innerHTML=EXPLAIN[m];
+  closeComposer(); applyAll();
+}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.getElementById('themeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';setSvgVars();};
+all().forEach(el=>{
+  el.addEventListener('pointerenter',()=>{ if(body.dataset.mode==='b') apply(el); });
+  el.addEventListener('pointerleave',()=>{ if(body.dataset.mode==='b') requestAnimationFrame(()=>apply(el)); });
+});
+
+/* composer + boom */
+let composer=null, openEl=null;
+function closeComposer(){ if(composer){composer.remove();composer=null;} if(openEl){openEl.classList.remove('open');apply(openEl);openEl=null;} }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeComposer()});
+document.addEventListener('pointerdown',e=>{ if(composer&&!composer.contains(e.target)&&!e.target.closest('.hl')) closeComposer(); });
+
+function openComposer(el,animate){
+  const rect=el.getClientRects()[0];
+  const c=document.createElement('div'); c.className='composer';
+  c.innerHTML='<div class="c-quote"></div><textarea placeholder="写下你的回应…"></textarea><div class="c-row"><span>匿名回应</span><button>发出</button></div>';
+  c.querySelector('.c-quote').textContent=el.dataset.text;
+  document.body.appendChild(c);
+  const w=330,x=Math.max(12,Math.min(innerWidth-w-12,rect.left+rect.width/2-w/2));
+  let y=rect.bottom+14; if(y+c.offsetHeight>innerHeight-12) y=rect.top-c.offsetHeight-14;
+  c.style.left=x+'px'; c.style.top=y+'px'; c.style.setProperty('--ox',(rect.left+rect.width/2-x)+'px');
+  if(animate) c.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.2)'});
+  c.querySelector('textarea').focus({preventScroll:true});
+  composer=c;
+}
+function starPath(r,n,R,inner){let d='';for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2;const rad=i%2?R*inner*(.85+r()*.3):R*(.8+r()*.4);d+=(i?'L':'M')+(Math.cos(a)*rad).toFixed(1)+' '+(Math.sin(a)*rad).toFixed(1);}return d+'Z';}
+function boom(el){
+  const rect=el.getClientRects()[0], cx=rect.left+rect.width/2, cy=rect.top+rect.height/2, r=rng(Date.now());
+  const L=document.createElement('div'); L.className='boom-layer'; L.style.transform=`translate(${cx}px,${cy}px)`; document.body.appendChild(L);
+  const R=Math.max(46,Math.min(110,rect.width*.6)), blue=css('--blue'), spark=css('--spark');
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('width','1'); s.setAttribute('height','1');
+  s.innerHTML=`<path d="${starPath(r,13,R,.56)}" fill="${spark}" stroke="${blue}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  L.appendChild(s);
+  s.animate([{transform:'scale(.15)',opacity:.95},{transform:'scale(1.05)',opacity:.9,offset:.4},{transform:'scale(1.2)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div'); p.className='p';
+    const a=r()*Math.PI*2, dist=R*(.9+r()*.8), streak=r()<.45, w=streak?2+r()*1.5:3+r()*5, h=streak?8+r()*10:w;
+    p.style.cssText=`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;background:${r()<.5?spark:blue};${streak?'border-radius:2px':''}`;
+    const deg=a*180/Math.PI+90; L.appendChild(p);
+    p.animate([{transform:`rotate(${deg}deg) translateY(0) scale(.6)`,opacity:1},{transform:`rotate(${deg}deg) translateY(${-dist}px)`,opacity:1,offset:.7},{transform:`rotate(${deg}deg) translateY(${-dist*1.08}px) scale(.8)`,opacity:0}],{duration:400+r()*200,easing:'cubic-bezier(.12,.8,.3,1)',fill:'forwards'});
+  }
+  setTimeout(()=>openComposer(el,true),110); setTimeout(()=>L.remove(),800);
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.hl'); if(!el||el===openEl) return;
+  closeComposer(); openEl=el; el.classList.add('open'); apply(el);
+  if(document.getElementById('boomChk').checked&&!reduceMotion) boom(el); else openComposer(el,false);
+});
+
+setMode('a');
+})();
+</script>
+</body>
+</html>

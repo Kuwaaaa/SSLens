@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "theme-system-css-cascade-cleanup-20261025",
+  "status": "completed",
+  "primaryFocus": {
+    "featureId": "theme-system",
+    "objective": "????????? token???????? LinusBio ??????? Composer 96 ??????"
+  },
+  "relatedFeatures": [],
+  "scope": {
+    "primaryPaths": [
+      "apps/extension/src/styles/00-tokens.css",
+      "apps/extension/src/styles/70-motion-and-shapes.css",
+      "apps/extension/src/styles/80-responsive-and-final-contract.css"
+    ],
+    "observedPaths": [
+      "apps/extension/src/styles/50-composer-refresh.css",
+      "apps/extension/src/styles/58-composer-final-contract.css",
+      "apps/extension/src/styles/60-paper-authoring.css"
+    ],
+    "changedPaths": [
+      "apps/extension/src/styles/00-tokens.css",
+      "apps/extension/src/styles/70-motion-and-shapes.css",
+      "apps/extension/src/styles/80-responsive-and-final-contract.css"
+    ],
+    "scopeConfidence": "high",
+    "scopeNote": "??????????????????????????? API"
+  },
+  "createdAt": "2026-10-25",
+  "updatedAt": "2026-10-25"
+}

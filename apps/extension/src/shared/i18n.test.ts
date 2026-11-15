@@ -3,6 +3,11 @@
 import { messages, translate } from "./i18n";
 
 describe("internationalization", () => {
+  test("localizes the Lens creation action", () => {
+    expect(translate("en", "lens.add")).toBe("Add a Lens");
+    expect(translate("zh-CN", "lens.add")).toBe("添加 Lens");
+  });
+
   test("keeps Chinese and English dictionaries in sync", () => {
     expect(Object.keys(messages["zh-CN"]).sort()).toEqual(Object.keys(messages.en).sort());
   });

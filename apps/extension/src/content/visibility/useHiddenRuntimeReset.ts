@@ -1,9 +1,6 @@
 import { useEffect } from "react";
 
-import {
-  clearAllClusterHighlights,
-  clearAllHighlights,
-} from "../../marker";
+import { clearAllHighlights } from "../../marker";
 
 interface UseHiddenRuntimeResetInput {
   hidden: boolean;
@@ -21,7 +18,6 @@ export function useHiddenRuntimeReset({
   useEffect(() => {
     if (!hidden) return;
     clearAllHighlights();
-    clearAllClusterHighlights();
     resetOverlayUi();
     resetCompanion();
     resetBlooms();

@@ -55,8 +55,12 @@
       "date": "2026-10-08",
       "kind": "progress",
       "text": "Implemented after two review rounds: versioned local store { v: 1, items } behind lumen.shelf worker messages with a 500-item cap and cross-tab refresh; entry action row removed in favour of meta-line reaction chips, a hover React button (zero measured body shift), a kept bookmark glyph, and a viewport-positioned context menu (Keep / Remove from Kept, Copy ref, Report, Re-anchor where available); Locate removed and the sub-anchor line made clickable; picker This page / Kept groups with same-page detection by roomId only; InfoPanel Kept list with unavailable state. Typecheck, 81 extension tests, build and the phase-5 harness pass."
-    }
-  ],
+    },
+    {
+      "date": "2026-10-20",
+      "kind": "progress",
+      "text": "Refined Lens reaction placement after UI review: author/time/kept metadata remains in the header row, while reaction counts and the React picker trigger now live in a dedicated row below the Lens body. Preserved hover, keyboard focus, expanded-entry, and touch visibility behavior. Verified with bun run typecheck, focused LensCard/LensPanel tests, and bun run build:extension."
+    } ],
   "links": [
     {
       "label": "Related: Lens Surface Refresh",

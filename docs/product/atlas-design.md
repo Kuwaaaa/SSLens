@@ -11,38 +11,52 @@ For the current build boundary, read `docs/project-status.md` and
 
 ## 1. Core Philosophy
 
-Atlas is not a utilitarian product. Its primary purpose is to help users freely
-explore the world and acquire more agency — not to check off learning objectives
-or build a resume.
+Atlas is not a utilitarian product or a standalone learning platform. As a Prism
+module, its purpose is to help users freely explore the world and acquire more
+agency — not to check off learning objectives or build a resume.
 
 The central metaphor comes from `docs/Chat.md`: a person's perception of reality
 is filtered through a lens made of their senses, experiences, and knowledge. When
 they acquire a new knowledge node, the image they can extract from the same
-reality gains a new channel — the way an image goes from RG to RGB. Atlas exists
-to give people more channels, so the same reality yields more interesting things
-to notice and make.
+reality gains a new channel — the way an image goes from RG to RGB. Prism is the
+larger idea of giving people more channels; Atlas gives that idea a route through
+skill trees, paths, and things to make.
 
 This is why toy projects matter. A toy ray tracer, a handmade plush toy, a
 running finish line — the point is not that the artifact is impressive. The point
 is that the person holds something they made, and that experience recalibrates
 what they believe they are capable of building next.
 
+### The beach-and-shells principle
+
+Atlas should help a person return to the beach and pick up shells. The shell is
+the thing they just made, noticed, or understood: small, concrete, and worth
+keeping even when they never continue. A finished thing is already a good
+outcome. The next possibility may invite them back, but it must not turn the
+current shell into an assignment that is missing something.
+
+This is also a cognitive-load constraint. A learner at one stage should not have
+to carry the whole chain of later stages, defects, explanations, and repairs in
+their head. The current result should be satisfying on its own. Atlas may reveal
+another shell when curiosity or use brings it into view; it should not make the
+learner manage a backlog of shortcomings.
+
 Atlas should never feel like school before it feels like possibility.
 
 ## 2. System Position
 
 ```
-lumen (perception layer — page-bound Lens cards)
+lumen (Prism's perception layer — page-bound Lens cards)
   |
   | Lens as node candidate
   v
-Atlas (path-weaving and project layer)
+Atlas (Prism module: skill trees, paths, and projects)
 ```
 
 A Lens is contextual, personal, and often playful. It does not automatically
 become a canonical knowledge node. Atlas can later promote, group, cite, or remix
 Lens into reusable path material. The bridge is intentional and slow: lumen
-validates participation first; Atlas becomes worth building only if people create
+validates participation first; Atlas becomes worth building inside Prism only if people create
 Lens that others want to return to.
 
 ## 3. Path Types
@@ -596,7 +610,350 @@ cross-path node identity (keeps Atlas a global map; the recommended side) vs.
 fully path-constituted nodes (more faithful to radical individual difference, but
 collapses Atlas toward a tutorial folder).
 
-## 10. Open Questions
+## 10. Result-First Learning Exploration
+
+Status note: Concept from a 2026-09/10 session. Not a build target; current
+beta still validates lumen participation first. Recorded so later sessions can
+continue from it.
+
+### 10.1 The question: can the ray-tracing experience generalize?
+
+This section is an open experiment, not a settled simulator product. It starts
+from a question: can the kind of learning that makes a toy ray tracer feel
+immediately alive be carried into other domains? A solid-color image, then a
+sphere, then materials, camera parameters, acceleration structures, sampling,
+and denoising are useful evidence, not a curriculum to copy everywhere.
+
+The ray-tracing experience appears to have several properties:
+
+- one artifact is the spine; everything learned grows on the same renderer,
+- motivation is a *push* from visible defects ("this image is noisy"), not only
+  a *pull* toward a distant goal ("you are two nodes from X"),
+- every version is deliverable; there is no unfinished state, only "can be
+  better."
+
+The hypothesis is a loop: make something -> use or observe it -> notice a
+difference or limitation when one matters -> look for a possible direction ->
+try again. The learner may stop at any result. A simulator is one possible way
+to make the result and its consequences cheap to encounter; it is not yet known
+whether every domain needs one, or whether this loop is best expressed through
+simulation, physical use, comparison, or a combination.
+
+### 10.2 Problems should emerge through use
+
+A first-time learner does not need a defect list before they have a reason to
+care. The work should first enter a situation that resembles its real use. A
+circuit can be connected to a load and used; only when it fails to behave as the
+learner wants does the failure become a question. An audio track can be heard in
+different listening situations; only when a part disappears or conflicts with
+another part does the learner need an explanation.
+
+This preserves the learner's attention. Before a question appears, Atlas should
+not add a dashboard of metrics, a forecast of later stages, or a repair queue.
+When the learner notices a limitation and asks about it, relevant material can
+appear close to the observed result. Atlas lends people other people's eyes at
+the moment they want them; it does not continuously diagnose their work.
+
+- AI may only match ("people at this stage often learned to see X"). It must
+  never judge the learner's artifact or author node content. This is a
+  permission boundary, not a capability boundary, and should not drift as AI
+  improves.
+- **Diagnosis** remains a possible restorable-state form alongside artifact and
+  transmission: after encountering an output, the learner may learn to say what
+  is happening and why. It is not a required precondition for enjoying the
+  artifact.
+- **Tools may measure, never conclude.** Checking tools (simulators, tuners,
+  pitch and timing analysis, waveform and posture recognition, joint
+  inspection) output objective quantities ("15 cents flat", "40 ms late",
+  "wrist bent 30 degrees") next to target ranges written by the human project
+  author. The comparison is deterministic; the verdict ("this is bad") is left
+  to the learner. This extends the matching-only rule above rather than
+  relaxing it, and governs the design of every checking tool.
+
+### 10.3 Core form under investigation
+
+Guiding principle: **Atlas exists to guide a learner to complete a thing; a
+finished thing is good.** Quality improvements are always optional
+continuations, never a gate on completion.
+
+One candidate form builds a toy project in a simulator (3D where useful; other
+domains may need different tools). The simulator is a hypothesis to test, not a
+product boundary. The essential question is whether it can let a learner make a
+real-feeling result quickly, place that result in a meaningful situation, and
+encounter a limitation without carrying the rest of the curriculum.
+
+- **Reality through use.** The simulator may start idealized and add reality
+  layers (ideal buck -> ESR and on-resistance -> switching loss and gate charge
+  -> parasitic inductance, layout, EMI -> thermal and tolerance). Each layer is
+  valuable only when it changes what the learner can make or notice. The learner
+  is not asked to open every layer in order; a new layer should answer a question
+  raised by using the current result.
+- **Rationale from the original problem.** The drive behind "why it is
+  designed this way" comes from the original problem the design faced. A node
+  may have no parent in the knowledge graph, yet before it there was a
+  real-world solution to the same problem, and that solution's shortcoming is
+  the reason the node exists (vinyl and tape before CD; a linear regulator
+  before a buck). This **problem lineage** is a separate relation from the
+  dependency types in Section 4: the predecessor is not a prerequisite to learn,
+  it is the problem to feel. The simulator must let learners build these real
+  predecessors and broken designs (a missing freewheel diode), not invented
+  strawmen. The project's world model is a chain of problems and fixes, close
+  to the domain's own invention history, not a component taxonomy.
+- **Metrics carry meaning when they are needed.** When a learner asks about a
+  measured result, the material should explain what the metric means, what design
+  goal it serves, and what a value implies. Metrics should not become a required
+  dashboard before the learner has a reason to look.
+- **Question-driven drill-down.** Each component links down to more fundamental
+  knowledge, eventually microscopic, but only through a phenomenon the learner
+  wants explained (MOSFET heats at high frequency -> gate charge -> oxide
+  capacitance -> tunneling). The knowledge tree lives in the backend; the
+  learner never sees it as a menu or graph.
+- **Intended feeling:** collecting shells on a beach. Each result is a shell that
+  can be admired, used, or left in the learner's personal space. Curiosity may
+  bring the learner back for another shell; the system must not make the current
+  one feel like an incomplete task.
+
+### 10.4 Replicable across community simulators
+
+If this form survives testing, its ideas may need to work across simulator
+plugins built by other people. That makes a **simulator protocol** one possible
+future boundary, not a decision today. The analogy with `@lumen/anchoring` is a
+useful question: can Atlas attach community-authored Lens to a component, a
+metric, or a simulation state while leaving the learner free to explore? The
+answer is still open.
+
+Simulators share a small base engine that provides reusable modules (a MOSFET,
+an inductor, a thermal body) with their own fidelity layers. A module reused
+across projects carries one identity, which naturally keeps shared cross-path
+node identity (the recommended side of the realism fork in Section 9.7).
+Multi-physics projects (electrical, thermal, electromagnetic) are expected to
+work by switching and combining engines rather than one engine covering
+everything; coupling details are deferred.
+
+Correctness: each module's author is accountable for its physical claims, and
+the community verifies it over long-term use. AI may help write simulator code
+only as a drafting tool.
+
+**Fidelity budget.** A toy project declares which metrics most affect the real
+world, and those metrics are checked with engines strong in the relevant
+reality layers. Fidelity is spent where it matters rather than everywhere. The
+declaration also teaches what matters. Risk: undeclared metrics become
+invisible, so the author's blind spot becomes the learner's; real-build reports
+of failures the simulator did not check should feed back into the declaration.
+
+### 10.5 Background through building
+
+The simulator also addresses profile building (Section 6): what a learner can
+build in the sandbox reveals their background better than self-declaration.
+This is performance evidence, consistent with restorable states.
+
+**Knowledge difference.** The reached set from building, together with which
+modules a learner substitutes with their own (10.7), feeds the "you are N nodes
+from X" discovery in Section 7: a learner sees they already have much of a
+project's foundation and only need a few more things. In this form the gap
+depends on configuration, because bought or author modules shrink it: zero
+nodes to a working speaker built from bought modules, two to an own amplifier,
+more to an own decoder. The gap is a choice of distances, not a wall. The gap
+It can invite a learner to start; a context may invite them onward. It must not
+become a visible backlog that makes the current result feel deficient. Caveats:
+knowledge is non-additive (Section 9.3), so if a learner asks about a distance,
+show concrete possibilities rather than only a count; frame it as closeness, not
+lack; computing it is matching, which AI may do. Computed over all projects, it
+may surface close projects in domains the learner never searched, a partial
+answer to horizontal path discovery (Section 11, question 3).
+
+### 10.6 Context and hunger
+
+Curiosity sometimes needs a situation in which a limitation matters. One answer
+is **hunger**, a property of the work's world rather than a task imposed on the
+learner. The built thing needs something (energy, time, material) and a real use
+may make a trade-off visible. In the power-supply example, electricity can be
+finite and heat can matter. In audio, a track can be placed under a voice or
+played through a small speaker. The context makes a difference available to
+notice; it does not announce that the learner has failed.
+
+Constraints proposed in discussion: hunger belongs to the world, not to the
+learner (no cross-user comparison, no lost saves); several simultaneous hungers
+(efficiency, cost, size, heat) produce legitimate trade-off endpoints instead of
+one canonical answer; a context should contain an honest consequence, but the
+learner may also decide that the current trade-off is good enough.
+
+### 10.7 Endpoints
+
+- **Physical artifact.** For engineering toy projects the physical artifact is
+  the core and the project ends outside the simulator; the simulator's job is to
+  cut the cost of reaching it. Not every domain needs a physical artifact (math
+  is the clearest case), but Atlas supports one wherever it exists. Each real build also yields a simulator-vs-reality comparison
+  anchored to specific modules, which is the community verification signal for
+  10.4. How the physical step appears naturally is still open. A BOM in each
+  toy project helps with logistics but is not enough. Directions under
+  discussion: the simulator makes predictions the real build tests ("measure
+  here; you should see X"); small physical checkpoints along the ladder instead
+  of one final cliff; a visible simulator horizon past which only the real board
+  can answer; and an artifact with a real use in the learner's life.
+- **Wanting to own it is the core driver.** The owner's example: building one's
+  own speaker or CD player, drawing the circuit, learning amplifiers and
+  decoders, and finding a cost-effective combination. Implications raised in
+  discussion:
+  - Entry starts from a thing the learner wants, not from a subject to learn.
+  - A physical-first ladder: day one, buy modules and connect them so music
+    plays (the "solid-color frame"); each later stage replaces one bought
+    module with the learner's own. Every stage still works and is deliverable,
+    and the physical artifact exists from the start rather than at the end.
+    This is the same own-vs-author module choice as in the simulator, now in
+    the real world.
+  - Cost is a universal hunger ("性价比"), which may answer hunger for domains
+    without an efficiency axis.
+  - Audio lets the simulator render something the learner can hear (for
+    example, audible distortion levels), tying metric meaning to perception;
+    the final judge is the learner's own ears, a natural simulator horizon.
+    Audio is also full of marketing myth, which raises the value of explaining
+    what each metric means.
+  - A speaker build includes an enclosure, so one project already crosses into
+    a non-electrical domain (acoustics, woodworking).
+- **Personal Atlas space.** Each learner has a virtual space where they place
+  their results, extending the room/profile idea in
+  `docs/product/ecosystem-roadmap.md` Section 6.
+
+**Reuse across projects.** In a new toy project, the learner can choose either
+a module they built earlier or the module the project author provides. Results
+in the personal space are therefore a working inventory, not only a display.
+Points raised in discussion:
+
+- Two kinds of module: *physics modules* (engine-level, author-accountable, per
+  10.4) and *design modules* (assemblies a learner builds from physics modules).
+  Learner-made modules are design modules, so their physics is still covered by
+  the underlying physics modules.
+- An own module enters the new project with its real characteristics. Its old
+  imperfections (ripple, heat) may become noticeable in a new context, giving a
+  reason to return and improve old work. They are possible discoveries, not a
+  preloaded repair list.
+- Choosing the author's module means using it as a black box for now; it can
+  still be opened later through drill-down.
+- Which modules a learner substitutes with their own is quiet evidence of
+  background for 10.5.
+- Modules must declare which reality layers they model, so a module built at a
+  lower fidelity can be flagged when a project runs at a higher one.
+
+Scoring: Atlas must not drive competition; its core is personal exploration.
+Some lenient scoring may exist at the community's margins. This is in tension
+with Principle 8 (no reputation, karma, or leaderboards) and needs an explicit
+decision before any scoring is built.
+
+### 10.8 Candidate prototype: lithium-battery spot welder
+
+The owner is reading a practical, general-audience DIY handbook for capacitor
+discharge spot welders (Zhihu, "锂电池点焊机DIY手册"). It is strong on
+practice and its own "practice, feedback, correction" loop; Atlas would add the
+theory behind its advice. First mapping:
+
+- **Hunger inverted.** A welder wants heat, but only at the weld. The share of
+  stored energy (1/2 CV^2) reaching the weld is roughly R_weld / R_total, so
+  capacitor ESR, busbar, switch, and electrode contacts all compete for it. The
+  handbook's busbar and contact-resistance advice falls out of this one
+  relation. A second hunger, cell heating, explains the short high-current
+  pulse.
+- **Counterfactual already in the handbook.** Its opening question (why not a
+  soldering iron on a cell) is a worse design the learner can try in the
+  simulator.
+- **Question-driven drill-down.** Why does the weld form at the contact point?
+  Contact resistance, then surface asperities: a natural route to the
+  microscopic layer.
+- **Simulator as instrument.** Real test welds are cheap, so the simulator's
+  value is safety and making invisible quantities visible (kA pulse waveform,
+  energy split), not only cost.
+- **Tool as endpoint.** The welder is a tool whose output (a battery pack) is
+  the next toy project, chaining projects.
+
+It remains an electrical domain; generality still needs a non-electrical test.
+
+**Flagship candidate: DIY audio.** A home-built speaker or CD player is the
+preferred starting point; Atlas could begin here. Switching power supply,
+decoder, amplifier, speaker, circuit theory, and PCB are all practice points,
+and the enclosure adds acoustics and woodworking. The spot welder fits as a
+tool project in front of it (a battery-powered portable speaker needs a welded
+pack).
+
+### 10.9 Cross-domain stress test
+
+The model was walked through design aesthetics, mathematics, music (instrument
+making, composing, performing), and writing as an adversarial case.
+
+- **Universal core under test:** a person makes a result, uses or observes it in
+  a meaningful situation, notices what matters to them, and can find a next
+  direction without losing the value of the current result. Lending eyes,
+  rationale from the original problem, question-driven drill-down, module reuse,
+  wanting to own it, and the knowledge difference may support this loop. None of
+  these depends on a physics simulator, and none is settled as a universal
+  protocol yet.
+- **Domain-shaped:** every domain may have its own way to make a result, place it
+  in context, and reveal something worth noticing. Their content differs
+  (engineering opens physics; math generalizes, e.g. a proof for n=2 then any n;
+  design adds constraints such as legibility at distance, contrast, print cost;
+  composing adds layers: melody, harmony, arrangement, mixing). A future protocol
+  may describe these roles, but should not assume every domain has a simulator,
+  ladder, or hunger in the same form.
+- **Each domain has ways of noticing; a simulator may be a cheap stand-in for
+  some of them.**
+  Engineering: physics, via simulators. Math: formal correctness, via proof
+  assistants such as Lean, whose step-by-step goal feedback is close to the
+  ray-tracing loop. Design, composing, writing: human perception, only partly
+  proxied (blur and grayscale tests, contrast checks, audible rendering); the
+  rest needs people, so Lens carries the most weight in these domains. The
+  important test is whether a learner can encounter a difference in context and
+  choose to ask about it, without being shown a queue of corrections.
+- **Math is special.** For most learners it works best as the drill-down layer
+  under engineering projects (dot products for shading, Monte Carlo variance
+  for noise, Fourier transforms for an equalizer), consistent with horizontal
+  paths. Pure-math paths remain possible for those who want them.
+- **Physical artifacts are supported, not required** in domains such as math.
+- **Bodily skills run at a different tempo.** Ray tracing merges "understood"
+  and "can do"; bodily skills split them (understanding in minutes, ability in
+  weeks). This covers performing, singing, hand drawing, calligraphy, sports,
+  pronunciation, sewing technique, knife work, and soldering inside the audio
+  flagship. Lending eyes, problem lineage, wanting to own, knowledge
+  difference, and module reuse still hold; only the improvement tempo breaks.
+  Responses:
+  - Because a finished thing is good, the question is the minimum skill needed
+    to finish. The skill gap shrinks like the knowledge gap: through-hole parts
+    before SMD, bought pre-soldered modules, a complete song with three chords.
+  - Show "understood" and "can do" separately and honestly; show slow progress
+    through comparison over time (recordings, last week's joints); size ladder
+    steps by practice time, not knowledge volume.
+  - **Soldering:** a dedicated simulator module teaches the knowledge half
+    (heat must reach both pad and lead for wetting; cold joints, bridges, and
+    insufficient wetting as distinct heat or solder failures) and recognition
+    of bad joints; the hand half is learned in person on a practice board (for
+    example, 20 good joints) before the real audio board.
+  - **Instruments:** multi-dimensional measurement (intonation in cents, timing
+    in ms, tone via waveform and spectrum, dynamics, posture and fingering via
+    camera, which also helps prevent injury). Multiple dimensions avoid a
+    single score. Measurement covers technique, not expression; expression is
+    judged by the learner's ears and listeners, where Lens matters most. The
+    owner does not play an instrument; this area needs authors who do.
+  - Unifying role of tools: simulators make invisible physics visible; sensors
+    make the invisible body visible. Both lend eyes.
+
+### 10.10 Open within this form
+
+- What "lenient, marginal" scoring means concretely, and whether it scores
+  artifacts (measured results) or people.
+- Mapping a build to reached nodes without AI judgment, likely by giving nodes
+  simulator-checkable predicates.
+- Interface literacy confounds background inference; an expert unfamiliar with
+  the tool can look like a beginner.
+- What hunger is in domains without an obvious efficiency axis, and how to keep
+  it available as a context without turning it into pressure or punishment.
+- Whether the ray-tracing loop transfers at all, and which parts transfer: a
+  visible artifact, a meaningful use context, a personally noticed limitation,
+  or the availability of a next direction.
+- Whether a simulator is the right medium for each domain, or whether physical
+  use, comparison, recording, or community Lens can provide the same loop more
+  naturally.
+- How to make later possibilities available without exposing a backlog of stages,
+  defects, and repairs that makes the current result feel incomplete.
+
+## 11. Open Questions
 
 These are unresolved and should not be treated as decisions:
 

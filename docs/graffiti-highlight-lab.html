@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · 涂鸦高亮原型 (Graffiti Highlight Lab)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kaushan+Script&family=Yellowtail&family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+KuaiLe&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --ink:#26282d; --muted:#7c7f87; --line:#e2dccf; --card:#fffdf8;
+  --blue:#2a9fd6; --blue-deep:#1a83ba; --spark:#ffe94d;
+  --lat-font:"Caveat Brush"; --cjk-font:"ZCOOL KuaiLe";
+}
+[data-theme=dark]{
+  --bg:#15171c; --ink:#d9dce2; --muted:#8a8f99; --line:#2c3038; --card:#1f2229;
+  --blue:#46b2ea; --blue-deep:#2a9fd6; --spark:#ffe94d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:background .2s}
+
+/* ---------- lab chrome ---------- */
+.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;
+  padding:10px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar b{color:var(--ink);font-size:14px;margin-right:8px}
+.bar label{display:flex;gap:6px;align-items:center}
+.bar select,.bar input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.bar input[type=text]{width:220px}
+.bar button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:40px 24px 120px}
+h1{font-size:30px;line-height:1.3;margin:10px 0 6px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:28px}
+h2{font-size:20px;margin:42px 0 8px}
+.note{font-size:13px;line-height:1.7;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:18px 0}
+.sandbox{border:1px dashed var(--line);border-radius:10px;padding:14px 18px;margin-top:10px}
+.spec{font-size:13.5px;line-height:1.75;color:var(--muted)}
+.spec td{padding:4px 12px 4px 0;vertical-align:top}
+.spec td:first-child{color:var(--ink);white-space:nowrap}
+
+/* ---------- graffiti highlight ---------- */
+.gx{position:relative;cursor:pointer;border-radius:.15em}
+.gx-ghost{transition:color .15s}
+
+/* Tier A: graffiti — the original text keeps its width (transparent), art floats on top */
+.gx.graffiti .gx-ghost{color:transparent}
+.gx-art{display:none;position:absolute;left:50%;top:50%;white-space:nowrap;pointer-events:none;
+  font-size:1.15em;line-height:1;font-weight:400;
+  transform:translate(-50%,-54%) rotate(var(--tilt,-2deg)) skewX(-3deg) scale(var(--fit,1));
+  filter:url(#gx-rough) drop-shadow(0 0 1px var(--bg));
+  z-index:2}
+.gx.graffiti .gx-art{display:block}
+.gx-word{position:relative;display:inline-block;isolation:isolate}
+.ch{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+  /* generous padding so script swashes stay inside the paint box */
+  padding:.32em .22em;margin:-.32em -.22em;
+  background-image:
+    radial-gradient(circle,var(--spark) 0 .9px,transparent 1.5px),
+    radial-gradient(circle,var(--spark) 0 .6px,transparent 1.1px),
+    linear-gradient(118deg,transparent 47.5%,var(--spark) 48.5% 50.5%,transparent 51.5%),
+    linear-gradient(var(--blue),var(--blue));
+  background-size:37px 29px,47px 53px,71px 83px,100% 100%;
+  /* thicken the brush stroke toward the reference's chunky marker weight */
+  -webkit-text-stroke:var(--stroke,.018em) var(--blue);paint-order:stroke fill}
+.gx.graffiti .gx-ghost{padding:0 .06em}
+.ch.lat{font-family:var(--lat-font),cursive;letter-spacing:-.02em}
+.ch.cjk{font-family:var(--cjk-font),var(--lat-font),cursive}
+.ch.cjk + .ch.cjk{margin-left:-.08em}
+.ch.sp{padding:0;margin:0;width:.26em}
+.swash{position:absolute;left:4%;right:-4%;bottom:-.12em;height:.3em;fill:var(--blue);opacity:.55;z-index:-1;overflow:visible}
+.gx.graffiti:hover .gx-art{filter:url(#gx-rough) drop-shadow(0 0 1px var(--bg)) drop-shadow(0 2px 6px color-mix(in srgb,var(--blue) 45%,transparent))}
+
+/* Tier B: brush — long/wrapping highlights keep the original glyphs, get a brush wash */
+.gx.brush .gx-ghost{
+  background-image:
+    radial-gradient(circle,var(--spark) 0 1.1px,transparent 1.7px),
+    radial-gradient(circle,var(--spark) 0 .7px,transparent 1.2px),
+    var(--brush-svg);
+  background-size:37px 29px,23px 41px,100% 100%;
+  background-position:3px 9px,11px 4px,0 0;
+  background-repeat:repeat,repeat,no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:.06em .22em;margin:0 -.1em}
+.gx.brush:hover .gx-ghost{filter:saturate(1.3)}
+
+/* tier labels (debug) */
+.show-tiers .gx::after{content:attr(data-tier);position:absolute;left:0;top:-1.5em;font:600 10px/1 ui-monospace,monospace;
+  color:#fff;background:#c2410c;padding:2px 4px;border-radius:3px;white-space:nowrap;z-index:5;pointer-events:none}
+.show-tiers .gx[data-tier=brush]::after{background:#4b5563}
+
+/* ---------- boom + composer ---------- */
+.boom-layer{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:90}
+.boom-layer svg.star{position:absolute;left:0;top:0;overflow:visible}
+.boom-layer .p{position:absolute;left:0;top:0;border-radius:50%}
+.composer{position:fixed;z-index:100;width:320px;background:var(--card);border:2px solid var(--blue);
+  border-radius:14px;padding:12px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.18),4px 4px 0 var(--spark);
+  transform-origin:var(--ox,50%) 0}
+.c-quote{font-family:var(--lat-font),var(--cjk-font),cursive;color:var(--blue);font-size:18px;line-height:1.3;
+  margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.composer textarea{width:100%;height:76px;resize:none;font:inherit;font-size:14px;line-height:1.6;color:var(--ink);
+  background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 8px;outline:none}
+.composer textarea:focus{border-color:var(--blue)}
+.c-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.c-row button{font:600 13px/1 inherit;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="gx-rough" x="-20%" y="-40%" width="140%" height="180%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="bar">
+  <b>涂鸦高亮 Lab</b>
+  <label>主题 <button id="themeBtn">浅色 / 深色</button></label>
+  <label>拉丁字体
+    <select id="latSel">
+      <option>Caveat Brush</option><option>Kaushan Script</option><option>Yellowtail</option><option>Permanent Marker</option><option>Sedgwick Ave Display</option>
+    </select></label>
+  <label>中文字体
+    <select id="cjkSel">
+      <option>ZCOOL KuaiLe</option><option>Long Cang</option><option>Zhi Mang Xing</option><option>Liu Jian Mao Cao</option>
+    </select></label>
+  <label><input type="checkbox" id="tierChk"> 显示分级标注</label>
+  <label><input type="checkbox" id="boomChk" checked> composer boom</label>
+</div>
+
+<main id="page">
+  <h1>写给陌生人的一封信</h1>
+  <div class="meta">示例网页 · 点击任意高亮打开 composer</div>
+
+  <p>互联网最初的承诺，是让<span class="gx">陌生人</span>彼此相遇。后来我们有了关注、有了算法，却很少再和一个完全不认识的人认真聊上几句。我想做的东西很简单：<span class="gx">在网页上留言</span>，让下一个读到这里的人看见。也许他会回复，也许不会，但<span class="gx">真的很酷!</span></p>
+
+  <p>有人说：<span class="gx">我们总是高估一年能做成的事，却低估十年能做成的事</span>。我一直觉得这句话的后半句更重要，因为它关乎耐心，而耐心恰恰是这个时代最稀缺的东西。</p>
+
+  <p>When we first tested it, someone left a single word on a blog post: <span class="gx">Myoo!!!</span> Nobody knew what it meant. Three days later there were forty replies. That's the thing about strangers — you can just <span class="gx">ship it</span> and see who shows up. As one reader put it, <span class="gx">the best interfaces disappear the moment you start using them, and the best conversations start before you realise they have</span>.</p>
+
+  <p>混排也要好看：<span class="gx">Lumen 太顶了</span>，或者 <span class="gx">wow 真的假的</span>，再或者只有两个字的<span class="gx">绝了</span>。</p>
+
+  <div class="note">分级规则：高亮<b>只占一行</b>、视觉长度 ≤ 12 单位（中文字 = 1，拉丁字母 ≈ 0.55），且缩放适配后不小于 0.72 → <b>涂鸦字</b>；否则 → <b>笔刷底</b>（保留原字形，只加笔刷底色和黄色闪点）。改变窗口宽度时，落在换行处的短高亮会自动降级。</div>
+
+  <h2>试写</h2>
+  <div class="sandbox">
+    <p style="margin:0">这是一段测试上下文，前面还有一些文字，<span class="gx" id="sbx">Myoo!!!</span>，后面也有文字，用来观察换行和重叠时的表现。</p>
+  </div>
+  <p class="spec" style="margin-top:8px">在上方栏里输入：<input type="text" id="sbxInput" value="Myoo!!!" style="font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 6px;width:260px"></p>
+
+  <h2>实现要点（给工程侧）</h2>
+  <table class="spec">
+    <tr><td>布局</td><td>原文保留在 DOM 里，涂鸦档设为 <code>color: transparent</code> 撑住原来的宽度；涂鸦字绝对定位叠在上面，<code>aria-hidden</code>。原文照样能选中、复制、读屏。涂鸦档只给原文左右各加 0.06em 的呼吸位，这是唯一的轻微重排；横向几乎不溢出，纵向允许溢出。</td></tr>
+    <tr><td>笔触</td><td>字体字形，加 SVG <code>feTurbulence</code> + <code>feDisplacementMap</code> 让边缘毛糙；所有字统一方向：整条高亮一起倾斜 -2°、斜切 -3°，逐字不做随机漂浮。只有闪点纹理的偏移是逐字随机的（种子取自文本哈希，每次渲染结果相同）。</td></tr>
+    <tr><td>闪点</td><td>多层 radial / linear gradient 用 <code>background-clip: text</code> 限定在字形内；每个字的纹理偏移量随机。</td></tr>
+    <tr><td>防撞</td><td>两层与页面背景同色的 drop-shadow 做"挖空"，涂鸦溢出到上下行时依然可读。</td></tr>
+    <tr><td>字体</td><td>中文需要按字子集化。本原型借 Google Fonts 的 unicode-range 分片；扩展里应改为服务端按高亮文本做子集，或在扩展包内打包子集字体，避免受宿主页面 CSP 影响。</td></tr>
+    <tr><td>动效</td><td>高亮本身完全静态。只在 composer 打开时播放一次 boom（约 450ms），开启"减少动态效果"（<code>prefers-reduced-motion</code>）时跳过。</td></tr>
+  </table>
+</main>
+
+<script>
+(() => {
+const root = document.documentElement;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isCJK = ch => /[⺀-鿿　-〿＀-￯]/.test(ch);
+
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const units = t => [...t].reduce((a,c)=>a+(isCJK(c)?1:c===' '?0.3:0.55),0);
+
+const SWASH = [
+  'M0 12 C 26 22, 62 21, 100 0 C 68 14, 30 14, 0 12 Z',
+  'M0 9 C 30 0, 70 -1, 100 12 C 70 3.5, 32 4, 0 9 Z',
+  'M0 5 C 20 17, 60 19, 100 14 C 62 13, 24 11, 0 5 Z',
+];
+
+function setBrushSvg(){
+  const c = getComputedStyle(root).getPropertyValue('--blue').trim();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" preserveAspectRatio="none"><path fill="${c}" fill-opacity="0.30" d="M3 10 C 30 4 70 8 110 5 S 180 4 198 9 C 199 16 196 24 197 31 C 160 36 120 32 80 35 S 20 36 2 32 C 4 24 1 17 3 10 Z"/><path fill="${c}" fill-opacity="0.18" d="M8 30 C 60 27 140 29 196 26 L 196 33 C 140 36 60 35 6 35 Z"/></svg>`;
+  root.style.setProperty('--brush-svg', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+
+function build(el){
+  const text = el.dataset.text ?? el.textContent;
+  el.dataset.text = text;
+  const r = rng(hash(text));
+  el.innerHTML = '';
+  const ghost = document.createElement('span'); ghost.className='gx-ghost'; ghost.textContent = text;
+  const art = document.createElement('span'); art.className='gx-art'; art.setAttribute('aria-hidden','true');
+  const word = document.createElement('span'); word.className='gx-word';
+  [...text].forEach((ch,i)=>{
+    const s = document.createElement('span');
+    if(ch===' '){ s.className='ch sp'; word.appendChild(s); return; }
+    s.className = 'ch ' + (isCJK(ch)?'cjk':'lat');
+    s.textContent = ch;
+    
+    
+    const o=()=>`${(r()*40)|0}px ${(r()*40)|0}px`;
+    s.style.backgroundPosition = `${o()}, ${o()}, ${o()}, 0 0`;
+    word.appendChild(s);
+  });
+  const sw = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  sw.setAttribute('class','swash'); sw.setAttribute('viewBox','0 0 100 20'); sw.setAttribute('preserveAspectRatio','none');
+  sw.innerHTML = `<path d="${SWASH[(r()*SWASH.length)|0]}"/>`;
+  word.appendChild(sw);
+  art.appendChild(word);
+  
+  el.append(ghost, art);
+}
+
+function layout(el){
+  el.classList.remove('graffiti','brush');
+  const ghost = el.querySelector('.gx-ghost'), art = el.querySelector('.gx-art');
+  const oneLine = ghost.getClientRects().length === 1;
+  let tier = (oneLine && units(el.dataset.text) <= 12) ? 'graffiti' : 'brush';
+  if(tier==='graffiti'){
+    el.classList.add('graffiti');
+    art.style.setProperty('--fit', 1);
+    const aw = art.offsetWidth, gw = ghost.getBoundingClientRect().width;
+    const fit = Math.min(1.05, gw*1.0/aw);
+    if(fit < .72){ el.classList.remove('graffiti'); tier='brush'; }
+    else art.style.setProperty('--fit', fit.toFixed(3));
+  }
+  if(tier==='brush') el.classList.add('brush');
+  el.dataset.tier = tier;
+}
+
+const all = () => [...document.querySelectorAll('.gx')];
+async function relayout(){
+  const lat = getComputedStyle(root).getPropertyValue('--lat-font').trim().replace(/"/g,'');
+  const cjk = getComputedStyle(root).getPropertyValue('--cjk-font').trim().replace(/"/g,'');
+  const txt = all().map(e=>e.dataset.text).join('');
+  try{ await Promise.all([document.fonts.load(`32px "${lat}"`, txt), document.fonts.load(`32px "${cjk}"`, txt)]); }catch(e){}
+  all().forEach(layout);
+}
+
+all().forEach(build);
+setBrushSvg();
+relayout();
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>all().forEach(layout),80)});
+
+/* controls */
+document.getElementById('themeBtn').onclick=()=>{root.dataset.theme = root.dataset.theme==='dark'?'light':'dark'; setBrushSvg();};
+document.getElementById('latSel').onchange=e=>{root.style.setProperty('--lat-font',`"${e.target.value}"`);relayout();};
+document.getElementById('cjkSel').onchange=e=>{root.style.setProperty('--cjk-font',`"${e.target.value}"`);relayout();};
+document.getElementById('tierChk').onchange=e=>document.body.classList.toggle('show-tiers',e.target.checked);
+const sbx=document.getElementById('sbx');
+document.getElementById('sbxInput').oninput=e=>{sbx.dataset.text=e.target.value||' ';build(sbx);relayout();};
+
+/* boom + composer */
+let composer=null;
+function closeComposer(){ if(composer){composer.remove();composer=null;} }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeComposer()});
+document.addEventListener('pointerdown',e=>{ if(composer && !composer.contains(e.target) && !e.target.closest('.gx')) closeComposer(); });
+
+function openComposer(el, animate){
+  closeComposer();
+  const rect = el.getClientRects()[0];
+  const c = document.createElement('div'); c.className='composer';
+  c.innerHTML = `<div class="c-quote"></div><textarea placeholder="在这里留下你的回应…"></textarea><div class="c-row"><span>匿名 · 给下一个读到这里的陌生人</span><button>发出</button></div>`;
+  c.querySelector('.c-quote').textContent = '“' + el.dataset.text + '”';
+  document.body.appendChild(c);
+  const w=320, x=Math.max(12,Math.min(innerWidth-w-12, rect.left+rect.width/2-w/2));
+  let y = rect.bottom + 16; if(y + c.offsetHeight > innerHeight-12) y = rect.top - c.offsetHeight - 16;
+  c.style.left=x+'px'; c.style.top=y+'px';
+  c.style.setProperty('--ox', (rect.left+rect.width/2-x)+'px');
+  if(animate) c.animate([
+    {transform:'scale(.55) rotate(-4deg)',opacity:0},
+    {transform:'scale(1.05) rotate(1deg)',opacity:1,offset:.6},
+    {transform:'scale(1) rotate(0)',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.9,.3,1.2)'});
+  c.querySelector('textarea').focus({preventScroll:true});
+  composer=c;
+}
+
+function starPath(r, n, R, inner){
+  let d='';
+  for(let i=0;i<n*2;i++){
+    const a = i/(n*2)*Math.PI*2 - Math.PI/2;
+    const rad = (i%2? R*inner*(0.85+r()*.3) : R*(0.8+r()*.4));
+    d += (i?'L':'M') + (Math.cos(a)*rad).toFixed(1)+' '+(Math.sin(a)*rad).toFixed(1);
+  }
+  return d+'Z';
+}
+
+function boom(el){
+  const rect = el.getClientRects()[0];
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  const r = rng(Date.now());
+  const L = document.createElement('div'); L.className='boom-layer';
+  L.style.transform=`translate(${cx}px,${cy}px)`;
+  document.body.appendChild(L);
+  const R = Math.max(54, Math.min(130, rect.width*.75));
+  const blue = getComputedStyle(root).getPropertyValue('--blue').trim();
+  const spark = getComputedStyle(root).getPropertyValue('--spark').trim();
+  const svgNS='http://www.w3.org/2000/svg';
+  const star=document.createElementNS(svgNS,'svg'); star.setAttribute('class','star'); star.setAttribute('width','1'); star.setAttribute('height','1');
+  star.innerHTML = `<path d="${starPath(r,13,R,.56)}" fill="${spark}" stroke="${blue}" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="${starPath(r,9,R*.52,.6)}" fill="${blue}" opacity=".9"/>`;
+  L.appendChild(star);
+  star.animate([
+    {transform:'scale(.15) rotate(-14deg)',opacity:1},
+    {transform:'scale(1.08) rotate(3deg)',opacity:1,offset:.4},
+    {transform:'scale(1.22) rotate(6deg)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div'); p.className='p';
+    const a=r()*Math.PI*2, dist=R*(.9+r()*.9), streak=r()<.45, isY=r()<.5;
+    const w=streak?2+r()*1.5:3+r()*6, h=streak?9+r()*12:w;
+    p.style.width=w+'px'; p.style.height=h+'px';
+    p.style.background=isY?spark:blue; if(streak) p.style.borderRadius='2px';
+    p.style.marginLeft=(-w/2)+'px'; p.style.marginTop=(-h/2)+'px';
+    const deg=a*180/Math.PI+90;
+    L.appendChild(p);
+    p.animate([
+      {transform:`rotate(${deg}deg) translateY(0) scale(.6)`,opacity:1},
+      {transform:`rotate(${deg}deg) translateY(${-dist}px) scale(1)`,opacity:1,offset:.7},
+      {transform:`rotate(${deg}deg) translateY(${-dist*1.08}px) scale(.8)`,opacity:0}],
+      {duration:420+r()*220,easing:'cubic-bezier(.12,.8,.3,1)',fill:'forwards'});
+  }
+  const art = el.querySelector('.gx-art');
+  if(el.classList.contains('graffiti')) art.animate([
+    {scale:'1'},{scale:'1.16'},{scale:'1'}],{duration:280,easing:'cubic-bezier(.3,1.6,.5,1)'});
+  setTimeout(()=>openComposer(el,true),120);
+  setTimeout(()=>L.remove(),800);
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.gx'); if(!el) return;
+  if(composer && composer.dataset.for===el.dataset.text) return;
+  if(document.getElementById('boomChk').checked && !reduceMotion) boom(el); else openComposer(el,false);
+  setTimeout(()=>{ if(composer) composer.dataset.for=el.dataset.text; },130);
+});
+})();
+</script>
+</body>

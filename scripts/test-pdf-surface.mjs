@@ -96,9 +96,129 @@ if (build.error || build.status !== 0) { api.close(); throw build.error ?? new E
 
 let context;
 try {
- context=await chromium.launchPersistentContext(join(scratch,'profile'),{headless:true,channel:"chromium",ignoreDefaultArgs:["--disable-extensions"],...(process.env.LUMEN_CHROMIUM_EXECUTABLE ? { executablePath: process.env.LUMEN_CHROMIUM_EXECUTABLE } : {}),args:[`--disable-extensions-except=${join(scratch,'extension')}`,`--load-extension=${join(scratch,'extension')}`],viewport:{width:1200,height:900}});
+ context=await chromium.launchPersistentContext(join(scratch,'profile'),{headless:process.env.LUMEN_PDF_HEADED !== "1",channel:"chromium",ignoreDefaultArgs:["--disable-extensions"],...(process.env.LUMEN_CHROMIUM_EXECUTABLE ? { executablePath: process.env.LUMEN_CHROMIUM_EXECUTABLE } : {}),args:[`--disable-extensions-except=${join(scratch,'extension')}`,`--load-extension=${join(scratch,'extension')}`],viewport:{width:1200,height:900}});
  console.log('LAUNCHED'); context.setDefaultTimeout(15000); const worker=context.serviceWorkers()[0] || await context.waitForEvent('serviceworker',{timeout:15000}); console.log('WORKER',worker.url());
  const id=new URL(worker.url()).host;
+ await worker.evaluate(() => chrome.storage.local.set({"lumen.locale":"en"}));
+ // Exercise the popup entry and same-extension File handoff before reader regressions.
+ async function dropFiles(popup, files) {
+  await popup.locator('.popup-pdf-drop').evaluate((element, files) => {
+   const transfer = new DataTransfer();
+   for (const file of files) transfer.items.add(new File([new Uint8Array(file.bytes)], file.name, {type:file.type}));
+   element.dispatchEvent(new DragEvent('dragenter', {bubbles:true, cancelable:true, dataTransfer:transfer}));
+   element.dispatchEvent(new DragEvent('dragover', {bubbles:true, cancelable:true, dataTransfer:transfer}));
+   element.dispatchEvent(new DragEvent('drop', {bubbles:true, cancelable:true, dataTransfer:transfer}));
+  }, files);
+ }
+ const entry = await context.newPage();
+ await entry.goto(`chrome-extension://${id}/popup.html`);
+ await entry.getByRole('button', {name:'Choose PDF'}).waitFor();
+ const originalTabs = context.pages().length;
+ const chooserEvent = entry.waitForEvent('filechooser');
+ await entry.getByRole('button', {name:'Choose PDF'}).click();
+ const chooser = await chooserEvent;
+ await chooser.setFiles([]);
+ assert.equal(context.pages().length, originalTabs, 'cancel must not open a reader');
+ await dropFiles(entry, [{name:'notes.txt',type:'text/plain',bytes:[65]}]);
+ await entry.getByRole('alert').waitFor();
+ assert.equal(context.pages().length, originalTabs);
+ await dropFiles(entry, [1,2].map(i=>({name:`sample${i}.pdf`,type:'application/pdf',bytes:[65]})));
+ assert.equal(context.pages().length, originalTabs, 'multiple PDFs must be rejected');
+ await entry.screenshot({path:join(scratch,'popup-pdf-entry.png')});
+ const selectedPageEvent = context.waitForEvent('page');
+ const nextChooser = entry.waitForEvent('filechooser');
+ await entry.getByRole('button', {name:'Choose PDF'}).click();
+ await (await nextChooser).setFiles(fixture);
+ const selectedReader = await selectedPageEvent;
+ await selectedReader.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ assert.equal(new URL(selectedReader.url()).hash, '', 'handoff token must be consumed');
+ await entry.close();
+ assert((await selectedReader.locator('#pdf-page-0 .textLayer').innerText()).includes('hello PDF'));
+ await selectedReader.close();
+ const dropEntry = await context.newPage();
+ await dropEntry.goto(`chrome-extension://${id}/popup.html`);
+ const droppedPageEvent = context.waitForEvent('page');
+ await dropFiles(dropEntry, [{name:'dropped.pdf',type:'',bytes:Array.from(pdf)}]);
+ const droppedReader = await droppedPageEvent;
+ await droppedReader.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await dropEntry.close();
+ await droppedReader.close();
+ console.log('PASS popup native chooser / cancel / invalid and multiple drops / File handoff / source closure');
+ if (process.env.LUMEN_PDF_HEADED === "1") {
+  // Chrome action popups are CDP page targets omitted from Playwright's pages().
+  const host = context.pages()[0]; await host.bringToFront();
+  await worker.evaluate(() => chrome.action.openPopup());
+  const cdp = await context.newCDPSession(host);
+  const {targetInfos} = await cdp.send('Target.getTargets');
+  const target = targetInfos.find(target => target.url === `chrome-extension://${id}/popup.html`);
+  assert(target, 'real action popup must exist');
+  const {sessionId} = await cdp.send('Target.attachToTarget', {targetId:target.targetId});
+  let commandId = 0;
+  const pending = new Map();
+  let chooserOpened;
+  cdp.on('Target.receivedMessageFromTarget', event => {
+   if (event.sessionId !== sessionId) return;
+   const message = JSON.parse(event.message);
+   if (message.method === 'Page.fileChooserOpened') chooserOpened?.(message.params);
+   const callback = pending.get(message.id);
+   if (callback) { pending.delete(message.id); message.error ? callback.reject(new Error(message.error.message)) : callback.resolve(message.result); }
+  });
+  function command(method, params = {}) {
+   const id = ++commandId;
+   return new Promise((resolve, reject) => {
+    pending.set(id, {resolve, reject});
+    cdp.send('Target.sendMessageToTarget', {sessionId, message:JSON.stringify({id, method, params})}).catch(reject);
+   });
+  }
+  await command('Runtime.enable'); await command('Page.enable');
+  await command('Runtime.evaluate', {expression:`new Promise(resolve => {
+    const check = () => document.querySelector('.popup-pdf-drop') ? resolve() : setTimeout(check, 20); check();
+  })`, awaitPromise:true});
+  await command('Page.setInterceptFileChooserDialog', {enabled:true});
+  const opened = new Promise((resolve, reject) => {
+   const timer = setTimeout(() => reject(new Error('Real popup did not open its native chooser')), 5000);
+   chooserOpened = params => { clearTimeout(timer); resolve(params); };
+  });
+  await command('Runtime.evaluate', {expression:"document.querySelector('.popup-pdf-drop').click()", userGesture:true});
+  const chooser = await opened;
+  const readerEvent = context.waitForEvent('page');
+  await command('DOM.setFileInputFiles', {backendNodeId:chooser.backendNodeId, files:[fixture]});
+  // A debugger attachment itself keeps Chrome action popups open.
+  await cdp.send('Target.detachFromTarget', {sessionId});
+  const reader = await readerEvent;
+  await reader.locator('#pdf-page-0 .textLayer span').first().waitFor();
+  const after = await cdp.send('Target.getTargets');
+  assert(!after.targetInfos.some(item=>item.targetId===target.targetId), 'activation must dismiss the real popup after handoff');
+  await reader.close(); await cdp.detach();
+  console.log('PASS real toolbar popup / native chooser / automatic dismissal / surviving File handoff');
+ }
+ // A >50 MB local File still reaches the range reader without a full JS read.
+ const largeFixture = join(scratch, 'large-local.pdf'); writeFileSync(largeFixture, largePdf);
+ await context.addInitScript(() => {
+  const read = Blob.prototype.arrayBuffer;
+  window.pdfReadSizes = [];
+  Blob.prototype.arrayBuffer = function() {
+   window.pdfReadSizes.push(this.size);
+   return read.call(this);
+  };
+ });
+ const largeEntry = await context.newPage();
+ await largeEntry.goto(`chrome-extension://${id}/popup.html`);
+ await largeEntry.evaluate(()=>chrome.storage.local.set({'lumen.token':'isolated-test-token','lumen.user':{userId:'tester',handle:'tester'}}));
+ // Reopen to exercise the authenticated entry as well.
+ await largeEntry.reload();
+ await largeEntry.getByRole('button', {name:'Log out',exact:true}).waitFor();
+ const largeReaderEvent = context.waitForEvent('page');
+ await largeEntry.locator('input[type=file]').setInputFiles(largeFixture);
+ const largeReader = await largeReaderEvent;
+ await largeReader.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await largeEntry.close();
+ const reads = await largeReader.evaluate(()=>window.pdfReadSizes);
+ assert(reads.length > 0 && Math.max(...reads) <= 1024 * 1024, 'popup handoff must preserve bounded local reads');
+ await largeReader.close();
+ console.log('PASS authenticated popup / >50 MB local File / bounded reads after handoff');
+ calls.length = 0;
+
  const page=await context.newPage();page.on('pageerror',e=>logs.push('ERROR '+e.stack));page.on('console',m=>{if(['error','warning'].includes(m.type()))logs.push(m.type()+' '+m.text());});
  await page.goto(`chrome-extension://${id}/pdf.html`);
  async function assertCenteredLocalPicker(width, height) {
@@ -154,7 +274,7 @@ try {
  await page.getByRole('switch', {name:'Posting as @updated-tester', exact:true}).waitFor();
  const popup = await context.newPage();
  await popup.goto(`chrome-extension://${id}/popup.html`);
- await popup.getByText('updated-tester', {exact:true}).waitFor();
+ await popup.getByText('Logged in as updated-tester', {exact:true}).waitFor();
  await popup.close();
 
  await page.getByRole('button', {name:'Preview', exact:true}).click();
@@ -276,6 +396,43 @@ try {
  assert(await page.locator('.pdf-page').count() < 10);
  assert(largeTransferred < 2 * 1024 * 1024, `range loading transferred ${largeTransferred} bytes of ${largePdf.length}`);
  console.log(`PASS >50 MiB / >500 pages / bounded DOM / direct last-page seek (${largeTransferred} bytes fetched of ${largePdf.length})`);
+ // Region Lens uses the same Composer without a text layer.
+ await page.locator('input[type=file]').setInputFiles(fixture);
+ await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await page.getByRole('spinbutton',{name:'Page number'}).fill('8'); await page.getByRole('spinbutton',{name:'Page number'}).press('Enter');
+ await page.locator('#pdf-page-7 .pdf-page-note').waitFor();
+ async function publishRegion(pageIndex, body, verifyDraft = false) {
+  const b=await page.locator(`#pdf-page-${pageIndex}`).boundingBox();
+  const x=Math.max(24,b.x+80),y=Math.max(260,b.y+90);
+  await page.keyboard.down('Alt');await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+140,y+90,{steps:8});await page.mouse.up();await page.keyboard.up('Alt');
+  await page.locator('[contenteditable=true]').fill(body);
+  if(verifyDraft) {
+   await page.evaluate(()=>{window.restoreRegionStorage=chrome.storage.local.set.bind(chrome.storage.local);chrome.storage.local.set=async values=>{if(Object.keys(values).some(key=>key.startsWith('lumen.composerDraft.')))throw Error('region storage full');return window.restoreRegionStorage(values);};});
+   await page.locator('input[type=file]').setInputFiles(fixture);
+   await page.getByText('Document replacement was cancelled;', {exact:false}).waitFor();
+   assert.equal(await page.locator('[contenteditable=true]').innerText(),body);
+   await page.evaluate(()=>{chrome.storage.local.set=window.restoreRegionStorage;});
+  }
+  await page.getByRole('button',{name:'Publish',exact:true}).click();
+  await page.getByRole('button',{name:'Close region Lens',exact:true}).waitFor();
+  const lens=lenses.at(-1);assert.equal(lens.anchor.kind,'region');assert.equal(lens.anchor.region.target.pageIndex,pageIndex);assert.equal(lens.anchor.pdf,undefined);
+  await page.getByRole('button',{name:'Close region Lens',exact:true}).click();return lens;
+ }
+ const scanRegion=await publishRegion(7,'A Lens on a scanned score region',true);
+ await page.getByRole('button',{name:'Zoom in',exact:true}).click();await page.locator('#pdf-page-7 .pdf-page-note').waitFor();
+ await page.getByRole('spinbutton',{name:'Page number'}).fill('8');await page.getByRole('spinbutton',{name:'Page number'}).press('Enter');
+ await page.locator('.region-lens-marker').waitFor();
+ const rectBefore=await page.locator('.region-lens-outline').first().boundingBox();
+ await page.getByRole('button',{name:'Rotate',exact:true}).click();await page.locator('#pdf-page-7 .pdf-page-note').waitFor();await page.getByRole('spinbutton',{name:'Page number'}).fill('8');await page.getByRole('spinbutton',{name:'Page number'}).press('Enter');await page.locator('.region-lens-marker').waitFor();
+ await page.waitForFunction(({width,height})=>{const r=document.getElementById('lumen-pdf-overlay').shadowRoot.querySelector('.region-lens-outline')?.getBoundingClientRect();return r&&Math.abs(r.width-height)<2&&Math.abs(r.height-width)<2;},rectBefore);
+ await page.locator('input[type=file]').setInputFiles(fixture);await page.locator('#pdf-page-0 .textLayer span').first().waitFor();
+ await page.getByRole('button',{name:/^Lenses \(/}).click();
+ await page.getByRole('button',{name:'Page 8: Region',exact:true}).click();
+ await page.locator('#pdf-page-7 .pdf-page-note').waitFor();await page.locator('.region-lens-marker').waitFor();
+ assert((await page.locator('.card').innerText()).includes(scanRegion.body));
+ await page.getByRole('button',{name:'Close region Lens',exact:true}).click();
+ await page.getByRole('button',{name:/^Lenses \(/}).click();
+ console.log('PASS scan-only region publishing / zoom / rotation reprojection / persisted PDF list jump');
  await page.evaluate(() => chrome.storage.local.remove(['lumen.token','lumen.user']));
  await page.waitForFunction(() => document.querySelector('[aria-label="Public Lens notice"]')?.textContent.includes('Sign in from'));
  await page.locator('input[type=file]').setInputFiles(fixture);
@@ -316,10 +473,18 @@ try {
  assert((await page.locator('[role=alert]').innerText()).includes('PDF'));
  await assertCenteredLocalPicker(1200, 900);
  console.log('PASS invalid-document error / replaced document cleanup');
+ if(process.env.LUMEN_PDF_SAMPLE) {
+  await page.locator('input[type=file]').setInputFiles(process.env.LUMEN_PDF_SAMPLE);
+  await page.locator('#pdf-page-0 .pdf-page-note').waitFor({timeout:30000});
+  assert.equal(await page.locator('#pdf-page-0 .textLayer span').count(),0);
+  await publishRegion(0,'Local scanned PDF region acceptance');
+  assert(lenses.at(-1).target.pageCount>0);
+  console.log(`PASS local ${lenses.at(-1).target.pageCount}-page scanned sample / region Lens with zero text / local-only bytes`);
+ }
  assert.equal(logs.filter(l=>l.startsWith('ERROR')).length,0,JSON.stringify(logs));
  assert.equal(logs.filter(l=>l.includes('socket error')).length,0,JSON.stringify(logs));
  console.log('BROWSER LOGS',JSON.stringify(logs));console.log('ALL SMOKE ASSERTIONS PASSED');
-} catch(e) {console.log('FAIL LOGS',logs);if(context){for(const p of context.pages()){console.log('PAGE',p.url(),await p.locator('body').innerText().catch(()=>''));await p.screenshot({path:join(scratch,'failure.png')}).catch(()=>{});}}throw e;} finally {await context?.close();for (const socket of sockets) socket.destroy(); api.closeAllConnections(); api.close();}
+} catch(e) {console.log('FAIL LOGS',logs);if(context){for(const p of context.pages()){console.log('PAGE',p.url(),await p.locator('body').innerText({timeout:1000}).catch(()=>''));await p.screenshot({path:join(scratch,'failure.png')}).catch(()=>{});}}throw e;} finally {await context?.close();for (const socket of sockets) socket.destroy(); api.closeAllConnections(); api.close();}
 
 
 

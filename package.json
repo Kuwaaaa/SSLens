@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.2.0",
   "bin": {
-    "lumen-roadmap-mcp": "scripts/roadmap-mcp-bin.js"
+    "lumen-roadmap-mcp": "scripts/roadmap-mcp-bin.js",
+    "lumen-roadmap": "scripts/roadmap-cli.ts",
+    "roadmap-studio": "apps/roadmap-studio/src/cli.ts",
+    "roadmap-studio-mcp": "apps/roadmap-studio/src/mcp.ts"
   },
   "description": "lumen - social Lens layer for the web",
   "workspaces": [
@@ -27,17 +30,36 @@
     "test:anchoring": "bun packages/anchoring/src/anchoring.test.ts",
     "test:schema": "bun packages/schema/src/validation.test.ts && bun test packages/schema/src/image-annotation.test.ts",
     "test:extension": "bun test ./apps/extension/src/**/*.test.ts",
-    "test": "bun run test:canonicalize && bun run test:anchoring && bun run test:schema && bun run test:extension && bun run test:roadmap",
+    "test": "bun run test:canonicalize && bun run test:anchoring && bun run test:schema && bun run test:extension && bun run test:roadmap && bun run test:operator",
+    "test:operator": "bun test ./apps/server/src/db-migrations.test.ts ./apps/server/src/operator-console.test.ts",
+    "test:operator:browser": "node scripts/test-operator-console.mjs",
     "test:pdf": "bun test ./apps/extension/src/features/pdf/anchors.test.ts ./apps/extension/src/features/pdf/ranges.test.ts && bun test ./apps/server/src/pdf-lens.test.ts",
     "test:styles:browser": "node scripts/test-composer-styles.mjs",
+    "test:peer": "bun test packages/schema/src/peer.test.ts apps/server/src/peer-sessions.test.ts apps/extension/src/peer/peer.test.ts apps/extension/src/peer/lifecycle.test.ts apps/extension/src/content/companion/audio-cache.test.ts packages/schema/src/companion.test.ts apps/server/src/companion-session.test.ts apps/server/src/companion-status.test.ts",
+    "test:peer:browser": "node scripts/test-peer-audio.mjs",
+    "test:peer:turn": "node scripts/test-peer-audio.mjs --turn",
     "test:companion:browser": "node scripts/test-companion-surface.mjs --component-only",
+    "test:companion:audio:browser": "node scripts/test-companion-surface.mjs --audio-only",
     "test:pdf:browser": "node scripts/test-pdf-surface.mjs",
+    "test:region:browser": "node scripts/test-region-lens.mjs",
     "test:image:browser": "node scripts/test-image-annotations.mjs",
     "roadmap:reindex": "bun scripts/reindex-roadmap.ts",
     "test:roadmap": "bun test scripts/roadmap/roadmap.test.ts",
-    "typecheck:roadmap": "bun x tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --allowImportingTsExtensions --types bun --strict --skipLibCheck scripts/roadmap-data.ts scripts/roadmap-http.ts scripts/serve-roadmap.ts scripts/roadmap-mcp.ts scripts/reindex-roadmap.ts scripts/export-roadmap.ts scripts/roadmap/roadmap.test.ts",
+    "typecheck:roadmap": "bun x tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --allowImportingTsExtensions --types bun --strict --skipLibCheck scripts/roadmap-data.ts scripts/roadmap-http.ts scripts/serve-roadmap.ts scripts/roadmap-mcp.ts scripts/reindex-roadmap.ts scripts/export-roadmap.ts scripts/roadmap/roadmap.test.ts scripts/roadmap-cli.ts",
     "test:roadmap:browser": "node scripts/test-roadmap-browser.mjs",
-    "test:authoring:browser": "node scripts/test-lens-authoring.mjs"
+    "test:authoring:browser": "node scripts/test-lens-authoring.mjs",
+    "roadmap:cli": "bun scripts/roadmap-cli.ts",
+    "dev:roadmap:studio": "bun apps/roadmap-studio/src/server.ts",
+    "roadmap:studio:cli": "bun apps/roadmap-studio/src/cli.ts",
+    "mcp:roadmap:studio": "bun apps/roadmap-studio/src/mcp.ts",
+    "typecheck:roadmap:studio": "bun x tsc -p apps/roadmap-studio/tsconfig.json --noEmit",
+    "test:roadmap:studio": "bun test apps/roadmap-studio/test/**/*.test.ts",
+    "test:roadmap:graph:browser": "node scripts/test-roadmap-module-graph-browser.mjs",
+    "test:roadmap:modules": "bun test apps/roadmap-studio/test/module-contracts.test.ts apps/roadmap-studio/test/module-store.test.ts apps/roadmap-studio/test/module-routing.test.ts",
+    "test:roadmap:programs:browser": "node scripts/test-roadmap-programs-browser.mjs",
+    "test:roadmap:categories:browser": "node scripts/test-roadmap-categories-browser.mjs",
+    "test:roadmap:multi:browser": "node scripts/test-roadmap-multi-project-browser.mjs",
+    "test:roadmap:navigation:browser": "node scripts/test-roadmap-project-navigation-browser.mjs"
   },
   "engines": {
     "bun": ">=1.1.0"

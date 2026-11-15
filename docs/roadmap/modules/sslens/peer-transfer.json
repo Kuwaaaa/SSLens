@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "peer-transfer",
+  "title": "Temporary peer file transport",
+  "responsibility": "Own extension offscreen peer connections, bounded memory-only file transfers and worker command/event mediation for authorized session resources.",
+  "nonResponsibilities": [
+    "Companion queue and playback rules",
+    "User listening consent or modal UI",
+    "Server-side room membership authorization",
+    "Production TURN deployment and quota policy"
+  ],
+  "paths": [
+    "apps/extension/src/peer/**"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "bounded-peer-files",
+      "promise": "Transfer complete verified files through authorized peer endpoints, expose bounded import/fetch/read/cancel commands and progress/ready/error/reset events, and clear endpoint state on teardown.",
+      "invariants": [
+        "Ordered 16 KiB chunks, SHA-256 verification and bounded payload memory",
+        "No media bytes over WebSocket or server media storage",
+        "Caller supplies current session and authorized resources; the transport does not infer membership",
+        "Discarded or expired sources fail explicitly; receivers do not redistribute",
+        "Normal teardown retries acknowledged clear (3 x 2 seconds); offscreen checks worker-owned 90-second leases every 30 seconds and clears orphaned endpoints when execution resumes.",
+        "Clear bypasses queued work; late imports, negotiation and stale runtime events cannot restore a disposed endpoint."
+      ],
+      "checks": [
+        {
+          "id": "peer-unit",
+          "instruction": "Run bun run test:peer for integrity, limits, cancellation, expiry, acknowledged cleanup, leases and late-completion regressions.",
+          "evidence": []
+        },
+        {
+          "id": "peer-mv3",
+          "instruction": "Run bun run test:peer:browser against isolated MV3 worker/offscreen/server; separately verify NAT and forced TURN on independent networks.",
+          "evidence": []
+        },
+        {
+          "id": "peer-forced-turn",
+          "instruction": "With a dedicated TURN REST relay set LUMEN_TEST_TURN_URLS and LUMEN_TEST_TURN_SECRET, run bun run test:peer:turn for UDP and TCP separately. Require relay/relay selected pairs and payload bytes. A mismatched test secret with --expect-turn-failure must fail without direct fallback. Repeat on independent access networks before release.",
+          "evidence": [
+            {
+              "source": "scripts/test-peer-audio.mjs"
+            },
+            {
+              "source": "scripts/peer-browser-probe.ts"
+            },
+            {
+              "source": "apps/server/README.md"
+            }
+          ]
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/peer/runtime.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/file-transfer.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/runtime-host.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/cleanup.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/lifecycle.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "shared-peer-values",
+      "providerModuleId": "shared-schema",
+      "contractId": "peer-metadata-limits",
+      "reason": "Worker/runtime/file cache import peer file/ICE/signal shapes, validators and resource limits.",
+      "exposesContracts": [
+        "bounded-peer-files"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/runtime.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared-peer-values",
+          "instruction": "Run bun run test:peer.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "authorized-server-events",
+      "providerModuleId": "server-websocket",
+      "contractId": "authorized-peer-session-events",
+      "reason": "WorkerPeerBridge.handle consumes peer_session, signal/left/unavailable and authoritative queue resource metadata forwarded by the worker. The server establishes membership/resource authority; no media bytes travel on this channel.",
+      "exposesContracts": [
+        "bounded-peer-files"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        },
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "authorized-server-events",
+          "instruction": "Run bun run test:peer and bun run test:peer:browser.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

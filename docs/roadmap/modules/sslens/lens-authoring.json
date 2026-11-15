@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "lens-authoring",
+  "title": "Shared Lens authoring",
+  "responsibility": "Own shared Composer editing/publish coordination, per-selection durable drafts, reference lookup and surface-neutral publication contract. Geometry and target creation remain host-owned.",
+  "nonResponsibilities": [
+    "Backend authorization or Lens persistence",
+    "DOM/PDF/image/region target capture",
+    "Kept shelf persistence",
+    "Surface geometry and full room orchestration"
+  ],
+  "paths": [
+    "apps/extension/src/features/lens-authoring/**",
+    "apps/extension/src/content/components/Composer.tsx",
+    "apps/extension/src/content/components/Composer.test.ts",
+    "apps/extension/src/content/components/ReferenceAwareEditor.tsx",
+    "apps/extension/src/styles/20-composer-base.css",
+    "apps/extension/src/styles/50-composer-refresh.css",
+    "apps/extension/src/styles/58-composer-final-contract.css",
+    "apps/extension/src/styles/60-paper-authoring.css"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "surface-authoring",
+      "promise": "Expose a host-neutral AuthoringSurface and shared Composer that serializes host targets only at publication while preserving draft content through cancellation and failed publication.",
+      "invariants": [
+        "Draft scope plus selected text determines the key; per-key queued storage and editing generations prevent stale local sessions from overwriting newer edits.",
+        "Publish errors preserve/flush draft content; successful publication marks the local generation complete before draft deletion to avoid reoffering it after deletion failure.",
+        "Document replacement may await registered flush and pending publish; draft persistence failures remain visible.",
+        "The host implements getTarget/overlaps and supplies the publish callback; shared authoring knows no surface geometry."
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/lens-authoring/surface.ts"
+        },
+        {
+          "source": "apps/extension/src/features/lens-authoring/model.ts"
+        },
+        {
+          "source": "apps/extension/src/features/lens-authoring/drafts.ts"
+        },
+        {
+          "source": "apps/extension/src/features/lens-authoring/useComposerController.ts"
+        },
+        {
+          "source": "apps/extension/src/content/components/Composer.tsx"
+        }
+      ]
+    },
+    {
+      "id": "reference-lookup",
+      "promise": "Resolve explicitly referenced Lens IDs through shared lookup state without recursively traversing fetched bodies.",
+      "invariants": [
+        "Lookup scope changes with room/token; obsolete completions cannot update a new hook instance.",
+        "Known Lens data merges with fetched external candidates and unavailable IDs remain explicit."
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/lens-authoring/references.ts"
+        },
+        {
+          "source": "apps/extension/src/features/lens-authoring/useLensReferenceLookup.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "authoring-lens-shapes",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Shared authoring consumes Lens for results/references and passes host targets without interpreting geometry.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "surface-authoring",
+        "reference-lookup"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/lens-authoring/surface.ts"
+        },
+        {
+          "source": "apps/extension/src/features/lens-authoring/useComposerController.ts"
+        }
+      ]
+    },
+    {
+      "id": "reference-fetch-bridge",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "lens-api-bridge",
+      "reason": "useLensReferenceLookup fetches personalized referenced Lens records through shared/api-proxy; bridge result/error semantics affect lookup and retry.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "reference-lookup"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/lens-authoring/useLensReferenceLookup.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/api-proxy.ts"
+        }
+      ]
+    },
+    {
+      "id": "shared-reference-presentation",
+      "providerModuleId": "lens-card-presentation",
+      "contractId": "shared-lens-reading",
+      "reason": "Composer and ReferenceAwareEditor reuse LensPanel/LensPeek/reference-token rather than maintaining separate Lens/reference display semantics.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "surface-authoring"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/Composer.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/components/ReferenceAwareEditor.tsx"
+        }
+      ]
+    },
+    {
+      "id": "authoring-locale",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "Composer obtains translated editing and publish labels through useLocale.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "surface-authoring"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/Composer.tsx"
+        }
+      ]
+    },
+    {
+      "id": "authoring-theme",
+      "providerModuleId": "extension-theme",
+      "contractId": "theme-profiles-and-tokens",
+      "reason": "Composer style contracts consume shared reading/chrome tokens so skin changes do not require a PDF-specific Composer implementation.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "surface-authoring"
+      ],
+      "checks": [
+        {
+          "id": "theme-regression",
+          "instruction": "Run bun test apps/extension/src/theme.test.ts apps/extension/src/content/theme-host.test.ts and bun run test:authoring:browser; verify both overlay hosts and live skin changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/styles/58-composer-final-contract.css"
+        },
+        {
+          "source": "apps/extension/src/styles/60-paper-authoring.css"
+        }
+      ]
+    }
+  ]
+}

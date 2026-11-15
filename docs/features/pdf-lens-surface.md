@@ -1,11 +1,12 @@
 # PDF Lens Surface Implementation Plan
 
-Date: 2026-10-12
+Date: 2026-11-05
 Status: MVP implemented; isolated browser smoke passed; corpus/live acceptance pending
 
 ## Accepted boundary
 
-Implement an explicit extension-owned PDF.js reader for public, text-based PDFs.
+Implement an explicit extension-owned PDF.js reader for public PDFs. Text Lens
+uses selectable text; scanned pages use the shared region Lens module.
 Do not intercept native PDF viewers. Opening a PDF defaults to public Lens:
 room loading starts automatically once identity and authentication are ready.
 A non-blocking notice explains that posted quotes and comments are public; PDF
@@ -13,6 +14,30 @@ bytes remain local. No enable/consent checkbox or separate join step is required
 Unsigned readers can read and draft; publishing still requires authentication.
 No file upload, OCR, private rooms, cross-document merging, EPUB, book library,
 or new Companion interactions. Existing webpage room hashes remain unchanged.
+
+## Popup local file entry (2026-11-05)
+
+The signed-in and signed-out popup share `features/pdf/PopupPdfOpen.tsx`.
+Clicking opens the native PDF chooser; cancelling creates no reader tab.
+The same keyboard-accessible area accepts a single dropped PDF and displays
+busy/invalid-file feedback using the current popup skin and locale.
+
+`local-open.ts` owns a short-lived same-extension BroadcastChannel handshake.
+The popup opens an inactive reader and sends a structured-cloned File only after
+reader readiness. The reader acknowledges ownership before activating its tab,
+so popup dismissal cannot discard the selected source. Channels, timeout and tab
+listeners are cleaned up; missing sources offer reselection. Manually selecting
+a replacement cancels a pending handoff. No persistent file copy, upload, complete
+byte buffer or additional size cap is introduced. Existing File.slice/PDF.js
+range loading, sampled identity and shared Lens authoring remain responsible for
+reading and publishing. Reloading a reader still requires local file reselection.
+
+Verification: extension typecheck; 153 extension tests; 12 PDF and 5 backend tests;
+full isolated MV3 smoke. `LUMEN_PDF_HEADED=1` additionally tests the actual toolbar
+popup through CDP, its native chooser request and dismissal after handoff.
+Browser DataTransfer fixtures cover valid, invalid and multiple dropped files;
+manual OS drag acceptance is not claimed. A 54,763,368-byte/600-page local fixture
+opens through the authenticated popup with bounded JavaScript reads.
 
 ## Module structure
 
@@ -23,6 +48,46 @@ or Companion. Existing `content/companion/` and webpage directories stay in
 place in this change. Do not migrate historical modules just for symmetry.
 Existing UI/transport are consumed through narrow public interfaces; PDF does
 not import Companion internals. A future directory cleanup is separate work.
+
+## Shared region Lens (2026-10-25)
+
+`features/region-lens/` owns the shared drag/preview/cancel interaction, quiet
+region markers and existing Composer/LensCard authoring and reading UI. It is
+parallel to PDF and lens-authoring; it does not depend on PDF.js or import
+Companion internals. `features/region-lens/webpage.ts` captures an element-relative
+fractional rectangle; `features/pdf/regions.ts` captures a PDF user-space rectangle
+through the existing viewport transform. Both implement the narrow RegionAdapter
+contract. Existing text selection and immutable image drawing stay separate.
+
+Choose **Select region**, drag within a webpage content block or PDF page, and
+write/publish in the normal Composer. Esc cancels region selection. Markers and
+cards follow existing reading-mode filtering. PDF list entries support offscreen
+page navigation and reopening. Host controls prevent overlapping authoring flows;
+PDF replacement flushes the shared region draft before replacing the document.
+
+The schema adds `anchor.kind = "region"` with a versioned host-specific target
+and rectangle. Region labels are display text, never fabricated quote offsets.
+Create and repair use the same host/page validation and existing author rights.
+Persistence uses existing anchor JSON; no new table or migration is needed.
+Only region geometry/target evidence and comments are posted, never image pixels,
+OCR output or PDF file bytes. Web media evidence is an attribute fingerprint,
+not an image download or a security hash.
+
+Isolated webpage acceptance passes publication, shared identity/card rendering,
+reload, responsive projection, reading mode, replaced media, missing targets,
+nested clipping and normal text selection. Full MV3 PDF acceptance passes scan-only
+region publication, scale/rotation projection, persisted list navigation and the
+existing text/identity/range/lifecycle regression. A local 234-page image-only
+PDF was read and region-published against a disposable mock API without OCR.
+Set `LUMEN_PDF_SAMPLE` for optional local image-only sample acceptance; paths are
+not recorded in the fixture or transmitted to the mock API.
+
+First-version limits: one content element per web region, no fuzzy DOM recovery
+or region repair UI, pointer-based rectangle authoring, and no object-fit/crop-aware
+image coordinate mapping. Canvas pixels changing in place are not detectable from
+the element identity. Live two-user acceptance and broader dynamic-page evidence
+remain pending. Schema/extension checks pass; global typecheck is still blocked by
+unrelated icon scripts and a stale roadmap mock.
 
 ## Shared Composer skin contract (2026-10-12)
 

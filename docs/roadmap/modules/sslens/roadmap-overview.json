@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "lifecycle": "active",
+  "id": "roadmap-overview",
+  "title": "Roadmap Overview and Feature Workspace",
+  "responsibility": "Own the shared Roadmap HTML overview, category management, Feature workspace and read-only dependency-canvas interactions. Declaration coverage includes categorized browsing/assignment and module-graph navigation. Also own responsive top/side project navigation handoff and shared project switching.",
+  "nonResponsibilities": [
+    "Canonical category persistence or authoritative concurrency validation",
+    "Program or dependency semantics"
+  ],
+  "paths": [
+    "docs/roadmap.html"
+  ],
+  "contracts": [
+    {
+      "id": "category-browsing",
+      "promise": "Keep related Features together while preserving status visibility and per-project browsing preferences.",
+      "invariants": [
+        "Support category/status grouping, status filters, keyboard collapse, and static read-only browsing.",
+        "Persist view preferences per project; asynchronous responses must not mix projects.",
+        "Keep unfinished category management forms intact during background refresh and surface revision conflicts."
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        }
+      ]
+    },
+    {
+      "id": "feature-workspace-navigation",
+      "promise": "Open Feature details with stages and current execution first, and expose organization and human review in separate peer tabs.",
+      "invariants": [
+        "Overview is the default on a fresh open and renders all recorded stages before execution, next actions, iteration context and background material.",
+        "Organization contains existing Program membership, member and origin controls; Feature review retains its existing controls.",
+        "Current stages retain explicit statuses; presentation does not infer completion from missing data or change acceptance state.",
+        "API and static browsing share the tab structure; same-Feature mutations preserve the selected tab and fresh opens start at the top."
+      ],
+      "checks": [
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for default stage visibility, keyboard tab activation, organization management and API/static behavior at desktop/mobile widths.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "scripts/test-roadmap-browser.mjs"
+        },
+        {
+          "source": "scripts/test-roadmap-programs-browser.mjs"
+        }
+      ]
+    },
+    {
+      "id": "dependency-navigation",
+      "promise": "Keep the overview compact and expose all declared relationships in an accessible, project-scoped graph workspace.",
+      "invariants": [
+        "Fit the complete graph including disconnected nodes and missing-provider placeholders; search highlights rather than silently filtering context.",
+        "Support pointer-centered zoom, drag and keyboard panning, bidirectional focus/expansion and visible/total counts.",
+        "Keep camera state during declaration and advisory selection, restore focus on close, and pause background overview replacement while open.",
+        "Presentation layouts do not alter canonical graph semantics, execute checks or imply complete project coverage.",
+        "Draw one counted visual connection per directed consumer/provider pair while keeping every original dependency inspectable; do not merge canonical identities.",
+        "Delegate graph interaction to React Flow and automatic ports/routes to ELK while preserving grouped-contract access and contextual direction cues."
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "scripts/test-roadmap-module-graph-browser.mjs"
+        }
+      ]
+    },
+    {
+      "id": "project-navigation",
+      "promise": "Keep project switching available when the top navigation scrolls out, with a stable desktop content area and an accessible compact narrow-screen chooser.",
+      "invariants": [
+        "Reserve the desktop rail from initial multi-project layout; appearance never changes content width or horizontal position.",
+        "Use threshold hysteresis, a short fade and optional small translation; honor reduced motion.",
+        "Hidden navigation is inert; retain active pointer/focus interaction and suppress navigation under dialogs.",
+        "Top and side controls share selection and stale-response protection; narrow disclosure restores focus on Escape and selection.",
+        "Complete project names/roots remain reachable, and long lists fit within the viewport. Single-project and static views expose no stale switcher."
+      ],
+      "checks": [
+        {
+          "id": "project-navigation-browser",
+          "instruction": "Run bun run test:roadmap:navigation:browser and bun run test:roadmap:multi:browser for handoff geometry, focus, modal suppression, mobile disclosure and asynchronous project isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "scripts/test-roadmap-project-navigation-browser.mjs"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "category-api",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "category-operations",
+      "reason": "Management forms consume project-scoped categories and exact collection/Feature revisions from REST.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "category-browsing"
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "docs/roadmap.html"
+        }
+      ]
+    },
+    {
+      "id": "static-categories",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "feature-categories",
+      "reason": "Static browsing consumes generated category definitions and Feature memberships.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "category-browsing"
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "docs/roadmap.html"
+        }
+      ]
+    },
+    {
+      "id": "module-graph-api",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "module-graph-read",
+      "reason": "The graph workspace reads canonical nodes, dependency identities, provider contracts, diagnostics and historical advisory overlays from project-scoped HTTP APIs.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "dependency-navigation"
+      ],
+      "checks": [
+        {
+          "id": "graph-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser for compact entry, modal focus, pointer-centered zoom, pan, fit, bidirectional neighborhoods, large-graph/mobile coverage and preserved view.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "scripts/test-roadmap-module-graph-browser.mjs"
+        }
+      ]
+    },
+    {
+      "id": "project-discovery-and-selection",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "project-selection",
+      "reason": "Both project navigation surfaces consume registered IDs/names/roots and project-scoped overview reads through the existing HTTP adapter. Selection must never resolve to a different project's store.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "project-navigation"
+      ],
+      "checks": [
+        {
+          "id": "project-navigation-browser",
+          "instruction": "Run bun run test:roadmap:navigation:browser and bun run test:roadmap:multi:browser for handoff geometry, focus, modal suppression, mobile disclosure and asynchronous project isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        }
+      ]
+    },
+    {
+      "id": "feature-workspace-api",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "feature-workspace-operations",
+      "reason": "The Feature workspace consumes detail, stage/iteration, Program relation and acceptance/evidence operations; presentation relies on their canonical meanings.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "feature-workspace-navigation"
+      ],
+      "checks": [
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for Feature stages, Program organization, static/API browsing and acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        }
+      ]
+    },
+    {
+      "id": "static-feature-catalog",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "feature-records",
+      "reason": "Static browsing reads generated Feature detail and relationship data without REST; catalog shapes determine stages, organization and acceptance presentation.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "feature-workspace-navigation"
+      ],
+      "checks": [
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for Feature stages, Program organization, static/API browsing and acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/projection.ts"
+        }
+      ]
+    },
+    {
+      "id": "work-review-api",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "work-review-operations",
+      "reason": "Feature review and current work surfaces consume human-review, Bus and Attention records without turning annotation/acknowledgement into verified acceptance.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "feature-workspace-navigation"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        },
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for Feature stages, Program organization, static/API browsing and acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "docs/roadmap.html"
+        },
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        }
+      ]
+    },
+    {
+      "id": "react-flow-embedding",
+      "providerModuleId": "roadmap-graph-canvas",
+      "contractId": "module-canvas-embedding",
+      "reason": "The HTML graph workspace loads the React Flow embedding, supplies canonical graph/selection/camera data and consumes fit/zoom/destroy and selection/camera callbacks.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "dependency-navigation"
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/graph/canvas.tsx"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/layout.ts"
+        }
+      ]
+    },
+    {
+      "id": "local-graph-assets",
+      "providerModuleId": "roadmap-transports",
+      "contractId": "browser-graph-assets",
+      "reason": "The workspace dynamically loads same-origin canvas.js and canvas.css, retains the accessible list during failures and retries on close/reopen.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "dependency-navigation"
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/graph/canvas.tsx"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/layout.ts"
+        }
+      ]
+    }
+  ]
+}

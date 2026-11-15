@@ -1,0 +1,65 @@
+{
+  "currentStage": "In-session drawing tools and quiet viewer interaction",
+  "id": "roadmap-image-viewer-drawing-annotations",
+  "nextActions": [
+    "Decide whether annotations should remain session-only or be saved as review assets",
+    "Consider a low-interruption touch entry for annotation mode while preserving the default quiet viewer",
+    "Evaluate adding shape and text tools after the session-only workflow is validated",
+    "If persistence is chosen, define review-asset ownership, feature-folder storage, and annotation lifecycle before implementation"
+  ],
+  "order": 90,
+  "phase": "Future roadmap studio",
+  "progress": 80,
+  "scope": [
+    "Human drawing annotations on Roadmap image viewer assets",
+    "Common review tools for marking screenshots and images",
+    "Preserve current image centering, pan, zoom, and backdrop close behavior"
+  ],
+  "status": "ongoing",
+  "summary": "Add an optional human annotation mode to the Roadmap image viewer so reviewers can mark screenshots with common drawing tools.",
+  "title": "Roadmap Image Viewer Drawing Annotations",
+  "why": "Human review needs a lightweight way to point out UI issues directly on feature screenshots without replacing the existing image viewer interaction.",
+  "priority": "normal",
+  "outOfScope": [],
+  "stages": [
+    {
+      "id": "registration",
+      "title": "Register annotation capability and review scope",
+      "status": "done",
+      "updatedAt": "2026-10-26"
+    },
+    {
+      "id": "viewer-overlay",
+      "title": "Overlay canvas with preserved zoom and pan",
+      "status": "done",
+      "updatedAt": "2026-10-26"
+    },
+    {
+      "id": "drawing-tools",
+      "title": "Brush, eraser, color, stroke width, undo, redo, clear, and export",
+      "status": "done",
+      "updatedAt": "2026-10-26"
+    },
+    {
+      "id": "persistence",
+      "title": "Persist annotations as review assets",
+      "status": "planned",
+      "updatedAt": "2026-10-26"
+    }
+  ],
+  "links": [],
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "完成图片查看器的会话内人工绘画标注：默认查看保持无工具栏，进入图片后按 A 切换标注模式；标注画布与原图共享坐标和缩放/平移变换，支持鼠标、触控 Pointer Events、画笔、橡皮擦、颜色、线宽、撤销、重做、清空、PNG 导出和 Done。新增浏览器回归覆盖默认隐藏、进入标注、绘制像素、撤销/重做/清空及原有居中缩放平移关闭行为。当前标注只存在于本次查看会话，关闭查看器后清除；下一步再决定是否资产化保存，以及是否增加低干扰触控入口和形状/文字工具。"
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-image-viewer-drawing-annotations/note.md",
+  "updatedAt": "2026-11-12",
+  "resumePoint": "The image lightbox keeps the caption visible while zoomed, remains centered by default, uses right-drag for panning, and keeps the default viewer free of visible toolbars. A enters annotation mode; the status label announces the mode and A, Escape, or Exit annotation leaves it before a second Escape closes the viewer. The transformed canvas shares the image coordinate system, so brush strokes follow zoom and pan. Marks are still session-only and clear when the viewer closes.",
+  "lastWorkedAt": "2026-10-26",
+  "categoryId": "ui-interaction",
+  "modifiedAt": "2026-11-12T04:37:53.015Z"
+}

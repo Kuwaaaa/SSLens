@@ -29,7 +29,7 @@
 | TLS / 反代 | Caddy 2 | 自动 Let's Encrypt，5 行配置 |
 | 主机 | Hetzner CX22 | €4.5/月，2vCPU/4GB/40GB，20TB 流量 |
 | 鉴权 | handle/邀请码兑换 → EdDSA 签名 bearer token | 不要账号、不要密码 |
-| 备份 | Litestream → R2（计划中） | SQLite 流式复制。**尚未实现**，见 `docs/features/beta-ops-hardening.md`。当前实际只有部署时的一次文件拷贝。 |
+| 备份 | Litestream → R2（计划中） | SQLite 流式复制。**尚未实现**，见 `docs/features/beta-ops-hardening.md`。当前基线为每小时 WAL 安全归档及工作站异机拉取；可用性限制见运维文档。 |
 | 扩展框架 | Vite + MV3 + React + TypeScript | 沿用 0.x |
 | 扩展 WS 客户端 | partysocket | ~3KB 的重连 WS 库，MV3 兼容 |
 | Anchoring | `@lumen/anchoring`（W3C selectors + `approx-string-match`） | ~250 行自有代码，三层回退（position → quote → fuzzy） |
@@ -128,7 +128,7 @@ CREATE TABLE companion_participants (
 
 计划中：Litestream 每 ~10s 把 DB 文件复制到 R2/B2。同伴事件流量**故意不在**复制的 DB 里——它们设计上就是短暂的。
 
-> 状态（2026-09）：Litestream 是设计目标，**尚未接入**。当前唯一的备份是部署时对 `data/` 的一次 `cp`（见 `scripts/deploy-lumen-vps.ps1`），它对正在写的 WAL 不安全，且两次部署之间不运行。过渡备份方案见 `docs/features/beta-ops-hardening.md`。
+> 状态（2026-11-13）：Litestream 流式复制仍为计划。每小时 Python SQLite 在线备份已归档数据库、签名密钥与 Compose 配置，保留 168 份。Windows 任务在工作站开机且用户登录时每 30 分钟拉取异机副本。实际备份恢复验收通过；持续在线异地存储与主动告警仍待配置。详见 `docs/operations/README.md`。
 
 ### 4.4 鉴权
 
@@ -150,6 +150,9 @@ CREATE TABLE companion_participants (
 - 公开 Lens 房间现在没有 per-room ACL。任何有效 beta 用户只要知道 room id，就可以拉取该房间 Lens。未来私密聊天室可以独立添加房间成员授权，不需要改变当前公开、页面绑定的 Lens 模型。
 
 ### 4.5 部署
+发布、VPS 维护、TLS/DNS、证书、OpenResty 或 WebSocket 反代变更，以及生产故障排查，
+必须先阅读 [docs/operations/README.md](operations/README.md) 及其链接的运维规范；
+本节只记录架构意图，当前主机、证书路径和重启钩子以运维文档为准。
 
 - Hetzner CX22 单机，Falkenstein/Helsinki 机房
 - Caddyfile + systemd unit + Bun 二进制 + SQLite 文件
@@ -317,7 +320,7 @@ Niconico 风格的滚动飘进的 ghost 评论在调研里很有吸引力，但�
 | 阅读模式隐藏了重要 Lens | 隐藏数量 badge | 提示"被 Quiet 模式隐藏了 N 条"，一键升级模式 |
 | Lens 创建竞态 | 服务端是单写者（SQLite） | append-only 不需要冲突解决，last-write-wins 即可 |
 | 邀请群里出现坏人 | token 撤销表 | `/admin/revoke <user>` 把对应所有 token 作废 |
-| SQLite 文件丢失 | Litestream 流式复制（计划中） | 目标 RPO ~10s，从 R2 恢复。尚未实现；过渡方案为定时 `sqlite3 .backup` + 异地备份 `keys.json`，见 `docs/features/beta-ops-hardening.md`。 |
+| SQLite 文件丢失 | Litestream 流式复制（计划中） | 目标 RPO ~10s，从 R2 恢复。流式复制尚未实现。每小时 SQLite/密钥在线归档及有条件的 Windows 异机拉取已部署；恢复流程与可用性限制见 `docs/operations/README.md`。 |
 
 ## 10.当前 beta 明确**不**做
 
@@ -330,7 +333,7 @@ MVP 范围内：
 - 知识图谱 / canonical 知识节点系统
 - Skill tree UI（可以悄悄记信号到 DB，**不要任何用户可见的界面**）
 - 声誉系统 / karma / 公开榜单
-- Atlas / 3D 展厅 / Toy Project 工坊
+- Prism 中的 Atlas / 3D 展厅 / Toy Project 工坊等模块
 - 浏览器 app shell
 - 跨浏览器打包（当前 beta 只支持 Chrome）
 - 公开声誉投票 / "merge PR 进 canonical 知识"

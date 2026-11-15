@@ -1,0 +1,143 @@
+{
+  "id": "agent-acceptance-evidence",
+  "title": "Agent-native acceptance evidence",
+  "status": "next",
+  "phase": "Roadmap Studio productization",
+  "progress": 88,
+  "summary": "Add revision-aware acceptance criteria, verification records, evidence artifacts, stale detection, and handoff summaries for Agent-first feature review.",
+  "why": "Completion claims need concrete, inspectable evidence so a fresh Agent can verify current work instead of trusting an earlier natural-language handoff.",
+  "scope": [
+    "Structured acceptance criteria with backward compatibility for existing strings",
+    "Feature and iteration evidence records linked to revisions, changesets, threads, and environments",
+    "REST and MCP CRUD for acceptance criteria and evidence",
+    "Feature review UI for verification status, evidence links, and stale state",
+    "Handoff and Agent startup summaries for verified, failed, stale, and uncovered work",
+    "Separate ordinary Feature images from acceptance evidence assets"
+  ],
+  "outOfScope": [
+    "Replacing Git or project test runners",
+    "Cloud evaluation service or universal benchmark registry",
+    "Capturing hidden chain-of-thought",
+    "Automatic semantic file-impact inference before explicit associations prove necessary"
+  ],
+  "stages": [
+    {
+      "id": "contract",
+      "title": "Acceptance and evidence contract",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "model",
+      "title": "Compatible data model and validation",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "persistence-api",
+      "title": "Canonical persistence, REST, and MCP operations",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "review-ui",
+      "title": "Feature review evidence surface",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "staleness-handoff",
+      "title": "Stale invalidation and handoff summaries",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "policy",
+      "title": "Optional, handoff, and completion evidence policies",
+      "status": "done",
+      "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "dogfood",
+      "title": "Roadmap Studio and second-project adoption",
+      "status": "planned"
+    }
+  ],
+  "nextActions": [
+    "Add browser fixtures for stale evidence and handoff summary rendering.",
+    "Expose criterion-level human revalidation controls when needed.",
+    "Keep ordinary Feature images separate from evidence artifacts.",
+    "Dogfood strict policies from a second project."
+  ],
+  "resumePoint": "Feature Review now lets a human choose optional, handoff-required, or completion-required acceptance policy. Strict policies show uncovered criteria in the detail workspace. Next add criterion-level revalidation controls and dogfood strict policies from a second project.",
+  "links": [
+    {
+      "label": "Acceptance evidence design",
+      "href": "./technical/agent-acceptance-evidence-design.md"
+    },
+    {
+      "label": "Roadmap Studio implementation contract",
+      "href": "./technical/roadmap-studio-design.md"
+    }
+  ],
+  "order": 90,
+  "priority": "normal",
+  "currentStage": "Human policy controls",
+  "images": [],
+  "updates": [
+    {
+      "kind": "design",
+      "date": "2026-10-27",
+      "text": "Registered a standalone productization target for Agent-native acceptance evidence. Added docs/technical/agent-acceptance-evidence-design.md covering Anthropic-style ground-truth evaluation, code/browser/human grading, vertical verification slices, fresh-context review, UI evidence, revision-scoped artifacts, stale invalidation, and handoff summaries. The first implementation phase preserves string acceptanceCriteria while adding structured criteria and evidence records; ordinary Feature images remain separate."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Implemented Phase 1 domain compatibility in apps/roadmap-studio: acceptanceCriteria now accepts legacy strings or structured criteria with id, statement, status, evidenceIds, and notes; Feature and Iteration records accept revision-aware evidence arrays with kind, status, summary, capturedAt, revision, scope links, environment, source, and limitations. Added validation for IDs, enums, ISO timestamps, safe artifact paths, duplicate IDs, and metadata bounds. Added iteration tests for legacy compatibility, structured criteria, evidence metadata, and invalid timestamps. Roadmap Studio typecheck and all 26 tests pass."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Implemented Phase 2 canonical evidence operations in apps/roadmap-studio. Added Store CRUD for Feature-level and Iteration-level evidence with parent feature revision checks and projection rebuilds; added REST routes for /api/roadmap/features/:featureId/evidence and /api/roadmap/features/:featureId/iterations/:iterationId/evidence (the iteration query form remains supported); added MCP tools list_evidence, get_evidence, create_evidence, update_evidence, and delete_evidence with explicit project scoping. Added evidence.test.ts covering Store CRUD, REST, duplicate handling, and stale revision rejection. Roadmap Studio typecheck passes and the full test suite passes: 28 tests, 0 failures. Next Agent should implement the Feature review evidence UI."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Implemented Phase 3 Feature Review evidence surface in docs/roadmap.html. The Feature Review tab now renders legacy and structured acceptance criteria, criterion status, linked evidence counts, evidence kind/status/capturedAt/revision, command evidence, limitations, and screenshot evidence using the existing centered image viewer. The overview cards remain compact and keep only the active progress summary. Added dedicated evidence review styles and preserved the existing human notes, priority, Bus, and thread controls. Verification: bun run test:roadmap:browser passed, including API/static, card layout, modal workspace, keyboard, mobile, and archive checks. Next Agent should implement stale invalidation and handoff summaries."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Implemented stale evidence lifecycle and handoff summaries. Verification-relevant Feature mutations, Iteration acceptance mutations, and verified changesets mark affected evidence stale while preserving artifacts and recording staleReason/invalidatedAt. Revalidation clears stale metadata when evidence is explicitly updated to a current status. Handoffs include evidenceSummary, MCP feature summaries include evidence counts, and the generated index exposes compact counts. Added regression coverage for selective invalidation, revalidation, and uncovered criteria."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Completed the stale review surface in docs/roadmap.html. Feature Review labels stale evidence and shows the invalidation reason and timestamp without changing the compact homepage cards. Existing image evidence continues to open in the centered viewer. Verification: roadmap browser checks passed."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Added Feature acceptancePolicy with optional, handoff-required, and completion-required modes. Strict policies require structured criteria linked to current passed evidence. Handoff creation and the transition to shipped now enforce the selected boundary while preserving the default optional workflow. MCP and projection summaries expose the selected policy."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-27",
+      "text": "Added human acceptance policy controls to the Feature Review workspace. Humans can select Optional, Handoff required, or Completion required through the existing Feature PATCH API. The review surface reports how many acceptance criteria remain uncovered under strict policies, while the homepage cards remain compact. Browser fixture coverage now verifies policy persistence and the uncovered-criteria summary."
+    }
+  ],
+  "notePath": "./roadmap/features/agent-acceptance-evidence/note.md",
+  "updatedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T06:43:02.241Z",
+  "lastWorkedAt": "2026-10-27",
+  "categoryId": "quality",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-human-review",
+      "roadmap-transports"
+    ],
+    "analysisIds": []
+  }
+}

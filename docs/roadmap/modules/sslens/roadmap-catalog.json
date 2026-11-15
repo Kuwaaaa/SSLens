@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "lifecycle": "active",
+  "id": "roadmap-catalog",
+  "title": "Roadmap Feature Catalog",
+  "responsibility": "Own canonical Feature/category/work-record shapes and validation, Feature/Program/iteration/evidence persistence, the project writer boundary and generated projections; compose module/report and human-review stores through the shared facade.",
+  "nonResponsibilities": [
+    "HTTP/MCP/CLI protocols",
+    "Browser interaction and local browsing preferences"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/roadmap/model.ts",
+    "apps/roadmap-studio/src/roadmap/categories.ts",
+    "apps/roadmap-studio/src/roadmap/store.ts",
+    "apps/roadmap-studio/src/roadmap/projection.ts",
+    "apps/roadmap-studio/src/roadmap/relations.ts"
+  ],
+  "contracts": [
+    {
+      "id": "feature-categories",
+      "promise": "Expose ordered project categories and one optional primary category per Feature.",
+      "invariants": [
+        "Category IDs are project-local and stable across renames; legacy missing membership is Uncategorized.",
+        "Validate all batch inputs and exact revisions before writes under the shared lock.",
+        "Deletion clears memberships including archived Features; category-only operations preserve acceptance and Program state.",
+        "Canonical file replacement is atomic, but multi-file batches are not crash-atomic; generated projections are recoverable."
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        }
+      ]
+    },
+    {
+      "id": "feature-records",
+      "promise": "Validate and expose Feature, iteration, acceptance/evidence and Program relationships as canonical shared domain shapes.",
+      "invariants": [
+        "Feature and stage statuses retain explicit meanings; stage mutation and acceptance gates do not infer success from presentation.",
+        "Program membership is same-project; extraction retains source history and creates independent pending acceptance without copying success.",
+        "Shared validators, IDs and domain errors are consumed by transports, review and module tooling."
+      ],
+      "checks": [
+        {
+          "id": "catalog-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/programs.test.ts apps/roadmap-studio/test/iterations.test.ts apps/roadmap-studio/test/evidence.test.ts apps/roadmap-studio/test/modified-at.test.ts and bun run test:roadmap; inspect extraction and evidence invalidation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/relations.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        }
+      ]
+    },
+    {
+      "id": "project-store-persistence",
+      "promise": "Provide the project-local canonical Feature/work store facade with serialized atomic record writes, content revisions and rebuildable index/Markdown projections.",
+      "invariants": [
+        "Catalog writes use one filesystem writer lock and atomic per-file replacement; a crash can interrupt multi-file batches.",
+        "Feature revision conflicts reject stale optional optimistic mutations; acceptance-relevant changes invalidate corresponding evidence.",
+        "Generated roadmap.json, roadmap.md and attention projections are rebuildable views; module storage uses the same injected lock/write boundary.",
+        "The facade composes independent module and review stores; review records do not inherit its writer lock automatically."
+      ],
+      "checks": [
+        {
+          "id": "catalog-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/programs.test.ts apps/roadmap-studio/test/iterations.test.ts apps/roadmap-studio/test/evidence.test.ts apps/roadmap-studio/test/modified-at.test.ts and bun run test:roadmap; inspect extraction and evidence invalidation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/projection.ts"
+        }
+      ]
+    },
+    {
+      "id": "work-ledger-and-bus",
+      "promise": "Persist Threads, Changesets/events, Bus requests, Attention decisions and generated resumable Handoffs without converting context into hard ownership.",
+      "invariants": [
+        "Explicit moduleRefs associate existing modules/reports and remain separate from Feature dependencies.",
+        "Changesets emit derived review reminders; handling reminders does not run checks or establish acceptance.",
+        "Report rerouting preserves prior handled decisions; Handoff moduleReview is generated from referenced analysis snapshots and records freshness.",
+        "Bus summaries and feeds are pull operations, not guaranteed push delivery; source/target records remain project-local."
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/projection.ts"
+        }
+      ]
+    },
+    {
+      "id": "shared-validation-primitives",
+      "promise": "Expose shared domain errors, canonical IDs, safe links/field validation and review/work record validators without performing IO.",
+      "invariants": [
+        "Validation rejects unsupported fields and malformed identifiers; shared definitions do not establish provider existence, runtime compatibility or executed evidence.",
+        "These primitives currently share model.ts with Feature/work shapes; declarations distinguish the consumed promise without moving code."
+      ],
+      "checks": [
+        {
+          "id": "domain-validation",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:modules.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "module-store-composition",
+      "providerModuleId": "roadmap-module-storage",
+      "contractId": "revisioned-modules-and-reports",
+      "reason": "The project store constructs module storage with its lock/write helpers, exposes it to callers, replays reports for routing and generates Handoff review context.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "project-store-persistence",
+        "work-ledger-and-bus"
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        },
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        }
+      ]
+    },
+    {
+      "id": "work-impact-routing",
+      "providerModuleId": "roadmap-workflow",
+      "contractId": "advisory-work-routing",
+      "reason": "Changesets and module report routing use deriveAttentions/moduleAttentionTargets/moduleAttention before preserving and writing review reminders.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "work-ledger-and-bus"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/impact.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-routing.ts"
+        }
+      ]
+    },
+    {
+      "id": "human-review-store",
+      "providerModuleId": "roadmap-human-review",
+      "contractId": "human-review-records",
+      "reason": "The project store exposes the composed human review store; its validation/revision behavior is consumed through the facade.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "project-store-persistence"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/reviews.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-operations",
+  "title": "VPS recovery and health automation",
+  "lifecycle": "active",
+  "responsibility": "Own WAL-safe recovery archives, host health checks and the Windows off-box pull/public probe task; install bounded systemd and log rotation procedures. Deployment changes and broader host policy remain operator-owned.",
+  "nonResponsibilities": [
+    "Business schema/migrations and token cryptography",
+    "Lens or Companion product behavior",
+    "Always-on remote backup storage or push alert delivery",
+    "Ownership of unrelated VPS business applications"
+  ],
+  "paths": [
+    "scripts/ops/**"
+  ],
+  "contracts": [
+    {
+      "id": "private-recovery-archives",
+      "promise": "Publish private, integrity-checked SQLite/key/config snapshots atomically with bounded retention and preserve the last good snapshot on failure.",
+      "invariants": [
+        "Python SQLite online backup reads the live WAL state; archives include an independently stored signing-key file, Compose configuration and SHA-256 manifest.",
+        "Only completed timestamp-named archives are pruned; latest.tar.gz changes after archive completion, retaining up to 168 successful snapshots.",
+        "The Windows pull verifies the archive hash on first download and restricts file ACLs; off-box freshness depends on an online logged-in workstation.",
+        "Restore acceptance copies immutable snapshots to private scratch databases and never boots against production data.",
+        "Hourly checks compare logical business SQLite state, key/config hashes and release against the verified latest archive. WAL/checkpoints and lumen_healthcheck rows are ignored. Unchanged checks create no retained archive, do not prune/advance latest, and record last-check.json; retain 168 changed full versions, not delta chains."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "scripts/ops/lumen-backup.py"
+        },
+        {
+          "source": "scripts/ops/pull-lumen-backup.ps1"
+        },
+        {
+          "source": "scripts/ops/verify-lumen-server.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "backup-recovery",
+          "instruction": "Run python -m unittest discover -s scripts/ops -p test_lumen_backup.py -v on Windows/Linux, verify manifest and restore actual archive with isolated verify-lumen-server.ts. Test identity verification after restart separately from mere SQLite integrity.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "bounded-health-checks",
+      "promise": "Record periodic host and external health findings in private JSON and journal/task status with explicit limits on liveness and delivery guarantees.",
+      "invariants": [
+        "Five-minute host checks cover disk/memory/load, SQLite quick-check, backup freshness, containers, OOM and 30-day certificate expiry.",
+        "The Windows task checks actual public HTTPS, unauthenticated WebSocket 401 and served TLS certificate every 30 minutes when logged in.",
+        "Any finding yields a nonzero check result; logs/status files are not a push notification or proof of operator receipt.",
+        "Backup freshness means a successful created/unchanged detection check within two hours whose archive matches latest; an old unchanged archive alone is not an error. Windows automation was canceled by the owner; tooling availability does not imply an installed task."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "scripts/ops/lumen-monitor.py"
+        },
+        {
+          "source": "scripts/ops/install-lumen-ops.sh"
+        },
+        {
+          "source": "scripts/ops/install-lumen-client-task.ps1"
+        }
+      ],
+      "checks": [
+        {
+          "id": "live-health",
+          "instruction": "Inspect both health.json records and timer/task execution results. Verify a failing probe yields nonzero without changing production service state; do not infer full readiness from /api/health.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "snapshot-schema",
+      "providerModuleId": "server-database",
+      "contractId": "sqlite-schema",
+      "reason": "Archives snapshot the production SQLite file and restore it under the current business schema/migrations; recovery must retain all business data. This is filesystem/operational coupling, not a runtime source import.",
+      "triggers": [
+        "persistence"
+      ],
+      "exposesContracts": [
+        "private-recovery-archives"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "scripts/ops/lumen-backup.py"
+        },
+        {
+          "source": "scripts/ops/verify-lumen-server.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "schema-restore",
+          "instruction": "Run the actual archive restore drill after a schema migration; check preserved Lens data and signed-token acceptance.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "public-health-entry",
+      "providerModuleId": "server-api",
+      "contractId": "http-operational-status",
+      "reason": "Host/Windows probes rely on /api/health liveness and isolated acceptance exercises protected /api/status; URL and status semantics affect recorded health.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "bounded-health-checks"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "scripts/ops/lumen-monitor.py"
+        },
+        {
+          "source": "scripts/ops/pull-lumen-backup.ps1"
+        },
+        {
+          "source": "scripts/ops/verify-lumen-server.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "probe-compatibility",
+          "instruction": "Run isolated server acceptance and inspect host/external health results after HTTP route changes.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "restored-signing-identity",
+      "providerModuleId": "server-auth",
+      "contractId": "token-verification",
+      "reason": "Recovery preserves the configured privateJwk/publicJwk file consumed by auth initialization. Key-file shape or signing identity rotation changes recovery of previously issued tokens; this is an inferred filesystem coupling, not a runtime import by the archive writer.",
+      "triggers": [
+        "shape",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "private-recovery-archives"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/auth.ts"
+        },
+        {
+          "source": "scripts/ops/lumen-backup.py"
+        }
+      ],
+      "checks": [
+        {
+          "id": "restored-auth",
+          "instruction": "Verify archive key hashes and isolated signed-token validation across server restart; retain old signing material when changing key format/rotation.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

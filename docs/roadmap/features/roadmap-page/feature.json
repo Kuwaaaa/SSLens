@@ -8,13 +8,13 @@
   "summary": "Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.",
   "why": "A public roadmap helps beta users and future agents see what is moving without turning planning into a heavy project-management system.",
   "notePath": "./roadmap/features/roadmap-page/note.md",
-  "resumePoint": "Feature-folder canonical storage, local REST CRUD and shared MCP rules are verified. The LinusBio-aligned overview has compact aligned cards and API/static lazy details. No registration/edit form is implemented yet.",
+  "resumePoint": "The overview uses a 1520px maximum width and responsive 4/3/2/1-column grids with fixed 256px cards. Titles and summaries clamp to two lines; each homepage card keeps one feature-level progress bar, while iteration progress remains inside the feature workspace. Screenshots open as a centered, quiet image overlay without visible controls; wheel zoom and pointer drag pan remain available, with Escape and backdrop close. Browser regression covers API/static loading, no-toolbar screenshot interactions, exact card heights and responsive columns, keyboard, archives and overlay transitions. Registration/edit UI is still not implemented.",
   "nextActions": [
     "Review real feature wording and public/private publication boundaries",
     "If requested, design a local registration/edit form against the existing API",
     "Keep Roadmap out of the lumen cloud server"
   ],
-  "lastWorkedAt": "2026-10-12",
+  "lastWorkedAt": "2026-10-25",
   "scope": [
     "Feature-folder source with generated overview index",
     "Static docs page renderer",
@@ -129,6 +129,41 @@
       "date": "2026-10-12",
       "kind": "architecture",
       "text": "Migrated 18 features into canonical feature directories with a generated compact index. Added shared REST/MCP mutations, reversible archive/restore, cross-process write locking and REST revisions. Verified compact LinusBio cards, static detail fallback, 21 storage/API/MCP tests and browser checks. Deep-module guidance documented in both architecture languages."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "implementation",
+      "text": "Implemented the approved denser overview inspired by the Unreal Engine roadmap: 1520px maximum width, responsive 4/3/2/1 columns, aligned 228px cards, two-line titles/summaries and a consolidated footer. Preserved lumen styling, the hero and the feature overlay with gradual blur. Verified with bun run test:roadmap:browser, including API/static data, long content, responsive layout, keyboard and overlay transitions. Awaiting owner visual review."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-25",
+      "text": "Restored one feature-level progress bar on each aligned homepage card while keeping iteration progress confined to the feature workspace. Reworked screenshot lightbox into a fixed stage that fits the full image by default and supports toolbar zoom in/out, Fit reset, wheel zoom, and pointer drag pan. Verified roadmap typecheck, studio tests, browser API/static checks, responsive card layout, and multi-project browser checks."
+    },
+    {
+      "kind": "refinement",
+      "date": "2026-10-25",
+      "text": "Refined review surface after visual inspection: removed visible screenshot viewer controls so the image opens as a centered, quiet overlay; wheel zoom and pointer pan remain available, with Escape and backdrop close. Increased aligned homepage cards to 256px and reserved a non-overlapping bottom area for the single feature progress bar and footer. Browser coverage verifies the no-toolbar viewer and card sizing."
+    },
+    {
+      "kind": "refinement",
+      "date": "2026-10-25",
+      "text": "Aligned the image viewer to the feature detail overlay itself: the lightbox now fills the detail dialog rather than using viewport-sized dimensions, so the screenshot's fit center is the dialog center. Added browser geometry assertions for horizontal and vertical centering."
+    },
+    {
+      "kind": "implementation",
+      "text": "Reordered the multi-project switcher layout so project buttons occupy the left side and the unchanged Project context explanation stays on the right; on narrow screens the project buttons appear above the context copy. Disabled text selection/caret behavior for feature workspace typography while preserving controls and Markdown reader interactions. Browser validation passed with bun run test:roadmap:browser. Handoff: next agent should inspect docs/roadmap.html CSS around .project-context and .feature-workspace-dialog; no commit was created.",
+      "date": "2026-10-25"
+    },
+    {
+      "kind": "refinement",
+      "text": "Reworked the project selector into a three-level layout: Project context kicker on top, horizontally scrollable project buttons on the left, and the current project name with its small directory path kept close on the right. Mobile stacks buttons above the project copy. Added an explicit overflow boundary to aligned feature cards so long Operator Console content cannot bleed into the progress/footer region. Verified bun run test:roadmap:browser and bun run test:roadmap:multi:browser. Handoff: inspect docs/roadmap.html .project-context-row and .feature overflow rules if the visual review continues; no commit was created.",
+      "date": "2026-10-25"
+    },
+    {
+      "kind": "refinement",
+      "text": "Changed homepage card ordering within each status lane to descending recent update time using updatedAt, with lastWorkedAt fallback and deterministic order/id tie-breakers. Added browser coverage against the real migrated roadmap index to verify every lane's DOM order. Verified bun run test:roadmap:browser. Handoff: sorting lives in docs/roadmap.html via featureUpdatedTime and sortFeaturesByRecentUpdate; no commit was created.",
+      "date": "2026-10-25"
     }
   ],
   "links": [
@@ -141,6 +176,8 @@
       "href": "./technical/roadmap-studio-design.md"
     }
   ],
-  "updatedAt": "2026-10-12",
-  "order": 1
+  "updatedAt": "2026-11-12",
+  "order": 1,
+  "categoryId": "ui-interaction",
+  "modifiedAt": "2026-11-12T04:37:53.014Z"
 }

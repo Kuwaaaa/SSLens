@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-11-13",
   "statusOrder": [
     "now",
     "ongoing",
@@ -18,17 +18,57 @@
     "blocked",
     "cut"
   ],
+  "categories": [
+    {
+      "id": "ui-interaction",
+      "name": "UI 与交互"
+    },
+    {
+      "id": "architecture",
+      "name": "架构调整"
+    },
+    {
+      "id": "workflow",
+      "name": "协作流程"
+    },
+    {
+      "id": "quality",
+      "name": "验收与质量"
+    }
+  ],
   "features": [
     {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "server-api",
+          "server-database",
+          "server-auth",
+          "server-websocket",
+          "server-operations"
+        ],
+        "analysisIds": []
+      },
       "id": "beta-stabilization",
       "title": "Beta Stabilization",
       "status": "ongoing",
       "phase": "Phase A",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 62,
-      "currentStage": "Dogfood and verification",
+      "currentStage": "Dogfood and operational follow-up",
       "summary": "Keep the current page-bound Lens loop stable before inviting more users.",
-      "updatedAt": "2026-09-25",
+      "updatedAt": "2026-11-13",
+      "modifiedAt": "2026-11-13T09:21:38.032Z",
       "order": 0,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/beta-stabilization/feature.json",
       "notePath": "./roadmap/features/beta-stabilization/note.md"
     },
@@ -37,24 +77,56 @@
       "title": "Roadmap Page",
       "status": "ongoing",
       "phase": "Project Communication",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 100,
       "currentStage": "Content review and local operator form planning",
+      "categoryId": "ui-interaction",
       "summary": "Expose current, next, planned, exploring, deferred, and shipped feature tracks as a lightweight docs page.",
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T04:37:53.014Z",
       "order": 1,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/roadmap-page/feature.json",
       "notePath": "./roadmap/features/roadmap-page/note.md"
     },
     {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "extension-localization",
+          "extension-preferences",
+          "extension-theme"
+        ],
+        "analysisIds": []
+      },
       "id": "theme-system",
       "title": "Theme System",
       "status": "ongoing",
       "phase": "Beta Quality",
-      "progress": 93,
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 95,
       "currentStage": "CSS architecture cleanup",
       "summary": "Switch complete lumen UI styles through a shared theme contract, CSS variables, and generated motion profiles.",
-      "updatedAt": "2026-10-12",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.584Z",
       "order": 2,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/theme-system/feature.json",
       "notePath": "./roadmap/features/theme-system/note.md"
     },
@@ -63,11 +135,21 @@
       "title": "Operator Console",
       "status": "now",
       "phase": "Beta Operations",
-      "progress": 32,
-      "currentStage": "First-pass console implemented",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 60,
+      "currentStage": "Durable activity analytics deployed",
       "summary": "Turn the current server admin/test page into a small operator console for reviewing Lens cards, reports, pages, users, and health without direct database edits.",
-      "updatedAt": "2026-08-06",
+      "updatedAt": "2026-10-25",
       "order": 3,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/operator-console/feature.json"
     },
     {
@@ -75,24 +157,53 @@
       "title": "Content Runtime Modularization",
       "status": "shipped",
       "phase": "Extension Architecture",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 100,
       "currentStage": "Complete",
       "summary": "Move the extension content script toward a thin runtime shell with explicit settings, theme, surface, Lens room, WebSocket, Companion, bloom, and UI boundaries.",
       "updatedAt": "2026-08-08",
       "order": 4,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/content-runtime-modularization/feature.json",
       "notePath": "./roadmap/features/content-runtime-modularization/note.md"
     },
     {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "lens-authoring",
+          "lens-card-presentation"
+        ],
+        "analysisIds": []
+      },
       "id": "composer-markdown-preview",
       "title": "Composer Markdown Preview",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 85,
       "currentStage": "Lightweight actions, local drafts, and verification",
       "summary": "Give Lens authors an optional, faithful Markdown preview before publishing without slowing down quick comments.",
-      "updatedAt": "2026-09-25",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.509Z",
       "order": 5,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/composer-markdown-preview/feature.json"
     },
     {
@@ -100,23 +211,68 @@
       "title": "Composer Authoring Refresh",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 90,
       "currentStage": "Composer tests, theme checks, and manual smoke",
       "summary": "Make writing a Lens feel like leaving a quick note beside a passage, not opening a document editor: tools recede into one footer row and the visual system is unified.",
       "updatedAt": "2026-10-08",
       "order": 6,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/composer-authoring-refresh/feature.json"
+    },
+    {
+      "id": "storage-ui-equipment-integration",
+      "title": "仓储 UI 与装备接入",
+      "status": "now",
+      "phase": "Gameplay Presentation",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 70,
+      "currentStage": "Blueprint, PIE, Runtime, and UMG acceptance",
+      "summary": "将仓储 Runtime 的权威状态转换为蓝图和 UMG 可用的展示模型，并接入多装备槽、装备事务与 Lyra 风格装备实例生命周期。",
+      "updatedAt": "2026-10-24",
+      "order": 6,
+      "archivedAt": "2026-10-24",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/storage-ui-equipment-integration/feature.json",
+      "notePath": "./roadmap/features/storage-ui-equipment-integration/note.md"
     },
     {
       "id": "lens-surface-refresh",
       "title": "Lens Surface Refresh",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 90,
       "currentStage": "Loaded-extension smoke and owner visual review",
       "summary": "Make the published Lens card and the composer read as one quiet object: one hue, a passage thread instead of a reply tree, references that stay in the sentence, and one navigation pattern for every jump.",
-      "updatedAt": "2026-10-08",
+      "updatedAt": "2026-11-04",
+      "modifiedAt": "2026-11-04T15:30:40.730Z",
       "order": 7,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/lens-surface-refresh/feature.json"
     },
     {
@@ -124,11 +280,21 @@
       "title": "Reference Shelf",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 80,
       "currentStage": "Loaded-extension smoke",
       "summary": "A private shelf of kept Lenses that follows the reader across pages and feeds the reference picker.",
       "updatedAt": "2026-10-08",
       "order": 8,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/reference-shelf/feature.json"
     },
     {
@@ -136,11 +302,21 @@
       "title": "Author Lens Deletion",
       "status": "planned",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 0,
       "currentStage": "Agreed design, not started",
       "summary": "Let an author remove their own Lens from every reader's view while keeping the record for moderation.",
       "updatedAt": "2026-10-09",
       "order": 9,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/author-lens-deletion/feature.json"
     },
     {
@@ -148,23 +324,56 @@
       "title": "Cross-page Lens Reference Lookup",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 85,
       "currentStage": "Cross-page and same-page verification",
       "summary": "Resolve `[[lens:id]]` references when the referenced Lens is not on the current page.",
       "updatedAt": "2026-10-08",
       "order": 10,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/cross-page-lens-lookup/feature.json"
     },
     {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "companion-client",
+          "extension-preferences",
+          "server-companion",
+          "server-websocket",
+          "shared-schema",
+          "webpage-lens-runtime"
+        ],
+        "analysisIds": []
+      },
       "id": "companion-expression",
       "title": "Companion Expression",
       "status": "now",
       "phase": "Page Companion",
-      "progress": 15,
-      "currentStage": "Interaction prototype review",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 85,
+      "currentStage": "Waveform entry, lurk join, and panel UX pass",
       "summary": "Richer live expression inside opt-in Companion: stickers and custom images, a range-anchored point gesture with seen acknowledgement, parametric user-defined effects, and opt-in shared listening, presented through the edge rail and a quiet deep-field panel.",
-      "updatedAt": "2026-10-09",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.431Z",
       "order": 11,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/companion-expression/feature.json"
     },
     {
@@ -172,23 +381,57 @@
       "title": "Image-Region Lens Annotations",
       "status": "now",
       "phase": "Current Lens Content",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 75,
       "currentStage": "Recovery, accessibility, and real-page verification",
       "summary": "Attach text and author-drawn annotations to image content without obscuring the image by default.",
       "updatedAt": "2026-10-12",
       "order": 12,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/image-region-lens-annotations/feature.json"
     },
     {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "extension-runtime-bridge",
+          "lens-authoring",
+          "lens-card-presentation",
+          "pdf-reader",
+          "room-identity",
+          "server-api",
+          "shared-schema"
+        ],
+        "analysisIds": []
+      },
       "id": "pdf-lens-surface",
       "title": "PDF Lens Surface",
       "status": "now",
       "phase": "Future Surface",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 85,
-      "currentStage": "MVP implemented; real-document and multi-user acceptance",
+      "currentStage": "Real-document corpus and multi-user acceptance; isolated MV3 smoke passed",
       "summary": "Independent PDF.js reader with sampled document identity, local/HTTP byte-range loading, virtualized pages and default-on public Lens with non-blocking disclosure. Existing webpage/Companion layout is unchanged.",
-      "updatedAt": "2026-10-17",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.471Z",
       "order": 13,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/pdf-lens-surface/feature.json",
       "notePath": "./roadmap/features/pdf-lens-surface/note.md"
     },
@@ -197,23 +440,67 @@
       "title": "Lens Authoring Abstraction",
       "status": "shipped",
       "phase": "Extension Architecture",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 100,
       "currentStage": "Completed: shared authoring and acceptance",
       "summary": "Webpage and PDF share Composer state/editing, ordered session drafts, reference lookup and publish lifecycle through minimal Surface adapters; both host migrations and automated acceptance are complete.",
       "updatedAt": "2026-10-17",
       "order": 14,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/lens-authoring-abstraction/feature.json"
+    },
+    {
+      "id": "region-lens",
+      "title": "Shared Region Lens",
+      "status": "now",
+      "phase": "Shared Lens surfaces",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 80,
+      "currentStage": "Backend deployed; dynamic-page field validation pending",
+      "summary": "Shared region authoring for webpages and PDF pages, including scanned pages without selectable text. One gesture, existing Composer/LensCard, and host-specific geometry adapters.",
+      "updatedAt": "2026-10-27",
+      "modifiedAt": "2026-10-27T12:21:00.479Z",
+      "order": 14,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/region-lens/feature.json",
+      "notePath": "./roadmap/features/region-lens/note.md"
     },
     {
       "id": "social-theme-customization",
       "title": "Social Theme Customization",
       "status": "deferred",
       "phase": "Future Social Layer",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 0,
       "currentStage": "Deferred",
       "summary": "Explore richer visual customization for Companion, chat, and future Lounge surfaces without making the page-bound Lens reader layer louder.",
       "updatedAt": "2026-08-09",
       "order": 14,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/social-theme-customization/feature.json"
     },
     {
@@ -221,11 +508,21 @@
       "title": "Personal Lens Collections",
       "status": "deferred",
       "phase": "Future Lens Organization",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 0,
       "currentStage": "Deferred",
       "summary": "Privately organize Lens cards and optionally publish a collection reference inside a Lens.",
       "updatedAt": "2026-09-25",
       "order": 15,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/personal-lens-collections/feature.json"
     },
     {
@@ -233,11 +530,21 @@
       "title": "Persistent Lounge",
       "status": "deferred",
       "phase": "Future Ecosystem",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 0,
       "currentStage": "Deferred",
       "summary": "A durable social space may exist later, but page-bound Lens cards remain the current beta center.",
       "updatedAt": "2026-07-27",
       "order": 16,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/persistent-lounge/feature.json"
     },
     {
@@ -245,12 +552,581 @@
       "title": "Atlas UI",
       "status": "deferred",
       "phase": "Future Ecosystem",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
       "progress": 0,
       "currentStage": "Deferred",
       "summary": "Atlas remains a long-term ecosystem direction, not a visible lumen UI surface.",
       "updatedAt": "2026-07-27",
       "order": 17,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
       "featurePath": "./roadmap/features/atlas-ui/feature.json"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "extension-api-client",
+          "extension-localization",
+          "extension-popup",
+          "extension-preferences",
+          "extension-theme",
+          "pdf-reader"
+        ],
+        "analysisIds": []
+      },
+      "id": "extension-popup",
+      "title": "Extension Popup Information Architecture and Compact UI",
+      "status": "ongoing",
+      "phase": "Beta Quality",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 90,
+      "currentStage": "Grouped settings trial refined: Classic/Signal removed; persistent brush preview added; isolated acceptance passed; owner visual review pending",
+      "summary": "Reshape the browser-action popup around its primary current-page controls and entry actions while keeping its established width and avoiding growth in the default window dimensions.",
+      "updatedAt": "2026-11-13",
+      "modifiedAt": "2026-11-13T11:08:59.795Z",
+      "order": 24,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/extension-popup/feature.json",
+      "notePath": "./roadmap/features/extension-popup/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-human-review",
+          "roadmap-module-storage",
+          "roadmap-modules",
+          "roadmap-transports",
+          "roadmap-workflow"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-module-contracts",
+      "title": "Module Contracts and Agent Coordination",
+      "status": "ongoing",
+      "phase": "Roadmap Studio Agent Organization",
+      "kind": "feature",
+      "programId": null,
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 65,
+      "currentStage": "Workflow integration: work associations and reminder routing delivered; Git snapshots next",
+      "categoryId": "architecture",
+      "summary": "Make Roadmap an agent organization system through long-lived module contracts, consumer dependency assumptions and evidence-backed change-impact briefs. Phase one only advises; deterministic tests and later executable checks establish verifiable outcomes without silently introducing enforcement.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:34.101Z",
+      "order": 35,
+      "evidenceSummary": {
+        "verified": 1,
+        "failed": 0,
+        "stale": 2,
+        "informational": 0,
+        "total": 3
+      },
+      "featurePath": "./roadmap/features/roadmap-module-contracts/feature.json",
+      "notePath": "./roadmap/features/roadmap-module-contracts/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-module-storage",
+          "roadmap-modules",
+          "roadmap-overview",
+          "roadmap-transports",
+          "roadmap-graph-canvas"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-module-dependency-graph",
+      "title": "Module Dependency Graph Visualization",
+      "status": "now",
+      "phase": "Roadmap Studio Agent Organization",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 85,
+      "currentStage": "React Flow and ELK canvas delivered; fresh-agent pilot pending",
+      "categoryId": "ui-interaction",
+      "summary": "Make long-lived module contracts and consumer-owned dependency assumptions inspectable through a derived, project-scoped dependency graph. Preserve uncertainty and link every relationship to its declaration and advisory evidence.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T08:51:31.480Z",
+      "order": 36,
+      "evidenceSummary": {
+        "verified": 1,
+        "failed": 0,
+        "stale": 3,
+        "informational": 0,
+        "total": 4
+      },
+      "featurePath": "./roadmap/features/roadmap-module-dependency-graph/feature.json",
+      "notePath": "./roadmap/features/roadmap-module-dependency-graph/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-human-review",
+          "roadmap-transports"
+        ],
+        "analysisIds": []
+      },
+      "id": "agent-acceptance-evidence",
+      "title": "Agent-native acceptance evidence",
+      "status": "next",
+      "phase": "Roadmap Studio productization",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 88,
+      "currentStage": "Human policy controls",
+      "categoryId": "quality",
+      "summary": "Add revision-aware acceptance criteria, verification records, evidence artifacts, stale detection, and handoff summaries for Agent-first feature review.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.241Z",
+      "order": 90,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/agent-acceptance-evidence/feature.json",
+      "notePath": "./roadmap/features/agent-acceptance-evidence/note.md"
+    },
+    {
+      "id": "agent-workflow-template",
+      "title": "Portable Agent Workflow Template",
+      "status": "now",
+      "phase": "Tools / Reusable Workflow",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 55,
+      "currentStage": "Template scaffold and validation",
+      "categoryId": "workflow",
+      "summary": "Extract lumen's agent collaboration protocol into a portable tools subproject that can be copied into other repositories as a quick-start template.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T04:37:53.023Z",
+      "order": 90,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/agent-workflow-template/feature.json",
+      "notePath": "./roadmap/features/agent-workflow-template/note.md"
+    },
+    {
+      "id": "roadmap-image-viewer-drawing-annotations",
+      "title": "Roadmap Image Viewer Drawing Annotations",
+      "status": "ongoing",
+      "phase": "Future roadmap studio",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 80,
+      "currentStage": "In-session drawing tools and quiet viewer interaction",
+      "categoryId": "ui-interaction",
+      "summary": "Add an optional human annotation mode to the Roadmap image viewer so reviewers can mark screenshots with common drawing tools.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T04:37:53.015Z",
+      "order": 90,
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/roadmap-image-viewer-drawing-annotations/feature.json",
+      "notePath": "./roadmap/features/roadmap-image-viewer-drawing-annotations/note.md"
+    },
+    {
+      "id": "atlas-simulator-form",
+      "title": "Atlas Result-First Learning Exploration",
+      "status": "deferred",
+      "phase": "Future Ecosystem",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 0,
+      "currentStage": "Concept exploration",
+      "summary": "Open exploration of whether the ray-tracing loop—make a result, use or observe it in context, notice a personally meaningful limitation, then find a possible next direction—can generalize across domains. A simulator is one hypothesis, not a settled product; each result should stand as a good shell without a backlog of later stages.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T05:13:04.814Z",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/atlas-simulator-form/feature.json",
+      "notePath": "./roadmap/features/atlas-simulator-form/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "companion-client",
+          "companion-listening",
+          "extension-runtime-bridge",
+          "peer-transfer",
+          "server-companion",
+          "server-websocket",
+          "shared-schema",
+          "webpage-lens-runtime"
+        ],
+        "analysisIds": []
+      },
+      "id": "companion-peer-audio",
+      "title": "Companion temporary peer audio sharing",
+      "status": "shipped",
+      "phase": "Page Companion",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "VPS audio signaling deployed; direct playback verified; relay ingress pending",
+      "summary": "Let readers bring prepared local audio to the page room without server media storage. Preserve explicit listening and existing shared queue controls.",
+      "updatedAt": "2026-11-13",
+      "modifiedAt": "2026-11-13T07:06:28.721Z",
+      "evidenceSummary": {
+        "verified": 3,
+        "failed": 1,
+        "stale": 8,
+        "informational": 0,
+        "total": 12
+      },
+      "featurePath": "./roadmap/features/companion-peer-audio/feature.json",
+      "notePath": "./roadmap/features/companion-peer-audio/note.md"
+    },
+    {
+      "id": "extension-internationalization",
+      "title": "Extension Release Readiness · Chinese First i18n",
+      "status": "now",
+      "phase": "Beta Quality",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 76,
+      "currentStage": "Chinese UI surface adoption",
+      "summary": "Prepare the lumen extension for beta release and add bilingual UI support for Simplified Chinese and English, starting with a complete Chinese experience while keeping user-generated Lens content unchanged.",
+      "updatedAt": "2026-10-29",
+      "modifiedAt": "2026-10-29T05:56:38.400Z",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/extension-internationalization/feature.json",
+      "notePath": "./roadmap/features/extension-internationalization/note.md"
+    },
+    {
+      "id": "marker-framework",
+      "title": "Marker 框架重构",
+      "status": "ongoing",
+      "phase": "Beta Quality",
+      "kind": "feature",
+      "programId": null,
+      "priority": "urgent",
+      "acceptancePolicy": "optional",
+      "progress": 45,
+      "currentStage": "Replacement lettering 实验模式第一步：逐字测量、逐行 SVG text 与安全回退",
+      "summary": "把页内 marker 重构为统一管线（surface adapter → MarkerModel/State/Scheduler/HitIndex → 可替换的 skin 和 painter），并换掉荧光笔式底色和在大段选区上失效的三角形：视觉成本只跟行数或端点数挂钩，分 rest / intent / active / unread 四层状态，品牌色风格做成可选主题。",
+      "updatedAt": "2026-11-08",
+      "modifiedAt": "2026-11-08T07:02:44.592Z",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/marker-framework/feature.json",
+      "notePath": "./roadmap/features/marker-framework/note.md"
+    },
+    {
+      "id": "page-interaction-bindings",
+      "title": "Page Interaction Bindings",
+      "status": "ongoing",
+      "phase": "Beta Quality",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 95,
+      "currentStage": "Image entrance visibility maintenance implemented and browser verified; loaded-extension smoke testing pending",
+      "summary": "Provide configurable modifier plus left-click bindings for Lens and Companion entrances, text Create Lens visibility, and independent region selection while preserving quiet page browsing.",
+      "updatedAt": "2026-11-05",
+      "modifiedAt": "2026-11-05T09:28:18.897Z",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/page-interaction-bindings/feature.json",
+      "notePath": "./roadmap/features/page-interaction-bindings/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "companion-listening",
+          "extension-runtime-bridge",
+          "peer-transfer",
+          "server-peer-signaling",
+          "server-websocket",
+          "shared-schema"
+        ],
+        "analysisIds": []
+      },
+      "id": "peer-transfer-infrastructure",
+      "title": "Peer connection and temporary file transfer",
+      "status": "shipped",
+      "phase": "Page Companion",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "VPS audio signaling deployed; direct playback verified; relay ingress pending",
+      "summary": "Provide room-authorized peer-session signaling, offscreen WebRTC DataChannels and bounded verified file transfers. Companion audio is the first consumer.",
+      "updatedAt": "2026-11-13",
+      "modifiedAt": "2026-11-13T07:06:28.822Z",
+      "evidenceSummary": {
+        "verified": 3,
+        "failed": 1,
+        "stale": 8,
+        "informational": 0,
+        "total": 12
+      },
+      "featurePath": "./roadmap/features/peer-transfer-infrastructure/feature.json",
+      "notePath": "./roadmap/features/peer-transfer-infrastructure/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-overview",
+          "roadmap-transports"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-feature-categories",
+      "title": "Roadmap Feature Categories",
+      "status": "shipped",
+      "phase": "delivered",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "Category grouping, management and real-ledger acceptance complete",
+      "categoryId": "ui-interaction",
+      "summary": "Organize Features by one project-defined primary category, with category/status grouping, category management, batch assignment and per-project browsing preferences.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.129Z",
+      "evidenceSummary": {
+        "verified": 7,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 7
+      },
+      "featurePath": "./roadmap/features/roadmap-feature-categories/feature.json",
+      "notePath": "./roadmap/features/roadmap-feature-categories/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-overview",
+          "roadmap-transports"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-programs-and-feature-extraction",
+      "title": "Roadmap 总纲、关联特性与迭代拆分",
+      "status": "shipped",
+      "phase": "Unphased",
+      "kind": "feature",
+      "programId": "roadmap-studio-refactoring",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "第一版完成：领域、REST/MCP、UI、回归和真实项目接入通过",
+      "categoryId": "workflow",
+      "summary": "区分长期总纲、独立 Feature 和轻量迭代，提供主要归属、实时汇总、来源追溯和迭代拆为独立特性的第一版工作流。",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.167Z",
+      "evidenceSummary": {
+        "verified": 5,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 5
+      },
+      "featurePath": "./roadmap/features/roadmap-programs-and-feature-extraction/feature.json",
+      "notePath": "./roadmap/features/roadmap-programs-and-feature-extraction/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-overview",
+          "roadmap-projects",
+          "roadmap-transports"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-project-side-navigation",
+      "title": "Roadmap Project Side Navigation",
+      "status": "shipped",
+      "phase": "delivered",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "Top/side project navigation handoff implemented and locally verified",
+      "categoryId": "ui-interaction",
+      "summary": "Keep project switching available after the top navigation scrolls away, with a reserved desktop rail, gradual handoff, focus retention and a compact mobile project chooser.",
+      "updatedAt": "2026-11-13",
+      "modifiedAt": "2026-11-13T07:02:09.370Z",
+      "evidenceSummary": {
+        "verified": 7,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 7
+      },
+      "featurePath": "./roadmap/features/roadmap-project-side-navigation/feature.json",
+      "notePath": "./roadmap/features/roadmap-project-side-navigation/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-overview",
+          "roadmap-projects",
+          "roadmap-transports"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-studio-app",
+      "title": "Roadmap Studio productization and Thread review",
+      "status": "ongoing",
+      "phase": "productization",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 100,
+      "currentStage": "Stage-first Feature navigation delivered; compatibility follow-up remains",
+      "categoryId": "architecture",
+      "summary": "Build a reusable local Roadmap Studio app with Thread context, project impact tracking, handoffs, iterations, Markdown reading, and human review for lumen and other project profiles.",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.315Z",
+      "evidenceSummary": {
+        "verified": 1,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 1
+      },
+      "featurePath": "./roadmap/features/roadmap-studio-app/feature.json",
+      "notePath": "./roadmap/features/roadmap-studio-app/note.md"
+    },
+    {
+      "id": "roadmap-studio-refactoring",
+      "title": "Roadmap Studio 结构重整与 Agent 工作闭环",
+      "status": "planned",
+      "phase": "Roadmap Studio Productization",
+      "kind": "program",
+      "programSummary": {
+        "total": 1,
+        "active": 0,
+        "shipped": 1,
+        "deferred": 0,
+        "archived": 0,
+        "needsAttention": 0
+      },
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 0,
+      "currentStage": "计划已登记，尚未实施",
+      "categoryId": "architecture",
+      "summary": "分三轮收敛 Roadmap 的数据可靠性、应用边界、Agent 工作交付、Bus 结果审阅及界面状态，保留特性文件夹与多项目本地服务模式。",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T04:37:53.019Z",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/roadmap-studio-refactoring/feature.json",
+      "notePath": "./roadmap/features/roadmap-studio-refactoring/note.md"
+    },
+    {
+      "moduleRefs": {
+        "projectId": "sslens",
+        "moduleIds": [
+          "roadmap-catalog",
+          "roadmap-transports",
+          "roadmap-workflow"
+        ],
+        "analysisIds": []
+      },
+      "id": "roadmap-thread-impact",
+      "title": "Roadmap Thread Context and Impact Ledger",
+      "status": "now",
+      "phase": "Roadmap Studio Productization",
+      "kind": "feature",
+      "priority": "normal",
+      "acceptancePolicy": "optional",
+      "progress": 95,
+      "currentStage": "覆盖式 Feature 工作台与 Agent 交接",
+      "categoryId": "workflow",
+      "summary": "为 Roadmap Studio 增加 Thread 软边界、Changeset、项目变更账本和跨 Feature Attention，让下一位 Agent 能在局部工作上下文中继续，同时发现项目级影响。",
+      "updatedAt": "2026-11-12",
+      "modifiedAt": "2026-11-12T06:43:02.206Z",
+      "archivedAt": "2026-10-25",
+      "evidenceSummary": {
+        "verified": 0,
+        "failed": 0,
+        "stale": 0,
+        "informational": 0,
+        "total": 0
+      },
+      "featurePath": "./roadmap/features/roadmap-thread-impact/feature.json",
+      "notePath": "./roadmap/features/roadmap-thread-impact/note.md"
     }
   ]
 }

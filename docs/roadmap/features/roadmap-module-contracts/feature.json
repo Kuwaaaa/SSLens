@@ -1,0 +1,245 @@
+{
+  "currentStage": "Workflow integration: work associations and reminder routing delivered; Git snapshots next",
+  "id": "roadmap-module-contracts",
+  "kind": "feature",
+  "links": [
+    {
+      "href": "./roadmap/features/roadmap-thread-impact/note.md",
+      "label": "Existing Thread and impact ledger"
+    },
+    {
+      "label": "Dependency graph visualization delivery",
+      "href": "./roadmap/features/roadmap-module-dependency-graph/note.md"
+    }
+  ],
+  "nextActions": [
+    "Add a read-only Git adapter whose snapshot identity includes staged, unstaged and untracked content; caller labels and HEAD alone are not freshness evidence.",
+    "Verify source snapshot drift and fresh-agent workflows before marking workflow integration complete.",
+    "Run the fresh-agent relationship review pilot in roadmap-module-dependency-graph; graph projection and browser UI are delivered.",
+    "Later add opt-in executable compatibility checks with revision-bound outcomes; retain advisory behavior until separately authorized."
+  ],
+  "order": 35,
+  "outOfScope": [
+    "Mandatory blocking, automatic rejection, exclusive module locks or automatic task assignment in phase one",
+    "Full-language code knowledge graphs or LLM-only impact verdicts",
+    "Replacing Git, tests, existing Feature records or current acceptance policies",
+    "Treating missing dependencies as proof of safety or automatically publishing inferred contracts"
+  ],
+  "phase": "Roadmap Studio Agent Organization",
+  "programId": null,
+  "progress": 65,
+  "resumePoint": "Stages 1-2 plus stage-3 module persistence, transports, explicit work associations, idempotent Attention routing and generated Handoff review context are implemented. Read note.md, module-routing.ts, module-store.ts and the App README. Full Studio regression: 100 passed; compatibility: 23 passed; both typechecks passed. Workflow integration remains now until the read-only Git snapshot adapter captures staged, unstaged and untracked identities. Graph UI is tracked separately. Recommended checks remain inert and existing acceptance policies remain unchanged.",
+  "scope": [
+    "Stable project-scoped modules, responsibilities, path scopes, public contracts and consumer-owned dependency assumptions",
+    "Evidence-backed advisory impact briefs with uncertainty and revision freshness",
+    "Integration with Feature, Thread, Changeset, Attention and Handoff without changing existing dependency semantics",
+    "Shared domain behavior across MCP, CLI and REST with a derived local relationship view",
+    "Deterministic acceptance fixtures followed by revision-bound executable verification results"
+  ],
+  "stages": [
+    {
+      "id": "domain-and-fixtures",
+      "status": "done",
+      "title": "Define module contracts and deterministic acceptance fixtures",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "advisory-core",
+      "status": "done",
+      "title": "Implement advisory impact analysis and scoped briefs",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "workflow-integration",
+      "status": "now",
+      "title": "Connect MCP, CLI, REST and existing coordination records",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "relationship-review",
+      "status": "planned",
+      "title": "Add derived relationship review and pilot acceptance"
+    },
+    {
+      "id": "executable-verification",
+      "status": "planned",
+      "title": "Add opt-in executable contract verification without automatic enforcement"
+    }
+  ],
+  "status": "ongoing",
+  "summary": "Make Roadmap an agent organization system through long-lived module contracts, consumer dependency assumptions and evidence-backed change-impact briefs. Phase one only advises; deterministic tests and later executable checks establish verifiable outcomes without silently introducing enforcement.",
+  "title": "Module Contracts and Agent Coordination",
+  "why": "Features and agent sessions end, but module responsibilities and compatibility promises persist. Agents need compact, revision-aware guidance on what a change may affect, why it matters and which tests can verify it.",
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-11-04",
+      "kind": "planning",
+      "text": "Registered the owner-requested module-contract and agent-organization plan in note.md. Phase one only advises; deterministic acceptance fixtures are required from the first increment. Later executable compatibility checks remain separate from any future enforcement decision. Implementation has not started."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Completed stages 1-2: versioned module contracts, strict validation, canonical path matching and deterministic advisory impact analysis with explicit uncertainty, freshness, conditional propagation, cycle/dedup handling and bounded traversal. Focused tests: 37 passed; full Studio: 73 passed (includes focused); legacy Roadmap: 23 passed; both typechecks passed. No gates, automatic commands or existing Feature dependency changes. Stage 3 persistence, transport parity and durable routing are next; module lifecycle acceptance remains in progress."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Delivered stage-3 canonical module persistence and durable advisory report snapshots with exact revision checks, shared atomic writer lock, archive/restore, historical declaration freshness and feature-independent discovery. MCP/CLI/REST share the same service. Added 12 storage/transport tests including competing CLI writers; full Studio 85 passed, compatibility 23 passed, both typechecks passed. Workflow stage remains in progress: work associations, automatic Attention/Handoff routing and Git snapshot collection are not done. Graph review is registered separately as roadmap-module-dependency-graph."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Delivered explicit project-scoped Feature/Thread/Changeset/Handoff module and analysis references, automatic advisory Attention routing to associated active work, replay-safe handled decisions, explicit MCP/CLI/REST rerouting and generated Handoff findings/check/freshness context. Added 15 routing tests; full Studio 100 passed / 473 assertions, compatibility 23 passed / 95 assertions, both typechecks passed. Existing Feature dependencies and acceptance policy behavior remain unchanged. Workflow integration stays now: read-only Git snapshot collection is next, followed by the separately registered graph/pilot and later opt-in executable checks."
+    },
+    {
+      "date": "2026-11-05",
+      "kind": "implementation",
+      "text": "Derived relationship projection and read-only graph UI delivered in roadmap-module-dependency-graph; graph browser checks passed. Relationship pilot remains pending. Workflow integration still requires authentic staged/unstaged/untracked Git snapshot identities; executable checks remain planned."
+    },
+    {
+      "date": "2026-11-08",
+      "kind": "documentation",
+      "text": "Aligned agent entry points, Chinese mirror, Studio operating guide, portable workflow template and generated roadmap rules with current capabilities. Agents inspect module boundaries at start/resume, maintain consumer-owned assumptions when boundaries change and report updated/no-change/unresolved declarations at handoff. Corrected stale graph and compatibility-source descriptions. Documentation and generated text only; no new module dependency or contract behavior, MCP startup injection or push notification is claimed."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "documentation",
+      "text": "Established the first scoped repository dependency baseline: 31 modules, 56 contracts and 101 consumer assumptions across shared schema/identity, server database/auth/API/Companion/peer, extension HTTP/runtime bridge, webpage composition, PDF/shared authoring/cards/preferences and Roadmap internals. Provider contracts remain declared and new consumer assumptions inferred, without verifiedRevision claims. Exact revisions preserve concurrent declarations and additive Feature moduleRefs retain existing report associations. Static validation found no missing references or overlapping owned source paths; four hypothetical contract changes reach expected consumers and an explicitly uncovered PDF region path remains unknown. Roadmap facade/model/injected-writer declaration cycles are recorded as current composition, not proof of runtime import cycles. Existing module tests (65), peer tests (42), PDF tests (12+5), canonicalization (7 cases), anchoring and schema checks pass in the dirty checkout. No browser, production, exhaustive compatibility or fresh-context pilot acceptance is claimed. Remaining coverage and follow-up are recorded in the canonical note and dependency-baseline-20261112 Handoff. No application source behavior changed."
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-module-contracts/note.md",
+  "updatedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T06:43:34.101Z",
+  "acceptanceCriteria": [
+    {
+      "id": "module-lifecycle",
+      "statement": "Long-lived project-scoped modules and consumer-owned contract assumptions remain independent of Feature and agent lifecycles.",
+      "status": "verified",
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence.",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ]
+    },
+    {
+      "id": "deterministic-impact",
+      "statement": "Versioned deterministic fixtures verify exact known consumers, justified non-alerts, conditional propagation, cycles and deduplication without LLM or network dependence.",
+      "status": "verified",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ],
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence."
+    },
+    {
+      "id": "uncertainty-freshness",
+      "statement": "Unknown coverage, ambiguous ownership, stale evidence and revision changes remain explicit and are never proof of safety.",
+      "status": "verified",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ],
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence."
+    },
+    {
+      "id": "advisory-only",
+      "statement": "Phase-one findings do not introduce edit, merge, handoff or acceptance gates or change existing policies.",
+      "status": "verified",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ],
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence."
+    },
+    {
+      "id": "workflow-parity",
+      "statement": "MCP, CLI and REST share domain results; project isolation, revision conflicts and existing Feature dependency semantics are preserved.",
+      "status": "verified",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ],
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence."
+    },
+    {
+      "id": "durable-routing",
+      "statement": "Findings remain discoverable without an active Feature; relevant work receives idempotent Attention and handoff context.",
+      "status": "verified",
+      "evidenceIds": [
+        "module-work-routing-2026-11-05"
+      ],
+      "notes": "Domain, storage, transport and explicit work routing verified by the full 100-test Studio regression and compatibility suite. Report discovery works without Features; acknowledgements and resolutions survive retries; handoffs retain advisory context. Source snapshot authenticity, graph UI and executable compatibility outcomes remain out of scope for this evidence."
+    },
+    {
+      "id": "pilot-review",
+      "statement": "A local relationship view and fresh-agent pilot demonstrate internal refactor, public-contract change and unknown-path scenarios.",
+      "status": "pending"
+    },
+    {
+      "id": "executable-checks",
+      "statement": "Later opt-in real checks produce revision-bound passed, failed, not-run, error and stale outcomes without unapproved automatic execution or enforcement.",
+      "status": "pending"
+    }
+  ],
+  "lastWorkedAt": "2026-11-12",
+  "evidence": [
+    {
+      "id": "module-core-tests-2026-11-05",
+      "kind": "test",
+      "status": "stale",
+      "summary": "Stages 1-2: focused module suite 37 passed / 80 assertions; full Studio suite 73 passed / 337 assertions (includes focused suite); legacy Roadmap suite 23 passed / 95 assertions. Both Roadmap typechecks passed.",
+      "command": "bun run test:roadmap:modules && bun run test:roadmap:studio && bun test scripts/roadmap/roadmap.test.ts && bun run typecheck:roadmap:studio && bun run typecheck:roadmap",
+      "capturedAt": "2026-11-04T16:49:24.193Z",
+      "limitations": [
+        "Executed against an uncommitted working tree; no commit-bound verification is claimed.",
+        "Domain-core tests only: durable module storage, workflow transports, Attention routing, browser UI and real executable contract checks remain unimplemented.",
+        "Caller-supplied snapshot and declaration evidence are not independently verified by this pure analyzer."
+      ],
+      "featureId": "roadmap-module-contracts",
+      "staleReason": "Feature stage workflow-integration changed; re-run feature-level verification.",
+      "invalidatedAt": "2026-11-04T16:53:26.627Z"
+    },
+    {
+      "id": "module-storage-transports-2026-11-05",
+      "kind": "test",
+      "status": "stale",
+      "summary": "Module storage/transport acceptance: 12 passed / 75 assertions. Full Studio regression: 85 passed / 412 assertions (includes the 37 domain tests and 12 storage/transport tests). Compatibility Roadmap: 23 passed / 95 assertions. Both Roadmap typechecks passed.",
+      "command": "bun test apps/roadmap-studio/test/module-store.test.ts && bun run test:roadmap:studio && bun test scripts/roadmap/roadmap.test.ts && bun run typecheck:roadmap:studio && bun run typecheck:roadmap",
+      "capturedAt": "2026-11-04T17:07:36.100Z",
+      "limitations": [
+        "Uncommitted working tree; no commit-bound verification is claimed.",
+        "No browser/graph UI acceptance, real Git snapshot collection, automatic Attention/Handoff routing or executable compatibility checks are implemented.",
+        "Report findings are reconstructed from retained validated inputs/declarations. Source revision labels are caller-supplied, not authenticated against file contents."
+      ],
+      "featureId": "roadmap-module-contracts",
+      "staleReason": "Feature roadmap-module-contracts changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-05T07:29:08.115Z"
+    },
+    {
+      "id": "module-work-routing-2026-11-05",
+      "kind": "test",
+      "status": "passed",
+      "capturedAt": "2026-11-05T07:29:08.144Z",
+      "summary": "Work routing acceptance: 15 passed / 61 assertions. Full Studio regression: 100 passed / 473 assertions (includes 37 domain, 12 storage/transport and 15 work routing tests). Compatibility Roadmap: 23 passed / 95 assertions. Both Roadmap typechecks passed.",
+      "command": "bun test apps/roadmap-studio/test/module-routing.test.ts && bun run test:roadmap:studio && bun test scripts/roadmap/roadmap.test.ts && bun run typecheck:roadmap:studio && bun run typecheck:roadmap",
+      "limitations": [
+        "Executed against an uncommitted working tree; no commit-bound verification is claimed.",
+        "No Git snapshot collection, browser/graph UI acceptance, fresh-agent pilot or executable compatibility checks are delivered by this increment.",
+        "Source identities remain caller-supplied. Historical handoff freshness is captured context; read/reroute reports for current declaration freshness.",
+        "Report persistence and Attention delivery use separate shared-lock transactions; delivery failures surface and require idempotent retry. No recommended commands run and no new gates are introduced."
+      ],
+      "featureId": "roadmap-module-contracts"
+    }
+  ],
+  "categoryId": "architecture",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-human-review",
+      "roadmap-module-storage",
+      "roadmap-modules",
+      "roadmap-transports",
+      "roadmap-workflow"
+    ],
+    "analysisIds": []
+  }
+}

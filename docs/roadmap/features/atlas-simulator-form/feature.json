@@ -1,0 +1,83 @@
+{
+  "id": "atlas-simulator-form",
+  "title": "Atlas Result-First Learning Exploration",
+  "status": "deferred",
+  "phase": "Future Ecosystem",
+  "progress": 0,
+  "currentStage": "Concept exploration",
+  "summary": "Open exploration of whether the ray-tracing loop—make a result, use or observe it in context, notice a personally meaningful limitation, then find a possible next direction—can generalize across domains. A simulator is one hypothesis, not a settled product; each result should stand as a good shell without a backlog of later stages.",
+  "why": "Atlas should return people to the beach to pick up shells: a result is already worth having, and the learner should not carry later stages, defects, explanations, and repairs before they have a reason to care. The current question is which media—simulator, physical use, comparison, recording, or Lens—can let a learner encounter consequences and ask for help without extra cognitive load.",
+  "scope": [
+    "Test whether the ray-tracing loop generalizes: result, meaningful use context, self-noticed limitation, on-demand next direction",
+    "Compare simulator, physical use, comparison, recording, and Lens as possible media",
+    "Preserve each result as a good shell; later stages must not become a repair backlog",
+    "Question-driven material near a user-raised result, with tools measuring but never concluding",
+    "Physical artifacts where they exist and personal Atlas space as possible endpoints",
+    "Revisit a shared simulator protocol only after cross-domain probes"
+  ],
+  "outOfScope": [
+    "Any Atlas build work during current beta; lumen participation must be validated first",
+    "Treating the simulator, fidelity ladder, or hunger model as settled platform requirements",
+    "AI-authored node content, AI judgment of learner artifacts, leaderboards, or cross-user competition"
+  ],
+  "resumePoint": "Reframed on 2026-11-12 from simulator-first form to an open transfer question. The ray-tracing loop is the reference case; DIY audio and the lithium-battery spot welder remain possible probes, not a committed flagship. Next work should describe small domain experiments and observe whether results, contexts, self-noticed limitations, and on-demand material preserve the shell feeling.",
+  "nextActions": [
+    "Describe one small DIY audio experiment as result -> meaningful use context -> user-noticed difference -> on-demand material, without exposing a repair queue",
+    "Compare simulator, physical use, audio comparison, and Lens as possible media for the same loop",
+    "Define evidence for a result being a good shell: independently usable, appreciable, and stoppable without feeling incomplete",
+    "Sketch only the minimum state/context/question attachment fields after a probe validates the need",
+    "Revisit whether a shared simulator protocol is warranted after cross-domain probes"
+  ],
+  "links": [
+    {
+      "label": "Atlas design Section 10",
+      "href": "docs/product/atlas-design.md"
+    },
+    {
+      "label": "Atlas design 中文整理",
+      "href": "docs/product/atlas-design.zh.md"
+    }
+  ],
+  "stages": [],
+  "updates": [
+    {
+      "kind": "discussion",
+      "text": "Candidate prototype: lithium-battery spot welder, from a practical DIY handbook the owner is reading. First mapping recorded in atlas-design.md 10.8 (inverted hunger: energy share at the weld; soldering-iron counterfactual; contact-resistance drill-down; simulator as instrument; tool-as-endpoint chaining). Open items moved to 10.9.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "discussion",
+      "text": "Module reuse across projects: a new toy project can use the learner's own earlier module or the author's module. Recorded in atlas-design.md 10.7 with the physics-module vs design-module split, imperfections propagating downstream, black-box use of author modules, substitution as background evidence, and declared fidelity layers.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "discussion",
+      "text": "Fidelity budget: toy projects declare which metrics matter most in the real world and check them with strong engines (atlas-design.md 10.4). Physical artifact confirmed as Atlas's core; a BOM alone is not enough to make the physical step natural. Candidate directions recorded in 10.7: prediction-then-measurement, physical checkpoints along the ladder, a visible simulator horizon, and real use in the learner's life.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "discussion",
+      "text": "Owner: wanting to own the thing is the core driver (example: DIY speaker or CD player, cost-effective combinations). Recorded in atlas-design.md 10.7: desire-first entry, a physical-first ladder that replaces bought modules with own ones, cost as a universal hunger, audible rendering, and the enclosure as a built-in non-electrical domain. Candidate prototype choice (spot welder vs audio) is open.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "discussion",
+      "text": "Cross-domain stress test done (design, math, music, writing) and recorded in 10.9: universal core vs domain-shaped ladder and hunger; each domain's judge and its cheap stand-in; math as drill-down layer; physical artifacts supported but not required. Owner reframed counterfactuals as problem lineage from the original real-world problem (10.3) and restored the knowledge difference as a core concept (10.5). DIY audio chosen as the flagship starting point.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "decision",
+      "text": "Owner confirmed: (1) guiding principle \"a finished thing is good\" (10.3); (2) tools may measure, never conclude: objective quantities against human-authored targets, verdict left to the learner (10.2). Bodily skills reframed from a boundary to a different tempo, with soldering (simulator module plus in-person practice board) and multi-dimensional instrument measurement (10.9).",
+      "date": "2026-10-24"
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "decision",
+      "text": "Owner reframed the simulator direction: the core question is whether the ray-tracing learning loop can generalize—make a result, encounter it in a meaningful context, notice a limitation when it matters, and find a possible next direction—without turning later stages into a cognitive burden. The simulator is only one hypothesis, not a settled product. Atlas should let each result stand as a good shell; help and material appear near a user-raised question rather than preloading a defect list or repair queue."
+    }
+  ],
+  "notePath": "./roadmap/features/atlas-simulator-form/note.md",
+  "updatedAt": "2026-11-12",
+  "lastWorkedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T05:13:04.814Z"
+}

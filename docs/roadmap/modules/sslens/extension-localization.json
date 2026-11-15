@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-localization",
+  "title": "Extension localization runtime",
+  "responsibility": "Own the English/Simplified Chinese message catalog, parameter interpolation and React locale provider that tracks persisted locale changes.",
+  "nonResponsibilities": [
+    "Persistence semantics of locale keys",
+    "Complete localization of every surface",
+    "Theme, PDF loading and backend protocols"
+  ],
+  "paths": [
+    "apps/extension/src/shared/i18n.tsx",
+    "apps/extension/src/shared/i18n.test.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "react-locale-messages",
+      "promise": "Expose message translation and a React provider/useLocale API for the supported locales while reflecting stored locale changes.",
+      "invariants": [
+        "Translation substitutes named parameters and falls back to English when a localized message is unavailable.",
+        "LocaleProvider reads persisted locale, subscribes to lumen.locale changes and persists explicit changes.",
+        "Without a provider, useLocale uses the English fallback API; this does not claim every literal in every UI is localized."
+      ],
+      "checks": [
+        {
+          "id": "locale-regression",
+          "instruction": "Run bun test apps/extension/src/shared/i18n.test.ts; inspect popup and shared Composer/PDF labels in both locales.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/i18n.tsx"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "persisted-locale",
+      "providerModuleId": "extension-preferences",
+      "contractId": "account-preference-storage",
+      "reason": "LocaleProvider consumes browserLocale/getLocale/normalizeLocale/setLocale and listens to the current lumen.locale key. Persistence or key changes affect mounted consumers.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "react-locale-messages"
+      ],
+      "checks": [
+        {
+          "id": "extension-regression",
+          "instruction": "Run bun run test:extension; inspect the changed public shapes and cross-surface callers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/i18n.tsx"
+        },
+        {
+          "source": "apps/extension/src/shared/storage.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-websocket",
+  "title": "Authenticated room WebSocket transport",
+  "responsibility": "Own authenticated WebSocket upgrade, page/Companion subscription and visibility, rate-bounded event dispatch, socket-scoped peer authorization and cleanup; consume shared auth and user-handle storage through declared boundaries.",
+  "nonResponsibilities": [
+    "Token cryptography and revocation persistence",
+    "Lens REST mutation and database schema",
+    "Peer registry internals or media bytes",
+    "Client playback and local listening consent"
+  ],
+  "paths": [
+    "apps/server/src/ws.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "opt-in-room-events",
+      "promise": "Upgrade authenticated clients, subscribe them to a page room, and expose Companion details only after explicit room join with visibility and cleanup semantics.",
+      "invariants": [
+        "Room observers receive Companion occupancy; joined sockets receive chat, expressions, presence and listening detail on the companion topic.",
+        "Lurk participants receive details without revealing presence; valid visible participation reveals the account across its joined connections.",
+        "Room changes and socket close leave Companion and peer sessions; the final joined connection clears ephemeral listening/expression state.",
+        "Input shape, message size and per-action rate limits are checked before dispatch; protocol token or legacy query token upgrade is verified by the auth provider."
+      ],
+      "checks": [
+        {
+          "id": "room-events",
+          "instruction": "Run bun test apps/server/src/companion-status.test.ts and inspect auth upgrade/reconnect consumers separately when changing subscription envelopes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/companion-status.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "authorized-peer-session-events",
+      "promise": "Issue socket-scoped peer_session metadata to joined Companion clients and authorize destination-only signals against current room listening resources.",
+      "invariants": [
+        "Only joined sockets in their subscribed page room route peer signals; source and destination must be live same-scope sessions and one must be the resource's original source.",
+        "The resource must be current or queued; add-peer cannot spoof another socket's source session ID.",
+        "peer_refresh is joined-session and rate checked; peer_unavailable reports rejected routing without transporting media bytes.",
+        "Joining issues ICE config and expiring credentials; leaving or room/socket teardown removes the peer session."
+      ],
+      "checks": [
+        {
+          "id": "room-peer-auth",
+          "instruction": "Run bun test apps/server/src/companion-status.test.ts apps/server/src/peer-sessions.test.ts; run isolated MV3 peer acceptance for changed session/signaling behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/companion-status.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "companion-wire-validation",
+      "providerModuleId": "shared-schema",
+      "contractId": "companion-state-schema",
+      "reason": "WebSocket dispatch validates expressions, visibility and listening commands before publishing or mutating session state; changed schema acceptance or envelopes changes joined-client behavior and add-peer metadata acceptance.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "opt-in-room-events",
+        "authorized-peer-session-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-schema-consumer",
+          "instruction": "Run bun test packages/schema/src/companion.test.ts apps/server/src/companion-status.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ]
+    },
+    {
+      "id": "listening-resource-authority",
+      "providerModuleId": "server-companion",
+      "contractId": "authoritative-listening-state",
+      "reason": "Join snapshots and listening broadcasts use the room state store; peer authorization resolves resources against its current and queued tracks, and final-member leave invokes cleanup.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "opt-in-room-events",
+        "authorized-peer-session-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-session-consumer",
+          "instruction": "Run bun test apps/server/src/companion-session.test.ts apps/server/src/companion-status.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/companion-session.ts"
+        }
+      ]
+    },
+    {
+      "id": "joined-expression-history",
+      "providerModuleId": "server-companion",
+      "contractId": "bounded-expression-history",
+      "reason": "Join snapshots, point-seen validation and non-sticker expression recording depend on the bounded session history; WebSocket memory pruning delegates expression expiry to the store.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "opt-in-room-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-history-consumer",
+          "instruction": "Run bun test apps/server/src/companion-session.test.ts apps/server/src/companion-status.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ]
+    },
+    {
+      "id": "scoped-registry-relay",
+      "providerModuleId": "server-peer-signaling",
+      "contractId": "scoped-peer-routing",
+      "reason": "WebSocket joins/leaves create and remove peer registry sessions, and peer_signal dispatch supplies the current room resource predicate to scoped destination-only relay.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "authorized-peer-session-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-relay-consumer",
+          "instruction": "Run bun test apps/server/src/peer-sessions.test.ts apps/server/src/companion-status.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/peer-sessions.ts"
+        }
+      ]
+    },
+    {
+      "id": "joined-ice-config",
+      "providerModuleId": "server-peer-signaling",
+      "contractId": "expiring-ice-config",
+      "reason": "WebSocket join and refresh emit peerIceConfig fields in peer_session events; credential expiry and field changes affect worker refresh and negotiation setup.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "authorized-peer-session-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-ice-consumer",
+          "instruction": "Run bun test apps/server/src/peer-sessions.test.ts apps/server/src/companion-status.test.ts and inspect WorkerPeerBridge.handle session refresh.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        }
+      ]
+    },
+    {
+      "id": "upgrade-token-verification",
+      "providerModuleId": "server-auth",
+      "contractId": "token-verification",
+      "reason": "handleUpgrade extracts a protocol or legacy query token and awaits verifyToken before installing the authenticated socket payload. Verification/revocation or TokenPayload shape changes affect room access and socket-bound source identity. Existing sockets are not continuously reverified by this module.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "opt-in-room-events",
+        "authorized-peer-session-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-auth-consumer",
+          "instruction": "Inspect authenticated upgrade payloads and protocol/query token extraction; run bun test apps/server/src/operator-console.test.ts apps/server/src/companion-status.test.ts, without treating callback fixtures as full upgrade acceptance.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/auth.ts"
+        }
+      ]
+    },
+    {
+      "id": "companion-handle-lookup",
+      "providerModuleId": "server-database",
+      "contractId": "sqlite-schema",
+      "reason": "WebSocket dispatch prepares a users.handle lookup by ID for chat/expression and non-peer listening attribution. Schema or lookup behavior changes affect public Companion attribution; peer transport session IDs remain account-independent.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "opt-in-room-events"
+      ],
+      "checks": [
+        {
+          "id": "ws-db-consumer",
+          "instruction": "Inspect users ID/handle prepared-query compatibility and run bun test apps/server/src/db-migrations.test.ts apps/server/src/companion-status.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/ws.ts"
+        },
+        {
+          "source": "apps/server/src/db.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -16,9 +16,9 @@ export function rememberExpression(roomId: string, event: CompanionExpressionRec
 export function listeningState(roomId: string): CompanionListeningState { return listening.get(roomId) ?? { ...EMPTY_LISTENING, queue: [] }; }
 export function changeListening(roomId: string, command: ListeningCommand, handle: string, now = Date.now()): CompanionListeningState | null {
   const state = listeningState(roomId);
-  if (command.action === "add") {
+  if (command.action === "add" || command.action === "add-peer") {
     if (state.queue.length >= 20) return null;
-    const track = { id: crypto.randomUUID(), url: command.url, title: command.title, handle };
+    const track = command.action === "add" ? { id: crypto.randomUUID(), url: command.url, title: command.title, handle } : { id: crypto.randomUUID(), url: "", title: command.title, handle: "", peer: command.peer };
     const next = state.current ? { ...state, queue: [...state.queue, track] } : { ...state, current: track, position: 0, playing: false, updatedAt: now };
     next.revision++; listening.set(roomId, next); return next;
   }

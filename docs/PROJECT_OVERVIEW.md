@@ -91,14 +91,17 @@ have per-room private membership checks; any valid beta user can fetch Lens for
 a known room id. Future private chat rooms should add their own room membership
 authorization without changing the public page-bound Lens model.
 
-## 6. Relationship To Atlas
+## 6. Relationship To Prism And Atlas
 
-The original conception in `docs/Chat.md` frames a larger ecosystem: lumen as a
-perception layer and Atlas as a future path-weaving / project layer.
+The original conception in `docs/Chat.md` frames a larger product and ecosystem
+called **Prism**. Prism is the idea that people can see more possibilities in the
+same reality through other people's experiences and their own making. lumen is
+Prism's page-bound perception layer; Atlas is a future module for skill trees,
+path weaving, and toy projects.
 
 Atlas is real as a direction, but out of scope for lumen. lumen should keep
-enough context that some Lens cards can later become node candidates, without
-turning the current beta UI into a knowledge management tool.
+enough context that some Lens cards can later become Atlas node candidates,
+without turning the current beta UI into a knowledge management tool.
 
 For current ecosystem planning, read `docs/product/ecosystem-roadmap.md`.
 

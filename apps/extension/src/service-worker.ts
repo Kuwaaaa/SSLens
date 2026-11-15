@@ -1,3 +1,4 @@
+import { WorkerPeerBridge } from "./peer/worker";
 // MV3 service worker.
 //
 // API calls and the room WebSocket live here so HTTPS content pages do not
@@ -167,13 +168,15 @@ chrome.runtime.onMessage.addListener((message: ApiRequest, _sender, sendResponse
 type WsBridgeRequest =
   | { namespace: "lumen.ws"; type: "connect"; token: string; roomId: string; companionActive?: boolean; companionVisibility?: "lurk" | "visible" }
   | { namespace: "lumen.ws"; type: "send"; payload: unknown }
-  | { namespace: "lumen.ws"; type: "disconnect" };
+  | { namespace: "lumen.ws"; type: "disconnect" }
+  | { namespace: "lumen.ws"; type: "peer-request"; requestId: string; command: Record<string,unknown> };
 
 type WsBridgeEvent =
   | { namespace: "lumen.ws"; type: "open" }
   | { namespace: "lumen.ws"; type: "close"; code?: number; reason?: string; wasClean?: boolean }
   | { namespace: "lumen.ws"; type: "error"; error?: string }
-  | { namespace: "lumen.ws"; type: "message"; data: string };
+  | { namespace: "lumen.ws"; type: "message"; data: string }
+  | { namespace: "lumen.ws"; type: "peer-response"; requestId: string; ok: boolean; value?: unknown; error?: string };
 
 function isObject(input: unknown): input is Record<string, unknown> {
   return !!input && typeof input === "object";
@@ -204,6 +207,8 @@ chrome.runtime.onConnect.addListener((port) => {
   let companionActive = false;
   let companionVisibility: "lurk" | "visible" = "lurk";
 
+  const peer = new WorkerPeerBridge(sendPayload, event => sendPort(port,{namespace:"lumen.ws",type:"message",data:JSON.stringify({type:"peer_local",...event})}));
+
   function clearHeartbeat() {
     if (heartbeatId !== null) {
       clearInterval(heartbeatId);
@@ -213,6 +218,7 @@ chrome.runtime.onConnect.addListener((port) => {
 
   function closeSocket(code = 1000) {
     clearHeartbeat();
+    peer.reset();
     if (!ws) return;
     try {
       ws.close(code);
@@ -228,7 +234,7 @@ chrome.runtime.onConnect.addListener((port) => {
       companionActive = true;
       companionVisibility = payload.visibility === "lurk" ? "lurk" : "visible";
     }
-    if (payload.type === "companion_leave") companionActive = false;
+    if (payload.type === "companion_leave") { companionActive = false; peer.reset(); }
     if (!ws || ws.readyState !== 1) {
       if (payload.type === "companion_chat") sendPort(port, { namespace: "lumen.ws", type: "message", data: JSON.stringify({ type: "companion_chat_failed", clientId: payload.clientId }) });
       return;
@@ -266,6 +272,7 @@ chrome.runtime.onConnect.addListener((port) => {
 
     ws.addEventListener("message", (event: MessageEvent) => {
       const data = typeof event.data === "string" ? event.data : "";
+      if (data) { try { peer.handle(JSON.parse(data)); } catch { /* Invalid server payload is ignored by peer runtime. */ } }
       if (data) sendPort(port, { namespace: "lumen.ws", type: "message", data });
     });
 
@@ -275,6 +282,7 @@ chrome.runtime.onConnect.addListener((port) => {
 
     ws.addEventListener("close", (event: CloseEvent) => {
       clearHeartbeat();
+      peer.reset();
       sendPort(port, {
         namespace: "lumen.ws",
         type: "close",
@@ -291,6 +299,8 @@ chrome.runtime.onConnect.addListener((port) => {
       connect(message.token, message.roomId, message.companionActive, message.companionVisibility);
     } else if (message.type === "send") {
       sendPayload(message.payload);
+    } else if (message.type === "peer-request") {
+      void peer.request(message.command).then(value=>sendPort(port,{namespace:"lumen.ws",type:"peer-response",requestId:message.requestId,ok:true,value}),error=>sendPort(port,{namespace:"lumen.ws",type:"peer-response",requestId:message.requestId,ok:false,error:String(error)}));
     } else if (message.type === "disconnect") {
       closeSocket();
     }
@@ -298,5 +308,6 @@ chrome.runtime.onConnect.addListener((port) => {
 
   port.onDisconnect.addListener(() => {
     closeSocket();
+    peer.dispose();
   });
 });

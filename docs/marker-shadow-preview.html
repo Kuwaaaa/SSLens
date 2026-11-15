@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marker 文字阴影预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      color: #18313a;
+      background: #f2f5f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #c8d5d5;
+      padding-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #24596e;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .note {
+      margin: 0;
+      color: #60747a;
+      font-size: 12px;
+    }
+
+    .adjustment-panel {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid rgba(49, 126, 166, 0.18);
+      border-top: 2px solid #317ea6;
+      background: #fbfcfc;
+    }
+
+    .adjustment-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .adjustment-heading h2 {
+      margin: 0;
+      color: #24596e;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    button {
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid rgba(49, 126, 166, 0.34);
+      border-radius: 4px;
+      background: #fff;
+      color: #24596e;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #e8f2f6; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #317ea6; outline-offset: 2px; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .control {
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 8px;
+      min-width: 0;
+      color: #18313a;
+      font-size: 12px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control output { color: #60747a; font-variant-numeric: tabular-nums; }
+    .control input[type="range"] { width: 100%; accent-color: #317ea6; }
+
+    .color-control {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .color-control input[type="color"] {
+      width: 40px;
+      height: 30px;
+      padding: 2px;
+      border: 1px solid rgba(49, 126, 166, 0.34);
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .css-readout {
+      margin: 14px 0 0;
+      padding: 9px 10px;
+      overflow-wrap: anywhere;
+      border-left: 2px solid rgba(49, 126, 166, 0.34);
+      background: #f2f5f4;
+      color: #365a68;
+      font: 12px/1.5 Consolas, "Courier New", monospace;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    figure { margin: 0; min-width: 0; }
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: #18313a;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    figcaption small {
+      color: #60747a;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .page-sample {
+      min-height: 380px;
+      padding: 14px 16px;
+      background: #bce8c7;
+      color: #0b88bc;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.72;
+      overflow-wrap: anywhere;
+    }
+
+    .page-sample p { margin: 0 0 22px; }
+    .page-sample p:last-child { margin-bottom: 0; }
+
+    .shadow-sample {
+      text-shadow: 0 1px 0 rgba(18, 67, 82, 0.16);
+    }
+
+    footer {
+      margin-top: 12px;
+      color: #60747a;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 16px; }
+      header { display: block; }
+      .note { margin-top: 5px; }
+      .comparison { grid-template-columns: 1fr; gap: 18px; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page-sample { min-height: 0; }
+      figcaption { display: block; }
+      figcaption small {
+        display: block;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Marker 文字阴影对照</h1>
+      <p class="note">左侧当前效果；右侧仅增加低透明度、向下 1px 的深青色阴影。</p>
+    </header>
+
+    <section class="adjustment-panel" aria-labelledby="adjustment-title">
+      <div class="adjustment-heading">
+        <h2 id="adjustment-title">手动调整阴影</h2>
+        <button id="reset-shadow" type="button">恢复默认</button>
+      </div>
+      <div class="controls">
+        <label class="control" for="shadow-x">
+          <span class="control-label"><span>水平位移</span><output id="shadow-x-value" for="shadow-x">0px</output></span>
+          <input id="shadow-x" type="range" min="-3" max="3" step="0.5" value="0">
+        </label>
+        <label class="control" for="shadow-y">
+          <span class="control-label"><span>垂直位移</span><output id="shadow-y-value" for="shadow-y">1px</output></span>
+          <input id="shadow-y" type="range" min="-3" max="3" step="0.5" value="1">
+        </label>
+        <label class="control" for="shadow-blur">
+          <span class="control-label"><span>模糊</span><output id="shadow-blur-value" for="shadow-blur">0px</output></span>
+          <input id="shadow-blur" type="range" min="0" max="4" step="0.5" value="0">
+        </label>
+        <label class="control" for="shadow-opacity">
+          <span class="control-label"><span>透明度</span><output id="shadow-opacity-value" for="shadow-opacity">16%</output></span>
+          <input id="shadow-opacity" type="range" min="0" max="40" step="1" value="16">
+        </label>
+        <label class="control color-control" for="shadow-color">
+          <span class="control-label"><span>阴影颜色</span><output id="shadow-color-value" for="shadow-color">#124352</output></span>
+          <input id="shadow-color" type="color" value="#124352">
+        </label>
+      </div>
+      <p class="css-readout" id="shadow-css" aria-live="polite">text-shadow: 0px 1px 0px rgba(18, 67, 82, 0.16);</p>
+    </section>
+    <section class="comparison" aria-label="文字阴影前后对照">
+      <figure>
+        <figcaption><span>当前</span><small>无文字阴影</small></figcaption>
+        <div class="page-sample">
+          <p>三个月前自己DIY的一套有源MBL音箱等装好了，因为我设计成电子分频的，所以还把功放一起拿掉。然后又接到一对的订单。顺便自己再做一对。但我已经没有功放了，因为采用电子分频的缘故，所以立体声总共需要4*2=8路功放。之前采用是AB类，音质非常满意。但架不住AB类需要大散热，这玩意买是不算贵，但如果要求CNC加工再阳极氧化，那么价格直接翻了几倍。AB类功放最高成本的不是电路部分，而是机箱散热和电源。所以突发奇想，打算用D类来制作。</p>
+          <p>一直以来我对D类是不太喜欢的，虽然我的台式机电脑音箱也用D类做放大，但那和HIFI没有什么关系。查了一堆资料，结果锁定了德州仪器的TPA3255。标称功率150W8欧，4欧下能达到300W的功率。查看了规格书，感觉不错，特别德州仪器非常大胆的在应用范围里写上了HI END系统。也为烧烫的丹麦的PASCAL也只敢在规格书里写HIFI应用。</p>
+          <p>所以为了方便，我直接一搜，发现成品板很多，就先入手了其中一款。</p>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption><span>实时预览</span><small id="shadow-summary">0px 1px 0px / #124352 · 16%</small></figcaption>
+        <div class="page-sample shadow-sample" id="shadow-sample">
+          <p>三个月前自己DIY的一套有源MBL音箱等装好了，因为我设计成电子分频的，所以还把功放一起拿掉。然后又接到一对的订单。顺便自己再做一对。但我已经没有功放了，因为采用电子分频的缘故，所以立体声总共需要4*2=8路功放。之前采用是AB类，音质非常满意。但架不住AB类需要大散热，这玩意买是不算贵，但如果要求CNC加工再阳极氧化，那么价格直接翻了几倍。AB类功放最高成本的不是电路部分，而是机箱散热和电源。所以突发奇想，打算用D类来制作。</p>
+          <p>一直以来我对D类是不太喜欢的，虽然我的台式机电脑音箱也用D类做放大，但那和HIFI没有什么关系。查了一堆资料，结果锁定了德州仪器的TPA3255。标称功率150W8欧，4欧下能达到300W的功率。查看了规格书，感觉不错，特别德州仪器非常大胆的在应用范围里写上了HI END系统。也为烧烫的丹麦的PASCAL也只敢在规格书里写HIFI应用。</p>
+          <p>所以为了方便，我直接一搜，发现成品板很多，就先入手了其中一款。</p>
+        </div>
+      </figure>
+    </section>
+
+    <footer>预览仅用于比较阴影强度，不会修改扩展中的 marker。</footer>
+  </main>
+  <script>
+    const defaults = { x: 0, y: 1, blur: 0, opacity: 16, color: "#124352" };
+    const controls = {
+      x: document.querySelector("#shadow-x"),
+      y: document.querySelector("#shadow-y"),
+      blur: document.querySelector("#shadow-blur"),
+      opacity: document.querySelector("#shadow-opacity"),
+      color: document.querySelector("#shadow-color"),
+    };
+    const outputs = {
+      x: document.querySelector("#shadow-x-value"),
+      y: document.querySelector("#shadow-y-value"),
+      blur: document.querySelector("#shadow-blur-value"),
+      opacity: document.querySelector("#shadow-opacity-value"),
+      color: document.querySelector("#shadow-color-value"),
+    };
+    const sample = document.querySelector("#shadow-sample");
+    const cssReadout = document.querySelector("#shadow-css");
+    const summary = document.querySelector("#shadow-summary");
+
+    function formatPixels(value) {
+      return `${Number(value)}px`;
+    }
+
+    function hexToRgb(hex) {
+      const value = hex.slice(1);
+      return [0, 2, 4].map((start) => Number.parseInt(value.slice(start, start + 2), 16));
+    }
+
+    function updateShadow() {
+      const x = Number(controls.x.value);
+      const y = Number(controls.y.value);
+      const blur = Number(controls.blur.value);
+      const opacity = Number(controls.opacity.value) / 100;
+      const color = controls.color.value.toUpperCase();
+      const [red, green, blue] = hexToRgb(color);
+      const rgba = `rgba(${red}, ${green}, ${blue}, ${opacity.toFixed(2)})`;
+      const shadow = `${formatPixels(x)} ${formatPixels(y)} ${formatPixels(blur)} ${rgba}`;
+
+      sample.style.textShadow = shadow;
+      outputs.x.value = formatPixels(x);
+      outputs.y.value = formatPixels(y);
+      outputs.blur.value = formatPixels(blur);
+      outputs.opacity.value = `${Math.round(opacity * 100)}%`;
+      outputs.color.value = color;
+      cssReadout.textContent = `text-shadow: ${shadow};`;
+      summary.textContent = `${formatPixels(x)} ${formatPixels(y)} ${formatPixels(blur)} / ${color} | ${Math.round(opacity * 100)}%`;
+    }
+
+    Object.values(controls).forEach((control) => {
+      control.addEventListener("input", updateShadow);
+    });
+
+    document.querySelector("#reset-shadow").addEventListener("click", () => {
+      Object.entries(defaults).forEach(([key, value]) => {
+        controls[key].value = String(value);
+      });
+      updateShadow();
+    });
+
+    updateShadow();
+  </script>
+</body>
+</html>

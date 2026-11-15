@@ -1,0 +1,12 @@
+{
+  "name": "@lumen/agent-workflow-template",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Portable agent workflow templates and validation for feature-led, evidence-based repository collaboration.",
+  "scripts": {
+    "validate": "bun run scripts/validate-template.ts"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

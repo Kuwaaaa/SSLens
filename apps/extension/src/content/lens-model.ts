@@ -2,8 +2,8 @@ import type { Lens, ReadingMode } from "@lumen/schema";
 
 import { parseBody } from "../refs";
 
-// Reading-mode filter. Quiet keeps the page nearly clean; Thinking adds
-// questions; Full shows everything. Featured Lens always show.
+// Reading-mode filter. Quiet keeps the page nearly clean; Full shows everything.
+// Featured Lens always show.
 //
 // TODO: when featured/saved/friends signals exist, Quiet should restrict
 // to those instead of relying on type alone.
@@ -11,9 +11,6 @@ export function shouldShowInMode(lens: Lens, mode: ReadingMode): boolean {
   if (lens.viewerIsAuthor) return true;
   if (mode === "full") return true;
   if (lens.featured) return true;
-  if (mode === "thinking") {
-    return ["question", "knowledge", "challenge"].includes(lens.type);
-  }
   // quiet: keep the page sparse, but do show Quick Lens because Quick is
   // the default creation mode for current beta's small-group UGC loop.
   return ["quick", "knowledge", "challenge"].includes(lens.type);

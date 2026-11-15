@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen highlight 重构方案</title>
+<style>
+  :root {
+    --bg: hsl(194 30% 97%);
+    --ink: hsl(194 55% 13%);
+    --ink-2: hsl(194 30% 32%);
+    --line: hsl(194 25% 86%);
+    --accent: hsl(194 56% 38%);
+    --warm: hsl(36 92% 52%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 24px 120px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 56px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { color: var(--ink-2); }
+  .sub { color: var(--ink-2); margin: 0 0 28px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+         background: hsl(194 40% 90%); color: var(--accent); margin-right: 6px; vertical-align: 2px; }
+  .tag.warm { background: hsl(36 90% 92%); color: hsl(30 80% 34%); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .box h3 { margin-top: 4px; }
+  .box ul { margin: 6px 0 0; padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: hsl(194 30% 94%); font-weight: 600; }
+  td.good { color: hsl(160 50% 28%); } td.bad { color: hsl(8 60% 40%); }
+  code { font: 13px ui-monospace, Consolas, monospace; background: hsl(194 30% 92%); padding: 0 4px; border-radius: 4px; }
+
+  /* toolbar */
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+             border-bottom: 1px solid var(--line); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 5px 12px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .toolbar label { font-size: 13px; color: var(--ink-2); }
+
+  /* demo stage: host-page simulation */
+  .stage { position: relative; border-radius: 10px; padding: 26px 30px; margin: 12px 0 6px;
+           font: 17px/1.85 Georgia, "Songti SC", "Noto Serif SC", serif; }
+  .stage p { margin: 0; color: inherit; }
+  .stage.margin p { padding-left: 26px; }
+  .host-paper .stage { background: #f7f4ec; color: #2b2a27; }
+  .host-dark .stage  { background: #16181d; color: #d8dbe0; }
+  .host-blue .stage  { background: linear-gradient(135deg, #1e5aa8, #3d8bd9); color: #f2f6fb; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; }
+  .caption { font-size: 13px; color: var(--ink-2); margin: 0 0 4px; }
+  .replay { font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 6px;
+            padding: 2px 10px; cursor: pointer; color: var(--ink-2); }
+
+  /* vessel (enclosure + texture) */
+  .stage { --mk: color-mix(in srgb, currentColor 46%, transparent);
+           --cap: color-mix(in srgb, currentColor 58%, transparent);
+           --warm-mk: hsl(36 95% 55%); }
+  .v-band { position: absolute; }
+  .v-cap { position: absolute; width: 1.5px; background: var(--cap); border-radius: 1px; }
+  .v-set { transition: opacity 260ms ease; }
+  .v-set.dim { opacity: 0; }
+  .v-warm { position: absolute; }
+  .v-warm.settle { animation: settle 3.2s ease-out forwards; }
+  @keyframes settle { 0% { opacity: 1; filter: saturate(1.4); } 100% { opacity: .35; filter: saturate(1); } }
+
+  /* margin ticks */
+  .tick { position: absolute; pointer-events: auto; cursor: pointer; border-radius: 1px; }
+  .tick::after { content: ""; position: absolute; inset: -4px -6px; } /* larger hit area */
+
+  /* Custom Highlight API tiers */
+  ::highlight(lm-rest) {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  }
+  ::highlight(lm-hover) { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+
+  /* architecture diagram */
+  .arch { display: grid; grid-template-columns: 1fr 28px 1.25fr 28px 1fr; align-items: stretch; gap: 0; margin: 14px 0; }
+  .arch .col { display: flex; flex-direction: column; gap: 8px; }
+  .arch .n { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .arch .n b { display: block; color: var(--ink); font-size: 13px; }
+  .arch .n.core { border-color: var(--accent); background: hsl(194 45% 96%); }
+  .arch .arrow { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 18px; }
+  .rec { border-left: 3px solid var(--accent); background: #fff; padding: 14px 18px; border-radius: 0 10px 10px 0; }
+  ol.q li { margin-bottom: 6px; }
+</style>
+</head>
+<body class="host-paper">
+<main>
+  <h1>lumen highlight 重构方案</h1>
+  <p class="sub">2026-11-01 · 讨论稿 · 依据是我对项目文档的印象（AGENTS、ARCHITECTURE、ui-design-language、overlap-lens-ux-archive、roadmap），没有读代码。下面的原型直接在本页运行，用真实的 <code>Range.getClientRects()</code> 逐 rect 绘制，和插件里的做法一致。</p>
+
+  <h2>0. 我理解的现状和约束</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>现在大概是什么样</h3>
+      <ul>
+        <li>CSS Custom Highlight 负责点击命中和点状下划线。</li>
+        <li>Shadow DOM 里的 <code>ClusterHeatOverlay</code> 逐行画重叠热度，还是紫 → 琥珀那套旧配色，蜡笔质感也只是实验（依据 2026-04 的归档，之后模块拆分可能已改变位置）。</li>
+        <li>region 已经在网页和 PDF 之间共用一套 marker，但文字高亮和图片标注看起来仍各走各的，还没有覆盖所有 surface 的共享模型（这一点来自文档，待看代码确认）。</li>
+        <li>roadmap 已经把 “marker 形状和 active-passage 配色” 标成了单独一轮要做的事。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>已经定下来的约束</h3>
+      <ul>
+        <li>页面才是作品，不改宿主 DOM，不模糊宿主页面。</li>
+        <li>页内图层只能用宿主的 <code>currentColor</code>，不带品牌色，只有形态是 lumen 的。</li>
+        <li>数量要表达成质感，不能变成计数：靠疏密的“相变”，不能用透明度或圆点阵。</li>
+        <li><code>::highlight()</code> 画不了纹理，所以有纹理就必须逐 rect 出元素。</li>
+        <li>新的现实：面向陌生人，商店刚上线，大多数页面上是 0 到 2 条 Lens。<b>冷启动阶段，“被看见”比“不打扰”更缺。</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>这次重构我认为要解决的问题（需要你确认）</h3>
+  <ol>
+    <li><b>视觉落后于设计语言</b>：页面上实际看到的 marker 还不是“容器 + 纹理 + currentColor”。</li>
+    <li><b>实现分散</b>：除 region 外，各 surface 大概率各画各的，状态（未读、悬停、激活、孤立）也不统一。</li>
+    <li><b>密度两头都要照顾</b>：页面空的时候要能被发现，页面密的时候不能吵。</li>
+    <li><b>性能</b>：逐 rect 出 DOM 元素，长页面加高密度时节点数会膨胀。</li>
+  </ol>
+
+  <div class="toolbar">
+    <label>宿主页面</label>
+    <span class="seg" id="hostSeg">
+      <button data-host="paper" aria-pressed="true">纸面</button>
+      <button data-host="dark" aria-pressed="false">深色</button>
+      <button data-host="blue" aria-pressed="false">蓝色渐变</button>
+    </span>
+    <label>文字</label>
+    <span class="seg" id="langSeg">
+      <button data-lang="zh" aria-pressed="true">中文</button>
+      <button data-lang="en" aria-pressed="false">Latin</button>
+    </span>
+    <label style="margin-left:auto">示例三段 Lens 的数量：1（未读）/ 3 / 7</label>
+  </div>
+
+  <!-- A -->
+  <h2><span class="tag">方案 A</span>Vessel：把设计语言原样落地</h2>
+  <p>每个 client rect 出一个元素：上下两条贴着文字边缘的窄带，加上首尾两个端帽，围成一个“容器”。窄带里是五层非平行的细刻痕，疏密按 17 / 9 / 5.5 / 3.6px 分四档，到最密一档会融成一片质感。颜色全部来自宿主文字色，只有未读的 Lens 会混进一层暖色刻痕（面积约 5%）。</p>
+  <div class="stage" data-mode="vessel"><p></p><div class="overlay"></div></div>
+  <p class="caption">换一下宿主背景看看：刻痕跟着宿主文字色走，在蓝色渐变上也不会消失。</p>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>识别度最高，这就是 lumen 的“签名”。</li>
+      <li>大部分实测结论已经存在，不用从零调参。</li>
+      <li>数量信息直接写在形态里，不需要角标。</li>
+    </ul></div>
+    <div class="box"><h3>代价</h3><ul>
+      <li>还有两个遗留问题没解决：刻痕形状没定稿，上沿窄带贴不到文字。</li>
+      <li>中文和 Latin 要两套参数，深色宿主 + Latin + 最密一档对比度只剩 5.18:1。</li>
+      <li>一屏有几十个 marker 时 DOM 节点会很多，必须只画视口内的。</li>
+    </ul></div>
+  </div>
+
+  <!-- B -->
+  <h2><span class="tag">方案 B</span>两档：平时只留墨线，有意图时才显出容器</h2>
+  <p>平时只用 Custom Highlight 画一条 1px、低透明度的 currentColor 波浪线，不出任何 DOM 元素。鼠标进入段落、键盘焦点到达，或者卡片打开时，这一段的 Vessel 再淡入。<b>把鼠标移到下面这段文字上试试。</b></p>
+  <div class="stage" data-mode="tiered"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>平时几乎没有性能成本，逐 rect 元素只在一个段落里出现。</li>
+      <li>最符合“页面才是作品”，适合高密度页面。</li>
+      <li>和 Quiet 模式的语义天然对上，以后恢复 reading mode 时不用重做。</li>
+    </ul></div>
+    <div class="box"><h3>代价</h3><ul>
+      <li>平时这一档就是“下划线”，而设计语言明确否掉过这种做法，嫌它显得廉价。改成波浪线只缓解了一部分。</li>
+      <li><b>和冷启动冲突</b>：页面上只有一条 Lens 时，路过的人很可能根本注意不到。</li>
+      <li>触屏没有 hover，意图信号要另外设计。</li>
+    </ul></div>
+  </div>
+
+  <!-- C -->
+  <h2><span class="tag">方案 C</span>边注：信号移到页边，正文保持干净</h2>
+  <p>正文平时完全不画东西，只在段落左侧留一条细竖线，覆盖的行高范围就是这条 Lens 的范围。竖线的粗细和纹理表达数量，延续“settings rail 是边缘，不是物体”的思路。悬停竖线时，正文才出现一层淡底色。<b>悬停左侧的竖线试试。</b></p>
+  <div class="stage margin" data-mode="margin"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>对正文零干扰，也不存在对比度问题。</li>
+      <li>DOM 数量最少，一条 Lens 一个元素。</li>
+      <li>和 rail 是同一套语言，整体感强。</li>
+    </ul></div>
+    <div class="box"><h3>代价</h3><ul>
+      <li>很多网页没有左边距，或者正文贴边、分多栏，适配起来很麻烦。</li>
+      <li>只能定位到行，同一行里的两条 Lens 分不开，短语级的标注也没有了。</li>
+      <li>“有人在这段文字上停留过”的感觉变弱，更像文档批注，而不像页面里有人住着。</li>
+    </ul></div>
+  </div>
+
+  <!-- D -->
+  <h2><span class="tag">方案 D</span>先做统一的 Marker 管线，视觉暂时不动</h2>
+  <p>这是架构方案，和 A、B、C 不冲突，而是它们的地基。思路是把“这一段要画什么”和“怎么画”拆开：各 surface 只负责产出几何，核心层负责合并、算重叠深度和状态，渲染器可以替换，点击命中也不再依赖 Highlight API，改用自己的几何索引。</p>
+  <div class="arch">
+    <div class="col">
+      <div class="n"><b>WebText adapter</b>Range → rects</div>
+      <div class="n"><b>PDF adapter</b>user-space → viewport rects</div>
+      <div class="n"><b>Region adapter</b>元素占比 → rect，含 overflow 裁剪</div>
+      <div class="n"><b>Image adapter</b>绘制区域 → rect</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="n core"><b>MarkerModel</b>segment = { rect, lensIds[], depth, script, clip }<br>按段落/行合并，并计算重叠深度</div>
+      <div class="n core"><b>MarkerState</b>rest · intent · active · unread · fresh · orphan<br>强度 = f(视口密度, reading mode, a11y)</div>
+      <div class="n core"><b>Scheduler + HitIndex</b>只处理视口 ±1 屏；rAF 批处理；命中优先最短区间</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="n"><b>HighlightPainter</b>墨线 / 底色，零 DOM</div>
+      <div class="n"><b>RectPainter</b>逐 rect 出 DOM，负责 Vessel</div>
+      <div class="n"><b>CanvasPainter（备选）</b>一张视口 canvas 画全部纹理，节点数 O(1)</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>四种 surface 的未读、激活、重叠表现一致，以后加新 surface 只需写一个 adapter。</li>
+      <li>视觉迭代不再需要改动各个宿主，换渲染器就行。</li>
+      <li>Canvas 渲染器可以把性能问题一次解决：currentColor 改为按段落采样 <code>getComputedStyle</code>。</li>
+    </ul></div>
+    <div class="box"><h3>代价</h3><ul>
+      <li>用户看不到变化，单做这一步不会让产品变好看。</li>
+      <li>要动 marker 的归属边界，而 authoring 抽象那份计划刻意把这块留在了原宿主。</li>
+      <li>Canvas 要自己处理滚动容器、缩放和 DPR，复杂度不低。</li>
+    </ul></div>
+  </div>
+
+  <!-- E -->
+  <h2><span class="tag warm">方案 E</span>新鲜度：为冷启动加一层状态</h2>
+  <p>这是可以叠加在 A 或 B 上的状态层，不单独成立。你还没看过的 Lens（或者 48 小时内新写的）会在容器里带一层暖色刻痕，第一次进入视口时先亮一下，再在约 3 秒内回落到 5% 的面积预算以内。它回答的是陌生人最需要知道的一件事：<b>这里最近有人来过</b>。这样做不涉及实时在场，也不违反 Companion 默认关闭的原则。</p>
+  <p class="caption"><button class="replay" id="replay">重放进入视口</button></p>
+  <div class="stage" data-mode="fresh"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>直接针对冷启动，空页面上唯一的那条 Lens 也会被注意到。</li>
+      <li>只用到已经批准的 warm accent 和“unread/open 才花暖色”这两条规则，不新增视觉词汇。</li>
+    </ul></div>
+    <div class="box"><h3>代价</h3><ul>
+      <li>需要知道每个用户读过什么，现在大概没有这份数据，得在本地存。</li>
+      <li>动画用多了就会变成打扰，必须遵守 reduced-motion，而且一次只放一次。</li>
+    </ul></div>
+  </div>
+
+  <h2>对比</h2>
+  <table>
+    <tr><th></th><th>A Vessel</th><th>B 两档</th><th>C 边注</th><th>D 管线</th><th>E 新鲜度</th></tr>
+    <tr><td>识别度</td><td class="good">高</td><td>中，平时低</td><td>中</td><td>—</td><td>加分</td></tr>
+    <tr><td>冷启动可发现性</td><td class="good">好</td><td class="bad">差</td><td>中</td><td>—</td><td class="good">很好</td></tr>
+    <tr><td>高密度不吵</td><td>靠相变</td><td class="good">最好</td><td class="good">好</td><td>—</td><td>需限流</td></tr>
+    <tr><td>短语级精度</td><td class="good">有</td><td class="good">有</td><td class="bad">没有</td><td>—</td><td>—</td></tr>
+    <tr><td>性能</td><td>需要视口裁剪</td><td class="good">好</td><td class="good">好</td><td class="good">根本解决</td><td>小</td></tr>
+    <tr><td>未定的设计问题</td><td>刻痕形状、上沿</td><td>下划线争议</td><td>页边适配</td><td>归属边界</td><td>已读数据</td></tr>
+    <tr><td>覆盖 PDF / region / 图片</td><td>需各自接</td><td>需各自接</td><td>只适合文字</td><td class="good">统一</td><td>跟随 D</td></tr>
+  </table>
+
+  <h2>我的建议</h2>
+  <div class="rec">
+    <p><b>用 D 做地基，A 作为默认视觉，B 的平时那一档作为自动降级，E 作为状态层。</b></p>
+    <ul>
+      <li>默认就是 A：现在多数页面只有 0 到 2 条 Lens，安静不是瓶颈，被看见才是。</li>
+      <li>B 不做成用户设置，而是密度触发的：一屏 marker 超过阈值（比如 12 段）时，这一屏自动退到墨线，hover 时再显出容器。这就是 MarkerState 里的“强度 = f(视口密度)”，reading mode 以后恢复时也走这条路径。</li>
+      <li>E 只用暖色刻痕，不新增视觉元素。已读记录先存在本地，不碰服务端。</li>
+      <li>C 不采用，但它的“页边竖线”可以留给 PDF 的缩略图或滚动条做位置提示。</li>
+      <li>渲染器先用 RectPainter + 视口裁剪上线，CanvasPainter 等有真实的高密度页面再做。</li>
+    </ul>
+  </div>
+
+  <h2>需要你决定的问题</h2>
+  <ol class="q">
+    <li>这次重构的主要动机是哪个：视觉、实现分散、性能，还是某个具体 bug？这决定 D 是先做还是和 A 一起做。</li>
+    <li>范围是只做网页文字，还是 PDF、region、图片一起统一？</li>
+    <li>刻痕形状：沿用目前领先的“细四边形”定稿，还是再开一轮原型？（ui-design-language §9 第 1 条，它卡着实现。）</li>
+    <li>方案 E 的“新鲜”按“你没看过”算，还是按“48 小时内新写的”算？前者更个人化，但需要本地记录已读。</li>
+  </ol>
+</main>
+
+<script>
+const TEXT = {
+  zh: {
+    body: "网页本身才是作品。lumen 只是一层克制的覆盖：有人来过的地方，文字边缘会留下一点痕迹；没人来过的地方，页面和原来一模一样。好的标注不需要喊叫，它只需要让下一个路过的人意识到——这里曾经有人停下来，想过同一件事。",
+    lenses: [
+      { q: "网页本身才是作品", n: 1, unread: true },
+      { q: "有人来过的地方，文字边缘会留下一点痕迹", n: 3 },
+      { q: "这里曾经有人停下来，想过同一件事", n: 7 },
+    ],
+  },
+  en: {
+    body: "The page is the artifact. lumen is a restrained overlay: where people have been, the edges of the text carry a faint trace; where nobody has been, the page looks exactly as it did. A good mark does not shout. It only lets the next passerby notice that someone once stopped here and thought the same thing.",
+    lenses: [
+      { q: "The page is the artifact.", n: 1, unread: true },
+      { q: "where people have been, the edges of the text carry a faint trace", n: 3 },
+      { q: "someone once stopped here and thought the same thing", n: 7 },
+    ],
+  },
+};
+let lang = "zh";
+
+const spacingFor = (n) => (n >= 7 ? 3.6 : n >= 4 ? 5.5 : n >= 2 ? 9 : 17);
+const LAYERS = [[83, 1], [77, 1.32], [71, 1.61], [66, 2.07], [61, 2.39]];
+
+// Seeded from rect x, per ui-design-language §7.1.
+function seeded(x) { let s = Math.floor(x * 9301 + 49297) % 233280; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+
+function texture(spacing, rnd) {
+  const imgs = LAYERS.map(([a, m]) => `repeating-linear-gradient(${a}deg, var(--mk) 0 2px, transparent 2px ${(spacing * m).toFixed(2)}px)`);
+  const pos = LAYERS.map(() => `${(rnd() * 40).toFixed(1)}px ${(rnd() * 8).toFixed(1)}px`);
+  return { backgroundImage: imgs.join(","), backgroundPosition: pos.join(",") };
+}
+function warmTexture(spacing, rnd) {
+  return {
+    backgroundImage: `repeating-linear-gradient(74deg, var(--warm-mk) 0 1.1px, transparent 1.1px ${(spacing * 6.3).toFixed(2)}px)`,
+    backgroundPosition: `${(rnd() * 60).toFixed(1)}px 0`,
+  };
+}
+
+function rangeFor(p, q) {
+  const t = p.firstChild; const i = t.data.indexOf(q);
+  const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + q.length); return r;
+}
+function rectsFor(range, stage) {
+  const o = stage.getBoundingClientRect();
+  return Array.from(range.getClientRects()).filter((r) => r.width > 1)
+    .map((r) => ({ x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }));
+}
+function el(cls, style) { const d = document.createElement("div"); d.className = cls; Object.assign(d.style, style); return d; }
+
+function drawVessel(overlay, rects, lens, opts = {}) {
+  const set = el("v-set" + (opts.dim ? " dim" : ""), {});
+  const spacing = spacingFor(lens.n);
+  rects.forEach((r, i) => {
+    const rnd = seeded(r.x + r.y);
+    const inset = r.h * 0.11, band = Math.max(3, r.h * 0.2);
+    for (const top of [r.y + inset - 1, r.y + r.h - inset - band + 1]) {
+      set.appendChild(el("v-band", { left: r.x + "px", top: top + "px", width: r.w + "px", height: band + "px", ...texture(spacing, rnd) }));
+      if (lens.unread || opts.fresh) {
+        set.appendChild(el("v-warm" + (opts.fresh ? " settle" : ""), { left: r.x + "px", top: top + "px", width: r.w + "px", height: band + "px", ...warmTexture(spacing, rnd) }));
+      }
+    }
+    const capStyle = { top: r.y + inset + "px", height: r.h - inset * 2 + "px" };
+    if (i === 0) set.appendChild(el("v-cap", { ...capStyle, left: r.x - 2 + "px" }));
+    if (i === rects.length - 1) set.appendChild(el("v-cap", { ...capStyle, left: r.x + r.w + 0.5 + "px" }));
+  });
+  overlay.appendChild(set);
+  return set;
+}
+
+const restRanges = [], hoverRanges = [];
+function syncHighlights() {
+  if (!window.CSS || !CSS.highlights) return;
+  CSS.highlights.set("lm-rest", new Highlight(...restRanges));
+  CSS.highlights.set("lm-hover", new Highlight(...hoverRanges));
+}
+
+function renderStage(stage) {
+  const p = stage.querySelector("p"), overlay = stage.querySelector(".overlay");
+  const mode = stage.dataset.mode, data = TEXT[lang];
+  if (p.textContent !== data.body) p.textContent = data.body;
+  overlay.innerHTML = "";
+  const lenses = data.lenses.map((l) => ({ ...l, range: rangeFor(p, l.q) }));
+
+  if (mode === "vessel") lenses.forEach((l) => drawVessel(overlay, rectsFor(l.range, stage), l));
+
+  if (mode === "fresh") lenses.forEach((l) => drawVessel(overlay, rectsFor(l.range, stage), { ...l, unread: false }, { fresh: l.n === 7 || l.unread }));
+
+  if (mode === "tiered") {
+    lenses.forEach((l) => restRanges.push(l.range));
+    const sets = lenses.map((l) => drawVessel(overlay, rectsFor(l.range, stage), l, { dim: true }));
+    p.onmouseenter = () => sets.forEach((s) => s.classList.remove("dim"));
+    p.onmouseleave = () => sets.forEach((s) => s.classList.add("dim"));
+  }
+
+  if (mode === "margin") {
+    lenses.forEach((l) => {
+      const rs = rectsFor(l.range, stage);
+      const top = Math.min(...rs.map((r) => r.y)), bottom = Math.max(...rs.map((r) => r.y + r.h));
+      const w = l.n >= 7 ? 4 : l.n >= 3 ? 2.5 : 1.5;
+      const rnd = seeded(top);
+      const tick = el("tick", {
+        left: 34 - w + "px", top: top + 3 + "px", width: w + "px", height: bottom - top - 6 + "px",
+        ...(l.n >= 3 ? texture(spacingFor(l.n) * 0.6, rnd) : { background: "var(--cap)" }),
+        boxShadow: l.unread ? "0 0 0 0.5px var(--warm-mk)" : "none",
+      });
+      tick.onmouseenter = () => { hoverRanges.push(l.range); syncHighlights(); };
+      tick.onmouseleave = () => { hoverRanges.splice(hoverRanges.indexOf(l.range), 1); syncHighlights(); };
+      overlay.appendChild(tick);
+    });
+  }
+}
+
+function renderAll() {
+  restRanges.length = 0; hoverRanges.length = 0;
+  document.querySelectorAll(".stage").forEach(renderStage);
+  syncHighlights();
+}
+
+function wireSeg(id, attr, apply) {
+  const seg = document.getElementById(id);
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    apply(b.dataset[attr]); renderAll();
+  });
+}
+wireSeg("hostSeg", "host", (h) => { document.body.className = "host-" + h; });
+wireSeg("langSeg", "lang", (l) => { lang = l; });
+document.getElementById("replay").onclick = () => renderStage(document.querySelector('.stage[data-mode="fresh"]'));
+
+let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderAll, 80); });
+renderAll();
+if (document.fonts) document.fonts.ready.then(renderAll);
+</script>
+</body>
+</html>

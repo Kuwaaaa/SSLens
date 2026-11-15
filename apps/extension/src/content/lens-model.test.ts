@@ -20,7 +20,7 @@ describe("lens-model", () => {
   test("filters reading modes without hiding viewer-authored Lens", () => {
     expect(shouldShowInMode(lens({ id: "q", type: "question", createdAt: 1 }), "quiet")).toBe(false);
     expect(shouldShowInMode(lens({ id: "k", type: "knowledge", createdAt: 1 }), "quiet")).toBe(true);
-    expect(shouldShowInMode(lens({ id: "f", type: "fun", createdAt: 1 }), "thinking")).toBe(false);
+    expect(shouldShowInMode(lens({ id: "f", type: "fun", createdAt: 1 }), "quiet")).toBe(false);
     expect(shouldShowInMode(lens({ id: "mine", type: "fun", createdAt: 1, viewerIsAuthor: true }), "quiet")).toBe(true);
     expect(shouldShowInMode(lens({ id: "any", type: "spoiler", createdAt: 1 }), "full")).toBe(true);
   });

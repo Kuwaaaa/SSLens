@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-projects",
+  "title": "Roadmap Project Discovery and Runtime",
+  "responsibility": "Resolve application/project roots, discover registered local projects and construct isolated project stores and descriptors.",
+  "nonResponsibilities": [
+    "HTTP/MCP request dispatch",
+    "Browser project switcher behavior",
+    "Feature domain validation or persistence rules"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/projects.ts",
+    "apps/roadmap-studio/src/config.ts",
+    "apps/roadmap-studio/src/data.ts",
+    "apps/roadmap-studio/src/server.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "project-runtime-selection",
+      "promise": "Resolve configured project roots and stable registered IDs to project-specific stores and descriptors while retaining the shared application shell.",
+      "invariants": [
+        "Index discovery rejects malformed entries and duplicate IDs; relative paths resolve against documented index/project bases.",
+        "Project descriptors expose IDs/names/roots/header; each created project receives a store rooted at its docs directory.",
+        "Directory discovery derives IDs from directory names with collision suffixes; registration does not prove completeness or safety of dependency declarations."
+      ],
+      "checks": [
+        {
+          "id": "project-isolation",
+          "instruction": "Run bun test apps/roadmap-studio/test/multi-project.test.ts apps/roadmap-studio/test/multi-project-mcp.test.ts apps/roadmap-studio/test/portable-project.test.ts; inspect configured roots and isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/projects.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/config.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/data.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/server.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "project-store-construction",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "project-store-persistence",
+      "reason": "Project creation and default runtime construct a store using the resolved docs root; correctness depends on storage remaining project-local.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "project-runtime-selection"
+      ],
+      "checks": [
+        {
+          "id": "project-isolation",
+          "instruction": "Run bun test apps/roadmap-studio/test/multi-project.test.ts apps/roadmap-studio/test/multi-project-mcp.test.ts apps/roadmap-studio/test/portable-project.test.ts; inspect configured roots and isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/projects.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/data.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/store.ts"
+        }
+      ]
+    }
+  ]
+}

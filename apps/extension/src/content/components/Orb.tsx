@@ -1,3 +1,4 @@
+import { usePageInteraction } from "../../shared/usePageInteraction";
 interface OrbProps {
   occupied: boolean | null;
   expanded: boolean;
@@ -5,6 +6,7 @@ interface OrbProps {
 }
 
 export function Orb({ occupied, expanded, onToggle }: OrbProps) {
+  const interaction = usePageInteraction();
   const status = occupied === null ? "connecting" : occupied ? "someone here" : "quiet";
   const descriptionId = useId();
   const maskId = useId();
@@ -53,7 +55,8 @@ export function Orb({ occupied, expanded, onToggle }: OrbProps) {
       ref={buttonRef}
       type="button"
       className={`orb ${occupied === null ? "connecting" : occupied ? "occupied" : ""} ${scrolling ? "scrolling" : ""} ${dark ? "host-dark" : ""}`}
-      onClick={onToggle}
+      style={{ pointerEvents: interaction.pointerEnabled ? "auto" : "none" }}
+      onClick={event => { if (!interaction.accepts(event, true)) return; event.preventDefault(); event.stopPropagation(); onToggle(); }}
       aria-label="Open companion"
       aria-expanded={expanded}
       aria-describedby={descriptionId}

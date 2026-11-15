@@ -1,0 +1,19 @@
+/* Shared region UI follows the existing skin tokens and quiet overlay contract. */
+.region-lens-close, .region-lens-hint {
+  position: fixed; z-index: 32; bottom: 24px; left: 24px;
+  box-sizing: border-box; max-width: calc(100vw - 48px);
+  padding: 9px 14px; border: 1px solid var(--lumen-border-subtle); border-radius: 6px;
+  background: var(--lumen-surface-solid); color: var(--lumen-color-text);
+  font: 400 12px/1.5 var(--lumen-font-ui, system-ui, sans-serif);
+  box-shadow: var(--lumen-shadow-panel); pointer-events: auto;
+}
+.region-lens-close { cursor: pointer; }
+.region-lens-hint { bottom: 76px; pointer-events: none; }
+.region-lens-capture { position: fixed; inset: 0; z-index: 30; pointer-events: auto; cursor: crosshair; touch-action: none; user-select: none; }
+.region-lens-outline { position: fixed; z-index: 3; box-sizing: border-box; border: 1px dashed color-mix(in srgb, var(--lumen-color-primary) 45%, transparent); pointer-events: none; }
+.region-lens-outline.is-draft, .region-lens-outline.is-active { border: 1px solid var(--lumen-color-primary); background: color-mix(in srgb, var(--lumen-color-primary) 7%, transparent); }
+.region-lens-outline.is-draft { z-index: 31; }
+.region-lens-marker { position: absolute; top: 0; right: 0; width: 22px; height: 22px; padding: 0; border: 1px solid var(--lumen-border-subtle); border-radius: 3px; background: var(--lumen-surface-solid); color: var(--lumen-color-primary); font: 400 16px/20px var(--lumen-font-ui, system-ui, sans-serif); pointer-events: auto; cursor: pointer; }
+.region-lens-marker:hover { border-color: var(--lumen-color-primary); }
+.region-lens-close:focus-visible, .region-lens-marker:focus-visible { outline: 2px solid var(--lumen-color-primary); outline-offset: 3px; }
+@media (max-width: 480px) { .region-lens-close, .region-lens-hint { left: 12px; max-width: calc(100vw - 24px); } }

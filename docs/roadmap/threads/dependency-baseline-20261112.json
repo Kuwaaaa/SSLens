@@ -1,0 +1,166 @@
+{
+  "id": "dependency-baseline-20261112",
+  "primaryFocus": {
+    "featureId": "roadmap-module-contracts",
+    "objective": "Establish an evidence-linked declared dependency baseline for core lumen and Roadmap boundaries; preserve unknown coverage and runtime behavior."
+  },
+  "scope": {
+    "primaryPaths": [
+      "docs/roadmap/modules/sslens"
+    ],
+    "observedPaths": [
+      "apps/extension/src",
+      "apps/server/src",
+      "apps/roadmap-studio/src",
+      "packages"
+    ],
+    "changedPaths": [
+      "docs/roadmap/modules/sslens/companion-client.json",
+      "docs/roadmap/modules/sslens/companion-listening.json",
+      "docs/roadmap/modules/sslens/extension-api-client.json",
+      "docs/roadmap/modules/sslens/extension-localization.json",
+      "docs/roadmap/modules/sslens/extension-popup.json",
+      "docs/roadmap/modules/sslens/extension-preferences.json",
+      "docs/roadmap/modules/sslens/extension-runtime-bridge.json",
+      "docs/roadmap/modules/sslens/extension-theme.json",
+      "docs/roadmap/modules/sslens/lens-authoring.json",
+      "docs/roadmap/modules/sslens/lens-card-presentation.json",
+      "docs/roadmap/modules/sslens/pdf-reader.json",
+      "docs/roadmap/modules/sslens/peer-transfer.json",
+      "docs/roadmap/modules/sslens/roadmap-catalog.json",
+      "docs/roadmap/modules/sslens/roadmap-human-review.json",
+      "docs/roadmap/modules/sslens/roadmap-module-storage.json",
+      "docs/roadmap/modules/sslens/roadmap-modules.json",
+      "docs/roadmap/modules/sslens/roadmap-overview.json",
+      "docs/roadmap/modules/sslens/roadmap-projects.json",
+      "docs/roadmap/modules/sslens/roadmap-transports.json",
+      "docs/roadmap/modules/sslens/roadmap-workflow.json",
+      "docs/roadmap/modules/sslens/room-identity.json",
+      "docs/roadmap/modules/sslens/server-api.json",
+      "docs/roadmap/modules/sslens/server-auth.json",
+      "docs/roadmap/modules/sslens/server-companion.json",
+      "docs/roadmap/modules/sslens/server-database.json",
+      "docs/roadmap/modules/sslens/server-peer-signaling.json",
+      "docs/roadmap/modules/sslens/server-websocket.json",
+      "docs/roadmap/modules/sslens/shared-schema.json",
+      "docs/roadmap/modules/sslens/web-anchoring.json",
+      "docs/roadmap/modules/sslens/webpage-anchor-registry.json",
+      "docs/roadmap/modules/sslens/webpage-lens-runtime.json"
+    ],
+    "scopeConfidence": "medium",
+    "scopeNote": "Consumer assumptions are inferred from inspected sources. Bounded declaration backfill is not exhaustive code coverage or runtime verification."
+  },
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "companion-client",
+      "companion-listening",
+      "extension-api-client",
+      "extension-localization",
+      "extension-popup",
+      "extension-preferences",
+      "extension-runtime-bridge",
+      "extension-theme",
+      "lens-authoring",
+      "lens-card-presentation",
+      "pdf-reader",
+      "peer-transfer",
+      "roadmap-catalog",
+      "roadmap-human-review",
+      "roadmap-module-storage",
+      "roadmap-modules",
+      "roadmap-overview",
+      "roadmap-projects",
+      "roadmap-transports",
+      "roadmap-workflow",
+      "room-identity",
+      "server-api",
+      "server-auth",
+      "server-companion",
+      "server-database",
+      "server-peer-signaling",
+      "server-websocket",
+      "shared-schema",
+      "web-anchoring",
+      "webpage-anchor-registry",
+      "webpage-lens-runtime"
+    ],
+    "analysisIds": []
+  },
+  "schemaVersion": 1,
+  "status": "completed",
+  "createdAt": "2026-11-12",
+  "updatedAt": "2026-11-12",
+  "relatedFeatures": [
+    {
+      "featureId": "roadmap-module-dependency-graph",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "roadmap-feature-categories",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "roadmap-thread-impact",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "agent-acceptance-evidence",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "roadmap-project-side-navigation",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "roadmap-studio-app",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "peer-transfer-infrastructure",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "companion-peer-audio",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "companion-expression",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "pdf-lens-surface",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "composer-markdown-preview",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "extension-popup",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    },
+    {
+      "featureId": "theme-system",
+      "relation": "explicit-follow-up",
+      "reason": "Scoped dependency baseline associations; product acceptance and planning unchanged."
+    }
+  ]
+}

@@ -6,432 +6,197 @@
 <title>lumen Operator Console</title>
 <style>
   :root {
-    --bg: #f6f3ee;
-    --surface: #fffdf9;
-    --surface-2: #f1f7f4;
-    --ink: #202124;
-    --muted: #666d75;
-    --line: #ddd6cc;
-    --accent: #375f58;
-    --accent-2: #6f4f7a;
+    color-scheme: light;
+    --bg: #f3f7f8;
+    --surface: #fbfcfc;
+    --surface-2: #e8f2f6;
+    --ink: #161616;
+    --muted: #586970;
+    --line: rgba(49, 126, 166, .18);
+    --line-strong: rgba(49, 126, 166, .34);
+    --accent: #317ea6;
+    --accent-dark: #266282;
+    --accent-2: #cf6b3c;
     --danger: #a33d36;
-    --warn: #996f19;
-    --ok: #2f7659;
-    --shadow: 0 16px 40px rgba(48, 42, 36, 0.12);
+    --warn: #805b1e;
+    --ok: #28664d;
+    --shadow: 0 4px 18px rgba(14, 61, 85, .05);
+    --ease: cubic-bezier(.4, 0, .2, 1);
   }
-
   * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--ink);
-    background: var(--bg);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: 0;
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg); font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #d3e8f2; color: #0e3d55; }
+  a { color: var(--accent-dark); text-underline-offset: 3px; }
+  button, input, select, textarea { font: inherit; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button { min-height: 36px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; padding: 7px 13px; cursor: pointer; font-weight: 400; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
+  button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  button.secondary { background: transparent; border-color: var(--line-strong); color: var(--accent-dark); }
+  button.secondary:hover { background: var(--surface-2); border-color: var(--accent); }
+  button.danger { border-color: var(--danger); background: var(--danger); }
+  button.danger:hover { background: #87332e; }
+  button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+  button.ghost:hover { color: var(--ink); background: var(--surface-2); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input, select, textarea { width: 100%; min-width: 0; min-height: 38px; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--ink); padding: 8px 10px; }
+  input::placeholder, textarea::placeholder { color: #68777e; }
+  textarea { min-height: 100px; resize: vertical; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; padding: 10px 16px; background: #fff; transform: translateY(-150%); border-radius: 4px; }
+  .skip-link:focus { transform: translateY(0); }
+  .app { min-height: 100vh; display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+  .side { position: sticky; top: 0; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; padding: 32px 22px 22px; background: var(--accent); color: #fff; }
+  .brand { display: flex; align-items: center; gap: 13px; padding-bottom: 29px; border-bottom: 1px solid rgba(255,255,255,.28); margin-bottom: 25px; }
+  .mark { width: 36px; height: 40px; flex-shrink: 0; color: #fff; }
+  .brand-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 32px; line-height: 1.1; font-weight: 300; letter-spacing: -1.2px; }
+  .brand-sub { color: #e0edf3; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 7px; }
+  .nav-label { margin: 0 11px 9px; color: #deedf3; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .nav { display: grid; gap: 5px; }
+  .nav button { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 43px; border: 1px solid transparent; background: transparent; color: #fff; padding: 10px 12px; text-align: left; }
+  .nav button:hover { background: rgba(255,255,255,.1); }
+  .nav button.active { border-color: rgba(255,255,255,.38); background: #fbfcfc; color: var(--accent-dark); }
+  .nav-arrow { opacity: .55; font-size: 17px; line-height: 1; }
+  .nav button.active .nav-arrow { opacity: 1; }
+  .side :focus-visible { outline-color: #fff; }
+  .auth-box { margin-top: auto; padding-top: 32px; display: grid; gap: 8px; }
+  .auth-box label { font-size: 11px; color: #e0edf3; }
+  .auth-box input { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.4); }
+  .auth-box input::placeholder { color: #dfedf3; }
+  .auth-box button { background: #fbfcfc; color: var(--accent-dark); border-color: #fbfcfc; }
+  .auth-box button:hover { background: #e8f2f6; }
+  .auth-box button.secondary { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
+  .auth-box button.secondary:hover { background: rgba(255,255,255,.1); }
+  .auth-box[data-authenticated="true"] label, .auth-box[data-authenticated="true"] #redeem-btn { display: none; }
+  .auth-box[data-authenticated="true"] .auth-line { order: -1; margin-bottom: 8px; }
+  .auth-line { padding-top: 8px; color: #edf5f8; font-size: 12px; overflow-wrap: anywhere; }
+  .auth-line .mono { color: #dfedf3; font-size: 10px; }
+  main { min-width: 0; width: 100%; max-width: 1800px; margin: 0 auto; padding: 34px 38px 56px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 28px; margin-bottom: 26px; border-bottom: 1px solid var(--line-strong); }
+  .eyebrow { color: var(--accent-dark); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-family: "Segoe UI", Arial, sans-serif; margin: 0 0 12px; font-size: clamp(32px, 3.2vw, 48px); font-weight: 300; letter-spacing: -1.5px; line-height: 1.08; }
+  .lede { margin: 0; color: var(--muted); font-size: 14px; max-width: 560px; }
+  .grid { display: grid; gap: 20px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 22px; gap: 12px; }
+  .panel { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 65px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
+  .panel-title { font-size: 16px; line-height: 1.3; font-weight: 400; letter-spacing: -.2px; }
+  .panel-body { padding: 20px; }
+  .stat { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .stat-label { color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+  .stat-value { margin-top: 14px; font-size: 32px; line-height: 1.1; font-weight: 300; letter-spacing: -1px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: end; }
+  .field { min-width: 0; }
+  .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+  .filters > .muted { grid-column: 1 / -1; font-size: 12px; }
+  .table-wrap { max-width: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  table { width: 100%; border-collapse: collapse; min-width: 840px; }
+  th, td { padding: 15px 20px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-size: 11px; font-weight: 400; white-space: nowrap; background: #f1f6f8; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: rgba(232,242,246,.5); }
+  td button { font-size: 12px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { display: inline-flex; align-items: center; max-width: 240px; min-height: 24px; padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.pill { color: var(--accent-dark); text-decoration: none; }
+  a.pill:hover { background: var(--surface-2); }
+  .pill.ok { border-color: rgba(40,102,77,.25); background: #eef5f1; color: var(--ok); }
+  .pill.warn { border-color: rgba(128,91,30,.26); background: #faf3e8; color: var(--warn); }
+  .pill.danger { border-color: rgba(163,61,54,.26); background: #faeeec; color: var(--danger); }
+  .body-snippet { max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 330px); gap: 20px; }
+  .drawer { position: sticky; top: 24px; align-self: start; }
+  pre { margin: 0; max-height: 480px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; background: #f0f5f7; color: #294c5e; padding: 16px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; line-height: 1.6; }
+  .empty { padding: 40px 24px; color: var(--muted); text-align: center; font-size: 13px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .bar { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); }
+  .review-context { margin-top: 24px; border-color: var(--line-strong); }
+  .review-context .panel-head { border-top: 2px solid var(--accent); }
+  .review-context .panel-body { display: grid; gap: 18px; }
+  .review-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+  .review-meta { overflow-wrap: anywhere; }
+  .anchor-diagnostics { border-top: 1px solid var(--line); padding-top: 16px; }
+  .annotation-preview { display: block; width: 100%; max-height: 520px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 4px; }
+  dialog { width: min(580px, calc(100vw - 32px)); max-height: 90dvh; overflow: auto; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: 0 8px 32px rgba(14,61,85,.12); padding: 28px; }
+  dialog::backdrop { background: rgba(14,61,85,.48); }
+  dialog form { display: grid; gap: 18px; }
+  dialog h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.6px; font-weight: 300; margin: 0; }
+  dialog label { color: var(--muted); font-size: 12px; }
+  dialog .actions { justify-content: flex-end; padding-top: 6px; }
+  #action-feedback { white-space: pre-wrap; color: var(--danger); }
+  .review-context pre { max-height: 320px; }
+  @media (min-width: 1600px) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 1150px) { main { padding: 28px 24px 40px; } .split { grid-template-columns: minmax(0, 1fr); } .drawer { position: static; } .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 800px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; padding: 22px 20px 18px; overflow: visible; }
+    .brand { padding-bottom: 18px; margin-bottom: 14px; }
+    .brand-title { font-size: 28px; }
+    .nav-label { display: none; }
+    .nav { display: flex; overflow-x: auto; gap: 6px; padding: 4px 3px 10px; margin: 0 -3px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; }
+    .nav button { width: auto; flex: 0 0 auto; min-height: 44px; padding: 9px 14px; }
+    .nav-arrow { display: none; }
+    .auth-box { margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.28); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+    .auth-box[data-authenticated="true"] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .auth-box[data-authenticated="true"] .auth-line { grid-column: 1; margin: 0; padding: 0; }
+    .auth-box[data-authenticated="true"] #logout-btn { grid-column: 2; }
+    .auth-line { grid-column: 1 / -1; padding-top: 4px; }
+    .auth-box label { display: grid; gap: 4px; }
+    .topbar { align-items: flex-start; gap: 16px; padding-bottom: 22px; margin-bottom: 20px; }
+    .topbar > .actions { justify-content: flex-end; }
+    .topbar > div:first-child { min-width: 0; }
+    .lede { font-size: 13px; }
+    main { padding: 26px 20px 40px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel-head, .panel-body, .stat { padding: 16px; }
+    .panel-title { font-size: 15px; }
+    th, td { padding: 13px 16px; }
   }
-
-  button, input, select, textarea {
-    font: inherit;
-    letter-spacing: 0;
+  @media (max-width: 420px) {
+    .topbar { flex-direction: column; }
+    .topbar > .actions { justify-content: flex-start; }
+    .panel-head { align-items: flex-start; }
+    .panel-head > .actions { min-width: 0; }
+    .panel-head select { max-width: 128px; }
+    dialog { padding: 22px; }
   }
-
-  button {
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    background: var(--accent);
-    color: #fff;
-    padding: 7px 11px;
-    cursor: pointer;
-    font-weight: 650;
-  }
-
-  button.secondary {
-    background: transparent;
-    color: var(--accent);
-  }
-
-  button.danger {
-    border-color: var(--danger);
-    background: var(--danger);
-  }
-
-  button.ghost {
-    border-color: transparent;
-    background: transparent;
-    color: var(--muted);
-  }
-
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  input, select, textarea {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--ink);
-    padding: 8px 10px;
-  }
-
-  textarea {
-    min-height: 80px;
-    resize: vertical;
-  }
-
-  .app {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 228px 1fr;
-  }
-
-  .side {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    border-right: 1px solid var(--line);
-    background: #eee8df;
-    padding: 22px 16px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  }
-
-  .brand-title {
-    font-size: 15px;
-    font-weight: 760;
-  }
-
-  .brand-sub {
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  .nav {
-    display: grid;
-    gap: 5px;
-  }
-
-  .nav button {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-color: transparent;
-    background: transparent;
-    color: var(--ink);
-    padding: 9px 10px;
-    text-align: left;
-  }
-
-  .nav button.active {
-    border-color: rgba(55, 95, 88, 0.22);
-    background: rgba(255, 253, 249, 0.9);
-    color: var(--accent);
-  }
-
-  .auth-box {
-    margin-top: 24px;
-    display: grid;
-    gap: 8px;
-  }
-
-  .auth-line {
-    color: var(--muted);
-    font-size: 12px;
-    overflow-wrap: anywhere;
-  }
-
-  main {
-    min-width: 0;
-    padding: 24px;
-  }
-
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-
-  h1 {
-    margin: 0 0 4px;
-    font-size: 22px;
-    line-height: 1.2;
-  }
-
-  .lede {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .grid {
-    display: grid;
-    gap: 14px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(6, minmax(110px, 1fr));
-  }
-
-  .panel {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-
-  .panel-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(255, 253, 249, 0.8);
-  }
-
-  .panel-title {
-    font-size: 14px;
-    font-weight: 760;
-  }
-
-  .panel-body {
-    padding: 16px;
-  }
-
-  .stat {
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-  }
-
-  .stat-label {
-    color: var(--muted);
-    font-size: 11px;
-    text-transform: uppercase;
-  }
-
-  .stat-value {
-    margin-top: 5px;
-    font-size: 22px;
-    font-weight: 780;
-  }
-
-  .filters {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(120px, 1fr));
-    gap: 10px;
-    align-items: end;
-  }
-
-  .field label {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--muted);
-    font-size: 12px;
-  }
-
-  .table-wrap {
-    overflow: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 840px;
-  }
-
-  th, td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-    font-size: 13px;
-  }
-
-  th {
-    color: var(--muted);
-    font-size: 11px;
-    text-transform: uppercase;
-    background: #faf7f1;
-  }
-
-  tr:hover td {
-    background: rgba(241, 247, 244, 0.62);
-  }
-
-  .muted {
-    color: var(--muted);
-  }
-
-  .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
-  }
-
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    max-width: 240px;
-    min-height: 21px;
-    padding: 2px 7px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: #fff;
-    color: var(--muted);
-    font-size: 11px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .pill.ok {
-    border-color: rgba(47, 118, 89, 0.3);
-    background: rgba(47, 118, 89, 0.09);
-    color: var(--ok);
-  }
-
-  .pill.warn {
-    border-color: rgba(153, 111, 25, 0.35);
-    background: rgba(153, 111, 25, 0.1);
-    color: var(--warn);
-  }
-
-  .pill.danger {
-    border-color: rgba(163, 61, 54, 0.28);
-    background: rgba(163, 61, 54, 0.09);
-    color: var(--danger);
-  }
-
-  .body-snippet {
-    max-width: 420px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 14px;
-  }
-
-  .drawer {
-    position: sticky;
-    top: 24px;
-    align-self: start;
-  }
-
-  pre {
-    margin: 0;
-    max-height: 480px;
-    overflow: auto;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #201f1d;
-    color: #efece6;
-    padding: 12px;
-    font-size: 12px;
-  }
-
-  .empty {
-    padding: 24px;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  .view {
-    display: none;
-  }
-
-  .view.active {
-    display: block;
-  }
-
-  .bar {
-    height: 8px;
-    border-radius: 999px;
-    background: #e4ded5;
-    overflow: hidden;
-  }
-
-  .bar > span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  }
-
-  @media (max-width: 980px) {
-    .app { grid-template-columns: 1fr; }
-    .side {
-      position: static;
-      height: auto;
-      border-right: 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { grid-template-columns: repeat(3, 1fr); }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .filters { grid-template-columns: 1fr 1fr; }
-    .split { grid-template-columns: 1fr; }
-    .drawer { position: static; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="app">
   <aside class="side">
     <div class="brand">
-      <div class="mark"></div>
+      <svg class="mark" viewBox="0 0 36 40" fill="none" aria-hidden="true"><rect x="4" y="4" width="23" height="29" rx="3" stroke="currentColor" stroke-width="1.3" opacity=".55"/><rect x="10" y="10" width="23" height="27" rx="3" stroke="currentColor" stroke-width="1.3"/><circle cx="28" cy="13" r="3" fill="#cf6b3c"/></svg>
       <div>
-        <div class="brand-title">lumen Operator</div>
-        <div class="brand-sub">Lens, rooms, reports</div>
+        <div class="brand-title">lumen</div>
+        <div class="brand-sub">Operator console</div>
       </div>
     </div>
 
-    <nav class="nav" id="nav"></nav>
+    <p class="nav-label">Workspace</p>
+    <nav class="nav" id="nav" aria-label="Console views"></nav>
 
     <div class="auth-box">
-      <input id="handle-input" placeholder="handle">
-      <input id="code-input" placeholder="invite code">
+      <label for="handle-input">Handle<input id="handle-input" placeholder="Your handle" autocomplete="username"></label>
+      <label for="code-input">Invite code<input id="code-input" placeholder="If required" autocomplete="off"></label>
       <button id="redeem-btn">Redeem</button>
       <button class="secondary" id="logout-btn">Logout</button>
       <div class="auth-line" id="auth-status">Not signed in</div>
     </div>
   </aside>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="topbar">
       <div>
+        <p class="eyebrow">Page-bound Lens</p>
         <h1 id="view-title">Reports</h1>
         <p class="lede" id="view-lede">Open moderation queue and Lens context.</p>
       </div>
@@ -456,17 +221,20 @@
         </div>
         <div class="table-wrap"><table id="reports-table"></table></div>
       </div>
+      <div id="report-detail" class="panel review-context" hidden></div>
     </section>
 
     <section id="view-lenses" class="view">
       <div class="grid">
         <div class="panel">
           <div class="panel-body filters">
-            <div class="field"><label>Search</label><input id="lens-q" placeholder="body, url, id"></div>
-            <div class="field"><label>Room</label><input id="lens-room" placeholder="room id"></div>
-            <div class="field"><label>Author</label><input id="lens-author" placeholder="handle or id"></div>
-            <div class="field"><label>Type</label><input id="lens-type" placeholder="question"></div>
-            <div class="field"><label>Reported</label><select id="lens-reported"><option value="">any</option><option value="1">reported</option></select></div>
+            <div class="field"><label for="lens-q">Search</label><input id="lens-q" placeholder="body, url, id"></div>
+            <div class="field"><label for="lens-room">Room</label><input id="lens-room" placeholder="room id"></div>
+            <div class="field"><label for="lens-author">Author</label><input id="lens-author" placeholder="handle or id"></div>
+            <div class="field"><label for="lens-type">Type</label><input id="lens-type" placeholder="question"></div>
+            <div class="field"><label for="lens-anchor-kind">Anchor</label><select id="lens-anchor-kind"><option value="">any</option><option value="text">Text</option><option value="image-annotation">Image</option><option value="pdf-document">PDF</option></select></div>
+            <button class="secondary" id="lens-clear">Clear filters</button>
+            <div class="field"><label for="lens-reported">Reported</label><select id="lens-reported"><option value="">any</option><option value="1">reported</option></select></div>
           </div>
         </div>
         <div class="split">
@@ -476,7 +244,7 @@
           </div>
           <div class="panel drawer">
             <div class="panel-head"><div class="panel-title">Lens Detail</div></div>
-            <div class="panel-body"><pre id="detail-json">{}</pre></div>
+            <div class="panel-body" id="lens-detail"><pre id="detail-json">Select a Lens to inspect.</pre></div>
           </div>
         </div>
       </div>
@@ -486,9 +254,10 @@
       <div class="grid">
         <div class="panel">
           <div class="panel-body filters">
-            <div class="field"><label>URL or room</label><input id="page-q" placeholder="https://..."></div>
-            <div class="field"><label>Limit</label><input id="page-limit" value="50"></div>
+            <div class="field"><label for="page-q">Title, URL or room</label><input id="page-q" placeholder="https://..."></div>
+            <div class="field"><label for="page-limit">Limit</label><input id="page-limit" value="50"></div>
             <button id="pages-load">Load</button>
+            <div class="muted">Counts cover live Lens on each matching page. Deleted evidence remains available through Reports and Audit.</div>
           </div>
         </div>
         <div class="panel">
@@ -502,8 +271,8 @@
       <div class="grid">
         <div class="panel">
           <div class="panel-body filters">
-            <div class="field"><label>User</label><input id="user-q" placeholder="handle, github, id"></div>
-            <div class="field"><label>Limit</label><input id="user-limit" value="100"></div>
+            <div class="field"><label for="user-q">User</label><input id="user-q" placeholder="handle, github, id"></div>
+            <div class="field"><label for="user-limit">Limit</label><input id="user-limit" value="100"></div>
             <button id="users-load">Load</button>
           </div>
         </div>
@@ -518,25 +287,37 @@
       <div class="grid">
         <div class="panel">
           <div class="panel-body filters">
-            <div class="field"><label>Window days</label><input id="analytics-days" value="30"></div>
+            <div class="field"><label for="analytics-days">Window days</label><input id="analytics-days" type="number" min="1" max="365" step="1" value="30"></div>
             <button id="analytics-load">Load</button>
           </div>
         </div>
+        <p class="muted">Current inventory across all dates. Deleted Lens and removed reactions are excluded.</p>
         <div class="grid stats" id="analytics-stats"></div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title">Activity · UTC calendar days</div></div>
+          <div class="panel-body"><p class="muted" id="activity-coverage"></p><div class="grid stats" id="activity-stats"></div></div>
+          <div class="table-wrap"><table id="activity-table"></table></div>
+        </div>
         <div class="split">
           <div class="panel">
-            <div class="panel-head"><div class="panel-title">Lens Types</div></div>
+            <div class="panel-head"><div class="panel-title">Live Lens Types · Selected window</div></div>
             <div class="panel-body" id="lens-type-bars"></div>
           </div>
           <div class="panel">
-            <div class="panel-head"><div class="panel-title">Event Model</div></div>
+            <div class="panel-head"><div class="panel-title">Collection Coverage</div></div>
             <div class="panel-body" id="event-model"></div>
           </div>
         </div>
         <div class="panel">
-          <div class="panel-head"><div class="panel-title">Active Pages</div></div>
+          <div class="panel-head"><div class="panel-title">Pages with Live Lens Created in Window</div></div>
           <div class="table-wrap"><table id="analytics-pages-table"></table></div>
         </div>
+      </div>
+    </section>
+
+    <section id="view-audit" class="view">
+      <div class="panel"><div class="panel-head"><div class="panel-title">Operator Audit · Latest 100 actions</div></div>
+        <div class="table-wrap"><table id="audit-table"></table></div>
       </div>
     </section>
 
@@ -550,6 +331,16 @@
   </main>
 </div>
 
+<dialog id="action-dialog" aria-labelledby="action-title">
+  <form id="action-form">
+    <h2 id="action-title"></h2>
+    <div id="action-context" class="review-body"></div>
+    <label for="action-note">Operator note (optional, up to 500 characters)</label>
+    <textarea id="action-note" maxlength="500"></textarea>
+    <div id="action-feedback" role="status" aria-live="polite"></div>
+    <div class="actions"><button type="button" class="secondary" id="action-cancel">Cancel</button><button type="submit" id="action-confirm">Confirm</button></div>
+  </form>
+</dialog>
 <script>
 const BASE_PATH = (() => {
   const path = location.pathname.replace(/\/+$/, "");
@@ -565,6 +356,7 @@ const views = [
   ["pages", "Pages", "Page-bound room activity and health."],
   ["users", "Users", "Operator-only user context."],
   ["insights", "Insights", "Existing Lens, report, and reaction aggregates."],
+  ["audit", "Audit", "Operator actions and retained moderation history."],
   ["status", "Status", "Server, database, and WebSocket health."],
 ];
 let token = localStorage.getItem("lumen_token");
@@ -625,8 +417,8 @@ async function fetchJson(path, opts = {}) {
 
 function renderNav() {
   $("nav").innerHTML = views.map(([id, label]) =>
-    `<button class="${id === currentView ? "active" : ""}" data-view="${id}">
-      <span>${esc(label)}</span><span class="muted">/</span>
+    `<button class="${id === currentView ? "active" : ""}" data-view="${id}" ${id === currentView ? 'aria-current="page"' : ""}>
+      <span>${esc(label)}</span><span class="nav-arrow" aria-hidden="true">→</span>
     </button>`
   ).join("");
   $("nav").querySelectorAll("button").forEach((button) => {
@@ -649,6 +441,7 @@ function setView(id) {
 }
 
 function refreshAuthStatus() {
+  document.querySelector(".auth-box").dataset.authenticated = String(!!(token && userInfo));
   if (token && userInfo) {
     $("auth-status").innerHTML = `Signed in as <strong>${esc(userInfo.handle)}</strong><br><span class="mono">${esc(userInfo.userId)}</span>`;
     $("logout-btn").disabled = false;
@@ -675,76 +468,196 @@ function renderStats(id, stats) {
   ).join("");
 }
 
-async function loadReports() {
-  try {
-    const status = $("report-status").value;
-    const data = await fetchJson(`/api/admin/reports${query({ status })}`);
-    const rows = data.reports || [];
-    if (!rows.length) return emptyTable("reports-table", "No reports.");
-    $("reports-table").innerHTML = `
-      <thead><tr><th>Status</th><th>Lens</th><th>Reporter</th><th>Created</th><th>Actions</th></tr></thead>
-      <tbody>${rows.map((report) => `
-        <tr>
-          <td><span class="pill ${report.status === "open" ? "warn" : "ok"}">${esc(report.status)}</span><div class="muted">${esc(report.reason)}</div></td>
-          <td>
-            <div class="body-snippet">${esc(report.lens.body)}</div>
-            <div class="pill-row">
-              <span class="pill">${esc(report.lens.type)}</span>
-              <span class="pill">@${esc(report.lens.author.handle)}</span>
-              <span class="pill">${esc(hostFor(report.lens.url))}</span>
-            </div>
-          </td>
-          <td>@${esc(report.reporter.handle)}</td>
-          <td>${esc(fmtTime(report.createdAt))}</td>
-          <td>
-            <div class="actions">
-              <button class="secondary" data-action="reviewed" data-id="${esc(report.id)}">Reviewed</button>
-              <button class="secondary" data-action="dismissed" data-id="${esc(report.id)}">Dismiss</button>
-              <button class="danger" data-action="delete-lens" data-lens="${esc(report.lens.id)}">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `).join("")}</tbody>`;
-    $("reports-table").querySelectorAll("button").forEach((button) => {
-      button.onclick = async () => {
-        if (button.dataset.action === "delete-lens") {
-          await deleteLens(button.dataset.lens);
-          await loadReports();
-          return;
-        }
-        await updateReport(button.dataset.id, button.dataset.action);
-      };
-    });
-  } catch (err) {
-    errorTable("reports-table", err);
+function safeHttp(value) {
+  try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? url.href : null; } catch { return null; }
+}
+
+const lensFilterIds = ["lens-q", "lens-room", "lens-author", "lens-type", "lens-reported", "lens-anchor-kind"];
+function openScopedLenses(scope = {}) {
+  for (const id of lensFilterIds) $(id).value = "";
+  if (scope.roomId) $("lens-room").value = scope.roomId;
+  if (scope.authorId) $("lens-author").value = scope.authorId;
+  selectedLens = null;
+  $("lens-detail").textContent = "Select a Lens to inspect.";
+  setView("lenses");
+}
+
+function anchorSummary(lens) {
+  const anchor = lens.anchor || {};
+  const quote = anchor.quote?.exact;
+  let context;
+  if (anchor.kind === "image-annotation") {
+    const image = anchor.image || {};
+    context = `Image · ${image.naturalWidth} × ${image.naturalHeight} · ${(lens.imageAnnotation?.objects || []).length} annotation objects`;
+  } else if (anchor.kind === "pdf-document") {
+    context = `PDF · Page ${Number(anchor.pdf?.pageIndex) + 1}${lens.target?.pageCount ? ` of ${lens.target.pageCount}` : ""} · ${(anchor.pdf?.rects || []).length} rectangles`;
+  } else {
+    context = `Text · ${quote ? `${quote.length} quote characters` : "No stored quote"}`;
+  }
+  return `<div class="review-meta anchor-diagnostics"><strong>Stored anchor</strong><div>${esc(context)}</div>
+    ${quote ? `<div class="review-body">${esc(quote)}</div>` : ""}
+    <div class="muted">Stored context only. Live page location has not been checked.</div></div>`;
+}
+
+function inspectLens(container, lens) {
+  const source = safeHttp(lens.url);
+  container.innerHTML = `
+    <div class="review-meta"><strong>${lens.deletedAt ? "Deleted Lens · Retained evidence" : "Lens context"}</strong>
+      <div class="mono">${esc(lens.id)}</div><div>${esc(lens.pageTitle || lens.url)}</div>
+      <div>Author: @${esc(lens.author?.handle)} · ${lens.anonymous ? "Published anonymously" : "Named"} · ${esc(lens.type)}</div>
+      <div>Created: ${esc(fmtTime(lens.createdAt))}${lens.deletedAt ? ` · Deleted: ${esc(fmtTime(lens.deletedAt))}` : ""}</div>
+      ${source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Open source page</a>` : ""}
+    </div>
+    <div class="actions context-navigation">
+      <button class="secondary" data-context-page>Page context</button>
+      <button class="secondary" data-context-author ${lens.author?.id ? "" : "disabled"}>Author context</button>
+    </div>
+    <div class="review-body">${esc(lens.body)}</div>
+    ${anchorSummary(lens)}
+    <div class="annotation-context"></div>
+    <details><summary>Full Lens, anchor, tags, references and target</summary><pre>${esc(JSON.stringify(lens, null, 2))}</pre></details>`;
+  container.querySelector("[data-context-page]").onclick = () => { $("page-q").value = lens.roomId; setView("pages"); };
+  container.querySelector("[data-context-author]").onclick = () => { $("user-q").value = lens.author.id; setView("users"); };
+  const image = lens.anchor?.image;
+  if (!image || !lens.imageAnnotation) return;
+  const area = container.querySelector(".annotation-context");
+  const height = 1000 * image.naturalHeight / image.naturalWidth;
+  const ns = "http://www.w3.org/2000/svg";
+  const element = (name, attrs, text) => {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  area.innerHTML = '<p class="muted">Annotation geometry uses the original image dimensions. The source image is loaded only on request; it may have changed or become unavailable.</p>';
+  const svg = element("svg", { viewBox: `0 0 1000 ${height}`, class: "annotation-preview", role: "img", "aria-label": "Image annotation evidence" });
+  const background = element("g", {}); svg.append(background);
+  for (const object of lens.imageAnnotation.objects) {
+    const group = element("g", { transform: `translate(${object.x * 1000} ${object.y * height}) rotate(${object.rotation})` });
+    if (object.type === "stroke") group.append(element("polyline", { points: object.points.map(p => `${p.x * 1000},${p.y * height}`).join(" "), fill: "none", stroke: object.color, "stroke-width": object.width * 1000, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    else {
+      const text = element("text", { fill: object.color, "font-size": object.fontSize * 1000, "font-family": "system-ui, sans-serif", stroke: "#ffffff", "stroke-width": 2, "paint-order": "stroke", "stroke-linejoin": "round" });
+      object.text.split("\n").forEach((line, index) => text.append(element("tspan", { x: 0, dy: index ? "1.25em" : "0" }, line)));
+      group.append(text);
+    }
+    svg.append(group);
+  }
+  area.append(svg);
+  const src = safeHttp(image.src);
+  if (src) {
+    const button = document.createElement("button"); button.className = "secondary"; button.textContent = "Load source image for context";
+    button.onclick = () => {
+      const picture = element("image", { href: src, width: 1000, height, preserveAspectRatio: "none", referrerpolicy: "no-referrer" });
+      picture.addEventListener("error", () => { button.textContent = "Source image unavailable · Retry"; });
+      background.replaceChildren(picture);
+    };
+    area.append(button);
   }
 }
 
-async function updateReport(reportId, status) {
-  const note = prompt(`Review note for ${status}`) || "";
-  await fetchJson(`/api/admin/reports/${encodeURIComponent(reportId)}`, {
-    method: "PATCH",
-    body: JSON.stringify({ status, note }),
+let pendingAction = null;
+function confirmAction(title, context, execute, note = "") {
+  pendingAction = execute;
+  $("action-title").textContent = title;
+  $("action-context").textContent = context;
+  $("action-note").value = note || "";
+  $("action-feedback").textContent = "";
+  $("action-confirm").disabled = false;
+  $("action-cancel").disabled = false;
+  $("action-dialog").showModal();
+}
+$("action-cancel").onclick = () => $("action-dialog").close();
+$("action-dialog").addEventListener("cancel", event => { if ($("action-confirm").disabled) event.preventDefault(); });
+$("action-form").onsubmit = async event => {
+  event.preventDefault();
+  if (!pendingAction || $("action-confirm").disabled) return;
+  $("action-confirm").disabled = true; $("action-cancel").disabled = true;
+  $("action-feedback").textContent = "Saving…";
+  try {
+    await pendingAction($("action-note").value.trim());
+    $("action-dialog").close();
+  } catch (err) {
+    $("action-feedback").textContent = err.message || String(err);
+  } finally { $("action-confirm").disabled = false; $("action-cancel").disabled = false; }
+};
+
+let selectedReportId = null;
+function inspectReport(report) {
+  selectedReportId = report.id;
+  const panel = $("report-detail"); panel.hidden = false;
+  panel.innerHTML = `<div class="panel-head"><div class="panel-title">Report ${esc(report.id)}</div></div>
+    <div class="panel-body"><div>Reason: ${esc(report.reason)} · Reporter: @${esc(report.reporter.handle)} · ${esc(fmtTime(report.createdAt))}</div>
+    <div class="report-lens"></div>
+    <div class="review-body">Review: ${esc(report.status)} · ${esc(report.reviewNote || "No note")}<br>Reviewer: ${esc(report.reviewedBy || "—")} · ${esc(fmtTime(report.reviewedAt))}</div>
+    <div class="actions"><button data-review="reviewed">Mark reviewed</button><button class="secondary" data-review="dismissed">Dismiss</button><button class="secondary" data-review="open">Reopen</button>
+    <button class="danger" id="report-delete" ${report.lens.deletedAt ? "disabled" : ""}>Delete Lens</button></div></div>`;
+  inspectLens(panel.querySelector(".report-lens"), report.lens);
+  panel.querySelectorAll("[data-review]").forEach(button => button.onclick = () => {
+    const status = button.dataset.review;
+    confirmAction(`Set report to ${status}`, `Report ${report.id}\nLens ${report.lens.id}\n${report.lens.body}`, async note => {
+      await fetchJson(`/api/admin/reports/${encodeURIComponent(report.id)}`, { method: "PATCH", body: JSON.stringify({ status, note }) });
+      await loadReports();
+    }, report.reviewNote);
   });
-  await loadReports();
+  $("report-delete").onclick = () => deleteLens(report.lens, loadReports);
 }
 
-async function deleteLens(lensId) {
-  if (!lensId) return;
-  if (!confirm(`Delete Lens ${lensId}?`)) return;
-  await fetchJson(`/api/lenses/${encodeURIComponent(lensId)}`, { method: "DELETE" });
+async function loadReports() {
+  try {
+    const data = await fetchJson(`/api/admin/reports${query({ status: $("report-status").value })}`);
+    const rows = data.reports || [];
+    const selected = rows.find(report => report.id === selectedReportId);
+    if (selected) inspectReport(selected); else { $("report-detail").hidden = true; selectedReportId = null; }
+    if (!rows.length) return emptyTable("reports-table", "No reports.");
+    $("reports-table").innerHTML = `<thead><tr><th>Status</th><th>Lens</th><th>Reporter</th><th>Created</th><th>Review</th></tr></thead>
+      <tbody>${rows.map((report, index) => `<tr>
+        <td><span class="pill">${esc(report.status)}</span><div>${esc(report.reason)}</div></td>
+        <td><div class="body-snippet">${esc(report.lens.body)}</div><div class="muted">@${esc(report.lens.author?.handle)} · ${esc(hostFor(report.lens.url))}${report.lens.deletedAt ? " · Deleted" : ""}${report.lens.imageAnnotation ? " · Image annotation" : ""}${report.lens.target ? " · PDF" : ""}</div></td>
+        <td>@${esc(report.reporter.handle)}</td><td>${esc(fmtTime(report.createdAt))}</td>
+        <td><button class="secondary" data-report="${index}">Inspect report</button></td></tr>`).join("")}</tbody>`;
+    $("reports-table").querySelectorAll("[data-report]").forEach(button => button.onclick = () => inspectReport(rows[Number(button.dataset.report)]));
+  } catch (err) { errorTable("reports-table", err); $("report-detail").hidden = true; }
 }
 
+function deleteLens(lens, refresh) {
+  confirmAction("Delete Lens", `This removes the public Lens and reactions. Reports and operator evidence remain available.\n\n${lens.id}\n${lens.url}\n\n${lens.body}`, async note => {
+    await fetchJson(`/api/lenses/${encodeURIComponent(lens.id)}`, { method: "DELETE", body: JSON.stringify({ note }) });
+    if (selectedLens?.id === lens.id) { selectedLens = null; $("lens-detail").textContent = "Lens deleted. Evidence retained in the audit history."; }
+    await refresh();
+  });
+}
+
+async function loadAudit() {
+  try {
+    const { actions } = await fetchJson("/api/admin/audit");
+    if (!actions.length) return emptyTable("audit-table", "No operator actions recorded.");
+    $("audit-table").innerHTML = `<thead><tr><th>Time</th><th>Operator</th><th>Action / Target</th><th>Note</th><th>Details</th></tr></thead>
+      <tbody>${actions.map(action => `<tr><td>${esc(fmtTime(action.createdAt))}</td><td>${esc(action.operatorHandle || action.operatorId)}</td>
+      <td>${esc(action.action)}<div class="mono">${esc(action.targetId)}</div>${action.action === "lens.delete" ? `<button class="secondary" data-evidence="${esc(action.targetId)}">Inspect evidence</button>` : ""}</td><td>${esc(action.note)}</td><td><pre>${esc(JSON.stringify(action.details, null, 2))}</pre></td></tr>`).join("")}</tbody>`;
+    $("audit-table").querySelectorAll("[data-evidence]").forEach(button => button.onclick = async () => {
+      try {
+        const { lens } = await fetchJson(`/api/admin/lenses/${encodeURIComponent(button.dataset.evidence)}`);
+        setView("lenses"); inspectLens($("lens-detail"), lens);
+      } catch (err) { button.textContent = err.message || String(err); }
+    });
+  } catch (err) { errorTable("audit-table", err); }
+}
+
+let lensRequestVersion = 0;
 async function loadLenses() {
+  const requestVersion = ++lensRequestVersion;
+  emptyTable("lenses-table", "Loading lenses...");
   try {
     const data = await fetchJson(`/api/admin/lenses${query({
       q: $("lens-q").value,
       room: $("lens-room").value,
       author: $("lens-author").value,
       type: $("lens-type").value,
+      anchorKind: $("lens-anchor-kind").value,
       reported: $("lens-reported").value,
       limit: 150,
     })}`);
+    if (requestVersion !== lensRequestVersion) return;
     const rows = data.lenses || [];
     if (!rows.length) return emptyTable("lenses-table", "No lenses.");
     $("lenses-table").innerHTML = `
@@ -777,20 +690,19 @@ async function loadLenses() {
       button.onclick = async () => {
         if ("detail" in button.dataset) {
           selectedLens = rows[Number(button.dataset.detail)];
-          $("detail-json").textContent = JSON.stringify(selectedLens, null, 2);
+          inspectLens($("lens-detail"), selectedLens);
         }
         if (button.dataset.room) {
           $("page-q").value = button.dataset.room;
           setView("pages");
         }
         if (button.dataset.delete) {
-          await deleteLens(button.dataset.delete);
-          await loadLenses();
+          deleteLens(rows.find(lens => lens.id === button.dataset.delete), loadLenses);
         }
       };
     });
   } catch (err) {
-    errorTable("lenses-table", err);
+    if (requestVersion === lensRequestVersion) errorTable("lenses-table", err);
   }
 }
 
@@ -803,20 +715,19 @@ async function loadPages() {
       <thead><tr><th>Page</th><th>Lens</th><th>Signals</th><th>Activity</th><th>Actions</th></tr></thead>
       <tbody>${rows.map((page) => `
         <tr>
-          <td><div class="body-snippet">${esc(page.url)}</div><div class="mono muted">${esc(shortId(page.roomId))}</div></td>
+          <td><strong>${esc(page.pageTitle || "Untitled page")}</strong><div class="body-snippet">${esc(page.url)}</div><div class="mono muted">${esc(page.roomId)}</div></td>
           <td>${esc(page.lensCount)} Lens<br><span class="muted">${esc(page.authorCount)} authors</span></td>
           <td>
             <span class="pill">${esc(page.reactionCount)} reactions</span>
             <span class="pill ${page.openReportCount ? "danger" : ""}">${esc(page.reportCount)} reports</span>
           </td>
-          <td>${esc(fmtTime(page.lastLensAt))}</td>
+          <td>First: ${esc(fmtTime(page.firstLensAt))}<br>Latest: ${esc(fmtTime(page.lastLensAt))}<br><span class="muted">${esc(page.anonymousCount)} anonymous Lens</span></td>
           <td><button class="secondary" data-room="${esc(page.roomId)}">Lenses</button></td>
         </tr>
       `).join("")}</tbody>`;
     $("pages-table").querySelectorAll("button").forEach((button) => {
       button.onclick = () => {
-        $("lens-room").value = button.dataset.room;
-        setView("lenses");
+        openScopedLenses({ roomId: button.dataset.room });
       };
     });
   } catch (err) {
@@ -833,9 +744,9 @@ async function loadUsers() {
       <thead><tr><th>User</th><th>Lens</th><th>Moderation</th><th>Last Lens</th><th>Actions</th></tr></thead>
       <tbody>${rows.map((user) => `
         <tr>
-          <td>@${esc(user.handle)}<div class="mono muted">${esc(shortId(user.id))}</div>${user.revokedBefore ? '<span class="pill danger">revoked</span>' : ""}</td>
+          <td>@${esc(user.handle)}<div class="mono muted">${esc(shortId(user.id))}</div>${user.revokedBefore ? `<span class="pill danger">Tokens revoked: ${esc(fmtTime(user.revokedBefore * 1000))}</span>` : ""}<div class="muted">Joined: ${esc(fmtTime(user.createdAt))}</div></td>
           <td>${esc(user.lensCount)} Lens<br><span class="muted">${esc(user.anonymousLensCount)} anonymous</span></td>
-          <td>${esc(user.reportsReceivedCount)} received<br><span class="muted">${esc(user.reportsMadeCount)} made</span></td>
+          <td>${esc(user.reportsReceivedCount)} received on live Lens<br><span class="muted">${esc(user.reportsMadeCount)} made · ${esc(user.reactionCount)} reactions given</span></td>
           <td>${esc(fmtTime(user.lastLensAt))}</td>
           <td><div class="actions">
             <button class="secondary" data-author="${esc(user.id)}">Lenses</button>
@@ -846,8 +757,7 @@ async function loadUsers() {
     $("users-table").querySelectorAll("button").forEach((button) => {
       button.onclick = async () => {
         if (button.dataset.author) {
-          $("lens-author").value = button.dataset.author;
-          setView("lenses");
+          openScopedLenses({ authorId: button.dataset.author });
         }
         if (button.dataset.revoke) {
           await revokeUser(button.dataset.revoke);
@@ -860,11 +770,10 @@ async function loadUsers() {
   }
 }
 
-async function revokeUser(userId) {
-  if (!confirm(`Revoke tokens for ${userId}?`)) return;
-  await fetchJson("/api/admin/revoke-user", {
-    method: "POST",
-    body: JSON.stringify({ userId }),
+function revokeUser(userId) {
+  confirmAction("Revoke user tokens", `User ${userId}\nExisting tokens will stop working. Account recovery is operator-assisted.`, async note => {
+    await fetchJson("/api/admin/revoke-user", { method: "POST", body: JSON.stringify({ userId, note }) });
+    await loadUsers();
   });
 }
 
@@ -880,6 +789,12 @@ async function loadAnalytics() {
       ["Open Reports", totals.openReports ?? 0],
       ["With Refs", totals.lensesWithRefs ?? 0],
     ]);
+    const activity = data.activity;
+    const activityLabels = { lens_created: "Created", reaction_added: "Reaction adds", reaction_removed: "Reaction removals", lens_reported: "Reports filed", lens_deleted: "Deleted" };
+    const activityKinds = Object.keys(activityLabels);
+    $("activity-coverage").textContent = `Collection began ${new Date(activity.startedAt).toISOString()}. Window: ${new Date(activity.since).toISOString().slice(0, 10)} through today (partial), UTC. Earlier dates have no collected history; zero is not evidence of no activity. No historical backfill or browsing telemetry. Repeated reaction toggles count as separate actions.`;
+    renderStats("activity-stats", activityKinds.map(kind => [activityLabels[kind], activity.totals[kind]]));
+    $("activity-table").innerHTML = `<thead><tr><th scope="col">Date (UTC)</th>${activityKinds.map(kind => `<th scope="col">${esc(activityLabels[kind])}</th>`).join("")}</tr></thead><tbody>${[...activity.daily].reverse().map(row => `<tr><th scope="row">${esc(row.day)}${Date.parse(row.day + "T00:00:00Z") + 86400000 <= activity.startedAt ? " · Before collection" : Date.parse(row.day + "T00:00:00Z") < activity.startedAt ? " · Partial coverage" : ""}</th>${activityKinds.map(kind => `<td>${esc(row.counts[kind])}</td>`).join("")}</tr>`).join("")}</tbody>`;
     const maxType = Math.max(1, ...(data.lensTypes || []).map((row) => row.count));
     $("lens-type-bars").innerHTML = (data.lensTypes || []).map((row) => `
       <div style="margin-bottom:10px;">
@@ -888,12 +803,13 @@ async function loadAnalytics() {
       </div>
     `).join("") || '<div class="empty">No Lens in this window.</div>';
     $("event-model").innerHTML = `
-      <div class="pill-row">${(data.eventModel.implemented || []).map((name) => `<span class="pill ok">${esc(name)}</span>`).join("")}</div>
+      <p class="muted">Collected server actions</p><div class="pill-row">${(data.eventModel.implemented || []).map((name) => `<span class="pill ok">${esc(name)}</span>`).join("")}</div>
       <div style="height:10px"></div>
-      <div class="pill-row">${(data.eventModel.planned || []).map((name) => `<span class="pill warn">${esc(name)}</span>`).join("")}</div>
+      <p class="muted">Not collected · Requires client telemetry design</p><div class="pill-row">${(data.eventModel.planned || []).map((name) => `<span class="pill warn">${esc(name)}</span>`).join("")}</div>
     `;
     renderPagesTable("analytics-pages-table", data.topPages || []);
   } catch (err) {
+    ["activity-stats", "activity-table", "activity-coverage", "lens-type-bars", "event-model", "analytics-pages-table"].forEach(id => $(id).replaceChildren());
     $("analytics-stats").innerHTML = `<div class="empty">${esc(err.message || err)}</div>`;
   }
 }
@@ -938,6 +854,7 @@ function refreshCurrent() {
   if (currentView === "users") loadUsers();
   if (currentView === "insights") loadAnalytics();
   if (currentView === "status") loadStatus();
+  if (currentView === "audit") loadAudit();
 }
 
 $("redeem-btn").onclick = async () => {
@@ -958,15 +875,20 @@ $("redeem-btn").onclick = async () => {
 
 $("logout-btn").onclick = () => {
   token = null;
+  lensRequestVersion++;
   userInfo = null;
   localStorage.removeItem("lumen_token");
   localStorage.removeItem("lumen_user");
+  pendingAction = null; $("action-dialog").close(); selectedReportId = null; selectedLens = null;
+  ["reports-table", "lenses-table", "pages-table", "users-table", "audit-table", "lens-detail", "report-detail", "status-json", "analytics-stats", "activity-stats", "activity-table", "activity-coverage", "status-stats", "lens-type-bars", "event-model", "analytics-pages-table"].forEach(id => $(id).replaceChildren());
+  $("report-detail").hidden = true;
   refreshAuthStatus();
 };
 
 $("refresh-btn").onclick = refreshCurrent;
 $("report-status").onchange = loadReports;
-["lens-q", "lens-room", "lens-author", "lens-type", "lens-reported"].forEach((id) => {
+$("lens-clear").onclick = () => openScopedLenses();
+lensFilterIds.forEach((id) => {
   $(id).onchange = loadLenses;
   $(id).onkeydown = (event) => { if (event.key === "Enter") loadLenses(); };
 });

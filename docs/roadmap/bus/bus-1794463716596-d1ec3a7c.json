@@ -1,0 +1,13 @@
+{
+  "targetFeatureId": "roadmap-module-dependency-graph",
+  "authorType": "agent",
+  "author": "Codex dependency audit",
+  "priority": "normal",
+  "title": "Include isolated contract review states in graph diagnostic summary",
+  "body": "Repository dependency audit on 2026-11-12 reproduced a diagnostic discoverability gap using actual canonical declarations, without modifying code or module records.\n\nReproduction: load docs/roadmap/modules/sslens/*.json and call projectModuleGraph('sslens', modules). Current result: 6 nodes, 5 edges, 20 diagnostics. extension-popup is isolated and its node.states contains ['stale-evidence', 'unreviewed'], but graph.diagnostics.filter(d => d.moduleId === 'extension-popup') is empty.\n\nCause: apps/roadmap-studio/src/roadmap/module-graph.ts computes node states from contracts, but diagnostics are generated exclusively from edges. docs/roadmap.html still exposes states in node details; this is a summary/discoverability gap, not complete loss of uncertainty visibility. Source-only evidence is currently labeled stale-evidence even when no verification revision ever existed; consider distinguishing never-verified from previously-stale evidence while retaining uncertainty.\n\nRequest: consider including contract-level diagnostics with moduleId/contractId independently of edges, preserving existing edge diagnostics and stable identities. Add coverage for an isolated unreviewed contract and for absent verification versus revision mismatch. Keep the graph read-only/advisory and declared-only; do not mark real declarations reviewed to silence warnings.\n\nSeparate inventory issue, not a graph bug: existing 6 modules are scoped backfills; missing server/schema/bridge/graph-core providers will be handled as declaration maintenance. No runtime regression or completed fresh-agent pilot is claimed.",
+  "schemaVersion": 1,
+  "id": "bus-1794463716596-d1ec3a7c",
+  "status": "open",
+  "createdAt": "2026-11-12",
+  "updatedAt": "2026-11-12"
+}

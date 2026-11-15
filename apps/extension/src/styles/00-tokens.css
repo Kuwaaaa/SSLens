@@ -43,40 +43,7 @@
   --lumen-motion-bloom-duration: 720ms;
 }
 
-:host([data-lumen-theme="signal"]) {
-  color: #e5eef3;
-  --lumen-color-text: #dbeafe;
-  --lumen-color-heading: #ecfeff;
-  --lumen-color-muted: #8aa7b5;
-  --lumen-color-subtle: #7f9bad;
-  --lumen-color-primary: #22d3ee;
-  --lumen-color-primary-hover: rgba(34, 211, 238, 0.12);
-  --lumen-color-primary-soft: rgba(34, 211, 238, 0.12);
-  --lumen-color-primary-wash: rgba(8, 47, 73, 0.72);
-  --lumen-color-accent: #f97316;
-  --lumen-color-accent-text: #fed7aa;
-  --lumen-color-accent-soft: rgba(154, 52, 18, 0.48);
-  --lumen-color-danger: #fca5a5;
-  --lumen-color-success: #86efac;
-  --lumen-surface-panel: rgba(8, 18, 28, 0.96);
-  --lumen-surface-solid: #0b1622;
-  --lumen-surface-control: #0f2232;
-  --lumen-surface-code: #050b12;
-  --lumen-text-code: #cffafe;
-  --lumen-border-subtle: rgba(34, 211, 238, 0.22);
-  --lumen-border-strong: rgba(34, 211, 238, 0.42);
-  --lumen-border-control: rgba(125, 211, 252, 0.34);
-  --lumen-border-accent: rgba(249, 115, 22, 0.45);
-  --lumen-shadow-control: 0 8px 24px rgba(3, 12, 22, 0.42), 0 0 0 1px rgba(34, 211, 238, 0.06);
-  --lumen-shadow-panel: 0 22px 58px rgba(2, 6, 23, 0.58), 0 0 36px rgba(34, 211, 238, 0.12);
-  --lumen-shadow-picker: 0 14px 30px rgba(2, 6, 23, 0.48);
-  --lumen-orb-bg: linear-gradient(135deg, rgba(8, 18, 28, 0.98), rgba(12, 74, 110, 0.92));
-  --lumen-body-fade: linear-gradient(to bottom, rgba(8, 18, 28, 0), rgba(8, 18, 28, 0.98) 78%);
-  --lumen-chat-bg: linear-gradient(180deg, rgba(12, 74, 110, 0.35), rgba(8, 18, 28, 0));
-  --lumen-tooltip-bg: #e0f2fe;
-  --lumen-live-dot: #22c55e;
-  --lumen-idle-dot: #486272;
-}
+
 
 :host([data-lumen-theme="paper"]) {
   color: #292721;
@@ -178,10 +145,7 @@
   --lumen-reading-space: 16px;
 }
 
-:host([data-lumen-theme="signal"]) {
-  --lumen-reading-rule: hsl(194 54% 24% / 0.27);
-  --lumen-reading-shadow: 0 7px 20px hsl(194 54% 13% / 0.18), 0 1px 0 hsl(194 16% 100% / 0.65) inset;
-}
+
 
 :host([data-lumen-theme="paper"]) {
   --lumen-reading-surface: hsl(39 36% 97% / var(--lumen-surface-alpha));

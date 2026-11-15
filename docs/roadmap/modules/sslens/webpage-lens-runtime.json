@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "webpage-lens-runtime",
+  "title": "Webpage Lens runtime composition",
+  "lifecycle": "active",
+  "responsibility": "Own webpage bootstrap/canonical room selection and overlay composition of Lens room state, authoring, cards and optional Companion. This baseline records composition dependencies; marker rendering, region/image surfaces, shelf/landing and interaction settings internals remain separately unmodeled.",
+  "nonResponsibilities": [
+    "PDF reader lifecycle",
+    "Anchor matching algorithms",
+    "HTTP/runtime bridge internals",
+    "Marker/region/image rendering contracts",
+    "Shelf/landing persistence rules",
+    "Companion or audio domain internals"
+  ],
+  "paths": [
+    "apps/extension/src/content/Overlay.tsx",
+    "apps/extension/src/content/bootstrap.tsx",
+    "apps/extension/src/content/route-runtime.ts",
+    "apps/extension/src/shared/canonicalize.ts",
+    "apps/extension/src/content/lens-room/useLensRoom.ts",
+    "apps/extension/src/content/lens-room/lens-commands.ts",
+    "apps/extension/src/content/lens-room/lens-events.ts",
+    "apps/extension/src/content/lens-model.ts",
+    "apps/extension/src/content/ws/useRoomEventDispatcher.ts"
+  ],
+  "contracts": [
+    {
+      "id": "page-bound-lens-composition",
+      "promise": "Compose persistent page-bound Lens and explicit Companion with user-controlled reading visibility and shared authoring.",
+      "invariants": [
+        "Bootstrap considers canonical DOM candidates, derives the canonical room, and schedules rerender on SPA history/hash navigation.",
+        "Lens snapshots/commands use the worker API; room events update local state and restored anchors. Hidden/mode/orphan filters control rendering without altering stored Lens.",
+        "Overlay explicitly wires local listening consent, peer source readiness, shared timeline controls and retained source lifetime; panel dismissal is separate from leave/reset.",
+        "This composition contract does not establish exhaustive ownership or compatibility of marker, region, image and shelf subfeatures."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/bootstrap.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/useLensRoom.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-bound-lens-composition",
+          "instruction": "Run bun run test:extension, bun run test:authoring:browser and isolated Companion/peer browser acceptance for affected composition behavior.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "lens-client-state",
+      "promise": "Expose current Lens body-reference parsing and immutable event/reaction reducers reused by webpage and PDF room clients.",
+      "invariants": [
+        "Reducers preserve immutable list updates and caller-supplied personal reaction state; refsFromBody preserves explicit Lens/URL references.",
+        "The current provider is physically in content/lens-model and lens-room; extracting a shared package is not part of declaration maintenance."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-room/lens-events.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-model.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-state",
+          "instruction": "Run bun run test:extension and bun run test:pdf; inspect PDF imports when reducer/reference behavior changes.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "page-room-identity",
+      "providerModuleId": "room-identity",
+      "contractId": "canonical-room-ids",
+      "reason": "Webpage bootstrap supplies document canonical candidates and derives persistent room IDs; normalization changes alter room association.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/bootstrap.tsx"
+        },
+        {
+          "source": "apps/extension/src/shared/canonicalize.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-room-identity",
+          "instruction": "Run bun run test:canonicalize; inspect SPA room changes.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "room-lens-api",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "lens-api-bridge",
+      "reason": "Lens snapshots, publishing, reactions and reanchor commands consume runtime API values and error handling.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-room/useLensRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/lens-commands.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "room-lens-api",
+          "instruction": "Run bun run test:extension and isolated authoring browser acceptance.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "page-room-events",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "room-ws-bridge",
+      "reason": "Overlay sends events through the worker bridge and dispatches incoming Lens/Companion events; reconnect callbacks coordinate session state.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/ws/useRoomEventDispatcher.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-room-events",
+          "instruction": "Run bun run test:extension and isolated room reconnect browser acceptance.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "page-text-anchors",
+      "providerModuleId": "web-anchoring",
+      "contractId": "web-text-selectors",
+      "reason": "Overlay and room registry resolve DOM ranges and create/recover anchors for persistent cards and reanchor flows.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/lens-commands.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-text-anchors",
+          "instruction": "Run bun run test:anchoring and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "shared-page-composer",
+      "providerModuleId": "lens-authoring",
+      "contractId": "surface-authoring",
+      "reason": "Overlay mounts the shared Composer and adapts webpage selection and draft scope through the shared surface contract.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/surface/webpage-authoring.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared-page-composer",
+          "instruction": "Run bun run test:authoring:browser and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "page-card-presentation",
+      "providerModuleId": "lens-card-presentation",
+      "contractId": "shared-lens-reading",
+      "reason": "Overlay supplies Lens, reference and reaction/action handlers to shared card presentation. refsFromBody also imports parseBody from the reading provider; reference parser changes can affect PDF consumers of Lens client state.",
+      "exposesContracts": [
+        "page-bound-lens-composition",
+        "lens-client-state"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-card-presentation",
+          "instruction": "Run bun run test:extension and inspect card action/reference flows.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "optional-companion-session",
+      "providerModuleId": "companion-client",
+      "contractId": "opt-in-client-session",
+      "reason": "Overlay composes optional client session and supplies commands, event callbacks and parent panel controls.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "optional-companion-session",
+          "instruction": "Run bun run test:companion:browser and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "local-page-listening",
+      "providerModuleId": "companion-listening",
+      "contractId": "explicit-page-listening",
+      "reason": "Overlay composes playback and peer audio hooks and supplies transport connected/active state, timeline offset, and source retention callbacks.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "local-page-listening",
+          "instruction": "Run bun run test:companion:audio:browser and bun run test:peer:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "bootstrap-preferences",
+      "providerModuleId": "extension-preferences",
+      "contractId": "account-preference-storage",
+      "reason": "Bootstrap reads persisted theme, marker style and reading mode to initialize the overlay host.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/bootstrap.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "bootstrap-preferences",
+          "instruction": "Run bun run test:extension; inspect storage driven host initialization.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "registered-page-ranges",
+      "providerModuleId": "webpage-anchor-registry",
+      "contractId": "registered-page-anchors",
+      "reason": "Overlay consumes registry ranges/orphans and webpageAuthoringSurface; changed restoration or overlap behavior affects page Lens composition.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "registered-page-ranges",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "page-reference-lookup",
+      "providerModuleId": "lens-authoring",
+      "contractId": "reference-lookup",
+      "reason": "Overlay consumes shared cross-room reference resolution and unavailable states.",
+      "exposesContracts": [
+        "page-bound-lens-composition"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-reference-lookup",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "lens-wire-state",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Lens state reducers and filtering interpret Lens and anchor discriminants shared with server/PDF clients.",
+      "exposesContracts": [
+        "page-bound-lens-composition",
+        "lens-client-state"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/lens-model.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/lens-events.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-wire-state",
+          "instruction": "Run bun run test:schema and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

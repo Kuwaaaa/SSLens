@@ -3,8 +3,9 @@
 Date: 2026-05-05
 Status: System-level planning note
 
-This document defines how lumen, Lens, Atlas, learning paths, and toy projects
-fit together. It does not replace the MVP plan or the current project status.
+This document defines how Prism, lumen, Lens, Atlas, learning paths, and toy
+projects fit together. It does not replace the MVP plan or the current project
+status.
 It exists to keep future feature work pointed at the same larger system without
 prematurely building that system.
 
@@ -19,9 +20,9 @@ lumen is the first narrow test of that idea:
 > Can a real webpage become a place where people leave useful, playful,
 > contextual Lens cards for each other?
 
-If lumen validates participation, the next system layer is Atlas: a place where
-people weave learning paths toward toy projects, using Lens cards and other
-materials as raw nodes.
+If lumen validates participation, Prism can grow beyond the page-bound layer.
+One of its modules is Atlas: a place where people weave skill-tree paths toward
+toy projects, using Lens cards and other materials as raw nodes.
 
 ## 2. System Layers
 
@@ -63,13 +64,22 @@ the durable memory of the system. Durable insights should return to Lens.
 
 Detailed Lounge design lives in `docs/product/persistent-lounge-design.md`.
 
-### Atlas
+### Prism and Atlas
 
-Atlas is the path-weaving and project layer.
+Prism is the larger product and ecosystem: a way for people to see more in the
+same reality through shared observations, experiences, and making. Atlas is the
+Prism module for skill trees, path weaving, and toy projects.
 
-It is not the current beta MVP. It should start only after lumen shows that people create
-and return to Lens cards. Atlas should use lumen's activity as one source of
-material, not replace lumen's page-bound experience.
+Atlas is not part of the current beta MVP. It should start only after lumen shows
+that people create and return to Lens cards. Atlas should use lumen's activity as
+one source of material, not replace lumen's page-bound experience.
+
+Atlas's guiding image is returning to the beach to pick up shells. A path or toy
+project should give the learner a small, concrete result that is already worth
+having. Later stages and possible shortcomings must not turn the current result
+into an incomplete assignment or a visible repair backlog. Whether a simulator
+can preserve this experience beyond ray tracing is an open question; it is one
+possible medium among physical use, comparison, recording, and Lens.
 
 ## 3. Lens As Node Candidate
 

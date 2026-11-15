@@ -1,9 +1,11 @@
+import { normalizeMarkerBrushSettings, type MarkerBrushSettings } from "../marker-brush";
+import { normalizeInteractionBindings, type InteractionBindings } from "./interaction-bindings";
 // Typed wrappers over chrome.storage.local for token, identity, and
 // reading mode. Keys are exported so listeners (content scripts, popup)
 // can subscribe to changes via chrome.storage.onChanged.
 
 import type { EffectsPolicy, ReadingMode } from "@lumen/schema";
-import { DEFAULT_THEME_ID, normalizeThemeId, type LumenThemeId } from "../theme";
+import { DEFAULT_THEME_ID, normalizeMarkerStyleId, normalizeThemeId, type LumenThemeId, type MarkerStyleId } from "../theme";
 
 export const KEY_TOKEN = "lumen.token";
 export const KEY_USER = "lumen.user";
@@ -11,6 +13,7 @@ export const KEY_READING_MODE = "lumen.readingMode";
 export const DEFAULT_READING_MODE: ReadingMode = "full";
 export const KEY_HIDDEN_SITES = "lumen.hiddenSites";
 export const KEY_THEME = "lumen.theme";
+export const KEY_MARKER_STYLE = "lumen.marker.style";
 export const KEY_LOCALE = "lumen.locale";
 export const KEY_COMPANION_POLICY = "lumen.companion.effectsPolicy";
 export const COMPANION_MUTE_PREFIX = "lumen.companion.muted.";
@@ -102,11 +105,26 @@ export async function setLocale(locale: LumenLocale): Promise<void> {
 
 export async function getTheme(): Promise<LumenThemeId> {
   const r = await chrome.storage.local.get(KEY_THEME);
+  if (r[KEY_THEME] === "brush") {
+    await chrome.storage.local.set({ [KEY_THEME]: DEFAULT_THEME_ID, [KEY_MARKER_STYLE]: "brush" });
+    return DEFAULT_THEME_ID;
+  }
   return normalizeThemeId(r[KEY_THEME] ?? DEFAULT_THEME_ID);
 }
 
 export async function setTheme(theme: LumenThemeId): Promise<void> {
   await chrome.storage.local.set({ [KEY_THEME]: normalizeThemeId(theme) });
+}
+
+export async function getMarkerStyle(): Promise<MarkerStyleId> {
+  const values = await chrome.storage.local.get(KEY_MARKER_STYLE);
+  return normalizeMarkerStyleId(values[KEY_MARKER_STYLE]);
+}
+
+export async function setMarkerStyle(style: MarkerStyleId): Promise<void> {
+  const normalized = normalizeMarkerStyleId(style);
+  if (normalized === "inherit") await chrome.storage.local.remove(KEY_MARKER_STYLE);
+  else await chrome.storage.local.set({ [KEY_MARKER_STYLE]: normalized });
 }
 
 export async function getSiteHidden(host: string): Promise<boolean> {
@@ -129,4 +147,23 @@ export async function setSiteHidden(host: string, value: boolean): Promise<void>
 
 export function normalizeHost(host: string): string {
   return host.trim().toLowerCase().replace(/^www\./, "");
+}
+
+
+export const KEY_INTERACTION_BINDINGS = "lumen.interactionBindings";
+export async function getInteractionBindings(): Promise<InteractionBindings> {
+  const values = await chrome.storage.local.get(KEY_INTERACTION_BINDINGS);
+  return normalizeInteractionBindings(values[KEY_INTERACTION_BINDINGS]);
+}
+export async function setInteractionBindings(value: InteractionBindings): Promise<void> {
+  await chrome.storage.local.set({ [KEY_INTERACTION_BINDINGS]: normalizeInteractionBindings(value) });
+}
+
+export const KEY_MARKER_BRUSH = "lumen.marker.brush";
+export async function getMarkerBrushSettings(): Promise<MarkerBrushSettings> {
+  const values = await chrome.storage.local.get(KEY_MARKER_BRUSH);
+  return normalizeMarkerBrushSettings(values[KEY_MARKER_BRUSH]);
+}
+export async function setMarkerBrushSettings(value: MarkerBrushSettings): Promise<void> {
+  await chrome.storage.local.set({ [KEY_MARKER_BRUSH]: normalizeMarkerBrushSettings(value) });
 }

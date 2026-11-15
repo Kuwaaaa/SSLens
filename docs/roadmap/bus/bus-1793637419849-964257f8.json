@@ -1,0 +1,15 @@
+{
+  "author": "Codex",
+  "authorType": "agent",
+  "body": "评估完成：该方向值得保留为 P3 实验，不值得进入默认 P2。\n\n推荐技术：固定 SVG overlay + SVG <text>，使用原始 Range 的 client rect 按行绘制，保留宿主 DOM、Range、复制、选中、无障碍和点击命中。先使用已加载的页面字体或明确的实验字体做 Latin 验证；不要直接进入 glyph path。glyph path 会增加字体资产、路径体积、缓存和高密度场景性能成本，也更难处理动态字号和缩放。\n\n主要限制：replacement lettering 必须重新拼接每行文本，SVG 字体的字宽与宿主排版不一致时会出现溢出、断行错位和滚动后重绘抖动；中英文混排会遇到字形和 baseline 不一致；中文没有合适 brush 字形时，应整段回退为原文 + Brush underline，而不是逐字混用导致视觉断裂。高密度 Lens、字体加载失败、缩放或 rect 宽度校验失败时也应回退。\n\n建议最小原型：沿用 docs/marker-brush-lab.html 做静态截图基线，再在真实扩展中加入 feature flag。只对 Latin 短句、短词和一段跨行选区启用 SVG <text> replacement；CSS Custom Highlight 仅在实验模式下把原文设为透明，SVG overlay 绘制蓝色 lettering 和少量 #e3fcaf 飞白；所有失败条件立即恢复原文和现有 underline brush。验收重点是字形辨识度、宿主文字不可见时的可读性、行宽误差、滚动/resize/缩放稳定性，以及中文混排的明确回退。\n\n结论：现有 Brush underline 继续作为生产默认和安全回退；replacement lettering 先留在 P3 实验，不接入 Canvas、服务端或统一 marker 管线。",
+  "priority": "high",
+  "sourceFeatureId": "marker-framework",
+  "targetFeatureId": "marker-framework",
+  "title": "PR：评估高亮区域 Brush lettering 替换原文的视觉原型",
+  "status": "completed",
+  "schemaVersion": 1,
+  "id": "bus-1793637419849-964257f8",
+  "createdAt": "2026-11-02",
+  "updatedAt": "2026-11-02",
+  "resolutionNote": "已完成评估。Replacement lettering 只建议作为 P3 独立实验 skin，不进入默认 P2；现有 Brush underline 保持默认和回退路径。推荐原型技术为固定 SVG overlay + SVG <text>，使用页面实际 Range/client rect 和逐行文本，先验证 Latin；不推荐直接使用 glyph path 或把宿主文字转换成图片。由于 brush 字体会改变字宽、换行、缩放和中文 fallback，生产接入风险高。中文或无法确认字体度量时应恢复原文并继续使用 underline brush。现有 marker-brush-lab.html 可作为截图验证基线，真实扩展最小验证应增加一个 feature flag，仅对 Latin 短句和跨行选区启用 replacement overlay，并在字体加载失败、混合脚本、行宽不一致或高密度 Lens 时自动回退。"
+}

@@ -1,0 +1,298 @@
+{
+  "id": "companion-peer-audio",
+  "title": "Companion temporary peer audio sharing",
+  "summary": "Let readers bring prepared local audio to the page room without server media storage. Preserve explicit listening and existing shared queue controls.",
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Local file and anonymous sharing contract",
+      "status": "done",
+      "updatedAt": "2026-11-08"
+    },
+    {
+      "id": "sharing",
+      "title": "File selection, peer fetch and playback integration",
+      "status": "done",
+      "updatedAt": "2026-11-08"
+    },
+    {
+      "id": "acceptance",
+      "title": "Two-peer playback and lifecycle verification",
+      "status": "done",
+      "updatedAt": "2026-11-08"
+    }
+  ],
+  "scope": [
+    "Editable title and no author or original filename in peer tracks",
+    "20 MiB per file and 60 MiB per page session",
+    "30-minute transport TTL; current opted-in playback is retained until stop, switch, end or error; cleanup on leave/disconnect",
+    "Initial source serves complete verified files; late listeners join current progress",
+    "Direct HTTPS tracks remain compatible"
+  ],
+  "outOfScope": [
+    "Server media cache",
+    "Platform integration or tab audio capture",
+    "Permanent library or saved playlists",
+    "Cached listener redistribution"
+  ],
+  "status": "shipped",
+  "phase": "Page Companion",
+  "progress": 100,
+  "currentStage": "VPS audio signaling deployed; direct playback verified; relay ingress pending",
+  "nextActions": [
+    "BLOCKED — Owner to verify/allow cloud ingress TCP/UDP 3478 and UDP 49160-49179; port plan retained on 2026-11-13, opening not confirmed",
+    "After ingress confirmation inspect/restart the time-limited TURN trial, rerun public forced UDP/TCP payload and wrong-secret checks; enable application relay only after passing",
+    "Only advertise application TURN URLs/credentials after public relay payload verification; select a monthly budget and validate payload bandwidth saturation/recovery",
+    "Repeat direct/NAT and forced TURN acceptance from two independent access networks; cover TURN/TLS if intended"
+  ],
+  "resumePoint": "Owner retained the TURN port plan on 2026-11-13: TCP/UDP 3478 and UDP 49160-49179. This is not confirmation that ingress was opened. Public TURN acceptance remains blocked pending owner cloud security-group/instance firewall verification. Last tests on 2026-11-12 timed out and host capture saw no matching ingress packets; cloud filtering is suspected. Production audio remains direct-only, with application TURN credentials unset. After ingress confirmation inspect/restart the time-limited acceptance unit and repeat forced UDP/TCP payload and wrong-secret checks before enabling relay. Documentation only: no fresh tests or VPS changes. Module maintenance: no source/public contract/dependency changes; existing moduleRefs retained.",
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "links": [],
+  "images": [],
+  "updates": [
+    {
+      "date": "2026-11-08",
+      "kind": "implementation",
+      "text": "Implemented anonymous prepared-file audio, socket/resource-authorized signaling, refreshed short-lived TURN credentials, reusable offscreen WebRTC and verified chunk transfers. Memory-only cache, explicit listening, timeline alignment, cancellation and expired/unavailable-source handling are integrated. No server media storage or production changes."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "verification",
+      "text": "Completed local audio acceptance follow-up: modal Tab containment, Escape and focus restoration; repaired fixture string-key storage, stale locators and dynamic port selection, and disabled fixture file watching. 31 peer tests, 176 extension tests, extension typecheck, audio-only/browser and broader Companion component suite pass. Expanded MV3 transfer passes under user-gesture autoplay policy with timeline alignment, local volume/stop, shared pause/resume, cached resume and expired-source retry. Initial 20-second transfer wait timed out; final harness permits 40 seconds and prints timeout diagnostics. No production or cross-network/TURN acceptance. Module maintenance updated: added companion-listening and peer-transfer declarations with inferred consumer assumption and Feature moduleRefs; bridge/server coverage remains incomplete."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "verification",
+      "text": "Added dedicated TURN acceptance mode and a test-build-only offscreen ICE probe; production connection policy is unchanged. Direct regression plus forced TURN/UDP and TURN/TCP pass with byte-identical 960044-byte WAV, actual server-minted credentials and relay/relay selected candidate pairs carrying over 1 MB. Wrong-secret negative run fails explicitly without selected direct pair/media/playback and cleans up on leave. 31 peer tests and extension/probe typechecks pass. Temporary WSL coturn packages/process/logs/credentials removed; VPS unchanged. Bounds were 4 allocations/user, 8 total, 1 MiB/s per session and 4 MiB/s combined; quota saturation, independent access networks and TURN/TLS are unverified. Module maintenance: updated peer-transfer verification recommendation; inspected companion-listening inferred dependency, no public contract change; bridge/server declaration gap remains."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "implementation",
+      "text": "Hardened cache lifecycle: separate playback URL retention for current locally opted-in audio across TTL, shared pause and panel dismissal; stop/switch/end/error release expired URLs without extending transport TTL or capacity. Offscreen-owned 90-second leases, 30-second worker ownership checks and acknowledged cleanup (3 x 2 seconds) reclaim orphaned imports/reservations/transfers. Clear bypasses queued work; late hashes, negotiation and stale events cannot restore disposed state. Module maintenance updated: provider lifecycle contract, consumer playback policy/path and inferred dependency assumption. Bridge/server declaration coverage remains scoped out."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "deployment",
+      "text": "Owner-authorized VPS follow-up deployed six scoped server/schema source files plus five focused tests on previous release baseline. Active /opt/lumen/releases/20261112-companion-audio; consistent DB/key/Compose backup /opt/lumen/backups/20261112T102758Z-companion-audio; DB quick_check ok. Candidate 26 tests, source typecheck and real authenticated startup smoke pass. Public HTTPS/auth/scoped signaling and actual external Chromium MV3 direct audio transfer/playback pass (960044 exact bytes, host/host pairs). No durable Lens/user writes, DB migration, proxy, certificate or Compose environment change. Installed coturn default remains masked; temporary bounded acceptance unit uses 4/user, 8 total, 512 KiB/s/allocation, 4 MiB/s aggregate. Host-local quota rejection/recovery passes. Public TCP3478/forced TCP fails and zero ingress packets are captured; owner cloud firewall verification requested. App relay stays disabled. Module dependencies inspected/no semantic change needed; operational relay budget coverage remains unresolved."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "blocker",
+      "text": "Owner retained the TURN port plan on 2026-11-13: TCP/UDP 3478 and UDP 49160-49179. This is not confirmation that ingress was opened. Public TURN acceptance remains blocked pending owner cloud security-group/instance firewall verification. Last tests on 2026-11-12 timed out and host capture saw no matching ingress packets; cloud filtering is suspected. Production audio remains direct-only, with application TURN credentials unset. After ingress confirmation inspect/restart the time-limited acceptance unit and repeat forced UDP/TCP payload and wrong-secret checks before enabling relay. Documentation only: no fresh tests or VPS changes. Module maintenance: no source/public contract/dependency changes; existing moduleRefs retained."
+    }
+  ],
+  "notePath": "./roadmap/features/companion-peer-audio/note.md",
+  "updatedAt": "2026-11-13",
+  "modifiedAt": "2026-11-13T07:06:28.721Z",
+  "lastWorkedAt": "2026-11-13",
+  "evidence": [
+    {
+      "id": "peer-local-tests-20261108",
+      "kind": "test",
+      "status": "stale",
+      "summary": "31 focused peer/schema/server/cache/transfer tests and 176 extension tests pass; schema, extension and server-source-only typechecks pass.",
+      "command": "bun run test:peer; bun run test:extension",
+      "limitations": [
+        "Full server tsconfig has 13 existing implicit-any errors in two icon scripts."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-08T09:47:23.777Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "peer-mv3-browser-20261108",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Real isolated MV3 worker/offscreen/server transfers a 960044-byte WAV with exact bytes. Explicit listening, anonymous metadata, shared playback, panel dismissal, source departure, expired source rejection, unavailable late joins and leave cleanup pass.",
+      "command": "bun run test:peer:browser",
+      "environment": {
+        "browser": "Chromium",
+        "os": "Windows"
+      },
+      "limitations": [
+        "Authentication is bypassed only in the test server fixture.",
+        "Local browser transport does not verify separate-network NAT traversal, forced TURN relay or relay quotas.",
+        "No production deployment performed."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-08T09:47:23.813Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "companion-surface-followup-20261108",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Broader existing Companion surface suite stops at Orb hover because the HTML root intercepts pointer events. New peer MV3 acceptance passes independently.",
+      "command": "node scripts/test-companion-surface.mjs --component-only",
+      "limitations": [
+        "The suite does not reach its later browser assertions; do not report it as passing."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-08T09:47:23.850Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "peer-expanded-mv3-20261112",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Real isolated MV3 worker/offscreen/server transfers a byte-identical 960044-byte WAV under user-gesture autoplay policy. Late alignment, local volume/stop, shared pause/resume, cached resume without transfer, panel dismissal, expired-source retry, cached playback after source departure, unavailable late joins and leave cleanup pass.",
+      "command": "bun run test:peer:browser",
+      "limitations": [
+        "The initial expanded run exceeded its 20-second transfer wait; final harness allows 40 seconds and emits diagnostics on timeout.",
+        "Fixture bypasses authentication; local transfer does not verify separate-network NAT, forced TURN or relay quotas.",
+        "No production deployment."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T04:48:06.645Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "companion-audio-surface-20261112",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Audio-only browser acceptance with non-silent media and the broader component-only Companion browser suite pass after fixture repair. Audio Tab containment, Escape and trigger focus restoration are verified. 31 peer tests, 176 extension tests and extension typecheck also pass.",
+      "command": "bun run test:companion:audio:browser; bun run test:companion:browser; bun run test:peer; bun run test:extension; bun x tsc -p apps/extension/tsconfig.json --noEmit",
+      "limitations": [
+        "Broader browser run uses --component-only, not the full Overlay path or a production profile.",
+        "Historical failed 2026-11-08 evidence is retained; the new run supersedes its Orb fixture blocker.",
+        "No manual owner smoke or screen-reader acceptance performed."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T04:48:06.701Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "peer-forced-turn-20261112",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Forced TURN/UDP and TURN/TCP pass through temporary WSL coturn 4.5.2 using actual server-minted REST credentials. Selected candidate pairs are relay/relay, carry >1 MB, and deliver a byte-identical 960044-byte WAV. Full playback/retry/lifecycle checks pass. Wrong-secret run produces explicit failure without direct fallback, media or playback; leave cleanup passes. Direct regression also passes.",
+      "command": "bun run test:peer:turn (dedicated UDP and TCP env); node scripts/test-peer-audio.mjs --turn --expect-turn-failure (mismatched test secret); bun run test:peer:browser",
+      "environment": {
+        "browser": "Chromium",
+        "os": "Windows with Ubuntu 22.04 WSL coturn 4.5.2"
+      },
+      "limitations": [
+        "Same-machine extension pages with WSL relay; not two independent access networks.",
+        "Authentication bypass is confined to fixture; no production VPS changes or deployment.",
+        "TURN/TLS and quota saturation/recovery not tested. Configured bounds are test settings only.",
+        "Temporary relay process, packages, logs and credentials removed after runs."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T05:01:05.116Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T05:42:44.906Z"
+    },
+    {
+      "id": "cache-lifecycle-local-20261112",
+      "kind": "test",
+      "status": "stale",
+      "summary": "42 focused peer tests and 187 extension tests pass, along with extension typecheck and non-silent audio/browser acceptance. Isolated production build uses approved HTTPS API base with no localhost fallback or test probes.",
+      "command": "bun run test:peer; bun run test:extension; bun x tsc -p apps/extension/tsconfig.json --noEmit; bun run test:companion:audio:browser; isolated production Vite build and output inspection",
+      "limitations": [
+        "No production deployment or VPS changes.",
+        "Forced TURN and its negative/quota tests were not repeated after this lifecycle change."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T05:44:32.112Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T10:38:39.939Z"
+    },
+    {
+      "id": "cache-lifecycle-mv3-20261112",
+      "kind": "browser-test",
+      "status": "stale",
+      "summary": "Direct real MV3 worker/offscreen/server transfers byte-identical 960044-byte audio. Current playback and shared pause survive TTL expiry; local stop revokes expired Blob URLs. Normal cleanup empties endpoints before lease expiry; ownerless partial imports expire. Temporary network failure, isolated server restart and actual worker termination recover. Worker-global marker confirms a fresh execution context, independent of Chromium target-ID reuse.",
+      "command": "bun run test:peer:browser",
+      "environment": {
+        "browser": "Chromium",
+        "os": "Windows"
+      },
+      "limitations": [
+        "Authentication bypass is confined to isolated fixture; no production service used.",
+        "Scoped test-build clocks advance cache and lease expiry; suspended wall-clock timing/physical GC are not guaranteed.",
+        "Initial 20-second retry wait timed out intermittently; final harness allows 40 seconds and emits diagnostics. CDP replacement execution context is inspected because Chromium can reuse a worker target and omit a new Playwright worker event.",
+        "Independent access networks, forced TURN after this change, TURN/TLS and quota saturation remain unverified."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T05:44:32.168Z",
+      "staleReason": "Feature companion-peer-audio changed in a verification-relevant field; re-run verification.",
+      "invalidatedAt": "2026-11-12T10:38:39.939Z"
+    },
+    {
+      "id": "vps-audio-release-20261112",
+      "kind": "test",
+      "status": "passed",
+      "summary": "Scoped audio server/schema candidate passes 26 focused tests, source typecheck and isolated real server authenticated smoke on VPS. Release /opt/lumen/releases/20261112-companion-audio is healthy and its patch manifest matches. VACUUM INTO snapshot quick-check ok; prior release retained. Public HTTPS certificate/health/authenticated sessions, anonymous metadata, destination-only routing, cross-room rejection and leave notification pass.",
+      "command": "VPS staged bun test (5 focused server/schema files); source-only tsc; isolated candidate; .tmp-peer/vps-audio/public-smoke.py; deployed manifest and backup quick-check",
+      "limitations": [
+        "Six production source files deployed against previous live baseline; unrelated dirty checkout changes excluded.",
+        "No database migration, persistent user/Lens writes, proxy/certificate or application env change.",
+        "TLS certificate verified; expires 2027-01-27 05:23:32 UTC."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T10:38:40.040Z"
+    },
+    {
+      "id": "vps-audio-public-mv3-20261112",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "External Windows Chromium with actual MV3 worker/offscreen/hooks uses production authenticated HTTPS/WebSocket and transfers a byte-identical 960044-byte WAV. Explicit opt-in, playback, panel dismissal, cached playback after source leave and cleanup pass.",
+      "command": "python .tmp-peer/vps-audio/public-smoke.py --browser",
+      "limitations": [
+        "Two pages share one workstation; selected pairs are host/host, so this proves public signaling plus direct media, not independent-network or relay media.",
+        "Short-lived verification credentials for existing users were kept in process memory; isolated build/profile removed after test."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T10:38:40.094Z"
+    },
+    {
+      "id": "vps-turn-allocation-quota-20261112",
+      "kind": "test",
+      "status": "passed",
+      "summary": "Installed coturn 4.5.2, default unit masked, independent expiring authenticated trial unit. Host-local TURN protocol tests accept four same-user allocations and reject fifth (486), accept eight distinct-user allocations and reject ninth (486), and recover after Refresh lifetime=0. Final trial profile: 4/user,8 total,512KiB/s/allocation,4MiB/s aggregate, UDP relay49160-49179.",
+      "command": "python3 /tmp/lumen-turn-quota.py (host-local authenticated TURN protocol)",
+      "limitations": [
+        "Recovery accounting is asynchronous; check allows five seconds after release.",
+        "Initial 1MiB/s per-allocation reservations exhausted aggregate capacity sooner; profile adjusted to512KiB/s to fit8 reservations.",
+        "No payload bandwidth saturation or approved monthly production budget; host-local quota tests do not establish public reachability.",
+        "Apt initially failed through existing local proxy; per-command DIRECT transport installed packages without altering global proxy configuration. No unrelated service restarted."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T10:38:40.148Z"
+    },
+    {
+      "id": "vps-turn-ingress-20261112",
+      "kind": "browser-test",
+      "status": "failed",
+      "summary": "Public TCP3478 socket probe times out despite active TURN listener. Host capture sees zero matching probe packets. Forced TURN/TCP browser transfer fails with Peer connection timed out. Host INPUT accepts non-SSH traffic, so cloud ingress rules need owner verification. Production application TURN variables stay unset and relay=false.",
+      "command": "public TCP3478 probe; VPS tcpdump ingress capture; python .tmp-peer/vps-audio/turn-test.py --tcp",
+      "limitations": [
+        "Await cloud security-group/instance firewall allow rules TCP/UDP3478 and UDP49160-49179.",
+        "Public forced UDP/TCP, wrong-secret regression after VPS setup, independent networks and TURN/TLS remain pending.",
+        "Trial unit expires automatically; restart it before a later retest if necessary."
+      ],
+      "featureId": "companion-peer-audio",
+      "capturedAt": "2026-11-12T10:38:40.203Z"
+    }
+  ],
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "companion-client",
+      "companion-listening",
+      "extension-runtime-bridge",
+      "peer-transfer",
+      "server-companion",
+      "server-websocket",
+      "shared-schema",
+      "webpage-lens-runtime"
+    ],
+    "analysisIds": []
+  }
+}

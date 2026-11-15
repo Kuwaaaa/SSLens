@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-api-client",
+  "title": "Extension HTTP API client",
+  "lifecycle": "active",
+  "responsibility": "Own extension HTTP request/response adaptation for registration and Lens reads, publishing, anchor updates, reactions, deletion and reports. Endpoint configuration is included; server authorization and runtime messaging are separate providers.",
+  "nonResponsibilities": [
+    "Server authentication or persistence rules",
+    "Chrome runtime messages and room sockets",
+    "UI consent, authoring and local settings"
+  ],
+  "paths": [
+    "apps/extension/src/shared/api.ts",
+    "apps/extension/src/shared/config.ts"
+  ],
+  "contracts": [
+    {
+      "id": "lens-http-client",
+      "promise": "Expose typed asynchronous Lens API operations and stable response/error interpretation.",
+      "invariants": [
+        "Requests pass bearer tokens; single-Lens 404 returns null while non-successful operations reject.",
+        "Publishing uses a 30-second AbortController timeout and reports that the draft is kept; preserving the actual draft is a caller responsibility.",
+        "API_BASE removes trailing slashes and WS_BASE derives ws/wss from http/https. Production build policy is outside this source contract."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/config.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-http-client",
+          "instruction": "Inspect response compatibility against server Lens routes; run bun run test:pdf and bun run test:extension. Browser publishing checks are separate.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "registration-client",
+      "promise": "Redeem an optional invite and handle into an account/token response, surfacing server error text.",
+      "invariants": [
+        "Only nonempty trimmed invite codes are included; the server decides whether an invite is required.",
+        "Returned credentials are not persisted by this client; the settings consumer owns storage."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "registration-client",
+          "instruction": "Inspect handleRedeem and popup signed-in/out behavior; run bun run test:extension and the isolated popup/PDF browser fixture where relevant.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "lens-wire-shapes",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Typed HTTP inputs/results carry shared Lens/anchor/target shapes; changed discriminants or validation can invalidate requests and response interpretation.",
+      "exposesContracts": [
+        "lens-http-client"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-wire-shapes",
+          "instruction": "Run bun run test:schema and bun run test:pdf.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "server-lens-http",
+      "providerModuleId": "server-api",
+      "contractId": "lens-rest",
+      "reason": "The client consumes server endpoint paths, bearer authorization, JSON envelopes, 404 semantics and publishing errors across process boundaries.",
+      "exposesContracts": [
+        "lens-http-client"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        },
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "server-lens-http",
+          "instruction": "Run bun run test:pdf and inspect server Lens route tests; separately exercise actual publish/update/delete/reaction/report flows.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "server-registration",
+      "providerModuleId": "server-api",
+      "contractId": "account-redemption",
+      "reason": "redeem expects userId/handle/token and error responses from the public registration route.",
+      "exposesContracts": [
+        "registration-client"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "server-registration",
+          "instruction": "Inspect registration route and popup signed-in/out acceptance.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

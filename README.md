@@ -46,4 +46,8 @@ bun run mcp:roadmap
   API plan.
 - `docs/PROJECT_OVERVIEW.md` - stable product overview.
 - `docs/ARCHITECTURE.md` - stable technical architecture and rationale.
+- `docs/operations/README.md` - required reading for releases, production maintenance,
+  TLS/WebSocket changes, and incident response.
+- `docs/operations/development-and-operations-standards.md` - active development
+  and operations gates.
 - `docs/Chat.md` - original Chinese conception.

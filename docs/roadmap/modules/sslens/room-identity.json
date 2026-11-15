@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "room-identity",
+  "title": "Shared room identity",
+  "responsibility": "Own pure URL canonicalization, deterministic SHA-256 helpers and separate webpage/PDF room identity namespaces in @lumen/url.",
+  "nonResponsibilities": [
+    "Reading canonical candidates from a DOM",
+    "PDF byte sampling or normalization",
+    "Authorization or access control",
+    "Room subscription and database persistence"
+  ],
+  "paths": [
+    "packages/url/src/index.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "canonical-room-ids",
+      "promise": "Derive stable webpage room IDs from conservatively canonicalized URLs and PDF room IDs from validated document IDs in a separate namespace.",
+      "invariants": [
+        "A supplied document canonical candidate is used only for the same origin or hostname; hashes, known tracking fields and configured site variants are normalized.",
+        "roomIdFor hashes canonical URL bytes; pdfRoomIdFor validates a 64-hex document ID and hashes the pdf-document: prefix with that ID.",
+        "hashBytes produces SHA-256 hex through WebCrypto or the deterministic fallback; identity changes can strand existing room associations and require deliberate compatibility review.",
+        "Room IDs identify content and do not establish permission or privacy."
+      ],
+      "checks": [
+        {
+          "id": "room-identity",
+          "instruction": "Run bun run test:canonicalize and bun run test:pdf; inspect extension canonical candidates, PDF sampled identities and server room mismatch checks together.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "packages/url/src/index.ts"
+        },
+        {
+          "source": "scripts/canonicalize-url.test.ts"
+        },
+        {
+          "source": "apps/server/src/pdf-lens.test.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

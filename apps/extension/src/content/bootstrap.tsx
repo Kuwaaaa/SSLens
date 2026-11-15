@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 import { canonicalizeUrl, canonicalUrlFromDocument, roomIdFor } from "../shared/canonicalize";
-import { getReadingMode, getTheme } from "../shared/storage";
+import { getMarkerStyle, getReadingMode, getTheme } from "../shared/storage";
 import overlayCss from "../styles.css?inline";
 import { installRouteRefreshHooks } from "./route-runtime";
 import { initializeMarkerTheme, setThemeHostElement } from "./theme-host";
@@ -41,8 +41,8 @@ async function renderForCurrentPage(renderOverlay: (props: OverlayProps) => Reac
 export async function bootContentRuntime(renderOverlay: (props: OverlayProps) => ReactNode): Promise<void> {
   if (document.getElementById("lumen-root")) return;
 
-  const [theme, readingMode] = await Promise.all([getTheme(), getReadingMode()]);
-  initializeMarkerTheme(theme);
+  const [theme, markerStyle, readingMode] = await Promise.all([getTheme(), getMarkerStyle(), getReadingMode()]);
+  initializeMarkerTheme(theme, markerStyle);
 
   const host = document.createElement("div");
   host.id = "lumen-root";

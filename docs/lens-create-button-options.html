@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lumen / Create Lens options</title>
+  <style>
+    :root {
+      --ink: #161616;
+      --muted: rgba(23, 23, 23, .58);
+      --blue: #317ea6;
+      --blue-strong: #236886;
+      --blue-soft: #e8f2f6;
+      --blue-line: rgba(49, 126, 166, .25);
+      --blue-line-strong: rgba(49, 126, 166, .55);
+      --coral: #cf6b3c;
+      --coral-soft: #faeee8;
+      --paper: #fbfcfc;
+      --white: #fff;
+      --page: #e9f0f2;
+      --rule: rgba(22, 22, 22, .14);
+      --shadow: 0 18px 42px rgba(22, 55, 70, .14);
+      --ease: cubic-bezier(.4, 0, .2, 1);
+      --font: SuisseIntl, Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(49,126,166,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(rgba(49,126,166,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--page);
+      font: 400 15px/1.5 var(--font);
+      letter-spacing: 0;
+    }
+
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 58px;
+      padding: 0 28px;
+      border-bottom: 1px solid rgba(255,255,255,.65);
+      background: rgba(251,252,252,.92);
+      backdrop-filter: blur(20px);
+    }
+
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand strong { font-size: 17px; font-weight: 500; }
+    .brand span, .eyebrow, .state-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topbar-note { color: var(--muted); font-size: 12px; }
+    main { width: min(1240px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 80px; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 48px; align-items: end; padding-bottom: 54px; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(38px, 6vw, 76px); font-weight: 300; line-height: .98; }
+    .intro-copy { margin: 0; color: var(--muted); font-size: 16px; }
+    .intro-copy strong { color: var(--ink); font-weight: 500; }
+
+    .section { margin-top: 18px; border-top: 1px solid var(--rule); }
+    .section-head { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0 22px; }
+    .section-head h2 { margin: 0; font-size: 23px; font-weight: 400; }
+    .section-head p { max-width: 440px; margin: 1px 0 0; color: var(--muted); font-size: 13px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .option { min-width: 0; border: 1px solid var(--blue-line); background: rgba(255,255,255,.72); }
+    .option-head { display: flex; justify-content: space-between; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--blue-line); }
+    .option h3 { margin: 0; font-size: 16px; font-weight: 500; }
+    .option-index { color: var(--blue); font: 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .option p { min-height: 42px; margin: 0; padding: 0 16px 14px; color: var(--muted); font-size: 12px; }
+
+    .host {
+      position: relative;
+      min-height: 260px;
+      margin: 0 10px 10px;
+      overflow: hidden;
+      border: 1px solid rgba(22,22,22,.12);
+      background: var(--white);
+    }
+    .host::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--blue); opacity: .16; }
+    .host-nav { display: flex; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid rgba(22,22,22,.1); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .11em; }
+    .host-body { padding: 30px 22px 50px; }
+    .host-body h4 { max-width: 330px; margin: 0 0 18px; font-size: 24px; font-weight: 300; line-height: 1.05; }
+    .host-body p { min-height: 0; margin: 0; padding: 0; color: #3a4143; font-size: 13px; line-height: 1.8; }
+    .selection { color: var(--ink); background: rgba(49,126,166,.16); box-shadow: 0 0 0 2px rgba(49,126,166,.08); }
+
+    .selection-demo .create-control { position: absolute; left: 22px; top: 181px; }
+    .create-control { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 5px 10px; border: 1px solid var(--blue-line-strong); border-radius: 4px; background: var(--paper); color: var(--blue-strong); box-shadow: 0 8px 18px rgba(22,55,70,.12); cursor: pointer; font-size: 11px; font-weight: 500; transition: transform 150ms var(--ease), background 150ms var(--ease), box-shadow 150ms var(--ease); }
+    .create-control:hover { background: var(--blue-soft); box-shadow: 0 10px 22px rgba(22,55,70,.16); transform: translateY(-1px); }
+    .bracket-control { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--blue); cursor: pointer; font-size: 11px; }
+    .bracket-control .bracket { font-size: 24px; font-weight: 300; line-height: .5; }
+    .bracket-control .rule { width: 24px; border-top: 1px solid currentColor; transition: width 150ms var(--ease); }
+    .bracket-control:hover .rule { width: 36px; }
+    .capsule-control { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 11px; border: 1px solid transparent; border-radius: 999px; background: var(--blue); color: white; cursor: pointer; box-shadow: 0 7px 15px rgba(49,126,166,.22); font-size: 11px; }
+    .lens-mark { display: inline-grid; place-items: center; width: 16px; height: 13px; border: 1px solid currentColor; color: currentColor; }
+    .lens-mark::after { content: ""; width: 5px; height: 5px; border: 1px solid currentColor; }
+
+    .edge-demo { min-height: 240px; }
+    .edge-demo .host-body { padding-right: 44px; }
+    .edge-control { position: absolute; right: 0; top: 50%; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px 0 9px; border: 1px solid var(--blue-line-strong); border-right: 0; background: var(--paper); color: var(--blue-strong); cursor: pointer; transform: translateY(-50%); transition: padding 150ms var(--ease), background 150ms var(--ease), box-shadow 150ms var(--ease); }
+    .edge-control:hover, .edge-control[aria-expanded="true"] { padding-right: 18px; background: var(--blue-soft); box-shadow: -8px 10px 24px rgba(22,55,70,.12); }
+    .edge-control > span:last-child { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 150ms var(--ease), opacity 150ms var(--ease); }
+    .edge-control:hover > span:last-child, .edge-control:focus-visible > span:last-child, .edge-control[aria-expanded="true"] > span:last-child { max-width: 90px; opacity: 1; }
+    .edge-tab { position: absolute; right: 0; top: 50%; display: grid; place-items: center; width: 22px; height: 88px; border: 1px solid var(--blue-line-strong); border-right: 0; background: var(--paper); color: var(--blue); cursor: pointer; transform: translateY(-50%); transition: width 150ms var(--ease), background 150ms var(--ease); }
+    .edge-tab:hover, .edge-tab:focus-visible { width: 32px; background: var(--blue-soft); }
+    .edge-tab::before { content: "+"; font-size: 18px; font-weight: 300; }
+    .bloom-control { position: absolute; right: 15px; bottom: 16px; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 6px 10px; border: 1px solid var(--blue-line-strong); background: var(--paper); color: var(--blue-strong); cursor: pointer; box-shadow: var(--shadow); font-size: 11px; }
+    .bloom-control .bloom-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 9px -3px 0 rgba(49,126,166,.75), -6px 4px 0 rgba(49,126,166,.5); }
+
+    .states { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .state { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--blue-line); background: rgba(255,255,255,.45); }
+    .state-label { font-size: 9px; }
+    .state > *:last-child { justify-self: start; }
+    .expanded-note { display: none; position: absolute; right: 38px; top: calc(50% + 32px); width: 150px; padding: 10px; border: 1px solid var(--blue-line-strong); background: var(--paper); color: var(--muted); box-shadow: var(--shadow); font-size: 11px; }
+    .edge-demo.is-expanded .expanded-note { display: block; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 42px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 10px; height: 10px; border: 1px solid var(--blue-line-strong); background: var(--blue); }
+    .swatch.coral { border-color: var(--coral); background: var(--coral); }
+    .footer-note { margin-top: 42px; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 860px) {
+      .intro { grid-template-columns: 1fr; gap: 22px; }
+      .section-head { flex-direction: column; gap: 8px; }
+      .grid { grid-template-columns: 1fr; }
+      .states { grid-template-columns: repeat(2, 1fr); }
+      .topbar { padding: 0 16px; }
+      main { width: min(100% - 24px, 620px); padding-top: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>lumen</strong><span>create lens / visual options</span></div>
+    <div class="topbar-note">LinusBio paper direction · review surface</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">design study / 04 nov 2026</div>
+        <h1>Make a place for a Lens without taking the page away.</h1>
+      </div>
+      <p class="intro-copy">Two moments, six treatments. The <strong>selected-text entry</strong> is explicit enough to invite a contribution; the <strong>page-edge entry</strong> stays quiet until the reader asks for it.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / selection entry</div><h2>When a passage is already in focus</h2></div>
+        <p>Hover each control. Tab through the controls to compare the focus ring and the amount of visual weight added to the reading page.</p>
+      </div>
+      <div class="grid">
+        <article class="option">
+          <div class="option-head"><h3>Paper Tag</h3><span class="option-index">A1</span></div>
+          <p>Existing button anatomy, translated into blue hairline paper.</p>
+          <div class="host selection-demo">
+            <div class="host-nav"><span>field notes</span><span>08 / 12</span></div>
+            <div class="host-body"><h4>The useful thing is often the thing we almost passed over.</h4><p>Small observations accumulate beside the main text. <span class="selection">A Lens can sit here without becoming the headline.</span></p></div>
+            <button class="create-control" type="button"><span class="lens-mark" aria-hidden="true"></span>Create Lens</button>
+          </div>
+        </article>
+        <article class="option">
+          <div class="option-head"><h3>Ink Bracket</h3><span class="option-index">A2</span></div>
+          <p>The quietest treatment: a bracket, a line, and an invitation.</p>
+          <div class="host selection-demo">
+            <div class="host-nav"><span>field notes</span><span>08 / 12</span></div>
+            <div class="host-body"><h4>The useful thing is often the thing we almost passed over.</h4><p>Small observations accumulate beside the main text. <span class="selection">A Lens can sit here without becoming the headline.</span></p></div>
+            <button class="bracket-control" type="button"><span class="bracket">[</span><span class="rule"></span><span>Add a Lens</span><span class="bracket">]</span></button>
+          </div>
+        </article>
+        <article class="option is-selected">
+          <div class="option-head"><h3>Selection Capsule</h3><span class="option-index">selected</span></div>
+          <p>A clear invitation for touch and small screens, without extra iconography.</p>
+          <div class="host selection-demo">
+            <div class="host-nav"><span>field notes</span><span>08 / 12</span></div>
+            <div class="host-body"><h4>The useful thing is often the thing we almost passed over.</h4><p>Small observations accumulate beside the main text. <span class="selection">A Lens can sit here without becoming the headline.</span></p></div>
+            <button class="capsule-control" type="button">Add a Lens</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / persistent entry</div><h2>When the page is quiet, keep the invitation quiet too</h2></div>
+        <p>Click the controls to open the lightweight state. The edge treatments are intentionally restrained so the host page remains the artifact.</p>
+      </div>
+      <div class="grid">
+        <article class="option">
+          <div class="option-head"><h3>Quiet Orb</h3><span class="option-index">B1</span></div>
+          <p>Continuity with the existing geometric Lens / orb vocabulary.</p>
+          <div class="host edge-demo">
+            <div class="host-nav"><span>reading page</span><span>quiet mode</span></div>
+            <div class="host-body"><h4>A page can feel inhabited without becoming busy.</h4><p>The marker is present, but it waits for a gesture. That is the whole point of a quiet layer.</p></div>
+            <button class="edge-control" type="button" aria-expanded="false"><span class="lens-mark" aria-hidden="true"></span><span>Create Lens</span></button>
+            <div class="expanded-note">Create a Lens from the current passage, or open the page's Lens shelf.</div>
+          </div>
+        </article>
+        <article class="option">
+          <div class="option-head"><h3>Edge Tab</h3><span class="option-index">B2</span></div>
+          <p>Lowest default footprint; the label only appears on intent.</p>
+          <div class="host edge-demo">
+            <div class="host-nav"><span>reading page</span><span>quiet mode</span></div>
+            <div class="host-body"><h4>A page can feel inhabited without becoming busy.</h4><p>The marker is present, but it waits for a gesture. That is the whole point of a quiet layer.</p></div>
+            <button class="edge-tab" type="button" aria-label="Create Lens"></button>
+            <div class="expanded-note">A slim edge marker can expand into the full Lens menu.</div>
+          </div>
+        </article>
+        <article class="option">
+          <div class="option-head"><h3>Paper Bloom</h3><span class="option-index">B3</span></div>
+          <p>A slightly warmer option for a stronger product signature.</p>
+          <div class="host edge-demo">
+            <div class="host-nav"><span>reading page</span><span>quiet mode</span></div>
+            <div class="host-body"><h4>A page can feel inhabited without becoming busy.</h4><p>The marker is present, but it waits for a gesture. That is the whole point of a quiet layer.</p></div>
+            <button class="bloom-control" type="button" aria-expanded="false"><span class="bloom-dot" aria-hidden="true"></span>open Lens shelf</button>
+            <div class="expanded-note">A warmer bloom can signal that the page already has a social layer.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="legend"><span><i class="swatch"></i> primary blue / structure</span><span><i class="swatch coral"></i> coral / focus and warmth</span><span>radius: 0–4px</span><span>motion: 150ms / reduced-motion aware</span></div>
+    <p class="footer-note">This page is a design review artifact. It does not modify the extension runtime.</p>
+  </main>
+
+  <script>
+    document.querySelectorAll('.edge-control, .edge-tab, .bloom-control').forEach((button) => {
+      button.addEventListener('click', () => {
+        const demo = button.closest('.edge-demo');
+        const expanded = demo.classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(expanded));
+      });
+    });
+  </script>
+</body>
+</html>

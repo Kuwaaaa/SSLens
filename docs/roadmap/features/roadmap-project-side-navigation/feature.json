@@ -1,0 +1,237 @@
+{
+  "id": "roadmap-project-side-navigation",
+  "title": "Roadmap Project Side Navigation",
+  "status": "shipped",
+  "phase": "delivered",
+  "summary": "Keep project switching available after the top navigation scrolls away, with a reserved desktop rail, gradual handoff, focus retention and a compact mobile project chooser.",
+  "categoryId": "ui-interaction",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-overview",
+      "roadmap-projects",
+      "roadmap-transports"
+    ],
+    "analysisIds": []
+  },
+  "why": "Long Roadmap pages require scrolling back to the project navigation. A quiet side navigation should preserve access without shifting cards or appearing abruptly.",
+  "scope": [
+    "Reserved desktop rail and a quiet initial marker",
+    "Fade-in project list when the top navigation leaves with threshold hysteresis",
+    "Shared project switching, active state, full names and paths",
+    "Focus and hover retention, reduced motion and modal suppression",
+    "Compact narrow-screen disclosure and browser acceptance"
+  ],
+  "outOfScope": [
+    "New project persistence or project discovery API",
+    "Rearranging category or Program semantics",
+    "Morphing top navigation into a flying sidebar"
+  ],
+  "stages": [
+    {
+      "id": "navigation",
+      "title": "Project navigation handoff and responsive surface",
+      "status": "done"
+    },
+    {
+      "id": "verification",
+      "title": "Browser acceptance and visual review",
+      "status": "done"
+    }
+  ],
+  "nextActions": [],
+  "resumePoint": "Delivered under roadmap-project-side-navigation. Refresh the Roadmap page to review the reserved desktop rail, scroll handoff and compact mobile chooser. Six Chromium browser suites and both typechecks passed. Human visual acceptance and other browser engines remain unclaimed.",
+  "progress": 100,
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "currentStage": "Top/side project navigation handoff implemented and locally verified",
+  "links": [],
+  "images": [
+    {
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-top-desktop.png",
+      "alt": "Desktop multi-project page with a reserved left rail and quiet initial blue marker",
+      "caption": "The gutter is reserved before the side navigation appears."
+    },
+    {
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-side-desktop.png",
+      "alt": "Actual Roadmap category cards with the vertical project navigation in the reserved left gutter",
+      "caption": "Top navigation has scrolled out; cards retain their horizontal layout."
+    },
+    {
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-side-mobile.png",
+      "alt": "Mobile project chooser showing full names and directories for three registered projects",
+      "caption": "Narrow-screen navigation opens explicitly from the current-project button."
+    }
+  ],
+  "updates": [
+    {
+      "kind": "delivery",
+      "date": "2026-11-12",
+      "text": "Implemented the approved reserved desktop rail and 200ms scroll handoff with threshold hysteresis, inert hidden controls, pointer/focus retention, complete project identities, mobile disclosure and modal suppression. Both surfaces share project selection and stale-response protection. Six Roadmap browser suites and both typechecks pass; actual-project screenshots attached. Dependency maintenance updated roadmap-overview and roadmap-transports with scoped declared navigation/selection contracts, preserving concurrent graph and category declarations. No backend or persistence behavior changed."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "refinement",
+      "text": "Moved the desktop rail with the centered main area's left edge, keeping a fixed 12px gap instead of attaching the rail to the viewport edge. Navigation browser suite passes at 1100/1440/1920/2560px, and actual-project wide screenshot inspected. Dependency maintenance inspected/no declaration change needed: internal positioning only; existing reserved geometry, project switching and responsive behavior are preserved."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "refinement",
+      "text": "Extended the desktop pale rail and fine separator across the full viewport height, retaining centered controls and the 12px content gap. Navigation browser suite and actual-project visual inspection passed. Dependency maintenance inspected/no declaration change needed: internal CSS only; existing navigation, mobile and data contracts are preserved."
+    },
+    {
+      "date": "2026-11-13",
+      "kind": "refinement",
+      "text": "Applied approved reference-based sidebar refinement: 176px width, top-aligned Projects label/list, page-toned background and content-facing separator. Actual registered names fit without truncation. Navigation/multi-project browser checks and desktop/wide visual review passed. Dependency maintenance inspected/no change needed: internal presentation only, no new module, layer or data contract."
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-project-side-navigation/note.md",
+  "updatedAt": "2026-11-13",
+  "modifiedAt": "2026-11-13T07:02:09.370Z",
+  "acceptanceCriteria": [
+    {
+      "id": "stable-handoff",
+      "statement": "Project navigation remains reachable after scrolling without changing desktop card width/position or flickering at the threshold.",
+      "status": "verified",
+      "evidenceIds": [
+        "navigation-browser",
+        "actual-project-visuals"
+      ]
+    },
+    {
+      "id": "accessible-switching",
+      "statement": "Both surfaces select the same project with stale-response protection, keyboard/pointer retention, mobile disclosure and modal suppression.",
+      "status": "verified",
+      "evidenceIds": [
+        "navigation-browser",
+        "browser-regressions"
+      ]
+    },
+    {
+      "id": "compatibility",
+      "statement": "Existing overview/category/Program/module-graph flows and single-project/static layouts remain usable.",
+      "status": "verified",
+      "evidenceIds": [
+        "browser-regressions",
+        "typechecks"
+      ]
+    }
+  ],
+  "lastWorkedAt": "2026-11-13",
+  "evidence": [
+    {
+      "id": "navigation-browser",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Dedicated real Chromium suite passed reserved geometry, normal/reduced motion, threshold hysteresis, full labels/directories, keyboard/pointer retention, switching and delayed-response isolation, Feature/Bus/native-dialog suppression, mobile disclosure/focus, long lists and single/static fallback.",
+      "command": "bun run test:roadmap:navigation:browser",
+      "revision": "sha256:bb95443a6e3534ab28a5894f9c83b95c4caca0e3c6994226f9d5cd2aaef66a94",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1440x1000, 1440x600, 390x844"
+      },
+      "limitations": [
+        "Automated local browser verification; human acceptance and other browser engines are not claimed."
+      ],
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T06:14:07.183Z"
+    },
+    {
+      "id": "browser-regressions",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Existing overview, multi-project, category, module-graph and Program browser suites passed with the combined working-tree shell. Tests explicitly scope duplicate project IDs to the intended navigation surface.",
+      "command": "bun run test:roadmap:browser; bun run test:roadmap:multi:browser; bun run test:roadmap:categories:browser; bun run test:roadmap:graph:browser; bun run test:roadmap:programs:browser",
+      "revision": "sha256:bb95443a6e3534ab28a5894f9c83b95c4caca0e3c6994226f9d5cd2aaef66a94",
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T06:14:07.224Z"
+    },
+    {
+      "id": "typechecks",
+      "kind": "command",
+      "status": "passed",
+      "summary": "Standalone Studio and compatibility entry-point TypeScript checks passed; changed tracked files passed git diff --check.",
+      "command": "bun run typecheck:roadmap:studio; bun run typecheck:roadmap",
+      "revision": "sha256:bb95443a6e3534ab28a5894f9c83b95c4caca0e3c6994226f9d5cd2aaef66a94",
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T06:14:07.261Z"
+    },
+    {
+      "id": "actual-project-visuals",
+      "kind": "agent-review",
+      "status": "passed",
+      "summary": "Read-only inspection of the actual SSLens, FishMan and DrugManager project list at 1440px and 390px passed. The desktop dock stays outside card bounds and narrow layout has no horizontal overflow or page errors. Screenshots attached to the Feature were captured during final verification before completion metadata was written.",
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-side-desktop.png",
+      "revision": "sha256:bb95443a6e3534ab28a5894f9c83b95c4caca0e3c6994226f9d5cd2aaef66a94",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1440x1000 and 390x844"
+      },
+      "limitations": [
+        "Agent visual inspection rather than human acceptance.",
+        "Working-tree source hash covers the listed shell/test files; generated records are excluded."
+      ],
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T06:14:07.299Z"
+    },
+    {
+      "id": "rail-spacing",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Navigation browser suite passed after attaching the rail to the main content's left edge. The gap measures 12px at viewport widths 1100, 1440, 1920 and 2560px; existing handoff geometry and navigation interactions still pass. Actual three-project page visually inspected at 2560px.",
+      "command": "bun run test:roadmap:navigation:browser",
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-side-wide.png",
+      "revision": "sha256:346ccab80b0d36e9584f86788c5af99a770b319e04fae61ae5e4f49cef5af7c8",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1100, 1440, 1920, 2560px"
+      },
+      "limitations": [
+        "Hash covers docs/roadmap.html and scripts/test-roadmap-project-navigation-browser.mjs only; human acceptance is not claimed."
+      ],
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T06:37:50.110Z"
+    },
+    {
+      "id": "rail-full-height",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Navigation browser suite passed with a full-height desktop rail and persistent separator before and after handoff at 1100, 1440, 1920 and 2560px. The content gap remains 12px; existing keyboard, mobile, modal and project-isolation checks pass. Actual three-project screenshot inspected at 2560px.",
+      "command": "bun run test:roadmap:navigation:browser",
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-full-height.png",
+      "revision": "sha256:dfc57200cfa5bef90b9abe95b159773bb7450c3173a36498e082ff5f0e50ad66",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1100, 1440, 1920, 2560px"
+      },
+      "limitations": [
+        "Hash covers docs/roadmap.html and scripts/test-roadmap-project-navigation-browser.mjs only; human acceptance is not claimed."
+      ],
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-12T10:02:29.066Z"
+    },
+    {
+      "id": "rail-readable-top-aligned",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Navigation and multi-project browser suites passed after widening the rail to 176px and aligning the Projects label/list near the top. Full-height geometry, 12px spacing at 1100/1440/1920/2560px, handoff, keyboard/mobile/modal behavior and project isolation pass. Actual registered project names fit without clipping at 1440px; desktop and wide screenshots inspected.",
+      "command": "bun run test:roadmap:navigation:browser; bun run test:roadmap:multi:browser",
+      "src": "./roadmap/features/roadmap-project-side-navigation/assets/project-navigation-refined-desktop.png",
+      "revision": "sha256:f0037c5ff5ae025a63748f40e63e3a503d723159edb8fe5d6b0fe486a43008d8",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1100, 1440, 1920, 2560px; mobile 390px"
+      },
+      "limitations": [
+        "Hash covers the HTML shell and navigation/multi-project browser test sources. Agent visual review; human acceptance and other browser engines are not claimed."
+      ],
+      "featureId": "roadmap-project-side-navigation",
+      "capturedAt": "2026-11-13T07:02:09.304Z"
+    }
+  ]
+}

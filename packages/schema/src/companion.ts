@@ -1,3 +1,4 @@
+import { validPeerFile, type PeerFile } from "./peer";
 ﻿import { validateLensAnchor, type LensAnchor } from "./index";
 
 export const COMPANION_STICKERS = ["wave", "eye", "spark", "question", "bloom", "here"] as const;
@@ -13,13 +14,14 @@ export type CompanionExpression =
   | { kind: "fx"; fx: CompanionFx }
   | { kind: "point"; anchor: LensAnchor };
 export type CompanionExpressionRecord = CompanionExpression & { id: string; userId: string; handle: string; at: number };
-export interface ListeningTrack { id: string; url: string; title: string; handle: string }
+export interface ListeningTrack { id: string; url: string; title: string; handle: string; peer?: PeerFile }
 export interface CompanionListeningState {
   revision: number; current: ListeningTrack | null; queue: ListeningTrack[];
   playing: boolean; position: number; updatedAt: number;
 }
 export type ListeningCommand =
   | { action: "add"; url: string; title: string }
+  | { action: "add-peer"; peer: PeerFile; title: string }
   | { action: "play" | "pause" | "skip"; revision: number };
 export const EMPTY_LISTENING: CompanionListeningState = { revision: 0, current: null, queue: [], playing: false, position: 0, updatedAt: 0 };
 const object = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object" && !Array.isArray(x);
@@ -95,12 +97,13 @@ export function directAudioUrl(input: unknown): string | null {
 }
 export function validateListeningCommand(input: unknown): ListeningCommand | null {
   if (!object(input)) return null;
+  if (input.action === "add-peer") return validPeerFile(input.peer) && typeof input.title === "string" && !!input.title.trim() && input.title.length <= 100 ? { action: "add-peer", peer: {digest:input.peer.digest,size:input.peer.size,mime:input.peer.mime,source:input.peer.source}, title: input.title.trim() } : null;
   if (input.action === "add") { const url = directAudioUrl(input.url); return url && typeof input.title === "string" && input.title.trim().length > 0 && input.title.length <= 100 ? { action: "add", url, title: input.title.trim() } : null; }
   return ["play", "pause", "skip"].includes(String(input.action)) && bounded(input.revision, 0, Number.MAX_SAFE_INTEGER) && Number.isInteger(input.revision) ? { action: input.action as "play" | "pause" | "skip", revision: input.revision } : null;
 }
 export function validateListeningState(input: unknown): CompanionListeningState | null {
   if (!object(input) || !bounded(input.revision, 0, Number.MAX_SAFE_INTEGER) || !bounded(input.position, 0, 86400) || !bounded(input.updatedAt, 0, Number.MAX_SAFE_INTEGER) || typeof input.playing !== "boolean" || !Array.isArray(input.queue) || input.queue.length > 20) return null;
-  const track = (x: unknown): x is ListeningTrack => object(x) && typeof x.id === "string" && typeof x.title === "string" && x.title.length <= 100 && typeof x.handle === "string" && !!directAudioUrl(x.url);
+  const track = (x: unknown): x is ListeningTrack => object(x) && typeof x.id === "string" && typeof x.title === "string" && x.title.length <= 100 && typeof x.handle === "string" && (x.peer ? validPeerFile(x.peer) && x.url === "" && x.handle === "" : !!directAudioUrl(x.url));
   if (input.current !== null && !track(input.current) || !input.queue.every(track)) return null;
   return input as unknown as CompanionListeningState;
 }
@@ -110,3 +113,8 @@ export function listeningPosition(state: CompanionListeningState, serverNow: num
 export function allowsCompanionEffect(policy: EffectsPolicy, kind: "sticker" | "fx" | "point"): boolean {
   return policy === "all" || policy === "stickers" && kind === "sticker";
 }
+/** Omitted visibility preserves the legacy visible join. Invalid values reject the join. */
+export function validateCompanionVisibility(value: unknown): "lurk" | "visible" | null {
+  return value === undefined ? "visible" : value === "lurk" || value === "visible" ? value : null;
+}
+

@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "pdf-reader",
+  "title": "PDF reader and Lens surface",
+  "responsibility": "Own local/public-HTTP PDF opening, bounded byte-range loading, sampled identity, virtual page/text-anchor geometry and PDF Lens session orchestration using shared authoring/cards.",
+  "nonResponsibilities": [
+    "OCR and cross-page text selection",
+    "Server Lens storage/authorization",
+    "Image and region Lens adapters and their contracts; regions.ts remains outside this scoped declaration",
+    "Kept shelf persistence",
+    "PDF.js internals and build asset packaging"
+  ],
+  "paths": [
+    "apps/extension/src/features/pdf/*.tsx",
+    "apps/extension/src/features/pdf/document.ts",
+    "apps/extension/src/features/pdf/ranges.ts",
+    "apps/extension/src/features/pdf/ranges.test.ts",
+    "apps/extension/src/features/pdf/page-window.ts",
+    "apps/extension/src/features/pdf/anchors.ts",
+    "apps/extension/src/features/pdf/anchors.test.ts",
+    "apps/extension/src/features/pdf/surface.ts",
+    "apps/extension/src/features/pdf/authoring.ts",
+    "apps/extension/src/features/pdf/usePdfRoom.ts",
+    "apps/extension/src/features/pdf/local-open.ts",
+    "apps/extension/src/features/pdf/reader.css"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "local-pdf-entry",
+      "promise": "Open a user-selected local File in the extension reader through an ephemeral same-extension handoff that completes before reader activation can dismiss the popup.",
+      "invariants": [
+        "Popup selection/drop accepts one PDF; cancellation leaves the reader unopened.",
+        "A random BroadcastChannel handoff uses ready/received acknowledgement and a 30-second timeout; no persistent file copy or upload is introduced.",
+        "Reader owns the File before tab activation; failed handoffs close the provisional tab and release listeners/channel."
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/PopupPdfOpen.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/local-open.ts"
+        }
+      ]
+    },
+    {
+      "id": "pdf-lens-surface",
+      "promise": "Load local/HTTP PDFs with on-demand pages and single-page text anchors, establish a namespaced sampled identity, and reuse shared Lens authoring/reading behavior.",
+      "invariants": [
+        "Local/range-capable HTTP input uses bounded reads; no-range HTTP explicitly falls back to full download. Identity resolves independently of first-screen PDF rendering.",
+        "Document replacement flushes shared draft/pending publish before dropping the current document; aborted/replaced loads cannot install obsolete documents.",
+        "An unmounted PDF page is pending rather than an orphan; restoration verifies quote/offset evidence against normalized text and viewport geometry is transient.",
+        "PDF room events refresh personalized individual Lens records; session/generation guards prevent stale responses from crossing document/token changes.",
+        "Published metadata includes target identity and quotes; local files, paths and source URLs are not uploaded by this flow."
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/document.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/ranges.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PdfReader.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PdfPages.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/surface.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/usePdfRoom.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pdf-target-shapes",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Document identity and text anchor serialization consume PdfDocumentTarget/LensAnchor shapes; server validation must accept matching target versions and bounds.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/document.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/anchors.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/usePdfRoom.ts"
+        }
+      ]
+    },
+    {
+      "id": "pdf-room-namespace",
+      "providerModuleId": "room-identity",
+      "contractId": "canonical-room-ids",
+      "reason": "document.ts sends its sampled document ID to pdfRoomIdFor; namespace/hash changes can separate existing Lens rooms even when PDF bytes stay unchanged.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/document.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/ranges.ts"
+        }
+      ]
+    },
+    {
+      "id": "pdf-lens-requests",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "lens-api-bridge",
+      "reason": "usePdfRoom performs Lens CRUD/reaction/report and personalized refreshes through shared/api-proxy. The bridge carries PDF target metadata without uploading file contents.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/usePdfRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/api-proxy.ts"
+        }
+      ]
+    },
+    {
+      "id": "pdf-room-events",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "room-ws-bridge",
+      "reason": "usePdfRoom subscribes via useWsBridge and uses open/reconnect to request snapshots and Lens/reaction events for incremental updates.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/usePdfRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/content/ws/useWsBridge.ts"
+        }
+      ]
+    },
+    {
+      "id": "shared-pdf-authoring",
+      "providerModuleId": "lens-authoring",
+      "contractId": "surface-authoring",
+      "reason": "PdfSession renders shared Composer, supplies pdfAuthoringSurface and registers draft flush for replacement; target serialization and publish error handling depend on the shared surface contract.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/PdfSession.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/authoring.ts"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PdfReader.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pdf-reference-lookup",
+      "providerModuleId": "lens-authoring",
+      "contractId": "reference-lookup",
+      "reason": "PdfSession shares cross-room reference lookup and unavailable-state semantics with webpage authoring.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "authoring-regression",
+          "instruction": "Run bun run test:extension and bun run test:authoring:browser for draft flush, publish failure/retry, reference editing and shared webpage/PDF behavior.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/PdfSession.tsx"
+        }
+      ]
+    },
+    {
+      "id": "shared-pdf-card",
+      "providerModuleId": "lens-card-presentation",
+      "contractId": "shared-lens-reading",
+      "reason": "PdfSession supplies transient PDF AnchorGeometry and action callbacks to the same LensCard used on webpages.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/PdfSession.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/surface.ts"
+        }
+      ]
+    },
+    {
+      "id": "pdf-account-settings",
+      "providerModuleId": "extension-preferences",
+      "contractId": "account-preference-storage",
+      "reason": "PdfSession and entry read account, reading mode and skin from shared storage and refresh on chrome.storage changes.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/PdfSession.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/entry.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pdf-locale",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "PDF entry wraps the reader in LocaleProvider; PdfReader and popup entry consume localized file/open/error labels.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "local-pdf-entry",
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "pdf-regression",
+          "instruction": "Run bun run test:pdf and bun run test:pdf:browser for local/HTTP loading, identity, lazy anchor state and shared authoring.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/entry.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PdfReader.tsx"
+        },
+        {
+          "source": "apps/extension/src/features/pdf/PopupPdfOpen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pdf-overlay-tokens",
+      "providerModuleId": "extension-theme",
+      "contractId": "theme-profiles-and-tokens",
+      "reason": "The PDF entry injects the shared overlay stylesheet into a themed ShadowRoot and supplies the stored skin attribute, preserving the shared Composer/card style contract.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "checks": [
+        {
+          "id": "theme-regression",
+          "instruction": "Run bun test apps/extension/src/theme.test.ts apps/extension/src/content/theme-host.test.ts and bun run test:authoring:browser; verify both overlay hosts and live skin changes.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/entry.tsx"
+        },
+        {
+          "source": "apps/extension/src/styles/00-tokens.css"
+        }
+      ]
+    },
+    {
+      "id": "shared-lens-state-functions",
+      "providerModuleId": "webpage-lens-runtime",
+      "contractId": "lens-client-state",
+      "reason": "usePdfRoom imports refsFromBody and reaction reducers from the current webpage lens-model/lens-events files. This is existing cross-surface coupling, not a newly extracted shared layer.",
+      "exposesContracts": [
+        "pdf-lens-surface"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/features/pdf/usePdfRoom.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-room/lens-events.ts"
+        },
+        {
+          "source": "apps/extension/src/content/lens-model.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared-lens-state-functions",
+          "instruction": "Run bun run test:extension and bun run test:pdf.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

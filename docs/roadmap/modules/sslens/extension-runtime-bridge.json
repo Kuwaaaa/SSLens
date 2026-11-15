@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "extension-runtime-bridge",
+  "title": "Extension content/worker runtime bridge",
+  "lifecycle": "active",
+  "responsibility": "Own Chrome runtime Lens API mediation and room WebSocket/peer command bridging between content/PDF clients, the service worker and its peer transport. service-worker.ts also hosts shelf and source-page landing handlers; their domain contracts remain outside this baseline.",
+  "nonResponsibilities": [
+    "Server room membership and resource authorization",
+    "WebRTC/file transfer implementation",
+    "Lens HTTP serialization and database writes",
+    "Companion timeline and local media playback",
+    "Shelf and landing domain behavior"
+  ],
+  "paths": [
+    "apps/extension/src/service-worker.ts",
+    "apps/extension/src/shared/api-proxy.ts",
+    "apps/extension/src/content/ws/useWsBridge.ts",
+    "apps/extension/src/content/ws/ws-events.ts"
+  ],
+  "contracts": [
+    {
+      "id": "lens-api-bridge",
+      "promise": "Forward lumen.api requests through the worker to the HTTP client and return values or explicit errors.",
+      "invariants": [
+        "Content clients use named actions and {ok,value}/{ok:false,error} responses; absent responses reject.",
+        "No media bytes are sent through these Lens API actions; sender authentication at the server remains authoritative."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/shared/api-proxy.ts"
+        },
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-api-bridge",
+          "instruction": "Run bun run test:extension and bun run test:pdf; use isolated MV3 acceptance for cross-context request behavior.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "room-ws-bridge",
+      "promise": "Provide page-scoped socket events, sends and explicit reconnect/teardown across Chrome ports.",
+      "invariants": [
+        "The worker validates 64-hex room IDs and opens a reconnecting WebSocket with lumen-token and lumen.v1 protocols; on open it subscribes and re-joins Companion only if locally active.",
+        "Content useWsBridge retries a disconnected port after one second; disabled/token/room lifecycle cleanup disconnects its port.",
+        "Server messages require a string type envelope at content decoding; this is not full server-event schema validation.",
+        "Socket close/reset and port teardown clear peer state; preserving local silence and discarding page media remain consumers responsibilities."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        },
+        {
+          "source": "apps/extension/src/content/ws/useWsBridge.ts"
+        },
+        {
+          "source": "apps/extension/src/content/ws/ws-events.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "room-ws-bridge",
+          "instruction": "Run bun run test:extension and bun run test:peer:browser for isolated socket/worker restarts and cleanup. This recommendation is not a production connectivity result.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "peer-command-bridge",
+      "promise": "Correlate bounded peer request promises and local event subscriptions over the room port.",
+      "invariants": [
+        "requestPeer rejects without a port, times out after 30 seconds and clears pending requests on port disconnect/unmount.",
+        "The worker responds with the requestId and explicit success/error and mediates WorkerPeerBridge; peer_local events are delivered to peer subscribers.",
+        "The bridge does not independently authorize track resources or guarantee transport connectivity."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/ws/useWsBridge.ts"
+        },
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "peer-command-bridge",
+          "instruction": "Run bun run test:peer:browser for request/response, source readiness, actual worker restart and cleanup.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "lens-http-adapter",
+      "providerModuleId": "extension-api-client",
+      "contractId": "lens-http-client",
+      "reason": "Worker actions delegate to the shared HTTP client and forward its values/errors; public HTTP shape or failure changes affect runtime callers.",
+      "exposesContracts": [
+        "lens-api-bridge"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/api-proxy.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lens-http-adapter",
+          "instruction": "Run bun run test:pdf and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "room-socket-protocol",
+      "providerModuleId": "server-websocket",
+      "contractId": "opt-in-room-events",
+      "reason": "The worker token subprotocol, subscribe/rejoin commands and content events rely on server room and opt-in membership behavior.",
+      "exposesContracts": [
+        "room-ws-bridge"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        },
+        {
+          "source": "apps/extension/src/content/ws/useWsBridge.ts"
+        },
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "room-socket-protocol",
+          "instruction": "Run bun run test:peer and isolated Companion/peer browser acceptance for protocol and reconnect changes.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "worker-peer-endpoint",
+      "providerModuleId": "peer-transfer",
+      "contractId": "bounded-peer-files",
+      "reason": "The worker instantiates WorkerPeerBridge, forwards commands and incoming socket events, and calls reset/dispose on leave/close/disconnect. Consumers depend on its commands, events and acknowledged cleanup.",
+      "exposesContracts": [
+        "peer-command-bridge",
+        "room-ws-bridge"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/service-worker.ts"
+        },
+        {
+          "source": "apps/extension/src/peer/worker.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "worker-peer-endpoint",
+          "instruction": "Run bun run test:peer and bun run test:peer:browser for request and teardown behavior.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

@@ -3,20 +3,18 @@
   "title": "Operator Console",
   "status": "now",
   "phase": "Beta Operations",
-  "progress": 32,
-  "currentStage": "First-pass console implemented",
+  "progress": 60,
+  "currentStage": "Durable activity analytics deployed",
   "summary": "Turn the current server admin/test page into a small operator console for reviewing Lens cards, reports, pages, users, and health without direct database edits.",
   "why": "Before inviting more beta users, operators need a product-shaped moderation and diagnostics surface that preserves lumen's page-bound Lens center and avoids unsafe raw SQLite editing.",
-  "resumePoint": "First-pass Operator Console is implemented with operator-only read endpoints for Lenses, Pages, Users, and Analytics, plus a server-served console shell for Reports, Lenses, Pages, Users, Insights, and Status. Continue by hardening moderation workflow details, adding audit logging, then defining durable analytics events for impressions, opens, dwell, ref clicks, and anchor health.",
+  "resumePoint": "Moderation, diagnostics, lumen art direction, and durable UTC daily server activity are shipped at /lumen/admin. Daze is the operator. Migration 8 is deployed; collection began 2026-10-25T14:08:27.343Z with no historical backfill or client tracking. Local 16 tests (187 expectations), targeted TypeScript and four-width HTTP/browser acceptance pass. Live authenticated HTTPS desktop/mobile checks pass. Release /opt/lumen/releases/20261025220805-activity; DB snapshot /opt/lumen/backups/20261025220805-activity/lumen.db. Next establish evidence retention/access policy and opt-in client telemetry semantics; clustering/Atlas remain deferred.",
   "nextActions": [
-    "Harden report review and Lens delete flows with clearer notes and confirmation states",
-    "Add audit logging for delete, report review, dismiss, revoke, and future cluster review actions",
-    "Define and implement durable analytics event capture for marker seen, card open/close, dwell, ref click, reaction, report, and anchor health",
-    "Define Lens semantic text from body, type, tags, refs, anchor quote, page title, URL/domain, and page context",
-    "Prototype room-level semantic clustering before cross-page clustering",
-    "Cover image-region Lens moderation before this feature ships: author-drawn annotation geometry is user-generated visual content, and the current text-only report and review flow cannot moderate it"
+    "Decide evidence retention and operator access policy before broader beta use",
+    "Define opt-in client impression/open/dwell/ref telemetry semantics and privacy boundaries before collecting it",
+    "Design opt-in anchor health diagnostics before claiming live resolution metrics",
+    "Keep semantic clustering and Atlas deferred until participation and analytics justify them"
   ],
-  "lastWorkedAt": "2026-08-06",
+  "lastWorkedAt": "2026-10-25",
   "scope": [
     "Operator-only web console served by the lumen server",
     "Reports queue with reviewed and dismissed workflow",
@@ -61,9 +59,9 @@
     },
     {
       "id": "analytics-model",
-      "title": "Analytics event and metric model",
-      "status": "planned",
-      "updatedAt": "2026-08-06"
+      "title": "Durable server activity event and metric model",
+      "status": "done",
+      "updatedAt": "2026-10-25"
     },
     {
       "id": "semantic-text",
@@ -104,18 +102,26 @@
     {
       "id": "moderation-workflow",
       "title": "Report and Lens moderation workflow",
-      "status": "now",
-      "updatedAt": "2026-08-06"
+      "status": "done",
+      "updatedAt": "2026-10-24"
     },
     {
       "id": "diagnostics",
       "title": "Page, user, anchor, and status diagnostics",
-      "status": "planned"
+      "status": "done",
+      "updatedAt": "2026-10-25"
     },
     {
       "id": "audit-log",
       "title": "Operator audit log",
-      "status": "planned"
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "client-telemetry",
+      "title": "Opt-in client telemetry semantics and collection",
+      "status": "planned",
+      "updatedAt": "2026-10-25"
     }
   ],
   "updates": [
@@ -148,6 +154,61 @@
       "date": "2026-08-06",
       "kind": "verification",
       "text": "Verified the first-pass implementation with bun run typecheck, bun run test, apps/server TypeScript check, and direct route-handler smoke calls for /api/admin/lenses, /api/admin/pages, /api/admin/users, and /api/admin/analytics. A temporary HTTP server smoke was skipped because the local PowerShell policy blocked the background Start-Process command."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "planning",
+      "text": "User approved moderation hardening before analytics: preserve reports and operator-only evidence after public deletion; expose text/image/PDF context; replace prompt/confirm with contextual notes and retry; persist atomic moderation audit records; verify permissions and restart persistence."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "progress",
+      "text": "Completed contextual report and Lens moderation, full text/image/PDF inspection, retained operator-only deletion snapshots, report preservation, and audit inspection. Migration 6 persists evidence and audit; review/dismiss/reopen/delete/revoke share their transaction with audit insertion. Public deletion behavior and anonymous public identity remain unchanged. Remote source pixels are loaded explicitly and are not archived; historical deletions cannot be recovered."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "verification",
+      "text": "Passed bun run test (including 139 extension tests, 23 roadmap tests, and 9 operator tests/80 assertions), separate image and PDF server regressions, source-only server/shared TypeScript check, and real HTTP/Chromium acceptance for context, vector geometry, escaping, explicit source loading, cancel/retry, mobile layout, deletion, audit, restart persistence, token revocation, and logout. Full typecheck is blocked by 13 existing TS7006 errors in generate-icons.ts and recolor-original-icons.ts. Changes remain local and uncommitted."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "planning",
+      "text": "Adapted registration to the new Iteration form: backfilled the shipped moderation-hardening iteration and registered operator-diagnostics with an independent goal, acceptance criteria, status, and progress. Proceeding with existing-data diagnostics; live anchor health telemetry and retention policy remain separate decisions."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Shipped operator-diagnostics: validated stored anchor kind filters; readable text/image/PDF summaries; report/Lens page and author context; scoped Lens navigation that resets unrelated filters; page title search and recent title/first/latest dates; user signup/revocation and reaction context; accurate page anonymous counts without reaction/report join fan-out. Page and user received-report counts explicitly cover live Lens. Added screenshot metadata and desktop/mobile fixture assets to the updated feature form."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "verification",
+      "text": "Passed 11 operator backend tests / 130 assertions, bun run test (139 extension tests, 23 legacy roadmap tests, schema/anchoring/URL tests included), targeted server/shared TypeScript, and real HTTP/Chromium acceptance. Browser checks cover all three anchor summaries, filters, page/author navigation, reset of stale filters, delayed response ordering, mobile geometry, and moderation/evidence/restart regression. Full typecheck remains blocked by 13 pre-existing icon-script TS7006 errors plus a legacy roadmap test/store type mismatch introduced by ongoing Roadmap Studio iteration/review changes. No unrelated files repaired; local and uncommitted."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Moved feature and iteration progress bars out of overview cards and into the feature workspace. The overview now shows only an active iteration label when one exists; completed iteration history stays available in the detail workspace. Verified operator-console screenshot assets load through the project-scoped Roadmap Studio static route as PNG images."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "verification",
+      "text": "Deployed Operator Console to tencent_a release /opt/lumen/releases/20261025143903 through the existing OpenResty /lumen/ proxy. Console /lumen/admin, APIs /lumen/api/*, WebSocket /lumen/ws, privacy /lumen/privacy. Consistent SQLite and configuration backups retained under /opt/lumen/backups/20261025143903. Migration 7 repairs historical Roadmap migration-ID collisions without deleting Lens or roadmap data. Passed 13 backend tests, targeted server/shared TypeScript, local browser acceptance, production-copy migration/startup, and external HTTPS rendering/prefix/health/unauthenticated access checks. Operator account assignment remains pending owner identification."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "verification",
+      "text": "Owner authorized the existing Daze account as the production operator. Configured LUMEN_OPERATOR_HANDLES=Daze in the VPS Compose environment after backing up .env, recreated the service, and verified lenses/reports/pages/users/audit/status APIs all return 200 using a short-lived token for that account. No credentials were written to repository files."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "verification",
+      "text": "Shipped lumen art direction for the Operator Console following the captured LinusBio reference and approved theme contract. Blue navigation, near-white sheets, light headings, paired Lens mark, fine rules, unified 8px panels/4px controls, responsive account/nav/table layouts, labels, keyboard focus and reduced motion. Existing HTTP/browser acceptance passes plus all seven views at 390/768/1024/1440px. Published static HTML without restart, matching local/remote SHA-256; previous HTML backed up in /opt/lumen/backups/20261025145542-console-style. Authenticated external Chromium checks as Daze passed every view/API at desktop/mobile widths with no JS errors. Refreshed fixture screenshots."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "shipped",
+      "text": "Deployed durable activity analytics: migration 8, transactionally persisted UTC daily creation/reaction add-remove/report/deletion counts, coverage start, no backfill, inventory separation, corrected page rollups, and privacy disclosure. 16 tests/187 expectations, targeted TypeScript, four-width Chromium and authenticated live HTTPS pass. Evidence retention and opt-in client telemetry remain explicit follow-ups."
     }
   ],
   "links": [
@@ -168,6 +229,102 @@
       "href": "./technical/operator-console-insights-design.zh.md"
     }
   ],
-  "updatedAt": "2026-08-06",
-  "order": 3
+  "updatedAt": "2026-10-25",
+  "order": 3,
+  "iterations": [
+    {
+      "id": "moderation-hardening",
+      "title": "Moderation hardening",
+      "status": "shipped",
+      "progress": 100,
+      "goal": "Preserve moderation evidence and make report decisions contextual and auditable.",
+      "acceptanceCriteria": [
+        "Deleted public Lens retain operator-only snapshots and reports.",
+        "Text, image, and PDF context remain inspectable.",
+        "Review, dismiss, reopen, delete, and revoke record audit events atomically.",
+        "Backend and real browser acceptance cover permissions, retry, and restart persistence."
+      ],
+      "createdAt": "2026-10-24",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "operator-diagnostics",
+      "title": "Page, user, and stored anchor diagnostics",
+      "status": "shipped",
+      "progress": 100,
+      "goal": "Help operators trace a Lens to its page and author and inspect stored anchor context with accurate counts.",
+      "acceptanceCriteria": [
+        "Operators can filter live Lens by stored anchor kind and inspect a readable diagnostic summary.",
+        "Report and Lens inspection can navigate to the exact page and author without stale search filters.",
+        "Page anonymous counts remain accurate with multiple reactions and reports.",
+        "Page and user context expose useful existing metadata without claiming live anchor health.",
+        "Backend and browser regressions verify filtering, counts, navigation, and operator permissions."
+      ],
+      "createdAt": "2026-10-25",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "lumen-art-direction",
+      "title": "Align console with lumen art direction",
+      "status": "shipped",
+      "progress": 100,
+      "goal": "Apply the approved LinusBio-derived lumen visual system to the deployed Operator Console while preserving moderation and diagnostics behavior.",
+      "acceptanceCriteria": [
+        "Use lumen blue, near-white sheets, hairline rules, light headings, 8px panels and 4px controls.",
+        "Keep keyboard focus, reduced motion, dense tables and mobile navigation accessible.",
+        "Pass existing HTTP/browser moderation acceptance and inspect desktop/mobile screenshots.",
+        "Publish the verified static console with a backup and update roadmap evidence."
+      ],
+      "createdAt": "2026-10-25",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "durable-activity",
+      "title": "Durable server activity analytics",
+      "status": "shipped",
+      "progress": 100,
+      "goal": "Distinguish live inventory from durable UTC daily action counts without client tracking or identifying event payloads.",
+      "acceptanceCriteria": [
+        "Persist successful creation, reaction add/remove, report and deletion counters atomically with writes.",
+        "Expose UTC calendar window, coverage start and zero-filled daily counts without backfilling inferred history.",
+        "Keep counts after Lens deletion and restart; fix page aggregation fan-out and reject invalid windows.",
+        "Render activity history with existing lumen styling and verify backend/browser acceptance."
+      ],
+      "createdAt": "2026-10-25",
+      "updatedAt": "2026-10-25"
+    }
+  ],
+  "ownership": {
+    "paths": [
+      "apps/server/public/index.html",
+      "apps/server/src/operator-audit.ts",
+      "apps/server/src/operator-console.test.ts",
+      "scripts/test-operator-console.mjs"
+    ],
+    "contracts": [
+      "operator-read-models"
+    ]
+  },
+  "images": [
+    {
+      "src": "./roadmap/features/operator-console/assets/report-context-desktop.png",
+      "alt": "Lumen blue navigation and near-white report inspection surface on desktop",
+      "caption": "Current art direction; isolated Chromium fixture, no production data."
+    },
+    {
+      "src": "./roadmap/features/operator-console/assets/report-context-mobile.png",
+      "alt": "Mobile report inspection with horizontal navigation and compact signed-in account area",
+      "caption": "390px viewport; evidence and actions remain readable inside the page."
+    },
+    {
+      "src": "./roadmap/features/operator-console/assets/insights-desktop.png",
+      "alt": "Desktop Insights separating current inventory and durable UTC daily action counts",
+      "caption": "Isolated fixture; no production data. Server activity persists after deletion."
+    },
+    {
+      "src": "./roadmap/features/operator-console/assets/insights-mobile.png",
+      "alt": "Mobile Insights showing activity coverage and internally scrolling daily counts",
+      "caption": "390px viewport; uncollected client telemetry remains explicitly labeled."
+    }
+  ]
 }

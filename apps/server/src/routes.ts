@@ -1,11 +1,14 @@
 import type { Server } from "bun";
 import {
   REACTION_KINDS,
+  anchorMatchesTarget,
   validateCreateLensInput,
   validateLensAnchor,
   type ReactionKind,
 } from "@lumen/schema";
 import { db } from "./db.ts";
+import { recordOperatorAction, listOperatorActions } from "./operator-audit.ts";
+import { recordActivity, readActivity, ACTIVITY_KINDS } from "./operator-analytics.ts";
 import { ulid } from "./ulid.ts";
 import { revokeTokensForUser, signToken, type TokenPayload } from "./auth.ts";
 import { pdfRoomIdFor, roomIdFor } from "@lumen/url";
@@ -326,6 +329,9 @@ function rowToAdminLens(row: AdminLensRow) {
     tags: parseJsonArray(row.tags),
     refs: parseJsonArray(row.refs),
     anchor: parseJsonObject(row.anchor),
+    pageTitle: row.page_title,
+    target: row.target ? JSON.parse(row.target) : undefined,
+    imageAnnotation: row.image_annotation ? JSON.parse(row.image_annotation) : undefined,
     body: row.body,
     anonymous: row.anonymous === 1,
     author: { id: row.author_id, handle: row.handle, githubLogin: row.github_login },
@@ -336,6 +342,28 @@ function rowToAdminLens(row: AdminLensRow) {
     reportCount: row.report_count,
     openReportCount: row.open_report_count,
   };
+}
+
+// Batch report context so a full queue does not perform one query per Lens.
+function loadAdminLenses(ids: string[]): Map<string, AdminLensRow> {
+  if (!ids.length) return new Map();
+  const rows = db.query<AdminLensRow, string[]>(`
+    SELECT l.*, u.handle, u.github_login,
+      (SELECT COUNT(*) FROM reactions WHERE lens_id = l.id) AS reaction_count,
+      (SELECT COUNT(*) FROM reports WHERE lens_id = l.id) AS report_count,
+      (SELECT COUNT(*) FROM reports WHERE lens_id = l.id AND status = 'open') AS open_report_count
+    FROM lenses l JOIN users u ON u.id = l.author_id
+    WHERE l.id IN (${ids.map(() => "?").join(",")})
+  `).all(...ids);
+  return new Map(rows.map(row => [row.id, row]));
+}
+
+export function handleAdminGetLens(lensId: string, user: TokenPayload): Response {
+  if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
+  const row = loadAdminLenses([lensId]).get(lensId);
+  if (row) return json({ lens: rowToAdminLens(row) });
+  const evidence = db.query<{ snapshot: string }, [string]>("SELECT snapshot FROM deleted_lens_evidence WHERE lens_id = ?").get(lensId);
+  return evidence ? json({ lens: JSON.parse(evidence.snapshot) }) : json({ error: "lens not found" }, 404);
 }
 
 export function handleAdminListLenses(req: Request, user: TokenPayload): Response {
@@ -371,6 +399,15 @@ export function handleAdminListLenses(req: Request, user: TokenPayload): Respons
     params.push(type);
   }
 
+  const anchorKind = url.searchParams.get("anchorKind")?.trim();
+  if (anchorKind) {
+    if (!["text", "image-annotation", "pdf-document", "region"].includes(anchorKind)) {
+      return json({ error: "invalid anchor kind" }, 400);
+    }
+    where.push("COALESCE(json_extract(l.anchor, '$.kind'), 'text') = ?");
+    params.push(anchorKind);
+  }
+
   const reported = url.searchParams.get("reported");
   if (reported === "1" || reported === "true") {
     where.push("EXISTS (SELECT 1 FROM reports r WHERE r.lens_id = l.id)");
@@ -382,14 +419,11 @@ export function handleAdminListLenses(req: Request, user: TokenPayload): Respons
       l.*,
       u.handle,
       u.github_login,
-      COUNT(DISTINCT reactions.user_id || ':' || reactions.kind) AS reaction_count,
-      COUNT(DISTINCT reports.id) AS report_count,
-      COUNT(DISTINCT open_reports.id) AS open_report_count
+      (SELECT COUNT(*) FROM reactions WHERE lens_id = l.id) AS reaction_count,
+      (SELECT COUNT(*) FROM reports WHERE lens_id = l.id) AS report_count,
+      (SELECT COUNT(*) FROM reports WHERE lens_id = l.id AND status = 'open') AS open_report_count
     FROM lenses l
     JOIN users u ON u.id = l.author_id
-    LEFT JOIN reactions ON reactions.lens_id = l.id
-    LEFT JOIN reports ON reports.lens_id = l.id
-    LEFT JOIN reports open_reports ON open_reports.lens_id = l.id AND open_reports.status = 'open'
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     GROUP BY l.id
     ORDER BY l.created_at DESC
@@ -402,6 +436,7 @@ export function handleAdminListLenses(req: Request, user: TokenPayload): Respons
 interface AdminPageRow {
   room_id: string;
   url: string;
+  page_title: string | null;
   lens_count: number;
   author_count: number;
   anonymous_count: number;
@@ -416,6 +451,7 @@ function rowToAdminPage(row: AdminPageRow) {
   return {
     roomId: row.room_id,
     url: row.url,
+    pageTitle: row.page_title,
     lensCount: row.lens_count,
     authorCount: row.author_count,
     anonymousCount: row.anonymous_count,
@@ -437,8 +473,11 @@ export function handleAdminListPages(req: Request, user: TokenPayload): Response
 
   const q = url.searchParams.get("q")?.trim();
   if (q) {
-    where.push("(l.url LIKE ? OR l.room_id = ?)");
-    params.push(likeTerm(q), q);
+    where.push(`(l.room_id = ? OR EXISTS (
+      SELECT 1 FROM lenses matched WHERE matched.room_id = l.room_id
+        AND (matched.url LIKE ? OR matched.page_title LIKE ?)
+    ))`);
+    params.push(q, likeTerm(q), likeTerm(q));
   }
 
   params.push(limit);
@@ -446,18 +485,20 @@ export function handleAdminListPages(req: Request, user: TokenPayload): Response
     SELECT
       l.room_id,
       MIN(l.url) AS url,
+      (SELECT title.page_title FROM lenses title WHERE title.room_id = l.room_id
+        AND title.page_title IS NOT NULL AND title.page_title != '' ORDER BY title.created_at DESC, title.id DESC LIMIT 1) AS page_title,
       COUNT(DISTINCT l.id) AS lens_count,
       COUNT(DISTINCT l.author_id) AS author_count,
       SUM(CASE WHEN l.anonymous = 1 THEN 1 ELSE 0 END) AS anonymous_count,
-      COUNT(DISTINCT reactions.lens_id || ':' || reactions.user_id || ':' || reactions.kind) AS reaction_count,
-      COUNT(DISTINCT reports.id) AS report_count,
-      COUNT(DISTINCT open_reports.id) AS open_report_count,
+      (SELECT COUNT(*) FROM reactions r JOIN lenses context ON context.id = r.lens_id
+        WHERE context.room_id = l.room_id) AS reaction_count,
+      (SELECT COUNT(*) FROM reports r JOIN lenses context ON context.id = r.lens_id
+        WHERE context.room_id = l.room_id) AS report_count,
+      (SELECT COUNT(*) FROM reports r JOIN lenses context ON context.id = r.lens_id
+        WHERE context.room_id = l.room_id AND r.status = 'open') AS open_report_count,
       MIN(l.created_at) AS first_lens_at,
       MAX(l.created_at) AS last_lens_at
     FROM lenses l
-    LEFT JOIN reactions ON reactions.lens_id = l.id
-    LEFT JOIN reports ON reports.lens_id = l.id
-    LEFT JOIN reports open_reports ON open_reports.lens_id = l.id AND open_reports.status = 'open'
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     GROUP BY l.room_id
     ORDER BY last_lens_at DESC
@@ -551,8 +592,10 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
   if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
 
   const url = new URL(req.url);
-  const days = Math.max(1, Math.min(Number(url.searchParams.get("days") ?? 30), 365));
-  const since = Date.now() - days * 24 * 60 * 60 * 1000;
+  const days = Number(url.searchParams.get("days") ?? 30);
+  if (!Number.isInteger(days) || days < 1 || days > 365) return json({ error: "days must be an integer from 1 to 365" }, 400);
+  const activity = readActivity(days);
+  const since = activity.since;
 
   const lensTypeRows = db.query<{ type: string; count: number }, [number]>(`
     SELECT type, COUNT(*) AS count
@@ -577,22 +620,25 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
     ORDER BY status ASC
   `).all();
 
+  // Aggregate each child relation separately to avoid multiplying Lens counts.
   const topPages = db.query<AdminPageRow, [number]>(`
-    SELECT
-      l.room_id,
-      MIN(l.url) AS url,
-      COUNT(DISTINCT l.id) AS lens_count,
-      COUNT(DISTINCT l.author_id) AS author_count,
-      SUM(CASE WHEN l.anonymous = 1 THEN 1 ELSE 0 END) AS anonymous_count,
-      COUNT(DISTINCT reactions.lens_id || ':' || reactions.user_id || ':' || reactions.kind) AS reaction_count,
-      COUNT(DISTINCT reports.id) AS report_count,
-      COUNT(DISTINCT open_reports.id) AS open_report_count,
-      MIN(l.created_at) AS first_lens_at,
-      MAX(l.created_at) AS last_lens_at
+    WITH reaction_counts AS (
+      SELECT lens_id, COUNT(*) AS count FROM reactions GROUP BY lens_id
+    ), report_counts AS (
+      SELECT lens_id, COUNT(*) AS count,
+        SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_count
+      FROM reports GROUP BY lens_id
+    )
+    SELECT l.room_id, MIN(l.url) AS url,
+      COUNT(*) AS lens_count, COUNT(DISTINCT l.author_id) AS author_count,
+      SUM(l.anonymous) AS anonymous_count,
+      SUM(COALESCE(reactions.count, 0)) AS reaction_count,
+      SUM(COALESCE(reports.count, 0)) AS report_count,
+      SUM(COALESCE(reports.open_count, 0)) AS open_report_count,
+      MIN(l.created_at) AS first_lens_at, MAX(l.created_at) AS last_lens_at
     FROM lenses l
-    LEFT JOIN reactions ON reactions.lens_id = l.id
-    LEFT JOIN reports ON reports.lens_id = l.id
-    LEFT JOIN reports open_reports ON open_reports.lens_id = l.id AND open_reports.status = 'open'
+    LEFT JOIN reaction_counts reactions ON reactions.lens_id = l.id
+    LEFT JOIN report_counts reports ON reports.lens_id = l.id
     WHERE l.created_at >= ?
     GROUP BY l.room_id
     ORDER BY lens_count DESC, last_lens_at DESC
@@ -601,6 +647,7 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
 
   return json({
     windowDays: days,
+    activity,
     totals: {
       lenses: countRows("SELECT COUNT(*) AS count FROM lenses"),
       users: countRows("SELECT COUNT(*) AS count FROM users"),
@@ -615,7 +662,7 @@ export function handleAdminAnalytics(req: Request, user: TokenPayload): Response
     reportStatuses: reportStatusRows,
     topPages: topPages.map(rowToAdminPage),
     eventModel: {
-      implemented: ["lens_created", "lens_reacted", "lens_reported", "lens_deleted"],
+      implemented: ACTIVITY_KINDS,
       planned: [
         "lens_marker_seen",
         "lens_card_opened",
@@ -658,22 +705,25 @@ export async function handleCreateLens(
 
   const id = ulid();
   const now = Date.now();
-  insertLens.run(
-    id,
-    body.roomId,
-    body.url ?? "",
-    body.pageTitle ?? null,
-    user.sub,
-    body.anonymous ? 1 : 0,
-    body.type,
-    JSON.stringify(body.tags ?? []),
-    body.body,
-    JSON.stringify(body.refs ?? []),
-    JSON.stringify(body.anchor),
-    now,
-    body.target ? JSON.stringify(body.target) : null,
-    body.imageAnnotation ? JSON.stringify(body.imageAnnotation) : null,
-  );
+  db.transaction(() => {
+    insertLens.run(
+      id,
+      body.roomId,
+      body.url ?? "",
+      body.pageTitle ?? null,
+      user.sub,
+      body.anonymous ? 1 : 0,
+      body.type,
+      JSON.stringify(body.tags ?? []),
+      body.body,
+      JSON.stringify(body.refs ?? []),
+      JSON.stringify(body.anchor),
+      now,
+      body.target ? JSON.stringify(body.target) : null,
+      body.imageAnnotation ? JSON.stringify(body.imageAnnotation) : null,
+    );
+    recordActivity("lens_created", now);
+  })();
 
   const row = fetchLensById.get(id);
   if (!row) return json({ error: "internal" }, 500);
@@ -705,7 +755,7 @@ export async function handleUpdateLensAnchor(
   if (!canEditLensAnchor(row, user.sub)) return json({ error: "forbidden" }, 403);
   if (row.image_annotation || anchor.kind === "image-annotation") return json({ error: "published image annotations are immutable" }, 400);
   const target = row.target ? JSON.parse(row.target) : null;
-  if (target ? anchor.kind !== "pdf-document" || !anchor.pdf || anchor.pdf.pageIndex >= target.pageCount : anchor.kind !== undefined) {
+  if (!anchorMatchesTarget(anchor, target ?? undefined)) {
     return json({ error: "anchor does not match target" }, 400);
   }
 
@@ -726,8 +776,8 @@ const deleteLensReactions = db.query<unknown, [string]>(
   "DELETE FROM reactions WHERE lens_id = ?",
 );
 
-const deleteLensReports = db.query<unknown, [string]>(
-  "DELETE FROM reports WHERE lens_id = ?",
+const archiveLensEvidence = db.query<unknown, [string, string, string, number]>(
+  "INSERT INTO deleted_lens_evidence (lens_id, snapshot, deleted_by, deleted_at) VALUES (?, ?, ?, ?)",
 );
 
 const deleteLensById = db.query<unknown, [string]>(
@@ -738,16 +788,21 @@ export async function handleDeleteLens(
   user: TokenPayload,
   server: Server<unknown>,
   lensId: string,
+  note: string | null = null,
 ): Promise<Response> {
   if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
 
-  const row = fetchLensById.get(lensId);
+  const row = loadAdminLenses([lensId]).get(lensId);
   if (!row) return json({ error: "lens not found" }, 404);
 
   db.transaction(() => {
+    const deletedAt = Date.now();
+    const evidence = { ...rowToAdminLens(row), deletedAt, deletedBy: user.sub };
+    archiveLensEvidence.run(lensId, JSON.stringify(evidence), user.sub, deletedAt);
+    recordOperatorAction(user.sub, "lens.delete", lensId, note, { roomId: row.room_id });
     deleteLensReactions.run(lensId);
-    deleteLensReports.run(lensId);
     deleteLensById.run(lensId);
+    recordActivity("lens_deleted", deletedAt);
   })();
 
   server.publish(row.room_id, JSON.stringify({ type: "lens_deleted", lensId }));
@@ -793,11 +848,15 @@ export async function handleToggleReaction(
 
   const existing = findReaction.get(body.lensId, user.sub, body.kind);
   const selected = !existing;
-  if (existing) {
-    deleteReaction.run(body.lensId, user.sub, body.kind);
-  } else {
-    insertReaction.run(body.lensId, user.sub, body.kind, Date.now());
-  }
+  db.transaction(() => {
+    if (existing) {
+      deleteReaction.run(body.lensId!, user.sub, body.kind!);
+      recordActivity("reaction_removed");
+    } else {
+      insertReaction.run(body.lensId!, user.sub, body.kind!, Date.now());
+      recordActivity("reaction_added");
+    }
+  })();
 
   const reactions = reactionsForLens(body.lensId);
   const myReactions = myReactionsForLens(body.lensId, user.sub);
@@ -824,106 +883,28 @@ const insertReport = db.query<unknown, [string, string, string, string, number]>
 type ReportStatus = "open" | "reviewed" | "dismissed";
 
 interface ReportRow {
-  id: string;
-  lens_id: string;
-  reporter_id: string;
-  reporter_handle: string;
-  reason: string;
-  status: ReportStatus;
-  created_at: number;
-  reviewed_by: string | null;
-  reviewed_at: number | null;
-  review_note: string | null;
-  lens_body: string;
-  lens_type: string;
-  lens_url: string;
-  lens_room_id: string;
-  lens_author_id: string;
-  lens_author_handle: string;
+  id: string; lens_id: string; reporter_id: string; reporter_handle: string;
+  reason: string; status: ReportStatus; created_at: number;
+  reviewed_by: string | null; reviewed_at: number | null; review_note: string | null;
+  snapshot: string | null;
 }
 
 const REPORT_STATUSES = new Set<ReportStatus>(["open", "reviewed", "dismissed"]);
-
-const listReportsByStatus = db.query<ReportRow, [string]>(`
-  SELECT
-    r.id,
-    r.lens_id,
-    r.reporter_id,
-    reporter.handle AS reporter_handle,
-    r.reason,
-    r.status,
-    r.created_at,
-    r.reviewed_by,
-    r.reviewed_at,
-    r.review_note,
-    l.body AS lens_body,
-    l.type AS lens_type,
-    l.url AS lens_url,
-    l.room_id AS lens_room_id,
-    l.author_id AS lens_author_id,
-    author.handle AS lens_author_handle
-  FROM reports r
-  JOIN lenses l ON l.id = r.lens_id
-  JOIN users reporter ON reporter.id = r.reporter_id
-  JOIN users author ON author.id = l.author_id
-  WHERE r.status = ?
-  ORDER BY r.created_at ASC
-  LIMIT 200
-`);
-
-const listReportsAll = db.query<ReportRow, []>(`
-  SELECT
-    r.id,
-    r.lens_id,
-    r.reporter_id,
-    reporter.handle AS reporter_handle,
-    r.reason,
-    r.status,
-    r.created_at,
-    r.reviewed_by,
-    r.reviewed_at,
-    r.review_note,
-    l.body AS lens_body,
-    l.type AS lens_type,
-    l.url AS lens_url,
-    l.room_id AS lens_room_id,
-    l.author_id AS lens_author_id,
-    author.handle AS lens_author_handle
-  FROM reports r
-  JOIN lenses l ON l.id = r.lens_id
-  JOIN users reporter ON reporter.id = r.reporter_id
-  JOIN users author ON author.id = l.author_id
-  ORDER BY r.created_at DESC
-  LIMIT 200
-`);
-
-const findReportById = db.query<{ id: string }, [string]>(
-  "SELECT id FROM reports WHERE id = ?",
+const findReportById = db.query<{ id: string; lens_id: string; status: ReportStatus; review_note: string | null }, [string]>(
+  "SELECT id, lens_id, status, review_note FROM reports WHERE id = ?",
 );
-
 const updateReportReview = db.query<unknown, [ReportStatus, string, number, string | null, string]>(
   "UPDATE reports SET status = ?, reviewed_by = ?, reviewed_at = ?, review_note = ? WHERE id = ?",
 );
 
-function rowToReport(row: ReportRow) {
+function rowToReport(row: ReportRow, live: AdminLensRow | undefined) {
+  const lens = live ? rowToAdminLens(live)
+    : row.snapshot ? JSON.parse(row.snapshot)
+    : { id: row.lens_id, body: "Unavailable Lens", author: {}, unavailable: true };
   return {
-    id: row.id,
-    lensId: row.lens_id,
-    reason: row.reason,
-    status: row.status,
-    createdAt: row.created_at,
-    reviewedBy: row.reviewed_by,
-    reviewedAt: row.reviewed_at,
-    reviewNote: row.review_note,
-    reporter: { id: row.reporter_id, handle: row.reporter_handle },
-    lens: {
-      id: row.lens_id,
-      type: row.lens_type,
-      body: row.lens_body,
-      url: row.lens_url,
-      roomId: row.lens_room_id,
-      author: { id: row.lens_author_id, handle: row.lens_author_handle },
-    },
+    id: row.id, lensId: row.lens_id, reason: row.reason, status: row.status,
+    createdAt: row.created_at, reviewedBy: row.reviewed_by, reviewedAt: row.reviewed_at,
+    reviewNote: row.review_note, reporter: { id: row.reporter_id, handle: row.reporter_handle }, lens,
   };
 }
 
@@ -937,12 +918,32 @@ export async function handleCreateReport(req: Request, user: TokenPayload): Prom
   const reason = (body.reason ?? "user_report").trim().slice(0, 120) || "user_report";
   const id = ulid();
   const now = Date.now();
-  insertReport.run(id, body.lensId, user.sub, reason, now);
+  db.transaction(() => {
+    insertReport.run(id, body.lensId!, user.sub, reason, now);
+    recordActivity("lens_reported", now);
+  })();
 
   return json({ reportId: id, lensId: body.lensId }, 201);
 }
 
 // --- GET/PATCH /api/admin/reports ------------------------------------------
+
+function queryReports(status: string | null) {
+  const rows = db.query<ReportRow, string[]>(`
+    SELECT r.*, reporter.handle AS reporter_handle, e.snapshot
+    FROM reports r LEFT JOIN users reporter ON reporter.id = r.reporter_id
+    LEFT JOIN deleted_lens_evidence e ON e.lens_id = r.lens_id
+    ${status ? "WHERE r.status = ?" : ""}
+    ORDER BY r.created_at ${status === "open" ? "ASC" : "DESC"}, r.id LIMIT 200
+  `).all(...(status ? [status] : []));
+  const lenses = loadAdminLenses([...new Set(rows.map(row => row.lens_id))]);
+  return rows.map(row => rowToReport(row, lenses.get(row.lens_id)));
+}
+
+export function handleAdminAudit(req: Request, user: TokenPayload): Response {
+  if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
+  return json({ actions: listOperatorActions(boundedLimit(new URL(req.url), 100, 200)) });
+}
 
 export function handleListReports(req: Request, user: TokenPayload): Response {
   if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
@@ -950,11 +951,11 @@ export function handleListReports(req: Request, user: TokenPayload): Response {
   const url = new URL(req.url);
   const status = url.searchParams.get("status") ?? "open";
   if (status === "all") {
-    return json({ reports: listReportsAll.all().map(rowToReport) });
+    return json({ reports: queryReports(null) });
   }
   if (!REPORT_STATUSES.has(status as ReportStatus)) return json({ error: "invalid status" }, 400);
 
-  return json({ reports: listReportsByStatus.all(status).map(rowToReport) });
+  return json({ reports: queryReports(status) });
 }
 
 export async function handleUpdateReport(
@@ -974,7 +975,10 @@ export async function handleUpdateReport(
   if (!report) return json({ error: "report not found" }, 404);
 
   const note = typeof body?.note === "string" ? body.note.trim().slice(0, 500) || null : null;
-  updateReportReview.run(status as ReportStatus, user.sub, Date.now(), note, reportId);
+  db.transaction(() => {
+    updateReportReview.run(status as ReportStatus, user.sub, Date.now(), note, reportId);
+    recordOperatorAction(user.sub, `report.${status}`, reportId, note, { lensId: report.lens_id, previousStatus: report.status, previousNote: report.review_note });
+  })();
   return json({ reportId, status, reviewed: true });
 }
 
@@ -983,14 +987,18 @@ export async function handleUpdateReport(
 export async function handleRevokeUserTokens(req: Request, user: TokenPayload): Promise<Response> {
   if (!isOperatorUser(user.sub)) return json({ error: "forbidden" }, 403);
 
-  const body = (await req.json().catch(() => null)) as { userId?: string } | null;
-  const userId = body?.userId?.trim();
+  const body = (await req.json().catch(() => null)) as { userId?: string; note?: string } | null;
+  const userId = typeof body?.userId === "string" ? body.userId.trim() : "";
   if (!userId) return json({ error: "userId required" }, 400);
 
   const target = findUserById.get(userId);
   if (!target) return json({ error: "user not found" }, 404);
 
   const revokedBefore = Math.floor(Date.now() / 1000);
-  revokeTokensForUser(userId, revokedBefore);
+  const note = typeof body?.note === "string" ? body.note.trim().slice(0, 500) || null : null;
+  db.transaction(() => {
+    revokeTokensForUser(userId, revokedBefore);
+    recordOperatorAction(user.sub, "user.revoke", userId, note, { revokedBefore });
+  })();
   return json({ userId, revokedBefore, revoked: true });
 }

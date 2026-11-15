@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
+﻿import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRoadmapStore, featureRevision } from "./store.ts";
@@ -71,6 +71,55 @@ describe("feature-owned storage", () => {
   });
 });
 
+
+describe("thread context and project impact ledger", () => {
+  test("creates a soft-boundary thread, changeset, and dependent feature attention", () => {
+    store.create({ ...input("reader"), title: "Reader", watch: { contracts: ["lens-schema-v2"], paths: ["apps/extension/src/lens/**"] } });
+    store.create({ ...input("companion"), title: "Companion", dependencies: ["lens-schema-v2"] });
+    const thread = store.createThread({ id: "reader-review", primaryFocus: { featureId: "reader", iterationId: "iteration-03", objective: "Review reader" }, scope: { primaryPaths: ["apps/extension/src/lens/Reader.tsx"], observedPaths: ["packages/schema/src/lens.ts"], changedPaths: [] } });
+    const result = store.createChangeset({ id: "reader-schema-change", threadId: thread.id, source: { featureId: "reader", iterationId: "iteration-03" }, repository: { baseCommit: "abc123", workingTree: "dirty-related" }, scope: { primaryPaths: ["apps/extension/src/lens/Reader.tsx"], observedPaths: ["packages/schema/src/lens.ts"], changedPaths: ["packages/schema/src/lens.ts"], changedContracts: ["lens-schema-v2"] }, summary: "Schema changed", status: "verified" });
+    expect(result.attentions).toHaveLength(1);
+    expect(result.attentions[0].targetFeatureId).toBe("companion");
+    expect(result.attentions[0].reason.kind).toBe("dependency");
+    expect(store.listAttentions({ featureId: "companion", status: "open" })).toHaveLength(1);
+    expect(JSON.parse(readFileSync(join(root, "roadmap-attentions.json"), "utf8"))).toHaveLength(1);
+    expect(store.updateAttention(result.attentions[0].attentionId, "acknowledged").status).toBe("acknowledged");
+    expect(JSON.parse(readFileSync(join(root, "roadmap-attentions.json"), "utf8"))[0].status).toBe("acknowledged");
+    const handoff = store.createHandoff({ id: "reader-handoff", threadId: thread.id, primaryFocus: { featureId: "reader", iterationId: "iteration-03" }, repository: { baseCommit: "abc123", workingTree: "dirty-related" }, completedForPrimaryFocus: ["Reader review"], discoveredOutsidePrimaryFocus: ["Companion may need schema review"], projectAttention: [{ attentionId: result.attentions[0].attentionId, targetFeatureId: "companion", status: "acknowledged" }], continueFrom: ["Review Companion rendering"], decisionsToPreserve: ["Keep Markdown as source"], verification: [{ command: "bun test", status: "passed", exitCode: 0 }], blockers: [] });
+    expect(store.readHandoffs()[0].id).toBe(handoff.id);
+  });
+});
+
+
+describe("thread HTTP workspace contract", () => {
+  test("serves thread detail, handoff creation, attention transitions, and missing threads", async () => {
+    store.create({ ...input("reader"), watch: { contracts: ["lens-schema-v2"], paths: ["apps/extension/src/lens/**"] } });
+    store.create({ ...input("companion"), dependencies: ["lens-schema-v2"] });
+    const threadResponse = await request("/api/roadmap/threads", "POST", { id: "reader-thread", primaryFocus: { featureId: "reader", iterationId: "iteration-01", objective: "Review reader" }, scope: { primaryPaths: [], observedPaths: [], changedPaths: [] } });
+    expect(threadResponse.status).toBe(201);
+    const thread = await threadResponse.json();
+    const threadDetail = await request(`/api/roadmap/threads/${thread.id}`);
+    expect(threadDetail.status).toBe(200);
+    expect((await threadDetail.json()).primaryFocus.featureId).toBe("reader");
+    expect((await request("/api/roadmap/threads/no-such-thread")).status).toBe(404);
+    const changesetResponse = await request("/api/roadmap/changesets", "POST", { id: "reader-change", threadId: "reader-thread", source: { featureId: "reader" }, repository: { workingTree: "clean" }, scope: { primaryPaths: [], observedPaths: [], changedPaths: ["apps/extension/src/lens/Reader.tsx"], changedContracts: ["lens-schema-v2"] }, summary: "Reader path changed" });
+    expect(changesetResponse.status).toBe(201);
+    const attentionList = await request("/api/roadmap/attentions?featureId=companion");
+    expect(attentionList.status).toBe(200);
+    const attentions = await attentionList.json();
+    expect(attentions).toHaveLength(1);
+    const attentionId = attentions[0].attentionId;
+    const acknowledged = await request(`/api/roadmap/attentions/${attentionId}/acknowledge`, "POST");
+    expect(acknowledged.status).toBe(200);
+    expect((await acknowledged.json()).status).toBe("acknowledged");
+    expect(acknowledged.headers.get("etag")).toBeTruthy();
+    const handoff = await request("/api/roadmap/handoffs", "POST", { id: "reader-http-handoff", threadId: "reader-thread", changesetIds: ["reader-change"], repository: { workingTree: "clean" }, completedForPrimaryFocus: ["Reader review"], discoveredOutsidePrimaryFocus: ["Companion needs review"], projectAttention: [{ attentionId, targetFeatureId: "companion", status: "acknowledged" }], continueFrom: ["Review Companion rendering"], decisionsToPreserve: ["Keep Thread as a soft boundary"], verification: [{ command: "bun test scripts/roadmap/roadmap.test.ts", status: "passed", exitCode: 0 }], blockers: [] });
+    expect(handoff.status).toBe(201);
+    expect((await handoff.json()).threadId).toBe("reader-thread");
+    expect((await request("/api/roadmap/handoffs")).status).toBe(200);
+  });
+});
+
 describe("validation", () => {
   for (const [field, value] of Object.entries({ id: "../escape", title: "", status: "unknown", summary: 123, progress: 101, nextActions: "text", links: [{ label: "Unsafe", href: "javascript:alert(1)" }], lastWorkedAt: "2026-02-30", stages: [{ id: "one", title: "One", status: "bad" }] })) {
     test(`rejects invalid ${field}`, () => expect(() => store.create({ ...input(), [field]: value })).toThrow());
@@ -119,9 +168,7 @@ describe("HTTP contract", () => {
 describe("MCP transport with isolated fixture repository", () => {
   for (const framing of ["ndjson", "content-length"]) {
     test(`tools and mutations use the same canonical store (${framing})`, async () => {
-      const scripts = join(root, "scripts"); mkdirSync(join(scripts, "roadmap"), { recursive: true });
-      for (const file of ["roadmap-data.ts", "roadmap-mcp.ts"]) copyFileSync(join(import.meta.dir, "..", file), join(scripts, file));
-      for (const file of ["model.ts", "store.ts", "projection.ts"]) copyFileSync(join(import.meta.dir, file), join(scripts, "roadmap", file));
+      const appMcp = join(import.meta.dir, "../../apps/roadmap-studio/src/mcp.ts");
       const messages = [
         { method: "initialize", params: {} },
         { method: "tools/list" },
@@ -132,7 +179,7 @@ describe("MCP transport with isolated fixture repository", () => {
         { method: "resources/read", params: { uri: "roadmap://features/sample-feature" } },
         { method: "tools/call", params: { name: "update_feature", arguments: { featureId: "sample-feature", patch: { id: "bad" } } } },
       ].map((message, id) => JSON.stringify({ jsonrpc: "2.0", id, ...message }));
-      const child = Bun.spawn([process.execPath, join(scripts, "roadmap-mcp.ts")], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
+      const child = Bun.spawn([process.execPath, appMcp, "--", "--docs-root", join(root, "docs")], { stdin: "pipe", stdout: "pipe", stderr: "pipe" });
       child.stdin.write(messages.map(body => framing === "ndjson" ? `${body}\n` : `Content-Length: ${Buffer.byteLength(body)}\r\n\r\n${body}`).join(""));
       child.stdin.end();
       const output = await new Response(child.stdout).text();

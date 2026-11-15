@@ -24,3 +24,21 @@ describe("Lens source link fallback", () => {
     }
   });
 });
+
+describe("Lens card actions", () => {
+  test("renders reaction and keep actions for a Lens with no existing reactions", () => {
+    const html = renderToStaticMarkup(createElement(LensPanel, {
+      lens: { id: "target", body: "A note.", type: "quick", author: { handle: "reader" }, reactions: {} } as Lens,
+      depth: 0,
+      stackLabel: "",
+      hasAnchor: true,
+      onReact: () => undefined,
+      onJumpToAnchor: () => undefined,
+      onKeepToggle: () => undefined,
+    }));
+
+    expect(html).toContain('class="entry-react-button"');
+    expect(html).toContain('class="entry-keep-button"');
+    expect(html).toContain('aria-pressed="false"');
+  });
+});

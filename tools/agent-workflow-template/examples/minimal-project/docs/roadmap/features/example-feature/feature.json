@@ -1,0 +1,23 @@
+{
+  "id": "example-feature",
+  "title": "Example feature",
+  "status": "planned",
+  "phase": "Example",
+  "progress": 0,
+  "currentStage": "Define the first boundary",
+  "summary": "A small example feature used to demonstrate feature-led agent work.",
+  "why": "A fresh-context agent needs a stable unit of work and a clear next action.",
+  "resumePoint": "Define the smallest useful first implementation slice.",
+  "nextActions": ["Confirm the user outcome", "Define scope", "Choose verification"],
+  "scope": ["Demonstrate the feature record contract"],
+  "outOfScope": ["A real product implementation"],
+  "allowedAreas": ["src/example/**"],
+  "stages": [
+    {"id": "boundary", "title": "Define the first boundary", "status": "now"},
+    {"id": "implementation", "title": "Implement the smallest useful slice", "status": "next"},
+    {"id": "verification", "title": "Run scoped verification", "status": "planned"}
+  ],
+  "updates": [],
+  "links": [],
+  "updatedAt": "2026-10-22"
+}

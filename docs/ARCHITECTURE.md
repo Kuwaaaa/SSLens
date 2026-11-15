@@ -27,12 +27,12 @@ Everything in this architecture exists to support that accumulation. Anything th
 | WebSocket (server) | Bun built-in (`ws.subscribe` topics) | Per-URL pub/sub primitive built in |
 | DB | SQLite via `bun:sqlite` | One file, microsecond latency, fits the scale |
 | TLS / proxy | Caddy 2 | Auto Let's Encrypt, 5-line config |
-| Host | Hetzner CX22 | €4.5/mo for 2vCPU/4GB/40GB, 20TB traffic |
+| Host | Hetzner CX22 | 鈧?.5/mo for 2vCPU/4GB/40GB, 20TB traffic |
 | Auth | EdDSA-signed bearer token from handle/invite redemption | No accounts, no passwords |
-| Backup | Litestream → R2 (planned) | Streaming SQLite replication. NOT yet implemented — see `docs/features/beta-ops-hardening.md`. Current reality is a deploy-time file copy only. |
+| Backup | Litestream 鈫?R2 (planned) | Streaming SQLite replication. NOT yet implemented 鈥?see `docs/features/beta-ops-hardening.md`. Current baseline is hourly WAL-safe archives plus workstation off-box pulls; see operations for availability limits. |
 | Extension framework | Vite + MV3 + React + TypeScript | Carry over from 0.x |
 | WS client (extension) | partysocket | ~3KB reconnecting WS, MV3-safe |
-| Anchoring | `@lumen/anchoring` (W3C selectors + `approx-string-match`) | ~250 LOC owned in-tree, three-layer restore (position → quote → fuzzy) |
+| Anchoring | `@lumen/anchoring` (W3C selectors + `approx-string-match`) | ~250 LOC owned in-tree, three-layer restore (position 鈫?quote 鈫?fuzzy) |
 | Highlight rendering | CSS Custom Highlight API | No DOM mutation, no React fights |
 
 Estimated monthly cost for 100 users: **~$8**.
@@ -52,7 +52,7 @@ Each connected client is in exactly one room at a time, keyed by `room_id = SHA2
 - trailing slashes
 - normalized to lowercase host
 
-Hashing is for **privacy + fixed length**, not collision avoidance — 64 hex characters give us a stable opaque key without leaking which URL the user is reading.
+Hashing is for **privacy + fixed length**, not collision avoidance 鈥?64 hex characters give us a stable opaque key without leaking which URL the user is reading.
 
 Bun's built-in `ws.subscribe(roomId)` / `server.publish(roomId, payload)` is the pub/sub primitive. Companion sessions get a sub-channel like `roomId:companion`. No external broker.
 
@@ -123,13 +123,13 @@ CREATE TABLE companion_participants (
   left_at INTEGER,
   PRIMARY KEY (session_id, user_id)
 );
--- Companion events (emoji + chat) are NOT persisted — they live only in the
+-- Companion events (emoji + chat) are NOT persisted 鈥?they live only in the
 -- WebSocket broadcast and are gone when the session ends.
 ```
 
-Planned: Litestream replicates the DB file to R2/B2 every ~10s. Companion event traffic is intentionally *not* in the replicated DB — it's ephemeral by design.
+Planned: Litestream replicates the DB file to R2/B2 every ~10s. Companion event traffic is intentionally *not* in the replicated DB 鈥?it's ephemeral by design.
 
-> Status (2026-09): Litestream is a design target, **not yet wired**. Today the only backup is a deploy-time `cp` of `data/` (see `scripts/deploy-lumen-vps.ps1`), which is unsafe against a live WAL and does not run between deploys. The interim backup plan lives in `docs/features/beta-ops-hardening.md`.
+> Status (2026-11-13): Litestream streaming replication remains planned. Hourly Python SQLite online backups now archive database, signing keys and Compose configuration, retaining 168 snapshots. A Windows task pulls off-box copies every 30 minutes while the workstation/user session is online. Actual restore acceptance passed; always-on offsite storage and push alerting remain open. See `docs/operations/README.md`.
 
 ### 4.4 Auth
 
@@ -141,7 +141,7 @@ Planned: Litestream replicates the DB file to R2/B2 every ~10s. Companion event 
 
 Optional GitHub OAuth (P1) is layered on top: a `users.github_login` column populated via standard OAuth flow. It is a **badge**, not a login. The bearer token remains the auth credential.
 
-Per-Lens `anonymous: bool` flag: server records true author, client renders as "Anonymous" when set. This is **not zero-knowledge anonymity** — moderation requires us to know who said what. The privacy policy must say so plainly.
+Per-Lens `anonymous: bool` flag: server records true author, client renders as "Anonymous" when set. This is **not zero-knowledge anonymity** 鈥?moderation requires us to know who said what. The privacy policy must say so plainly.
 
 Current beta storage boundary:
 
@@ -152,35 +152,45 @@ Current beta storage boundary:
 
 ### 4.5 Deployment
 
-- Single Hetzner CX22 in Falkenstein/Helsinki
-- Caddyfile + systemd unit + Bun binary + SQLite file
-- Litestream as separate systemd unit
-- No Docker for current beta (one process, one file — Docker is overhead at this scale)
-- Fly.io is the graduation path if we outgrow one box
+This section describes the intended small-server architecture. The current
+public beta deployment details and operational gates are maintained in
+[`docs/operations/README.md`](operations/README.md) and
+[`docs/project-status.md`](project-status.md). Read those documents before any
+release, VPS maintenance, TLS change, or WebSocket proxy change.
 
+- Small single-host deployment with a Bun + SQLite server
+- A reverse proxy terminates HTTPS and preserves WebSocket Upgrade headers
+- A process supervisor or container keeps the server running
+- Hourly WAL-safe recovery archives and workstation off-box pulls are installed;
+  Litestream/always-on offsite storage remains planned (see operations limits)
+- Fly.io is a possible graduation path if one host is no longer sufficient
+
+The deployed host, proxy implementation, certificate paths, and restart hooks
+are environment-specific. Do not infer them from this architecture section;
+follow the current operations documentation.
 ## 5. Extension
 
 ### 5.1 Topology
 
 ```
-┌───────────────────────────────────────────────────┐
-│  Browser                                          │
-│                                                   │
-│   ┌─────────────────────────────────────────┐    │
-│   │ Service Worker (singleton)              │    │
-│   │  - 1× WS connection (partysocket)       │    │
-│   │  - room membership + presence aggregator│    │
-│   │  - chrome.alarms 25s heartbeat          │    │
-│   └─────────────────────────────────────────┘    │
-│        ▲ port (chrome.runtime.connect)            │
-│        │                                          │
-│   ┌────┴───────┬───────────────┬──────────────┐  │
-│   │ Tab A      │ Tab B         │ Tab C        │  │
-│   │ content.ts │ content.ts    │ content.ts   │  │
-│   │ + overlay  │ + overlay     │ + overlay    │  │
-│   └────────────┴───────────────┴──────────────┘  │
-│                                                   │
-└───────────────────────────────────────────────────┘
+鈹屸攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?
+鈹? Browser                                          鈹?
+鈹?                                                  鈹?
+鈹?  鈹屸攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?   鈹?
+鈹?  鈹?Service Worker (singleton)              鈹?   鈹?
+鈹?  鈹? - 1脳 WS connection (partysocket)       鈹?   鈹?
+鈹?  鈹? - room membership + presence aggregator鈹?   鈹?
+鈹?  鈹? - chrome.alarms 25s heartbeat          鈹?   鈹?
+鈹?  鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?   鈹?
+鈹?       鈻?port (chrome.runtime.connect)            鈹?
+鈹?       鈹?                                         鈹?
+鈹?  鈹屸攢鈹€鈹€鈹€鈹粹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹? 鈹?
+鈹?  鈹?Tab A      鈹?Tab B         鈹?Tab C        鈹? 鈹?
+鈹?  鈹?content.ts 鈹?content.ts    鈹?content.ts   鈹? 鈹?
+鈹?  鈹?+ overlay  鈹?+ overlay     鈹?+ overlay    鈹? 鈹?
+鈹?  鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹粹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹粹攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹? 鈹?
+鈹?                                                  鈹?
+鈹斺攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹?
 ```
 
 ### 5.2 Load-bearing invariant
@@ -207,9 +217,9 @@ When a content script connects to the SW via `port = chrome.runtime.connect()`, 
 
 Following the W3C Web Annotation Data Model. Each anchor stores three selectors and tries them in this order on restore:
 
-1. `TextPositionSelector` — fastest when DOM is unchanged
-2. `RangeSelector` — fast when only specific subtree changed
-3. `TextQuoteSelector` (with prefix/suffix context) — most resilient
+1. `TextPositionSelector` 鈥?fastest when DOM is unchanged
+2. `RangeSelector` 鈥?fast when only specific subtree changed
+3. `TextQuoteSelector` (with prefix/suffix context) 鈥?most resilient
 
 If all three fail, the Lens enters `orphan` state and surfaces a "lost its anchor" UI affordance.
 
@@ -223,7 +233,7 @@ const anchor = createAnchor(selectionRange);   // -> LensAnchor
 const range  = restoreAnchor(savedAnchor);     // -> Range | null
 ```
 
-Restore order: TextPosition → TextQuote (prefix/suffix tie-breaking when multiple matches) → fuzzy (bounded edit distance) → orphan.
+Restore order: TextPosition 鈫?TextQuote (prefix/suffix tie-breaking when multiple matches) 鈫?fuzzy (bounded edit distance) 鈫?orphan.
 
 This is a deliberate revision from the original "vendor `hypothesis/client/src/annotator/anchoring/`" proposal. On closer inspection that module pulls in hypothesis-internal utilities, type definitions, and PDF.js integration we don't need. A clean implementation following the same W3C model gives us the same algorithmic behavior (fuzzy matching uses the shared `approx-string-match` primitive) with code we own outright. Full rationale in `packages/anchoring/README.md`.
 
@@ -238,7 +248,7 @@ CSS.highlights.set(`lumen-${lensId}`, highlight);
 
 Style via `::highlight(lumen-{id}) { background: ... }` in injected CSS. Browser support as of 2026: Chrome 105+, Safari 17.2+, Firefox 140+ (Interop 2026 focus).
 
-Why this matters: wrapping selected text in `<mark>` mutates the DOM. SPAs reconcile and erase the wrap. Anchoring offsets shift because *we* changed the text. Custom Highlight API skips all of that — the DOM is untouched, the highlight is purely a render-layer overlay.
+Why this matters: wrapping selected text in `<mark>` mutates the DOM. SPAs reconcile and erase the wrap. Anchoring offsets shift because *we* changed the text. Custom Highlight API skips all of that 鈥?the DOM is untouched, the highlight is purely a render-layer overlay.
 
 ### 6.4 Deferred anchoring features
 
@@ -257,32 +267,32 @@ The real cold-start model is three layers, and the form is **cards, not floating
 
 ### 7.1 Async accumulation as the substrate
 
-Lens cards are persistent, signed by handle, dated. They live on a URL forever. When a user opens a page that has accumulated 8 cards from past visitors over the last month, the page already feels inhabited — not because anyone is there now, but because people have been there before, and they left something useful or funny.
+Lens cards are persistent, signed by handle, dated. They live on a URL forever. When a user opens a page that has accumulated 8 cards from past visitors over the last month, the page already feels inhabited 鈥?not because anyone is there now, but because people have been there before, and they left something useful or funny.
 
 This is closer to StackOverflow's accretive model than to Twitch's concurrent model. It is long-tail compatible: even a page with one reader per week grows over time.
 
-The first-comment problem (an empty page is a dead page) is solved by **founder + early users seeding pages they personally care about, by hand**. There is no AI seeding (see §10).
+The first-comment problem (an empty page is a dead page) is solved by **founder + early users seeding pages they personally care about, by hand**. There is no AI seeding (see 搂10).
 
 ### 7.2 Companion mode (opt-in real-time matching)
 
-When a user wants company while reading, they click a "Find companion" (搜寻同伴) button in the page overlay. The server matches them with anyone else on the same room (canonicalized URL) whose button is currently on. The interaction has two layers:
+When a user wants company while reading, they click a "Find companion" (鎼滃鍚屼即) button in the page overlay. The server matches them with anyone else on the same room (canonicalized URL) whose button is currently on. The interaction has two layers:
 
 - **Emoji toss** (default, ambient): participants throw single emoji that briefly appear floating on the page edges. Lowest-friction, no typing.
 - **Chat layer** (toggle): a small ephemeral chat panel for typed messages.
 
-Sessions are session-scoped: closing the tab or toggling the button off ends participation. **Companion exchanges are independent of the Lens layer** — they do not auto-promote into Lens. If a particularly good exchange should become a Lens, the user creates one explicitly.
+Sessions are session-scoped: closing the tab or toggling the button off ends participation. **Companion exchanges are independent of the Lens layer** 鈥?they do not auto-promote into Lens. If a particularly good exchange should become a Lens, the user creates one explicitly.
 
 The button is always opt-in. Default state is solo reading. **A user who never clicks the button never appears in any companion match.**
 
-Server-side: companion events flow through `roomId:companion` sub-channel. Events are not persisted (see §4.3).
+Server-side: companion events flow through `roomId:companion` sub-channel. Events are not persisted (see 搂4.3).
 
 ### 7.3 Reading modes (user-controlled volume)
 
-Each user has a current "reading mode" — a declaration of how much social signal they want right now. Three presets:
+Each user has a current "reading mode" 鈥?a declaration of how much social signal they want right now. Three presets:
 
 - **Quiet (default)**: minimal markers; only featured + saved + author=friend Lens render. The page reads almost like the original. This is the default for new users so first impression isn't overwhelming.
 - **Thinking**: show types `{question, knowledge, challenge}`; hide pure jokes / reactions / polls. For deep reading.
-- **Full**: show everything — including hot takes, jokes, polls.
+- **Full**: show everything 鈥?including hot takes, jokes, polls.
 
 The mode is per-user, persisted in `chrome.storage.local` and mirrored to the server (`user_preferences.reading_mode`). Per-site overrides and custom tag filter sets are P1.
 
@@ -290,7 +300,7 @@ The mode is per-user, persisted in `chrome.storage.local` and mirrored to the se
 
 Tags are the underlying field. Modes are presets over tags + types. Conventional tag categories are documented in `packages/schema/src/index.ts`.
 
-### 7.4 Floating danmaku — deferred, low-priority
+### 7.4 Floating danmaku 鈥?deferred, low-priority
 
 The Niconico-style ghost comments animating in on scroll were attractive in research but interrupt reading in practice. They are deferred to **post-MVP, opt-in extension feature**, not part of the core experience. If they ever ship, they ship behind a user-explicit toggle and probably only inside `Full` reading mode. They will not be the default form of the social layer.
 
@@ -318,7 +328,7 @@ Anonymity is **moderation-aware**: the server still knows who wrote each Lens. T
 | Reading mode hides important Lens | Lens count badge | Show "N hidden by Quiet mode" affordance for one-tap upgrade |
 | Concurrent Lens creation race | Server is single writer (SQLite) | Last-write-wins is fine; no conflict resolution needed for append-only |
 | Bad actor in invite group | Token revocation table | `/admin/revoke <user>` invalidates all their tokens |
-| SQLite file loss | Litestream streaming replication (planned) | Target RPO ~10s / restore from R2. Not yet implemented; interim is a scheduled `sqlite3 .backup` + offsite `keys.json` copy per `docs/features/beta-ops-hardening.md`. |
+| SQLite file loss | Litestream streaming replication (planned) | Target RPO ~10s / restore from R2. Streaming replication is not implemented. Hourly online SQLite/key archives and conditional Windows off-box pulls are deployed; see `docs/operations/README.md` for recovery and availability limits. |
 
 ## 10. What current beta explicitly will NOT build
 
@@ -331,7 +341,7 @@ In MVP scope:
 - Knowledge graph / canonical knowledge node system
 - Skill tree UI (track signals in DB silently if useful, but no UI)
 - Reputation system / karma / public leaderboards
-- Atlas / 3D showroom / Toy Project workshop
+- Prism modules such as Atlas / 3D showroom / Toy Project workshop
 - Browser app shell
 - Cross-browser packaging (Chrome only for current beta)
 - Public reputation voting / "merging PRs to canonical knowledge"
@@ -344,31 +354,31 @@ If a feature is here, it is **deferred until after the current beta hypothesis i
 
 ```
 lumen/
-├── CLAUDE.md                      onboarding for AI assistants
-├── README.md
-├── package.json                   workspace root
-├── docs/
-│   ├── ARCHITECTURE.md            this file
-│   ├── PROJECT_OVERVIEW.md
-│   ├── Chat.md                    original conception (preserved)
-│   ├── product/lens-design.md
-│   ├── mvp/lumen-mvp-plan.md
-│   ├── research/seed-webpages.md
-│   └── technical/lens-anchoring.md
-├── apps/
-│   ├── extension/                 MV3 extension (Vite + React + TS)
-│   └── server/                    Bun backend
-├── packages/
-│   ├── schema/                    shared types (Lens, User, Anchor, etc.)
-│   ├── anchoring/                 W3C selectors + `approx-string-match`
-│   └── lens-ui/                   shared React components (later, P1)
-├── scripts/
-│   ├── issue-invite.ts            CLI to mint invite codes
-│   └── canonicalize-url.ts        URL normalization (also used by extension)
-└── infra/
-    ├── Caddyfile
-    ├── lumen.service              systemd unit
-    └── litestream.yml
+鈹溾攢鈹€ CLAUDE.md                      onboarding for AI assistants
+鈹溾攢鈹€ README.md
+鈹溾攢鈹€ package.json                   workspace root
+鈹溾攢鈹€ docs/
+鈹?  鈹溾攢鈹€ ARCHITECTURE.md            this file
+鈹?  鈹溾攢鈹€ PROJECT_OVERVIEW.md
+鈹?  鈹溾攢鈹€ Chat.md                    original conception (preserved)
+鈹?  鈹溾攢鈹€ product/lens-design.md
+鈹?  鈹溾攢鈹€ mvp/lumen-mvp-plan.md
+鈹?  鈹溾攢鈹€ research/seed-webpages.md
+鈹?  鈹斺攢鈹€ technical/lens-anchoring.md
+鈹溾攢鈹€ apps/
+鈹?  鈹溾攢鈹€ extension/                 MV3 extension (Vite + React + TS)
+鈹?  鈹斺攢鈹€ server/                    Bun backend
+鈹溾攢鈹€ packages/
+鈹?  鈹溾攢鈹€ schema/                    shared types (Lens, User, Anchor, etc.)
+鈹?  鈹溾攢鈹€ anchoring/                 W3C selectors + `approx-string-match`
+鈹?  鈹斺攢鈹€ lens-ui/                   shared React components (later, P1)
+鈹溾攢鈹€ scripts/
+鈹?  鈹溾攢鈹€ issue-invite.ts            CLI to mint invite codes
+鈹?  鈹斺攢鈹€ canonicalize-url.ts        URL normalization (also used by extension)
+鈹斺攢鈹€ infra/
+    鈹溾攢鈹€ Caddyfile
+    鈹溾攢鈹€ lumen.service              systemd unit
+    鈹斺攢鈹€ litestream.yml
 ```
 
 ## 12. Library appendix (for reference)
@@ -382,13 +392,13 @@ lumen/
 
 ## 13. Visual identity (extension)
 
-The product is for young developers; the visual goal is **rich when engaged, invisible when not**. Animations and geometric flourishes appear on lumen elements (cards, markers, popovers) — *never* on the article body itself.
+The product is for young developers; the visual goal is **rich when engaged, invisible when not**. Animations and geometric flourishes appear on lumen elements (cards, markers, popovers) 鈥?*never* on the article body itself.
 
 ### 13.1 Palette
 
 | Color | Hex | Role |
 |---|---|---|
-| Deep purple | `#4a1a7a` | Primary chrome — borders, text, dotted underline marker |
+| Deep purple | `#4a1a7a` | Primary chrome 鈥?borders, text, dotted underline marker |
 | Purple | `#8b5cf6` | Bloom primary (~45% of shapes) |
 | Deep purple variant | `#7c3aed` | Bloom secondary (~20%) |
 | Amber | `#f59e0b` | Live/active accent (~35%) |
@@ -404,40 +414,40 @@ The product is for young developers; the visual goal is **rich when engaged, inv
 
 ### 13.3 Animation language
 
-- **Popover entrance**: `lumen-appear` — 4px slide-up + fade, 180ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`
-- **Bloom**: `lumen-bloom` — 720ms, `cubic-bezier(0.16, 1, 0.3, 1)` (peak quickly, decay gently)
-- **All keyframe animations gated by** `@media (prefers-reduced-motion: reduce)` — non-negotiable
+- **Popover entrance**: `lumen-appear` 鈥?4px slide-up + fade, 180ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`
+- **Bloom**: `lumen-bloom` 鈥?720ms, `cubic-bezier(0.16, 1, 0.3, 1)` (peak quickly, decay gently)
+- **All keyframe animations gated by** `@media (prefers-reduced-motion: reduce)` 鈥?non-negotiable
 - **Z-index discipline**: bloom layer sits one below popovers so shapes appear to "emerge from behind" cards
 
 ### 13.4 Bloom triggers (the only places blooms fire)
 
-- **card-open**: `LensCard` mounts → `makeBloomSpec(rect, "card-open")` emits ~12 shapes from random points along the card outline. Stagger flows clockwise from the top edge: top → right → bottom → left over ~190ms. Each shape's kind, color, fill/outline, size, and rotation are randomized per emission so no two openings look identical.
-- **marker**: WebSocket `lens_created` arrives and `restoreAnchor` finds a Range → 4 small shapes pop along the marker's top edge, ~140ms stagger.
+- **card-open**: `LensCard` mounts 鈫?`makeBloomSpec(rect, "card-open")` emits ~12 shapes from random points along the card outline. Stagger flows clockwise from the top edge: top 鈫?right 鈫?bottom 鈫?left over ~190ms. Each shape's kind, color, fill/outline, size, and rotation are randomized per emission so no two openings look identical.
+- **marker**: WebSocket `lens_created` arrives and `restoreAnchor` finds a Range 鈫?4 small shapes pop along the marker's top edge, ~140ms stagger.
 
 Other triggers were considered and rejected for MVP:
-- *publish confirmation* — covered by the WS echo of one's own publish (which fires the marker bloom).
-- *scroll-into-view* — judged too noisy at 10–20 markers per page; could revisit with rate-limiting later.
+- *publish confirmation* 鈥?covered by the WS echo of one's own publish (which fires the marker bloom).
+- *scroll-into-view* 鈥?judged too noisy at 10鈥?0 markers per page; could revisit with rate-limiting later.
 
 ### 13.5 Tunable knobs
 
 In `apps/extension/src/shapes.tsx`:
-- `SPREAD` (default 55) — base pixels each shape travels from its emission point
-- `TOP_N` / `BOTTOM_N` / `SIDE_N` — emission counts per card edge
-- Delay constants inside `makeBloomSpec` — control stagger rhythm
-- `pickColor` / `pickOutlined` probabilities — color and fill mix
+- `SPREAD` (default 55) 鈥?base pixels each shape travels from its emission point
+- `TOP_N` / `BOTTOM_N` / `SIDE_N` 鈥?emission counts per card edge
+- Delay constants inside `makeBloomSpec` 鈥?control stagger rhythm
+- `pickColor` / `pickOutlined` probabilities 鈥?color and fill mix
 
 In `apps/extension/src/styles.css`:
 - `lumen-bloom` duration (default 720ms)
 - `lumen-appear` duration (default 180ms)
 - Easing functions
 
-CSS is imported as `?inline` into the content script bundle — **changes require rebuild**, not just a stylesheet swap. The dev server (`bun run dev:extension`) auto-rebuilds; tab F5 picks up the new bundle.
+CSS is imported as `?inline` into the content script bundle 鈥?**changes require rebuild**, not just a stylesheet swap. The dev server (`bun run dev:extension`) auto-rebuilds; tab F5 picks up the new bundle.
 
 ### 13.6 Future visual directions (not yet implemented)
 
-- **Outline trace** ("B option") — card border drawn via SVG `stroke-dashoffset` on open, ~450ms. More architectural, less particle motion.
-- **Continuous micro-motion** ("C option") — 2–3 shapes drift slowly near an open card (20s cycle); restricted to Full reading mode to stay within the "restraint" rule.
-- **Numeric typography** — swap `JetBrains Mono` (or similar) for the orb count, type pills, and ref-chip lens IDs. Body content stays sans (it's user-authored, not UI).
+- **Outline trace** ("B option") 鈥?card border drawn via SVG `stroke-dashoffset` on open, ~450ms. More architectural, less particle motion.
+- **Continuous micro-motion** ("C option") 鈥?2鈥? shapes drift slowly near an open card (20s cycle); restricted to Full reading mode to stay within the "restraint" rule.
+- **Numeric typography** 鈥?swap `JetBrains Mono` (or similar) for the orb count, type pills, and ref-chip lens IDs. Body content stays sans (it's user-authored, not UI).
 | Caddy | https://caddyserver.com | 2026-Q1 |
 | Litestream | https://litestream.io | 2026-Q1 |
 | CSS Custom Highlight API (MDN) | https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API | Interop 2026 |
@@ -478,13 +488,13 @@ index-plus-entity-directory layout:
 
 ```text
 module/
-├── index.json                  # generated overview and locations
-├── entities/<id>/
-│   ├── entity.json             # canonical structured entity data
-│   ├── note.md                 # human-readable context, when needed
-│   └── assets/                 # entity-owned supporting material
-├── repository.ts               # storage boundary
-└── export.ts                   # generated projections
+鈹溾攢鈹€ index.json                  # generated overview and locations
+鈹溾攢鈹€ entities/<id>/
+鈹?  鈹溾攢鈹€ entity.json             # canonical structured entity data
+鈹?  鈹溾攢鈹€ note.md                 # human-readable context, when needed
+鈹?  鈹斺攢鈹€ assets/                 # entity-owned supporting material
+鈹溾攢鈹€ repository.ts               # storage boundary
+鈹斺攢鈹€ export.ts                   # generated projections
 ```
 
 The index is a projection for scanning and navigation, not the full source of

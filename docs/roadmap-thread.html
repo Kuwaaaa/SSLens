@@ -1,0 +1,248 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thread workspace 路 lumen Roadmap</title>
+  <style>
+    :root {
+      color: #182323;
+      background: #eef3f1;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #182323;
+      --muted: #66736f;
+      --paper: rgba(255, 255, 255, .9);
+      --line: rgba(24, 35, 35, .15);
+      --line-strong: rgba(24, 35, 35, .28);
+      --blue: #317ea6;
+      --blue-soft: #e6f1f5;
+      --coral: #c8663a;
+      --coral-soft: #faece4;
+      --green: #39765f;
+      --green-soft: #e7f2eb;
+      --shadow: 0 18px 48px rgba(39, 68, 68, .09);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: radial-gradient(circle at 10% 0%, #fbfcfa 0 25%, transparent 52%), linear-gradient(135deg, #f5f8f6, #e7efed); line-height: 1.5; }
+    a { color: var(--blue); font-weight: 750; text-underline-offset: 3px; }
+    main { width: min(1280px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 70px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 64px; }
+    .brand { color: var(--blue); font-size: 13px; font-weight: 850; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .back { color: var(--muted); font-size: 12px; }
+    .eyebrow { margin: 0 0 14px; color: var(--coral); font-size: 11px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 840px; margin: 0; color: var(--ink); font-size: clamp(40px, 7vw, 78px); font-weight: 520; letter-spacing: -.07em; line-height: .93; }
+    .lede { max-width: 780px; margin: 20px 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 20px); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill, .status { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.6); font-size: 11px; font-weight: 800; }
+    .status-active, .status-open, .status-reviewing { color: #99502f; border-color: rgba(200,102,58,.3); background: var(--coral-soft); }
+    .status-acknowledged { color: #256581; border-color: rgba(49,126,166,.25); background: var(--blue-soft); }
+    .status-resolved, .status-verified, .status-completed { color: var(--green); border-color: rgba(57,118,95,.26); background: var(--green-soft); }
+    .status-paused, .status-draft { color: var(--muted); background: #f1f4f2; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr); gap: 18px; margin-top: 48px; align-items: start; }
+    .panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+    .panel + .panel { margin-top: 18px; }
+    .panel-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .panel-title h2 { margin: 0; font-size: 17px; font-weight: 680; letter-spacing: -.025em; }
+    .panel-title span { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fact { min-width: 0; padding: 12px; border: 1px solid var(--line); background: rgba(246,250,248,.76); }
+    .fact-label { margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    .fact-value { overflow-wrap: anywhere; color: var(--ink); font-size: 13px; }
+    .scope { display: grid; gap: 7px; margin-top: 14px; }
+    .scope-row { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(24,35,35,.09); }
+    .scope-row:last-child { border-bottom: 0; }
+    .scope-row strong { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+    .scope-row span { overflow-wrap: anywhere; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+    .timeline { position: relative; display: grid; gap: 12px; }
+    .timeline::before { position: absolute; top: 12px; bottom: 12px; left: 7px; width: 1px; background: var(--line-strong); content: ""; }
+    .entry { position: relative; display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 12px; }
+    .entry-dot { position: relative; z-index: 1; width: 15px; height: 15px; margin-top: 3px; border: 3px solid #eef3f1; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .entry-event .entry-dot { background: var(--coral); box-shadow: 0 0 0 1px var(--coral); }
+    .entry-card { padding: 13px 14px; border: 1px solid var(--line); background: rgba(249,251,249,.85); }
+    .entry-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .entry-head strong { color: var(--ink); font-size: 14px; }
+    .entry-date { flex: 0 0 auto; color: var(--muted); font-size: 11px; }
+    .entry-card p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .entry-card code { color: var(--blue); font-size: 11px; }
+    .attention-list { display: grid; gap: 10px; }
+    .attention { padding: 13px; border: 1px solid rgba(200,102,58,.25); background: linear-gradient(135deg, rgba(250,236,228,.82), rgba(255,255,255,.7)); }
+    .attention-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .attention strong { color: var(--ink); font-size: 13px; }
+    .attention p { margin: 7px 0 11px; color: var(--muted); font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { min-height: 30px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--ink); background: rgba(255,255,255,.8); cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; }
+    button:hover { border-color: var(--blue); color: var(--blue); }
+    button.primary { border-color: var(--blue); color: white; background: var(--blue); }
+    button.primary:hover { color: white; background: #286b8f; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+    input, textarea, select { width: 100%; border: 1px solid var(--line-strong); border-radius: 4px; padding: 9px 10px; color: var(--ink); background: rgba(255,255,255,.82); font: inherit; font-size: 13px; }
+    textarea { min-height: 74px; resize: vertical; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .form-note, .empty, .error { color: var(--muted); font-size: 12px; }
+    .error { padding: 12px; border: 1px solid rgba(200,102,58,.35); color: #99502f; background: var(--coral-soft); }
+    .handoff-list { display: grid; gap: 8px; }
+    .handoff { padding: 10px 11px; border-left: 3px solid var(--green); background: var(--green-soft); }
+    .handoff strong { font-size: 12px; }
+    .handoff p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .review-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .review-nav a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--blue); background: rgba(255,255,255,.72); font-size: 11px; font-weight: 850; text-decoration: none; }
+    .review-nav a:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .iteration-list { display: grid; gap: 10px; }
+    .iteration-card { padding: 13px; border: 1px solid var(--line); background: rgba(246,250,248,.76); }
+    .iteration-card.current { border-color: rgba(49,126,166,.42); background: linear-gradient(135deg, var(--blue-soft), rgba(255,255,255,.82)); }
+    .iteration-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .iteration-head strong { color: var(--ink); font-size: 13px; }
+    .iteration-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .iteration-meta span { padding: 3px 6px; border: 1px solid var(--line); background: rgba(255,255,255,.58); }
+    .iteration-summary { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .handoff details { margin-top: 8px; }
+    .handoff summary { color: var(--blue); cursor: pointer; font-size: 11px; font-weight: 800; }
+    .review-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .review-selection { min-height: 42px; padding: 10px; border: 1px dashed var(--line-strong); color: var(--muted); background: rgba(246,250,248,.76); font-size: 12px; }
+    .review-selection.has-selection { border-color: rgba(49,126,166,.5); color: var(--ink); background: var(--blue-soft); }
+    .annotation-list { display: grid; gap: 10px; }
+    .annotation { padding: 12px; border: 1px solid var(--line); background: rgba(246,250,248,.76); }
+    .annotation-head { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+    .annotation-target { margin: 7px 0; color: var(--blue); font-size: 12px; font-style: italic; }
+    .annotation-body { margin: 0; color: var(--ink); font-size: 13px; white-space: pre-wrap; }
+    .annotation-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .annotation-actions button { min-height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); background: #fff; font-size: 11px; cursor: pointer; }
+    .annotation-actions button:hover { border-color: var(--blue); color: var(--blue); }
+    .reviewable { user-select: text; }
+    .handoff-detail { display: grid; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .handoff-detail strong { color: var(--ink); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    footer { margin-top: 54px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 880px) { .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 580px) { main { width: min(100% - 24px, 560px); padding-top: 18px; } .topbar { margin-bottom: 48px; } .facts, .form-grid { grid-template-columns: 1fr; } .scope-row { grid-template-columns: 1fr; gap: 3px; } .entry-head { display: grid; gap: 3px; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar"><a class="brand" href="./index.html">lumen</a><a class="back" href="./roadmap.html">Back to roadmap</a></div>
+    <header>
+      <p class="eyebrow">Roadmap / Thread workspace</p>
+      <h1 id="title">Recover the work.</h1>
+      <p class="lede">A local handoff surface for one continuous Agent context: what it set out to do, what changed, who needs to look again, and where the next worker should begin.</p>
+      <div class="hero-meta" id="hero-meta"><span class="pill">Loading thread</span></div>
+      <nav class="review-nav" aria-label="Thread review sections"><a href="#iteration-review">Review iterations</a><a href="#timeline">Review changes</a><a href="#handoffs">Review handoffs</a><a href="#attentions">Review attention</a><a href="#annotations">Add annotations</a></nav>
+    </header>
+    <div id="error" hidden></div>
+    <div class="workspace" id="workspace" hidden>
+      <div id="review-surface">
+        <section class="panel" id="overview-panel"></section>
+        <section class="panel" id="annotations"><div class="panel-title"><h2>Human annotations</h2><span id="annotation-count">0 open</span></div><div class="review-toolbar"><button class="primary" id="capture-selection" type="button" aria-describedby="annotation-status">Use current selection</button><span class="form-note" id="annotation-status" role="status" aria-live="polite">Select text in this workspace to review it.</span></div><div class="review-selection" id="selection-preview" role="status" aria-live="polite">No text selected.</div><form id="annotation-form" hidden><div class="form-grid"><label for="annotation-type">Type<select id="annotation-type" aria-describedby="annotation-status"><option value="issue">Issue</option><option value="suggestion">Suggestion</option><option value="decision">Decision</option><option value="question">Question</option></select></label><label for="annotation-body">Review note<input id="annotation-body" aria-describedby="annotation-status" required placeholder="What should the next agent inspect?"></label></div><div class="actions"><button class="primary" type="submit">Create annotation</button><button id="clear-selection" type="button">Clear</button></div></form><div class="annotation-list" id="annotation-list"><p class="empty">No annotations loaded.</p></div></section>
+        <section class="panel" id="iteration-review"><div class="panel-title"><h2>Iteration review</h2><span id="iteration-count">0 tracked</span></div><div class="iteration-list" id="iterations"></div></section>
+        <section class="panel"><div class="panel-title"><h2>Work timeline</h2><span id="timeline-count">0 entries</span></div><div class="timeline" id="timeline"></div></section>
+        <section class="panel"><div class="panel-title"><h2>Handoff</h2><span>Leave a recoverable next step</span></div><form id="handoff-form"><div class="form-grid"><label>Handoff ID<input id="handoff-id" required></label><label>Working tree<select id="working-tree"><option value="clean">clean</option><option value="dirty-related">dirty-related</option><option value="dirty-unrelated">dirty-unrelated</option><option value="unknown">unknown</option></select></label></div><label>Completed for primary focus<textarea id="completed" placeholder="One item per line"></textarea></label><label>Discovered outside primary focus<textarea id="discovered" placeholder="Project-level discoveries or cross-feature concerns"></textarea></label><label>Continue from<textarea id="continue-from" required placeholder="One item per line"></textarea></label><label>Decisions to preserve<textarea id="decisions" placeholder="One item per line"></textarea></label><label>Blockers<textarea id="blockers" placeholder="One item per line"></textarea></label><label>Verification note<textarea id="verification" placeholder="Describe the latest verification, one line per item"></textarea></label><div class="actions"><button class="primary" type="submit">Create handoff</button><span class="form-note" id="form-status"></span></div></form></section>
+      </div>
+      <aside>
+        <section class="panel"><div class="panel-title"><h2>Project attention</h2><span id="attention-count">0 open</span></div><div class="attention-list" id="attentions"></div></section>
+        <section class="panel"><div class="panel-title"><h2>Previous handoffs</h2><span id="handoff-count">0</span></div><div class="handoff-list" id="handoffs"></div></section>
+      </aside>
+    </div>
+    <footer>This page is a projection of the local Roadmap context files. Git remains the version anchor; the Thread records the working meaning around it.</footer>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const threadId = params.get("id");
+    const $ = (selector) => document.querySelector(selector);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[char]));
+    const lines = value => String(value || "").split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+    const date = value => value ? new Date(`${value}T00:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "unknown";
+    const jsonRequest = async (path, options) => { const response = await fetch(path, { cache: "no-store", ...options }); if (!response.ok) { let message = `${response.status}`; try { message = (await response.json()).error || message; } catch {} throw new Error(message); } return response.json(); };
+    const statusLabel = value => String(value || "unknown").replaceAll("-", " ");
+    function list(value, empty = "None recorded.") { return Array.isArray(value) && value.length ? `<ul>${value.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : `<p class="empty">${empty}</p>`; }
+    function renderOverview(thread) {
+      const focus = thread.primaryFocus || {};
+      const related = (thread.relatedFeatures || []).map(item => item.featureId).join(", ") || "None recorded";
+      $("#title").textContent = focus.objective || `Thread ${thread.id}`;
+      $("#hero-meta").innerHTML = `<span class="pill">${escapeHtml(thread.id)}</span><span class="status status-${escapeHtml(thread.status)}">${escapeHtml(statusLabel(thread.status))}</span><span class="pill">Updated ${escapeHtml(date(thread.updatedAt))}</span>${focus.featureId ? `<span class="pill">Primary feature: ${escapeHtml(focus.featureId)}</span>` : ""}`;
+      $("#overview-panel").innerHTML = `<div class="panel-title"><h2>Thread brief</h2><span>soft boundary</span></div><div class="facts"><div class="fact"><div class="fact-label">Objective</div><div class="fact-value">${escapeHtml(focus.objective || "No primary objective recorded.")}</div></div><div class="fact"><div class="fact-label">Iteration</div><div class="fact-value">${escapeHtml(focus.iterationId || "Not tied to an iteration")}</div></div><div class="fact"><div class="fact-label">Primary feature</div><div class="fact-value">${escapeHtml(focus.featureId || "Project-level")}</div></div><div class="fact"><div class="fact-label">Related features</div><div class="fact-value">${escapeHtml(related)}</div></div></div><div class="scope"><div class="scope-row"><strong>Primary paths</strong><span>${escapeHtml((thread.scope?.primaryPaths || []).join(" 路 ") || "None recorded")}</span></div><div class="scope-row"><strong>Observed paths</strong><span>${escapeHtml((thread.scope?.observedPaths || []).join(" 路 ") || "None recorded")}</span></div><div class="scope-row"><strong>Changed paths</strong><span>${escapeHtml((thread.scope?.changedPaths || []).join(" 路 ") || "None recorded")}</span></div><div class="scope-row"><strong>Scope note</strong><span>${escapeHtml(thread.scope?.scopeNote || "No scope note recorded")}</span></div></div>`;
+    }
+    function renderTimeline(changesets, events) {
+      const entries = [...changesets.map(item => ({ type: "changeset", date: item.createdAt, title: item.summary, body: `${statusLabel(item.status)} changeset 路 ${item.scope.changedPaths.length} changed path(s)`, code: item.id })), ...events.map(item => ({ type: "event", date: item.createdAt, title: item.summary, body: `${statusLabel(item.type)} 路 ${item.scope.changedPaths.length} changed path(s)`, code: item.eventId }))].sort((a,b) => String(a.date).localeCompare(String(b.date)));
+      $("#timeline-count").textContent = `${entries.length} entr${entries.length === 1 ? "y" : "ies"}`;
+      $("#timeline").innerHTML = entries.length ? entries.map(entry => `<article class="entry entry-${entry.type}"><span class="entry-dot"></span><div class="entry-card"><div class="entry-head"><strong>${escapeHtml(entry.title)}</strong><span class="entry-date">${escapeHtml(date(entry.date))}</span></div><p>${escapeHtml(entry.body)} 路 <code>${escapeHtml(entry.code)}</code></p></div></article>`).join("") : `<p class="empty">No Changeset or project event has been recorded for this Thread.</p>`;
+    }
+    function renderAttentions(attentions, events) {
+      const eventIds = new Set(events.map(event => event.eventId));
+      const active = attentions.filter(item => eventIds.has(item.eventId) && ["open", "acknowledged", "reviewing"].includes(item.status));
+      $("#attention-count").textContent = `${active.length} open`;
+      $("#attentions").innerHTML = active.length ? active.map(item => `<article class="attention" data-attention-id="${escapeHtml(item.attentionId)}"><div class="attention-head"><strong>${escapeHtml(item.targetFeatureId)}</strong><span class="status status-${escapeHtml(item.status)}">${escapeHtml(statusLabel(item.status))}</span></div><p>${escapeHtml(item.requiredAction || item.reason.matched)} 路 ${escapeHtml(item.reason.kind)} / ${escapeHtml(item.reason.confidence)}</p><div class="actions"><button data-action="acknowledge">Acknowledge</button><button data-action="review">Review</button><button data-action="resolve">Resolve</button></div></article>`).join("") : `<p class="empty">No active Attention belongs to this Thread.</p>`;
+      $("#attentions").querySelectorAll("button").forEach(button => button.addEventListener("click", async () => { const card = button.closest("[data-attention-id]"); button.disabled = true; try { await jsonRequest(`/api/roadmap/attentions/${encodeURIComponent(card.dataset.attentionId)}/${button.dataset.action}`, { method: "POST" }); await load(); } catch (error) { showError(error); } finally { button.disabled = false; } }));
+    }
+    function iterationIdOf(item) { return item?.iterationId || item?.source?.iterationId || item?.primaryFocus?.iterationId || ""; }
+    function renderIterationReview(thread, changesets, events, handoffs) {
+      const currentId = thread.primaryFocus?.iterationId || "";
+      const ids = [...new Set([currentId, ...changesets.map(iterationIdOf), ...events.map(iterationIdOf), ...handoffs.map(iterationIdOf)].filter(Boolean))];
+      $("#iteration-count").textContent = `${ids.length} tracked`;
+      $("#iterations").innerHTML = ids.length ? ids.map(id => {
+        const current = id === currentId;
+        const cs = changesets.filter(item => iterationIdOf(item) === id);
+        const ev = events.filter(item => iterationIdOf(item) === id);
+        const hs = handoffs.filter(item => iterationIdOf(item) === id);
+        const latest = [...cs, ...ev, ...hs].sort((a,b) => String(b.createdAt || b.updatedAt || "").localeCompare(String(a.createdAt || a.updatedAt || "")))[0];
+        const summary = latest?.summary || latest?.continueFrom?.[0] || latest?.resumePoint || "No iteration summary recorded.";
+        return `<article class="iteration-card${current ? " current" : ""}"><div class="iteration-head"><strong>${escapeHtml(id)}</strong>${current ? `<span class="status status-acknowledged">Current</span>` : `<span class="pill">Historical</span>`}</div><div class="iteration-meta"><span>${cs.length} changeset${cs.length === 1 ? "" : "s"}</span><span>${ev.length} event${ev.length === 1 ? "" : "s"}</span><span>${hs.length} handoff${hs.length === 1 ? "" : "s"}</span></div><p class="iteration-summary">${escapeHtml(summary)}</p><div class="actions"><a href="#timeline">View changes</a>${hs.length ? `<a href="#handoffs">View handoffs</a>` : ""}</div></article>`;
+      }).join("") : `<p class="empty">No iteration metadata is available yet. This Thread can still be reviewed through its timeline and handoffs.</p>`;
+    }
+    function renderHandoffs(handoffs) { const sorted = [...handoffs].sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt))); $("#handoff-count").textContent = String(sorted.length); $("#handoffs").innerHTML = sorted.length ? sorted.map(item => `<article class="handoff"><strong>${escapeHtml(item.id)}</strong><p>${escapeHtml(date(item.createdAt))} ? ${escapeHtml(item.continueFrom?.[0] || "No continuation recorded")}</p><details><summary>Open handoff review</summary><div class="handoff-detail"><div><strong>Continue from</strong><br>${escapeHtml((item.continueFrom || []).join(" ? ") || "None recorded")}</div><div><strong>Completed</strong><br>${escapeHtml((item.completedForPrimaryFocus || []).join(" ? ") || "None recorded")}</div><div><strong>Decisions</strong><br>${escapeHtml((item.decisionsToPreserve || []).join(" ? ") || "None recorded")}</div><div><strong>Blockers</strong><br>${escapeHtml((item.blockers || []).join(" ? ") || "None recorded")}</div><div><strong>Iteration</strong><br>${escapeHtml(iterationIdOf(item) || "Not tied to an iteration")}</div></div></details></article>`).join("") : `<p class="empty">No handoff has been created for this Thread.</p>`; }
+    function showError(error) { $("#error").hidden = false; $("#error").className = "error"; $("#error").textContent = error.message || String(error); }
+    function contentHash(value) {
+      let hash = 2166136261;
+      for (const char of String(value || "")) { hash ^= char.codePointAt(0); hash = Math.imul(hash, 16777619); }
+      return (hash >>> 0).toString(16).padStart(8, "0");
+    }
+    function annotationTarget(root, range) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let start = -1; let end = -1; let offset = 0; let node;
+      while (node = walker.nextNode()) { if (node === range.startContainer) start = offset + range.startOffset; if (node === range.endContainer) end = offset + range.endOffset; offset += node.nodeValue.length; }
+      if (start < 0 || end < 0 || end <= start) throw new Error("Select text inside the review workspace.");
+      const fullText = root.textContent || "";
+      return { type: "text-range", assetId: `thread:${threadId}`, contentHash: contentHash(fullText), blockId: range.commonAncestorContainer.parentElement?.closest("article, section")?.id || "review-surface", exact: range.toString().trim(), prefix: fullText.slice(Math.max(0, start - 80), start), suffix: fullText.slice(end, end + 80), start, end };
+    }
+    function renderAnnotations(annotations) {
+      const sorted = [...annotations].sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      const open = sorted.filter(item => item.status === "open").length;
+      $("#annotation-count").textContent = `${open} open / ${sorted.length} total`;
+      $("#annotation-list").innerHTML = sorted.length ? sorted.map(item => `<article class="annotation"><div class="annotation-head"><strong>${escapeHtml(statusLabel(item.type))}</strong><span class="status status-${escapeHtml(item.status)}">${escapeHtml(statusLabel(item.status))}</span></div><p class="annotation-target">?${escapeHtml(item.target.exact)}?</p><p class="annotation-body">${escapeHtml(item.body)}</p><div class="annotation-actions">${item.status === "open" || item.status === "stale" ? `<button type="button" data-annotation-status="resolved" data-annotation-id="${escapeHtml(item.id)}">Resolve</button>` : ""}${item.status !== "accepted" && item.status !== "open" ? `<button type="button" data-annotation-status="accepted" data-annotation-id="${escapeHtml(item.id)}">Accept</button>` : ""}${item.status !== "rejected" && item.status !== "open" ? `<button type="button" data-annotation-status="rejected" data-annotation-id="${escapeHtml(item.id)}">Reject</button>` : ""}${item.status !== "open" ? `<button type="button" data-annotation-status="open" data-annotation-id="${escapeHtml(item.id)}">Reopen</button>` : ""}</div></article>`).join("") : `<p class="empty">No annotations have been added to this Thread.</p>`;
+    }
+    async function loadAnnotations() {
+      const state = window.__threadState; const featureId = state?.thread?.primaryFocus?.featureId;
+      if (!featureId) { $("#annotation-status").textContent = "This Thread has no primary feature, so annotations cannot be stored."; return; }
+      let sessions = await jsonRequest(`/api/roadmap/reviews/sessions?featureId=${encodeURIComponent(featureId)}`);
+      let session = sessions.find(item => item.title === `Thread review: ${threadId}`);
+      if (!session) session = await jsonRequest("/api/roadmap/reviews/sessions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ featureId, iterationId: state.thread.primaryFocus?.iterationId, title: `Thread review: ${threadId}` }) });
+      state.reviewSession = session;
+      const assetId = `thread:${threadId}`;
+      const currentHash = contentHash($("#review-surface")?.textContent || "");
+      await jsonRequest(`/api/roadmap/reviews/sessions/${encodeURIComponent(session.id)}/annotations/reconcile`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ assets: { [assetId]: currentHash } }) });
+      const annotations = await jsonRequest(`/api/roadmap/reviews/sessions/${encodeURIComponent(session.id)}/annotations`);
+      state.annotations = annotations; renderAnnotations(annotations);
+    }
+    async function load() {
+      if (!threadId) throw new Error("Missing Thread id. Open this page with ?id=<thread-id>.");
+      const [thread, changesets, events, attentions, handoffs] = await Promise.all([jsonRequest(`/api/roadmap/threads/${encodeURIComponent(threadId)}`), jsonRequest(`/api/roadmap/changesets`), jsonRequest(`/api/roadmap/events`), jsonRequest(`/api/roadmap/attentions`), jsonRequest(`/api/roadmap/handoffs`) ]);
+      const threadChangesets = changesets.filter(item => item.threadId === threadId); const threadEvents = events.filter(item => item.source?.threadId === threadId); const threadHandoffs = handoffs.filter(item => item.threadId === threadId);
+      renderOverview(thread); renderIterationReview(thread, threadChangesets, threadEvents, threadHandoffs); renderTimeline(threadChangesets, threadEvents); renderAttentions(attentions, threadEvents); renderHandoffs(threadHandoffs); $("#handoff-id").value = `${threadId}-handoff-${new Date().toISOString().slice(0,10)}`; $("#workspace").hidden = false;
+      window.__threadState = { thread, threadChangesets, threadEvents, attentions, threadHandoffs }; await loadAnnotations();
+    }
+
+    function captureSelection() {
+      const selection = window.getSelection(); const exact = selection?.toString().trim();
+      if (!selection || !exact || selection.rangeCount === 0) { $("#annotation-status").textContent = "Select a text range in the workspace first."; return; }
+      try { const range = selection.getRangeAt(0); const target = annotationTarget($("#review-surface"), range); window.__threadState.pendingTarget = target; $("#selection-preview").textContent = `Selected: ?${target.exact}?`; $("#selection-preview").classList.add("has-selection"); $("#annotation-form").hidden = false; $("#annotation-status").textContent = "Add a note and save the annotation."; } catch (error) { $("#annotation-status").textContent = error.message; }
+    }
+    $("#capture-selection").addEventListener("click", captureSelection);
+    $("#clear-selection").addEventListener("click", () => { window.getSelection()?.removeAllRanges(); window.__threadState.pendingTarget = null; $("#annotation-form").hidden = true; $("#selection-preview").textContent = "No text selected."; $("#selection-preview").classList.remove("has-selection"); });
+    $("#annotation-form").addEventListener("submit", async event => { event.preventDefault(); const state = window.__threadState; if (!state.reviewSession || !state.pendingTarget) return; const status = $("#annotation-status"); status.textContent = "Saving annotation?"; try { const annotation = await jsonRequest(`/api/roadmap/reviews/sessions/${encodeURIComponent(state.reviewSession.id)}/annotations`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ featureId: state.thread.primaryFocus.featureId, iterationId: state.thread.primaryFocus.iterationId, target: state.pendingTarget, type: $("#annotation-type").value, body: $("#annotation-body").value.trim() }) }); state.annotations = [annotation, ...(state.annotations || [])]; renderAnnotations(state.annotations); $("#annotation-body").value = ""; $("#clear-selection").click(); status.textContent = "Annotation saved."; } catch (error) { status.textContent = error.message; } });
+    $("#annotation-list").addEventListener("click", async event => { const button = event.target.closest("button[data-annotation-status]"); if (!button) return; const state = window.__threadState; const item = state.annotations.find(annotation => annotation.id === button.dataset.annotationId); if (!item) return; try { const updated = await jsonRequest(`/api/roadmap/reviews/sessions/${encodeURIComponent(state.reviewSession.id)}/annotations/${encodeURIComponent(item.id)}`, { method: "PATCH", headers: { "Content-Type": "application/json", "If-Match": item.revision }, body: JSON.stringify({ status: button.dataset.annotationStatus }) }); state.annotations = state.annotations.map(annotation => annotation.id === updated.id ? updated : annotation); renderAnnotations(state.annotations); } catch (error) { $("#annotation-status").textContent = error.message; await loadAnnotations(); } });
+    $("#handoff-form").addEventListener("submit", async event => { event.preventDefault(); const state = window.__threadState; const formStatus = $("#form-status"); formStatus.textContent = "Saving..."; const latest = state.threadChangesets[state.threadChangesets.length - 1]; const payload = { id: $("#handoff-id").value.trim(), threadId, changesetIds: state.threadChangesets.map(item => item.id), primaryFocus: state.thread.primaryFocus ? { featureId: state.thread.primaryFocus.featureId, iterationId: state.thread.primaryFocus.iterationId } : undefined, repository: { ...(latest?.repository || {}), workingTree: $("#working-tree").value }, completedForPrimaryFocus: lines($("#completed").value), discoveredOutsidePrimaryFocus: lines($("#discovered").value), projectAttention: state.attentions.filter(item => state.threadEvents.some(event => event.eventId === item.eventId)).map(item => ({ attentionId: item.attentionId, targetFeatureId: item.targetFeatureId, status: item.status })), continueFrom: lines($("#continue-from").value), decisionsToPreserve: lines($("#decisions").value), verification: lines($("#verification").value).map(note => ({ command: note, status: "passed" })), blockers: lines($("#blockers").value) }; try { await jsonRequest("/api/roadmap/handoffs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); formStatus.textContent = "Handoff saved."; await load(); } catch (error) { formStatus.textContent = ""; showError(error); } });
+    load().catch(error => { showError(error); $("#workspace").hidden = true; });
+  </script>
+</body>
+</html>
+
+

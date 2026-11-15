@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-companion",
+  "title": "Ephemeral Companion session state",
+  "responsibility": "Own process-local room listening state transitions and bounded expression history, independently from WebSocket membership and authorization.",
+  "nonResponsibilities": [
+    "Socket authentication, room membership or broadcasts",
+    "Peer signal authorization",
+    "Client listening consent and media playback",
+    "Durable playlists or storage"
+  ],
+  "paths": [
+    "apps/server/src/companion-session.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "authoritative-listening-state",
+      "promise": "Apply validated listening commands to one ephemeral room queue/timeline with revisions and server timestamps; expose explicit room cleanup.",
+      "invariants": [
+        "Queue length is capped at 20; play/pause/skip require matching revisions and successful mutations advance the revision.",
+        "Peer tracks preserve sanitized peer metadata and editable title with empty URL and handle; HTTPS tracks retain their supplied attribution.",
+        "Playback position is computed from the shared timestamp function; the state store assumes input validation and source ownership were checked by its caller.",
+        "clearCompanionSession removes listening and expression state; process restart loses all room session state."
+      ],
+      "checks": [
+        {
+          "id": "session-listening",
+          "instruction": "Run bun test apps/server/src/companion-session.test.ts apps/server/src/companion-status.test.ts and inspect queue/revision, timestamp and final-member cleanup cases.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/companion-session.ts"
+        },
+        {
+          "source": "apps/server/src/companion-session.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "bounded-expression-history",
+      "promise": "Retain up to 30 non-sticker expression records per room for under 30 minutes and support explicit session clearing.",
+      "invariants": [
+        "Sticker events are not retained; history reads/pruning expire old records.",
+        "The state store does not enforce membership or sanitize expressions; the WebSocket caller owns those checks."
+      ],
+      "checks": [
+        {
+          "id": "expression-history",
+          "instruction": "Run bun test apps/server/src/companion-session.test.ts apps/server/src/companion-status.test.ts and inspect bounded history and opt-in routing.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/companion-session.ts"
+        },
+        {
+          "source": "apps/server/src/companion-session.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "companion-state-values",
+      "providerModuleId": "shared-schema",
+      "contractId": "companion-state-schema",
+      "reason": "The room state store consumes ListeningCommand, CompanionListeningState, CompanionExpressionRecord, EMPTY_LISTENING and listeningPosition. Command or timeline semantics change its state transitions and retained record shape.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "authoritative-listening-state",
+        "bounded-expression-history"
+      ],
+      "checks": [
+        {
+          "id": "session-schema-consumer",
+          "instruction": "Run bun test packages/schema/src/companion.test.ts apps/server/src/companion-session.test.ts and inspect state transition callers.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/companion-session.ts"
+        },
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -7,15 +7,25 @@ This document reframes Roadmap Studio as a reusable project tool for a solo
 developer working with coding agents. lumen can be the first host project, but
 the system should be separable and useful across other projects and domains.
 
-## Current lumen implementation (2026-10-12)
+## Current implementation and agent entry (2026-11-08)
 
-This document retains the broader reusable product direction; it is not a claim
-that every proposed collaboration layer is implemented. The current contract is
-`roadmap-studio-design.md`: feature-owned `docs/roadmap/features/<id>/feature.json`
-files, generated `docs/roadmap.json` overview, local REST CRUD/archive/restore,
-and stdio MCP sharing a validated filesystem store. No cloud Roadmap service,
-operator edit form, multi-agent lease runtime or automatic public sanitization
-is implemented. Prefer the current contract over earlier monolithic JSON examples.
+This document retains product direction and historical proposals. For current
+agent procedure, read the [Studio agent operating guide](../../apps/roadmap-studio/README.md#agent-operating-guide)
+and the project's AGENTS.md. The [implementation contract](roadmap-studio-design.md)
+explains storage and runtime boundaries; canonical Feature records own remaining
+work and acceptance status.
+
+Implemented capabilities include canonical Features/iterations and Programs,
+project-scoped MCP/REST/CLI, work Threads/Changesets/Handoffs, Bus requests and
+Attention review, acceptance evidence, long-lived module contracts, durable
+advisory impact reports, explicit work associations and dependency visualization.
+Roadmap supports agent organization as well as human review. Agents must inspect
+module boundaries before changes and report declaration maintenance at handoff.
+
+Authentic Git source snapshots, the fresh-context module/graph pilot and opt-in
+executable compatibility checks remain pending. No cloud service, multi-agent
+lease runtime or automatic public sanitization is claimed. Proposed capabilities
+in later sections do not override these implementation limits.
 
 ## 1. User Goal
 

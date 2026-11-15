@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Marker 替换文字 · 墨水风格 v2</title>
+<style>
+  :root{--w:800;--tile:5em;--boost:0.03em;--sh:0.07em;--mis:0.08em}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#e6e6ea;color:#222}
+  header.ctl{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ccc;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:13px}
+  header.ctl h1{font-size:15px;margin:0 10px 0 0}
+  header.ctl label{display:flex;align-items:center;gap:6px}
+  header.ctl input[type=range]{width:100px}
+  header.ctl output{font-variant-numeric:tabular-nums;color:#666;min-width:40px}
+  main{padding:20px;display:grid;gap:20px}
+  .panel{border-radius:8px;padding:22px 26px;overflow:auto}
+  .light{background:#fff;color:#1d1d1f;--ink-hi:#1679B2;--ink-lo:#1679B2;--ink-deep:#083B61;--y:#F6EC6A;--y-deep:#E0BA12;--swipe:rgba(30,140,200,.16)}
+  .paper{background:#f5efe3;color:#2a2620;--ink-hi:#1679B2;--ink-lo:#1679B2;--ink-deep:#083A5E;--y:#F6EC6A;--y-deep:#D9B210;--swipe:rgba(30,140,200,.16)}
+  .dark{background:#16181c;color:#d9dce1;--ink-hi:#4FB0E6;--ink-lo:#4FB0E6;--ink-deep:#04121F;--y:#FFF27A;--y-deep:#E8C820;--swipe:rgba(90,180,235,.22)}
+  h2.ptitle{font-size:12px;letter-spacing:.08em;opacity:.5;margin:0 0 14px;font-weight:600}
+  table.grid{border-collapse:collapse}
+  table.grid td,table.grid th{padding:9px 14px;text-align:left;vertical-align:baseline;white-space:nowrap}
+  table.grid th{font-size:11px;font-weight:500;opacity:.55}
+  table.grid td.name{font-size:12px;opacity:.85;width:170px;white-space:normal}
+  table.grid td.name small{display:block;opacity:.6;margin-top:2px}
+  table.grid tr+tr td{border-top:1px solid rgba(127,127,127,.15)}
+  article{max-width:720px}
+  article h1{font-size:34px;line-height:1.3;margin:0 0 6px;font-weight:700}
+  article .meta{font-size:13px;opacity:.55;margin-bottom:18px}
+  article h3{font-size:22px;margin:22px 0 8px}
+  article p{font-size:16px;line-height:1.85;margin:0 0 12px}
+  article p.en{font-family:Georgia,"Times New Roman",serif;font-size:17px}
+  article p.small{font-size:13px;opacity:.9}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1300px){.row3{grid-template-columns:1fr}}
+  .note{font-size:12px;opacity:.65;max-width:1000px;line-height:1.7}
+
+  /* ============ 替换文字 ============ */
+  .ink{display:inline-block;white-space:nowrap;position:relative;isolation:isolate;font-weight:var(--w);cursor:help}
+  .ink::before,.ink::after{content:none;position:absolute;pointer-events:none}
+
+  /* 共用：渐变蓝 + 墨色浓淡 + 干刷黄痕，裁进字形；背后一层描边撑粗轮廓 */
+  /* 本体 = 实色描边底字（撑粗轮廓、承载阴影）；::after = 顶层纹理字 */
+  .s1 .ink,.s2 .ink,.s4 .ink,.s5 .ink,.s6 .ink{
+    color:var(--ink-lo);-webkit-text-stroke:var(--boost) var(--ink-lo);filter:var(--rough)}
+  .s1 .ink::after,.s2 .ink::after,.s4 .ink::after,.s5 .ink::after,.s6 .ink::after{
+    content:attr(data-t);inset:0;z-index:1;color:transparent;-webkit-text-stroke:0;
+    background-image:var(--crack),var(--blot),linear-gradient(112deg,var(--ink-hi) 0%,var(--ink-lo) 75%);
+    background-size:100% 100%,6em 6em,100% 100%;
+    background-position:0 0,var(--by) var(--bx),0 0;background-repeat:no-repeat,repeat,no-repeat;
+    -webkit-background-clip:text;background-clip:text}
+
+  /* S2 硬影：深靛蓝实心投影，像丝网印刷 */
+  .s2 .ink{text-shadow:var(--sh) var(--sh) 0 var(--ink-deep)}
+
+  /* S3 刷底反白：毛边蓝色刷块 + 黄痕，字反白 */
+  .s3 .ink{color:#fff;padding:0 .32em;margin:0 .04em;
+    background-image:var(--crack),var(--blot),linear-gradient(112deg,var(--ink-hi),var(--ink-lo));
+    background-size:100% 100%,6em 6em,100% 100%;
+    background-position:0 0,var(--by) var(--bx),0 0;background-repeat:no-repeat,repeat,no-repeat;
+    -webkit-mask-image:var(--rag);mask-image:var(--rag);-webkit-mask-size:100% 100%;mask-size:100% 100%;
+    text-shadow:0 .045em 0 var(--ink-deep)}
+
+  /* S4 黄色套印：黄色实字错位在后 */
+  .s4 .ink{text-shadow:var(--mis) var(--mis) 0 var(--y-deep)}
+
+  /* S5 电光：字后方散落黄色细痕，向外淡出 */
+  .s5 .ink::before{content:"";inset:-.35em -.55em;z-index:-1;
+    background-image:var(--sparks);background-size:calc(var(--tile)*.7) calc(var(--tile)*.7);background-position:var(--by) var(--bx);
+    -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+
+  /* S6 下刷：字下半部一道浅蓝干刷带 */
+  .s6 .ink::before{content:"";left:-.14em;right:-.14em;top:.6em;bottom:.02em;z-index:-1;
+    background-image:var(--streaks-under),linear-gradient(var(--swipe),var(--swipe));background-size:var(--tile) var(--tile),100% 100%;
+    -webkit-mask-image:var(--rag);mask-image:var(--rag);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough-s" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.6"/></filter>
+  <filter id="rough-m" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+  <filter id="rough-l" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+</svg>
+
+<header class="ctl">
+  <h1>墨水风格 v2</h1>
+  <label>文章风格 <select id="artStyle"></select></label>
+  <label>字重 <input type="range" id="w" min="400" max="900" step="100" value="800"><output></output></label>
+  <label>裂纹量 <input type="range" id="amt" min="0" max="1" step="0.05" value="0.7"><output></output></label>
+  <label>裂纹粗细 <input type="range" id="thick" min="0.3" max="2.5" step="0.1" value="1.4"><output></output></label>
+  <label>裂纹角度 <input type="range" id="ang" min="-80" max="10" step="1" value="-30"><output></output></label>
+  <label>角度随机 <input type="range" id="angJ" min="0" max="40" step="1" value="12"><output></output></label>
+  <label>起始高度 <input type="range" id="y0" min="0" max="1" step="0.02" value="0.86"><output></output></label>
+  <label>高度离散 <input type="range" id="yJ" min="0" max="0.5" step="0.02" value="0.08"><output></output></label>
+  <label>水平起点 <input type="range" id="x0" min="0" max="1" step="0.02" value="0.35"><output></output></label>
+  <label>水平分布 <input type="range" id="xJ" min="0" max="1" step="0.02" value="0.6"><output></output></label>
+  <label>墨色浓淡 <input type="range" id="blotAmt" min="0" max="1" step="0.05" value="0"><output></output></label>
+  <label>描边加粗 <input type="range" id="boost" min="0" max="0.06" step="0.005" value="0.03"><output></output></label>
+  <label>毛边 <input type="range" id="rough" min="0" max="3" step="0.1" value="0.5"><output></output></label>
+  <label>影子 <input type="range" id="sh" min="0" max="0.14" step="0.01" value="0.07"><output></output></label>
+</header>
+
+<main>
+  <section class="panel light" data-grid></section>
+  <section class="panel paper" data-grid></section>
+  <section class="panel dark" data-grid></section>
+
+  <div class="row3">
+    <section class="panel light" data-art>
+      <h2 class="ptitle">白底 · 新闻正文</h2>
+      <article>
+        <h1>城市更新计划将于<span class="ink" data-orig="明年春季">今年秋季</span>正式启动</h1>
+        <div class="meta">2026-11-04 · 本报记者</div>
+        <p>据市住建部门介绍，首批改造范围覆盖<span class="ink" data-orig="12">27</span>个老旧小区，涉及居民约<span class="ink" data-orig="八千户">一万四千户</span>。项目资金将由市级财政与社会资本共同承担，其中<span class="ink" data-orig="社会资本占比较低">财政负担超过七成</span>。</p>
+        <h3>居民意见<span class="ink" data-orig="普遍支持">分歧明显</span></h3>
+        <p class="en">Officials said the program would be <span class="ink" data-orig="fully funded">only partially funded</span> in its first phase, with further budget decisions expected next year.</p>
+        <p class="small">注：本文数据来源于<span class="ink" data-orig="官方发布会">内部会议纪要</span>，以最终公告为准。</p>
+      </article>
+    </section>
+    <section class="panel paper" data-art>
+      <h2 class="ptitle">米色底 · 阅读站</h2>
+      <article>
+        <h1>关于<span class="ink" data-orig="效率">注意力</span>的三条笔记</h1>
+        <div class="meta">长读 · 约 8 分钟</div>
+        <p>我们常把专注当作一种<span class="ink" data-orig="天赋">可训练的习惯</span>。真正决定产出的，并不是投入时间的长短，而是<span class="ink" data-orig="工具">被打断的次数</span>。</p>
+        <h3>第一条：<span class="ink" data-orig="少做">先删除</span></h3>
+        <p class="en">The fastest way to finish a task is to <span class="ink" data-orig="automate">abandon</span> it before it starts.</p>
+        <p class="small">脚注里的<span class="ink" data-orig="小字">替换</span>同样需要可读。</p>
+      </article>
+    </section>
+    <section class="panel dark" data-art>
+      <h2 class="ptitle">深色底 · 技术文档</h2>
+      <article>
+        <h1>升级到 v3 前<span class="ink" data-orig="可以跳过">必须阅读</span></h1>
+        <div class="meta">Docs · Migration</div>
+        <p>新版本移除了<span class="ink" data-orig="部分">全部</span>旧版配置项，默认超时从 30 秒调整为<span class="ink" data-orig="60 秒">10 秒</span>。如果你的服务依赖长连接，请<span class="ink" data-orig="忽略此项">提前调整网关</span>。</p>
+        <h3>兼容性<span class="ink" data-orig="良好">有限</span></h3>
+        <p class="en">The legacy API is <span class="ink" data-orig="still supported">deprecated</span> and will be removed in the next major release.</p>
+        <p class="small">已知问题请参考<span class="ink" data-orig="FAQ">变更日志</span>。</p>
+      </article>
+    </section>
+  </div>
+  <p class="note">字形始终是页面原字体（只加粗），风格全部来自“墨水”：渐变蓝 + 墨色浓淡 + 顺斜向的干刷黄痕（湍流噪声阈值生成，比 v1 的线段更像刷痕）+ 按字号分级的毛边。S2–S6 在此基础上各加一种承托手段。悬停看原文。</p>
+</main>
+
+<script>
+const STYLES=[
+  {id:'s1',name:'S1 干刷',note:'粗字 + 渐变蓝 + 字芯黄痕 + 毛边'},
+  {id:'s2',name:'S2 硬影',note:'S1 + 深靛实心投影'},
+  {id:'s3',name:'S3 刷底反白',note:'毛边蓝刷块，白字'},
+];
+const SIZES=[13,15,17,22,30,48];
+
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const url=svg=>`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+function hexRGB(h){h=h.trim().replace('#','');return[0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3))}
+
+// 干刷黄痕：各向异性湍流 → 阈值 → 旋转成斜向
+function brushStreaks(color,amount,seed,fx=0.006,fy=0.11){
+  const [r,g,b]=hexRGB(color),t=0.64-0.2*amount,K=14;
+  return url(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${fx} ${fy}' numOctaves='3' seed='${seed}'/><feColorMatrix values='0 0 0 0 ${r}  0 0 0 0 ${g}  0 0 0 0 ${b}  ${K} 0 0 0 ${(-K*t).toFixed(2)}'/></filter><g transform='rotate(-24 150 150)'><rect x='-150' y='-150' width='600' height='600' filter='url(#f)'/></g></svg>`);
+}
+function blot(s){
+  return url(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.12  0 0 0 0 0.25  ${(1.3*s).toFixed(2)} 0 0 0 ${(-0.5*s).toFixed(2)}'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`);
+}
+// 参考图式黄纹：每个替换按实际尺寸生成 1–2 簇发丝级斜向裂纹，其余保持纯蓝
+const CRACK='#F4EF7E';
+function crackSVG(w,h,fs,seed,amount,thick,P){
+  const r=rng(seed);
+  let clusters=Math.round((w/fs)*amount*0.45+r()*amount);
+  if(fs<18)clusters=Math.min(clusters,w>fs*4?1:0);
+  clusters=Math.min(clusters,3);
+  const sw=Math.max(0.6,fs*0.028*thick);
+  let s='';
+  for(let c=0;c<clusters;c++){
+    // 簇中心：水平 = 起点 ± 分布/2；垂直 = 起始高度 ± 离散（0 = 字顶，1 = 字底）
+    const cx=w*Math.min(0.97,Math.max(0.03,P.x0+(r()-.5)*P.xJ)),
+          cy=h*Math.min(0.98,Math.max(0.02,P.y0+(r()-.5)*2*P.yJ)),lines=2+Math.floor(r()*3);
+    for(let l=0;l<lines;l++){
+      const a=(P.ang+(r()-.5)*2*P.angJ)*Math.PI/180,len=fs*(0.25+r()*0.7),seg=3+Math.floor(r()*3);
+      let x=cx+(r()-.5)*fs*0.35,y=cy+(r()-.5)*fs*0.12,d=`M${x.toFixed(1)} ${y.toFixed(1)}`;
+      for(let k=0;k<seg;k++){
+        x+=Math.cos(a)*len/seg;y+=Math.sin(a)*len/seg;
+        d+=` L${(x+(r()-.5)*fs*0.06).toFixed(1)} ${(y+(r()-.5)*fs*0.06).toFixed(1)}`;
+      }
+      const dash=r()<0.4?` stroke-dasharray='${(fs*(0.08+r()*0.2)).toFixed(1)} ${(fs*(0.03+r()*0.08)).toFixed(1)}'`:'';
+      s+=`<path d='${d}' fill='none' stroke='${CRACK}' stroke-width='${(sw*(0.6+r()*0.8)).toFixed(2)}' stroke-linecap='round' stroke-linejoin='round'${dash}/>`;
+    }
+  }
+  return url(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>${s}</svg>`);
+}
+function sparks(color,count,seed){
+  const r=rng(seed);let s='';
+  for(let i=0;i<count;i++){
+    const x=r()*100,y=r()*100,len=6+r()*18,a=(-26+(r()-.5)*16)*Math.PI/180,w=(0.5+r()*0.9).toFixed(2);
+    for(const ox of[-100,0,100])for(const oy of[-100,0,100])
+      s+=`<line x1='${(x+ox).toFixed(1)}' y1='${(y+oy).toFixed(1)}' x2='${(x+ox+Math.cos(a)*len).toFixed(1)}' y2='${(y+oy+Math.sin(a)*len).toFixed(1)}' stroke='${color}' stroke-width='${w}' stroke-linecap='round'/>`;
+  }
+  return url(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>${s}</svg>`);
+}
+const RAG=url(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'><filter id='r' x='-5%' y='-20%' width='110%' height='140%'><feTurbulence type='fractalNoise' baseFrequency='0.06 0.35' numOctaves='2' seed='5'/><feDisplacementMap in='SourceGraphic' scale='7'/></filter><path d='M4 7 Q60 3 120 5 T197 6 L196 34 Q140 37 80 35 T3 33 Z' fill='black' filter='url(#r)'/></svg>`);
+
+// grids
+document.querySelectorAll('[data-grid]').forEach(p=>{
+  const label={light:'白底',paper:'米色底',dark:'深色底'}[[...p.classList].find(c=>c!=='panel')];
+  let h=`<h2 class="ptitle">${label} · 字号对比</h2><table class="grid"><tr><th></th>${SIZES.map(s=>`<th>${s}px</th>`).join('')}</tr>`;
+  for(const st of STYLES)h+=`<tr class="${st.id}"><td class="name">${st.name}<small>${st.note}</small></td>${SIZES.map(s=>`<td style="font-size:${s}px">正文<span class="ink" data-orig="原文">${s>=30?'替换':'替换 Lumen'}</span></td>`).join('')}</tr>`;
+  p.innerHTML=h+'</table>';
+});
+const sel=document.getElementById('artStyle');
+STYLES.forEach(s=>sel.add(new Option(s.name,s.id,false,s.id==='s2')));
+function applyArt(){document.querySelectorAll('[data-art]').forEach(a=>{STYLES.forEach(s=>a.classList.remove(s.id));a.classList.add(sel.value)})}
+sel.onchange=applyArt;applyArt();
+
+document.querySelectorAll('.ink').forEach((el,i)=>{
+  el.dataset.t=el.textContent;el.title='原文：'+el.dataset.orig;
+  const r=rng(i*977+13);
+  el.style.setProperty('--bx',(r()*100).toFixed(1)+'%');el.style.setProperty('--by',(r()*100).toFixed(1)+'%');
+  const fs=parseFloat(getComputedStyle(el).fontSize);
+  el.style.setProperty('--rough',`url(#rough-${fs<20?'s':fs<36?'m':'l'})`);
+});
+
+const $=id=>document.getElementById(id);
+function update(){
+  document.querySelectorAll('header.ctl input[type=range]').forEach(i=>i.nextElementSibling.value=i.value);
+  const R=document.documentElement.style;
+  R.setProperty('--w',$('w').value);
+  R.setProperty('--boost',$('boost').value+'em');R.setProperty('--sh',$('sh').value+'em');R.setProperty('--mis',(+$('sh').value+0.01)+'em');
+  const ro=+$('rough').value;
+  [['s',0.6],['m',1.2],['l',2.4]].forEach(([k,v])=>document.querySelector(`#rough-${k} feDisplacementMap`).setAttribute('scale',(v*ro).toFixed(2)));
+  const P={ang:+$('ang').value,angJ:+$('angJ').value,y0:+$('y0').value,yJ:+$('yJ').value,x0:+$('x0').value,xJ:+$('xJ').value};
+  const amt=+$('amt').value,th=+$('thick').value,B=blot(+$('blotAmt').value);
+  document.querySelectorAll('.panel').forEach(p=>{p.style.setProperty('--blot',B);p.style.setProperty('--rag',RAG)});
+  document.querySelectorAll('.ink').forEach((el,i)=>{
+    const fs=parseFloat(getComputedStyle(el).fontSize),w=Math.ceil(el.offsetWidth),h=Math.ceil(el.offsetHeight);
+    el.style.setProperty('--crack',crackSVG(w,h,fs,i*131+7,amt,th,P));
+  });
+}
+sel.addEventListener('change',update);
+document.querySelectorAll('header.ctl input').forEach(i=>i.oninput=update);
+update();
+</script>
+</body>
+</html>

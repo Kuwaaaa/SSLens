@@ -1,3 +1,4 @@
+import { usePageInteraction } from "../../shared/usePageInteraction";
 import { useEffect } from "react";
 
 import { lensIdsAtPoint } from "../../marker";
@@ -14,6 +15,7 @@ export function useMarkerClicks({
   onMarkerLensIds,
   onEmptyClick,
 }: UseMarkerClicksOptions): void {
+  const { accepts } = usePageInteraction();
   useEffect(() => {
     if (disabled) return;
     function onClick(e: MouseEvent) {
@@ -24,12 +26,15 @@ export function useMarkerClicks({
       }
       const pointIds = lensIdsAtPoint(e.clientX, e.clientY);
       if (pointIds.length > 0) {
+        if (!accepts(e)) return;
+        e.preventDefault();
+        e.stopPropagation();
         onMarkerLensIds(pointIds);
       } else {
         onEmptyClick();
       }
     }
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, [disabled, onMarkerLensIds, onEmptyClick]);
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [disabled, onMarkerLensIds, onEmptyClick, accepts]);
 }

@@ -1,0 +1,107 @@
+{
+  "id": "dependency-baseline-20261112",
+  "threadId": "dependency-baseline-20261112",
+  "repository": {
+    "workingTree": "dirty-related"
+  },
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "companion-client",
+      "companion-listening",
+      "extension-api-client",
+      "extension-localization",
+      "extension-popup",
+      "extension-preferences",
+      "extension-runtime-bridge",
+      "extension-theme",
+      "lens-authoring",
+      "lens-card-presentation",
+      "pdf-reader",
+      "peer-transfer",
+      "roadmap-catalog",
+      "roadmap-human-review",
+      "roadmap-module-storage",
+      "roadmap-modules",
+      "roadmap-overview",
+      "roadmap-projects",
+      "roadmap-transports",
+      "roadmap-workflow",
+      "room-identity",
+      "server-api",
+      "server-auth",
+      "server-companion",
+      "server-database",
+      "server-peer-signaling",
+      "server-websocket",
+      "shared-schema",
+      "web-anchoring",
+      "webpage-anchor-registry",
+      "webpage-lens-runtime"
+    ],
+    "analysisIds": []
+  },
+  "completedForPrimaryFocus": [
+    "Updated declarations: companion-client, companion-listening, extension-api-client, extension-localization, extension-popup, extension-preferences, extension-runtime-bridge, extension-theme, lens-authoring, lens-card-presentation, pdf-reader, peer-transfer, roadmap-catalog, roadmap-human-review, roadmap-module-storage, roadmap-modules, roadmap-overview, roadmap-projects, roadmap-transports, roadmap-workflow, room-identity, server-api, server-auth, server-companion, server-database, server-peer-signaling, server-websocket, shared-schema, web-anchoring, webpage-anchor-registry, webpage-lens-runtime.",
+    "Added explicit module associations to 15 relevant Features without changing stages or acceptance.",
+    "Validated all 31 modules / 56 contracts / 101 dependencies, provider/contract references and unambiguous owned source paths.",
+    "Four in-memory hypothetical propagation scenarios and an unknown-path scenario pass; no real public contract change or advisory report was fabricated."
+  ],
+  "discoveredOutsidePrimaryFocus": [
+    "Roadmap catalog/model/injected-writer composition produces declared module cycles; module-cycle diagnostics do not prove runtime import cycles.",
+    "MCP work-record argument/domain mismatch and isolated-contract graph diagnostics were submitted through Bus.",
+    "Unmodeled marker/rendering, image/region, shelf/landing, interaction/brush normalizers, operator audit/analytics, HTTP rate-limit/ULID and production configuration boundaries remain."
+  ],
+  "continueFrom": [
+    "Read docs/roadmap/features/roadmap-module-contracts/note.md dependency baseline section and current declarations.",
+    "Maintain declarations as real boundary changes occur; prioritize uncovered marker/region/image or shelf/landing only when relevant work reads providers and consumers.",
+    "Run an independent fresh-context pilot separately; this coordinated backfill is not that pilot.",
+    "Do not mark contracts reviewed from source evidence alone; source fingerprints are not authenticated complete Git snapshots."
+  ],
+  "decisionsToPreserve": [
+    "No source refactor or behavior change to make the graph look cleaner.",
+    "Preserve existing IDs and provider guarantees; dependencies belong to consumers and propagate only through explicit exposed contracts.",
+    "Separate anchor algorithms from webpage registry/authoring adapter and separate human review persistence from reminder derivation."
+  ],
+  "verification": [
+    {
+      "command": "bun run test:roadmap:modules",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "65 tests / 226 assertions"
+    },
+    {
+      "command": "bun run test:peer",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "42 tests / 225 assertions"
+    },
+    {
+      "command": "bun run test:pdf",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "12 extension + 5 backend tests"
+    },
+    {
+      "command": "bun run test:canonicalize; bun run test:anchoring; bun run test:schema",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "Canonicalization 7 cases; anchoring/schema runners and 4 image schema tests pass."
+    },
+    {
+      "command": "bun .tmp/dependency-baseline/verify.ts",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "Static declaration audit only; temporary helper is not an application contract check."
+    },
+    {
+      "command": "Browser / TURN / production acceptance",
+      "status": "skipped",
+      "note": "Declaration-only maintenance; no runtime behavior or deployment changed."
+    }
+  ],
+  "blockers": [],
+  "schemaVersion": 1,
+  "createdAt": "2026-11-12",
+  "moduleReview": []
+}

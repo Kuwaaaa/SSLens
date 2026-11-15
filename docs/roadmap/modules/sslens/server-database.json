@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-database",
+  "title": "Server SQLite schema and migrations",
+  "responsibility": "Own the Bun SQLite connection, initial core schema and ordered recorded migrations executed before consumers prepare queries.",
+  "nonResponsibilities": [
+    "Lens REST or operator authorization",
+    "Token signature and revocation policy",
+    "Operator activity/audit behavior",
+    "Operational backup, release and recovery procedures"
+  ],
+  "paths": [
+    "apps/server/src/db.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "sqlite-schema",
+      "promise": "Export the initialized shared Bun SQLite connection with schema/migrations supporting existing Lens, account, reaction, report, revocation and operator consumers.",
+      "invariants": [
+        "LUMEN_DB selects the file or :memory: database; file parents are created and WAL/foreign_keys pragmas are enabled on initialization.",
+        "The baseline schema is applied before numbered migration checks; unapplied migrations run with their migration record in a SQLite transaction.",
+        "Migration 7 repairs missing page_title/target after historical Roadmap migration-ID collisions without rewriting earlier migration records.",
+        "Public Lens fields such as target, anchor and image annotation use serialized JSON columns; consumers own serialization, query behavior and transaction boundaries.",
+        "Reopening a supported migrated database is intended to preserve existing data and avoid duplicate-column changes; this is not a backup or crash-recovery guarantee."
+      ],
+      "checks": [
+        {
+          "id": "schema-migrations",
+          "instruction": "Run bun test apps/server/src/db-migrations.test.ts apps/server/src/operator-console.test.ts apps/server/src/pdf-lens.test.ts; inspect all prepared query consumers when changing columns or migration order.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/db.ts"
+        },
+        {
+          "source": "apps/server/src/db-migrations.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

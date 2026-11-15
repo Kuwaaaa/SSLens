@@ -1,0 +1,212 @@
+{
+  "id": "roadmap-feature-categories",
+  "title": "Roadmap Feature Categories",
+  "status": "shipped",
+  "phase": "delivered",
+  "progress": 100,
+  "summary": "Organize Features by one project-defined primary category, with category/status grouping, category management, batch assignment and per-project browsing preferences.",
+  "why": "Status lanes scatter related work as Feature counts grow. Stable category groups keep related work together across status changes.",
+  "currentStage": "Category grouping, management and real-ledger acceptance complete",
+  "scope": [
+    "Project-defined category names and ordering",
+    "Single category per Feature and uncategorized legacy records",
+    "Category/status grouping, collapse and status filtering",
+    "Category management, individual and batch assignment",
+    "Shared store, REST, MCP and CLI operations",
+    "Regression checks and real Roadmap Feature categorization"
+  ],
+  "outOfScope": [
+    "Nested categories",
+    "Multiple primary categories or tags",
+    "Changing Program or dependency semantics"
+  ],
+  "stages": [
+    {
+      "id": "data",
+      "title": "Category contracts, persistence and transports",
+      "status": "done"
+    },
+    {
+      "id": "ui",
+      "title": "Category management and grouped browsing",
+      "status": "done"
+    },
+    {
+      "id": "verification",
+      "title": "Regression checks and real Roadmap categorization",
+      "status": "done"
+    }
+  ],
+  "nextActions": [],
+  "resumePoint": "Delivered and locally verified. Category names/order and assignments are editable in Studio or through REST/MCP/CLI. Eleven Roadmap-related Features are categorized, including one previously archived Feature. Multi-file crash atomicity remains the documented store limitation.",
+  "notePath": "./roadmap/features/roadmap-feature-categories/note.md",
+  "updatedAt": "2026-11-12",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-overview",
+      "roadmap-transports"
+    ],
+    "analysisIds": []
+  },
+  "modifiedAt": "2026-11-12T06:43:02.129Z",
+  "categoryId": "ui-interaction",
+  "acceptanceCriteria": [
+    {
+      "id": "category-contract",
+      "statement": "Project-local single-category persistence, exact revisions and full-batch validation preserve existing acceptance state.",
+      "status": "verified",
+      "evidenceIds": [
+        "automated-tests",
+        "typechecks"
+      ]
+    },
+    {
+      "id": "category-browsing",
+      "statement": "Category/status views, management and assignment work on desktop, mobile, keyboard and static exports without mixing projects or losing management drafts.",
+      "status": "verified",
+      "evidenceIds": [
+        "browser-checks",
+        "desktop-overview",
+        "mobile-overview",
+        "management-overview"
+      ]
+    },
+    {
+      "id": "real-categorization",
+      "statement": "Categorize existing Roadmap-related Features and preserve their other fields, notes and archive state.",
+      "status": "verified",
+      "evidenceIds": [
+        "real-ledger-classification"
+      ]
+    }
+  ],
+  "lastWorkedAt": "2026-11-12",
+  "images": [
+    {
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-overview-desktop.png",
+      "alt": "Actual Roadmap grouped by category at 1440px",
+      "caption": "Category groups keep related work together while cards retain status."
+    },
+    {
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-overview-mobile.png",
+      "alt": "Actual Roadmap category overview at 390px",
+      "caption": "Mobile layout with status filtering and collapsible categories."
+    },
+    {
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-management-desktop.png",
+      "alt": "Category management and batch assignment in the actual Roadmap",
+      "caption": "Project category names, ordering, deletion and batch assignment."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "automated-tests",
+      "kind": "test",
+      "status": "passed",
+      "summary": "112 Studio tests and 23 compatibility tests passed, including eight category tests for validation, revisions, batch behavior, archives, evidence preservation, recovery and transport parity.",
+      "command": "bun run test:roadmap:studio; bun run test:roadmap",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "limitations": [
+        "Working-tree content hash covers the listed source files, not a clean Git commit or all repository files.",
+        "Multi-file crash atomicity is not guaranteed; projection recovery and validation conflicts were tested, not arbitrary process-crash injection."
+      ],
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.575Z"
+    },
+    {
+      "id": "typechecks",
+      "kind": "command",
+      "status": "passed",
+      "summary": "Standalone Studio and compatibility entry-point TypeScript checks passed.",
+      "command": "bun run typecheck:roadmap:studio; bun run typecheck:roadmap",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.630Z"
+    },
+    {
+      "id": "browser-checks",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Category, overview, Program, multi-project and module-graph browser suites passed, including keyboard/mobile/static browsing, conflicts, remembered preferences, single-project mutation scope and preserved management drafts.",
+      "command": "bun run test:roadmap:categories:browser; bun run test:roadmap:browser; bun run test:roadmap:programs:browser; bun run test:roadmap:multi:browser; bun run test:roadmap:graph:browser",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1440px and 390px; existing overview suite also covers other breakpoints"
+      },
+      "limitations": [
+        "Automated browser and agent visual checks; no human acceptance is claimed."
+      ],
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.680Z"
+    },
+    {
+      "id": "real-ledger-classification",
+      "kind": "agent-review",
+      "status": "passed",
+      "summary": "Shared-store registry replacement and one exact-revision batch categorized 11 Roadmap/Agent Features (10 visible, one archived). Before/after assertions preserved all fields except categoryId/modifiedAt/updatedAt and preserved every note byte-for-byte. Actual page group counts matched the ledger.",
+      "src": "./roadmap/features/roadmap-feature-categories/note.md",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "limitations": [
+        "One-time acceptance changed only the owner-authorized Roadmap-related Features; other Features remain Uncategorized."
+      ],
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.727Z"
+    },
+    {
+      "id": "desktop-overview",
+      "kind": "screenshot",
+      "status": "passed",
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-overview-desktop.png",
+      "summary": "Actual Roadmap grouped by category at 1440px; visually inspected by the agent without overflow or page errors. Captured during final verification before the Feature was marked shipped.",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1440x1000"
+      },
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.787Z"
+    },
+    {
+      "id": "mobile-overview",
+      "kind": "screenshot",
+      "status": "passed",
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-overview-mobile.png",
+      "summary": "Actual Roadmap category overview at 390px; visually inspected by the agent without overflow or page errors. Captured during final verification before the Feature was marked shipped.",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "390x1000"
+      },
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.839Z"
+    },
+    {
+      "id": "management-overview",
+      "kind": "screenshot",
+      "status": "passed",
+      "src": "./roadmap/features/roadmap-feature-categories/assets/category-management-desktop.png",
+      "summary": "Category management and batch assignment in the actual Roadmap; visually inspected by the agent without overflow or page errors. Captured during final verification before the Feature was marked shipped.",
+      "revision": "sha256:a351ea3a540f895f95155ab0e596dd14af4c221418de7ce67ada83c5809d26be",
+      "environment": {
+        "browser": "Chromium 140.0.7339.16",
+        "os": "Windows",
+        "viewport": "1440x1000"
+      },
+      "featureId": "roadmap-feature-categories",
+      "capturedAt": "2026-11-12T04:46:14.887Z"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-11-12",
+      "kind": "delivery",
+      "text": "Delivered project categories, category/status grouping, preferences, management and individual/batch assignment through the shared store, REST, MCP and CLI. 112 Studio tests, 23 compatibility tests, both typechecks and five browser suites pass. Categorized 11 Roadmap/Agent Features while preserving their planning, evidence and notes. Dependency declarations updated for catalog, transports and overview; coverage remains declared. Actual-page screenshots and source-scoped evidence are attached; multi-file crash limitation remains documented."
+    }
+  ]
+}

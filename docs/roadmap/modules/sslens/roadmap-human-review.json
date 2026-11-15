@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "roadmap-human-review",
+  "title": "Roadmap human review records",
+  "lifecycle": "active",
+  "responsibility": "Own review session/annotation record validation integration, per-record atomic storage and stale-asset reconciliation; independent of Attention derivation and the catalog writer lock.",
+  "nonResponsibilities": [
+    "Executable acceptance evidence",
+    "Feature or Bus mutations",
+    "Attention derivation and delivery",
+    "Catalog writer serialization"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/roadmap/reviews.ts"
+  ],
+  "contracts": [
+    {
+      "id": "human-review-records",
+      "promise": "Persist validated review sessions and document/range annotations with revision-aware updates and asset-hash staleness reconciliation.",
+      "invariants": [
+        "Annotations belong to an existing session; record identifiers and input fields are validated.",
+        "Optional expected revisions reject stale edits; atomic replacement is per record.",
+        "Human review status is not automatically acceptance evidence or compatibility verification; review store has its own atomic writes and no shared catalog writer lock."
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/reviews.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "review-domain-validation",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "shared-validation-primitives",
+      "reason": "Review storage imports model.ts error, ID, field and session/annotation validation definitions; it does not consume Bus persistence.",
+      "exposesContracts": [
+        "human-review-records"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/roadmap/reviews.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "review-domain-validation",
+          "instruction": "Run bun run test:roadmap:studio.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

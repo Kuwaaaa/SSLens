@@ -1,3 +1,5 @@
+import { validateRegionAnchor, type RegionAnchor } from "./region";
+export { validateRegionAnchor, type RegionAnchor, type RegionRect } from "./region";
 import { validateImageAnnotation, validateImageIdentity, type ImageAnnotation, type ImageIdentity } from "./image-annotation";
 export * from "./image-annotation";
 
@@ -25,9 +27,8 @@ export type ReactionKind = (typeof REACTION_KINDS)[number];
 
 // User's declaration of how much social signal they want right now.
 //   quiet     - minimal markers; only featured + saved + author=friend show
-//   thinking  - show types {question, knowledge, challenge}; hide pure jokes/reactions/polls
 //   full      - show everything
-export type ReadingMode = "quiet" | "thinking" | "full";
+export type ReadingMode = "quiet" | "full";
 
 // A Lens body can cite other Lens or external URLs via [[lens:id]] / [[url:...]].
 // LensRef is the parsed representation extracted from body at render time
@@ -55,7 +56,8 @@ export interface PdfPageAnchor {
 }
 
 export interface LensAnchor {
-  kind?: "pdf-document" | "image-annotation";
+  kind?: "pdf-document" | "image-annotation" | "region";
+  region?: RegionAnchor;
   image?: ImageIdentity;
   pdf?: PdfPageAnchor;
   quote: {
@@ -156,6 +158,13 @@ function validatePdfPageAnchor(input: unknown): PdfPageAnchor | null {
 }
 
 export function validateLensAnchor(input: unknown): LensAnchor | null {
+  if (isObject(input) && input.kind === "region") {
+    const region = validateRegionAnchor(input.region);
+    if (!region || input.pdf !== undefined || input.image !== undefined || input.position !== undefined || input.domRange !== undefined) return null;
+    // Display label only: region anchors never claim to quote readable text.
+    return { kind: "region", region, quote: { exact: region.target.kind === "pdf-page" ? `Page ${region.target.pageIndex + 1} region` : "Page region" } };
+  }
+  if (isObject(input) && input.region !== undefined) return null;
   if (isObject(input) && input.kind === "image-annotation") {
     const image = validateImageIdentity(input.image);
     if (!image || input.pdf !== undefined || input.position !== undefined) return null;
@@ -232,7 +241,7 @@ export function validateCreateLensInput(input: unknown): CreateLensInput | null 
   if (typeof input.body !== "string" || !input.body.trim() || input.body.length > 4096) return null;
   const anchor = validateLensAnchor(input.anchor);
   if (!anchor) return null;
-  if (target ? anchor.kind !== "pdf-document" || !anchor.pdf || anchor.pdf.pageIndex >= target.pageCount : anchor.kind !== undefined && anchor.kind !== "image-annotation") return null;
+  if (!anchorMatchesTarget(anchor, target ?? undefined)) return null;
 
   const imageAnnotation = input.imageAnnotation === undefined ? undefined : validateImageAnnotation(input.imageAnnotation);
   if (anchor.kind === "image-annotation" ? !imageAnnotation : imageAnnotation !== undefined) return null;
@@ -334,10 +343,10 @@ export interface CompanionSession {
 }
 
 export type CompanionClientMessage =
-  | { type: "companion_join" }
+  | { type: "companion_join"; visibility?: "lurk" | "visible" }
   | { type: "companion_leave" }
   | { type: "companion_emoji"; emoji: string; edge: "left" | "right"; y: number }
-  | { type: "companion_chat"; body: string }
+  | { type: "companion_chat"; body: string; clientId?: string }
   | { type: "companion_expression"; expression: import("./companion").CompanionExpression }
   | { type: "companion_point_seen"; pointId: string }
   | { type: "companion_listening"; command: import("./companion").ListeningCommand };
@@ -348,9 +357,10 @@ export type CompanionServerMessage =
   | { type: "companion_presence"; users: string[] }
   | { type: "companion_joined"; userId: string; users: string[] }
   | { type: "companion_left"; userId: string; users: string[] }
-  | { type: "companion_emoji"; userId: string; emoji: string; edge: "left" | "right"; y: number; at: number }
-  | { type: "companion_chat"; id: string; userId: string; handle: string; body: string; at: number }
-  | { type: "companion_chat_history"; messages: Array<{ id: string; userId: string; handle: string; body: string; at: number }> };
+  | { type: "companion_emoji"; userId: string; handle?: string; emoji: string; edge: "left" | "right"; y: number; at: number }
+  | { type: "companion_chat"; id: string; userId: string; handle: string; body: string; at: number; clientId?: string }
+  | { type: "companion_chat_failed"; clientId?: string }
+  | { type: "companion_chat_history"; messages: Array<{ id: string; userId: string; handle: string; body: string; at: number; clientId?: string }> };
 
 export type CompanionRichServerMessage =
   | { type: "companion_expression"; event: import("./companion").CompanionExpressionRecord }
@@ -376,3 +386,14 @@ export interface SkillNode {
 }
 
 export * from "./companion";
+
+/** Keep create and repair on the same host boundary. */
+export function anchorMatchesTarget(anchor: LensAnchor, target?: PdfDocumentTarget): boolean {
+  if (anchor.kind === "region") {
+    const host = anchor.region?.target;
+    return target ? host?.kind === "pdf-page" && host.pageIndex < target.pageCount : host?.kind === "web-element" || host?.kind === "web-page";
+  }
+  return target ? anchor.kind === "pdf-document" && !!anchor.pdf && anchor.pdf.pageIndex < target.pageCount : anchor.kind === undefined || anchor.kind === "image-annotation";
+}
+
+export * from "./peer";

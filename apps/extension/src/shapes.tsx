@@ -48,7 +48,7 @@ const r = () => Math.random();
 const pickShape = (): ShapeKind => ALL_SHAPES[Math.floor(r() * ALL_SHAPES.length)];
 
 function pickColor(colors: string[]): string {
-  return colors[Math.floor(r() * colors.length)] ?? LUMEN_THEMES.classic.bloom.colors[0];
+  return colors[Math.floor(r() * colors.length)] ?? LUMEN_THEMES.linusbio.bloom.colors[0];
 }
 const pickOutlined = (): boolean => r() > 0.4;
 
@@ -85,7 +85,7 @@ function emit(
 export function makeBloomSpec(
   rect: DOMRect,
   intent: BloomIntent,
-  themeId: LumenThemeId = "classic",
+  themeId: LumenThemeId = "linusbio",
 ): BloomSpec {
   const shapes: BloomShape[] = [];
   const bloom: LumenThemeProfile["bloom"] = LUMEN_THEMES[themeId].bloom;

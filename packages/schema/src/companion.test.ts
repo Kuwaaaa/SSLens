@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { validateCompanionExpression, validateCompanionSticker, validateListeningCommand, validateListeningState, allowsCompanionEffect, EMPTY_LISTENING, listeningPosition } from "./index";
+import { validateCompanionVisibility, validateCompanionExpression, validateCompanionSticker, validateListeningCommand, validateListeningState, allowsCompanionEffect, EMPTY_LISTENING, listeningPosition } from "./index";
 const fx = { primitive: "bloom", intensity: 45, duration: 1800, size: 96, origin: "margin", caption: "hello" } as const;
 const webp = (width: number, height: number, animated = false) => {
   const bytes = Buffer.alloc(44); bytes.write("RIFF"); bytes.writeUInt32LE(36,4); bytes.write("WEBP",8);
@@ -51,3 +51,13 @@ describe("Companion listening boundaries", () => {
   });
 });
 
+
+
+describe("Companion join visibility", () => {
+  test("accepts lurk and visible, defaults legacy joins to visible and rejects other values", () => {
+    expect(validateCompanionVisibility(undefined)).toBe("visible");
+    expect(validateCompanionVisibility("lurk")).toBe("lurk");
+    expect(validateCompanionVisibility("visible")).toBe("visible");
+    for (const value of [null, false, 0, "", "hidden", {}, []]) expect(validateCompanionVisibility(value)).toBeNull();
+  });
+});

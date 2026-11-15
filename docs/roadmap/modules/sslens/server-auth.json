@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-auth",
+  "title": "Server signed tokens and revocation",
+  "responsibility": "Own Ed25519 token signing/verification, configured key loading and durable per-user token revocation cutoff access.",
+  "nonResponsibilities": [
+    "Account creation and invitation redemption",
+    "HTTP/WS token extraction",
+    "Operator membership and resource authorization",
+    "Key generation/deployment and secret rotation procedures",
+    "Database schema and migration ownership"
+  ],
+  "paths": [
+    "apps/server/src/auth.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "token-verification",
+      "promise": "Sign sub/iat/exp tokens, return their payload after valid signature/expiry/revocation checks, and expose a durable per-user revocation cutoff update.",
+      "invariants": [
+        "Keys are loaded at module initialization from LUMEN_KEYS or data/keys.json; missing key files terminate initialization and key import errors are not a recoverable authentication result.",
+        "signToken defaults to a one-year TTL; verifyToken returns null for malformed encoding, failed signature, expired payload or matching user revocation cutoff.",
+        "A revocation rejects tokens whose iat is at or before revoked_before; the upsert participates in a caller's shared database transaction when present.",
+        "The current implementation does not independently validate every payload field, JWT header claim or user existence; consumers must not infer those stronger guarantees from a non-null payload."
+      ],
+      "checks": [
+        {
+          "id": "token-revocation",
+          "instruction": "Run bun test apps/server/src/operator-console.test.ts for issued-token invalidation, durable revocation and audit rollback; inspect HTTP and WebSocket authentication callers for shape or expiry changes. Dedicated comprehensive token-validation coverage is not claimed.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/auth.ts"
+        },
+        {
+          "source": "apps/server/src/operator-console.test.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "revocation-storage",
+      "providerModuleId": "server-database",
+      "contractId": "sqlite-schema",
+      "reason": "Auth prepares lookup/upsert queries against token_revocations on the shared initialized connection. Table shape and transaction behavior directly determine revocation persistence and verification rejection.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "token-verification"
+      ],
+      "checks": [
+        {
+          "id": "auth-db-consumer",
+          "instruction": "Run bun test apps/server/src/db-migrations.test.ts apps/server/src/operator-console.test.ts and inspect token_revocations query compatibility.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/auth.ts"
+        },
+        {
+          "source": "apps/server/src/db.ts"
+        }
+      ]
+    }
+  ]
+}

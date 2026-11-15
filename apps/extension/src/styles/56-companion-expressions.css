@@ -25,6 +25,9 @@
 :host([data-lumen-theme]) .companion-volume { display: flex; align-items: center; gap: 8px; font-size: 11px; margin: 8px 0; }
 :host([data-lumen-theme]) .companion-volume input { min-width: 0; flex: 1; accent-color: var(--lumen-color-primary); }
 :host([data-lumen-theme]) .companion-listening-queue { max-height: 90px; overflow-y: auto; padding-left: 18px; font-size: 11px; overflow-wrap: anywhere; }
+:host([data-lumen-theme]) .companion-peer-file { display: grid; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--lumen-border-subtle); }
+:host([data-lumen-theme]) .companion-peer-file label { display: grid; gap: 4px; min-width: 0; font-size: 11px; }
+:host([data-lumen-theme]) .companion-peer-file input { width: 100%; min-width: 0; }
 :host([data-lumen-theme]) .companion-add-track { display: flex; gap: 4px; margin-top: 10px; }
 :host([data-lumen-theme]) .companion-add-track input { flex: 1; min-width: 0; }
 :host([data-lumen-theme]) .companion-expression-layer { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; overflow: hidden; color: var(--lumen-color-primary); }

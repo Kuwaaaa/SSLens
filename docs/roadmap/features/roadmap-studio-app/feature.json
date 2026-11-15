@@ -1,0 +1,285 @@
+{
+  "id": "roadmap-studio-app",
+  "title": "Roadmap Studio productization and Thread review",
+  "status": "ongoing",
+  "phase": "productization",
+  "progress": 100,
+  "summary": "Build a reusable local Roadmap Studio app with Thread context, project impact tracking, handoffs, iterations, Markdown reading, and human review for lumen and other project profiles.",
+  "why": "Roadmap must preserve feature-local context while making project-wide changes, handoffs, and human review legible to the next Agent across local projects.",
+  "scope": [
+    "Feature-level priority and human notes",
+    "Roadmap Bus cross-feature collaboration requests",
+    "Project-scoped REST and MCP operations for Feature review",
+    "Agent startup summary and cursor-based Bus polling"
+  ],
+  "outOfScope": [
+    "Cloud collaboration",
+    "Replacing the local Git workflow or introducing a hosted service",
+    "Replacing Git as the repository version anchor",
+    "Automatic mutation of impacted Features"
+  ],
+  "stages": [
+    {
+      "id": "design",
+      "title": "Boundary design and Thread soft-boundary model",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "extraction",
+      "title": "Independent app extraction",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "impact-ledger",
+      "title": "Thread, changeset, project ledger, and Feature Attention",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "iterations",
+      "title": "Iteration history and active-version overview",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "markdown",
+      "title": "In-workspace Markdown document reader",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "review-data",
+      "title": "Review sessions and annotation data model",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "human-review",
+      "title": "Human review workspace and annotations",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "review-lifecycle",
+      "title": "Annotation status lifecycle and stale reconciliation",
+      "status": "done",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "compatibility",
+      "title": "Compatibility convergence and second-project acceptance",
+      "status": "now",
+      "updatedAt": "2026-10-25"
+    },
+    {
+      "id": "feature-workspace-layout",
+      "title": "Stage-first Feature overview and separate Organization tab",
+      "status": "done",
+      "updatedAt": "2026-11-12"
+    }
+  ],
+  "nextActions": [
+    "Use read_agent_bus_summary or the roadmap://projects/<id>/bus/agent-summary resource at Agent startup",
+    "Poll read_bus_feed with the returned revision when a long-running Agent needs lightweight Bus updates",
+    "Keep the homepage Bus visible to the next Agent and review open requests before starting work",
+    "Use Overview for stages, current execution and next actions; Organization for Program membership, members and origin; Feature review for priority, human notes and review controls; Thread workspace for document-range annotations and handoffs",
+    "Keep image annotations session-only until review asset persistence and lifecycle are explicitly designed",
+    "Retain explicit projectId scoping when adding future roadmap operations",
+    "Consider replacing the compatibility handler any type with a minimal legacy store interface"
+  ],
+  "resumePoint": "Feature detail now opens Overview with expanded Stages, current execution and Next actions before iteration history and background material. Organization is a separate peer tab for existing Program membership, members and origin navigation; Feature review retains priority, notes, review and Bus controls. Fresh opens start at the top, while same-Feature mutations retain the selected tab. API/static, 1440/390px detail, Program operations, categories and multi-project browser suites pass. The roadmap-overview declaration includes the scoped navigation contract; no new cross-module dependency was introduced. Preserve image review's session-only annotations and existing project scoping. The existing compatibility stage and maintenance follow-ups remain open.",
+  "ownership": {
+    "paths": [
+      "apps/roadmap-studio/**",
+      "docs/technical/roadmap-studio-design.md",
+      "docs/roadmap.html",
+      "docs/roadmap-thread.html"
+    ]
+  },
+  "watch": {
+    "paths": [
+      "scripts/roadmap/**",
+      "docs/roadmap/**",
+      "scripts/test-roadmap-browser.mjs"
+    ]
+  },
+  "currentStage": "Stage-first Feature navigation delivered; compatibility follow-up remains",
+  "links": [
+    {
+      "label": "Thread impact design",
+      "href": "./superpowers/specs/2026-10-24-roadmap-thread-impact-design.zh-CN.md"
+    },
+    {
+      "label": "Roadmap Studio productization design",
+      "href": "./superpowers/specs/2026-10-24-roadmap-studio-productization-design.md"
+    },
+    {
+      "label": "Thread workspace",
+      "href": "./roadmap-thread.html"
+    }
+  ],
+  "updates": [
+    {
+      "kind": "implementation",
+      "text": "Completed the standalone app and lumen compatibility convergence. apps/roadmap-studio now owns configurable storage, projections, REST, MCP, and CLI boundaries; legacy scripts/roadmap-* remain compatible. Fixed compatibility HTTP error classification for the legacy store. Verified on 2026-10-24 with typecheck:roadmap, test:roadmap (23/23), typecheck:roadmap:studio, test:roadmap:studio (2/2), and test:roadmap:browser. Next: validate a second real project profile and assess removal of duplicated legacy core modules.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "decision",
+      "text": "Adoption direction refined: do not migrate or copy Roadmap Studio into each project. Prefer one long-running local MCP service with a small project registry, explicit projectId-scoped tools/resources, and canonical feature folders remaining in each project's own docs/roadmap/. Keep per-project CLI/HTTP launch modes for maintenance and browser review.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "implementation",
+      "text": "Implemented multi-project Roadmap page support. The local server discovers immediate project folders under --projects-root, exposes GET /api/roadmap/projects, and scopes overview/detail/static requests with ?project=<id>. The Roadmap page now shows a compact project context switcher only when multiple projects are available, preserves selection in the URL, reloads project data, and closes the feature workspace on switch. Added multi-project API tests and retained single-project compatibility. Verified on 2026-10-24: roadmap-studio typecheck, legacy typecheck, roadmap-studio tests (4/4), legacy roadmap tests (23/23), and browser checks.",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "implementation",
+      "text": "完成多项目页面切换：Roadmap Studio 支持 --projects-root 扫描多个项目，页面提供项目上下文选择器并以 ?project=<id> 持久化选择；切换时刷新项目数据、更新名称/路径、关闭当前 feature workspace。新增多项目 HTTP/浏览器验收，覆盖内容隔离、URL 状态、工作台重置和无横向溢出。",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "implementation",
+      "text": "补全多项目 MCP 作用域：--projects-root 模式新增 list_projects，所有项目级工具要求显式 projectId，项目资源使用 roadmap://projects/<projectId>/...；缺少 projectId 会直接报错，避免 Fishman feature 被写入 SSLens 当前工作目录。为误注册在 SSLens 的 storage-ui-equipment-integration 做可逆归档，等待 Fishman 项目路径后重新注册。",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "implementation",
+      "text": "并行补充产品化审阅基础：Roadmap Studio 增加 feature iteration 数据模型和读写接口，支持 v1 shipped 后继续创建 v1.1 ongoing；增加 review session / annotation 文件存储与 REST CRUD，批注支持文档区块和文本范围目标、问题/建议/决策/疑问类型及 stale 状态；首页增加最近 handoff 摘要，feature 工作台开始安全渲染 note.md Markdown。当前仍需继续接入批注 UI、完整 iteration 展示和浏览器端人工验收。验证：bun run typecheck:roadmap:studio；bun run test:roadmap:studio（9/9）。",
+      "date": "2026-10-25"
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Completed the next productization slice in parallel: overview cards and feature workspace now expose current and historical iterations with progress, goals, and acceptance criteria; Thread workspace includes review navigation and human text-range annotation controls backed by review session APIs; feature notes render safely from Markdown; handoff summaries remain visible on the overview. Browser acceptance now passes for API/static modes, Markdown safety, iteration summaries, handoffs, Thread review areas, multi-project isolation, modal transitions, and compact card geometry. Remaining: annotation-specific browser coverage, a second real project profile, stale-annotation reconciliation, and legacy core deduplication."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Adjusted the feature document reading flow: Markdown no longer relies on navigating to a separate page or expanding the default detail stream. The feature workspace now opens a same-width nested document overlay with its own scroll region, close control, keyboard escape behavior, and reduced-motion support. Overview details remain compact while the full Markdown note is rendered only when requested. Verified with roadmap-studio typecheck/tests and both single-project and multi-project browser acceptance."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "fix",
+      "text": "Fixed a multi-project downgrade bug: static .html shells were resolved from the selected project's docs directory, so switching or reloading a project with an older roadmap.html could restore card-expansion behavior. Roadmap Studio now serves the shared HTML shell from its launcher docs root while keeping API and project documents scoped to the selected project. Added a regression with a deliberately stale beta shell. Verified multi-project browser checks, single-project browser checks, 10 Studio tests, and TypeScript typecheck."
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "implementation",
+      "text": "Refined feature review presentation: detail workspaces render only the active iteration progress bar, while completed iterations remain compact status labels. Feature screenshots now open in an in-workspace lightbox with enlarged image display, caption, backdrop close, close button, and Escape handling."
+    },
+    {
+      "kind": "decision",
+      "date": "2026-10-25",
+      "text": "Clarified the roadmap plan so human review is visible as a first-class productization track: iteration history, in-workspace Markdown reading, and review-session/annotation storage are done; the current stage is browser-complete text-range review; annotation lifecycle/stale reconciliation and second-project acceptance are next. The next agent must preserve handoff context and begin from the Thread annotation controls."
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-25",
+      "text": "Merged roadmap-thread-impact into this Feature and archived the duplicate record. Completed the human review slice: Thread text selection creates hash-anchored annotations; annotations can be resolved, reopened, accepted, or rejected; review content hash reconciliation marks changed anchors stale through the review API and Thread load flow. Added unit coverage for stale reconciliation and browser coverage for create/resolve/reopen. Verified with bun run typecheck:roadmap:studio, bun run test:roadmap:studio (11/11), and bun run test:roadmap:browser. Current stage moves to compatibility convergence and second-project acceptance."
+    },
+    {
+      "kind": "verification",
+      "text": "Validated the external FishMan 5.7 5.8 project profile in read-only mode through an explicit project index. Roadmap Studio discovered project fishman and served all three canonical feature folders: storage-ai-agent-demo, storage-system, and storage-ui-equipment-integration. No FishMan files were mutated.",
+      "date": "2026-10-25"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "将人工审阅入口接入首页 Feature 卡片：Roadmap API 会按 primaryFocus.featureId 关联当前项目中最近更新的 Thread；有 Thread 的卡片显示 Review 并直接打开带 projectId 的 Thread 工作台，没有 Thread 的卡片显示 Set up review 并在详情覆盖层提供建立 Thread 的说明。增加移动端操作区换行样式，保持卡片概览紧凑和高度对齐。新增浏览器回归覆盖 API/static 两种模式、直接 Thread 导航、无 Thread 引导、卡片几何和移动端无横向溢出。验证通过：bun run typecheck:roadmap:studio、bun run test:roadmap:studio、bun run test:roadmap:browser、bun run test:roadmap:multi:browser。"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "完成 Feature 级人工管理与 Roadmap Bus 协作请求：Feature 支持 urgent/high/normal/low 优先级，详情覆盖层支持留言、历史查看、resolve/reopen；Roadmap Bus 支持 agent/human 创建、跨 Feature incoming/outgoing 请求及 open、acknowledged、in-progress、blocked、completed、declined 状态，首页集中显示活动请求并可直接更新状态。新增 canonical 存储 docs/roadmap/features/<feature-id>/notes/*.json 与 docs/roadmap/bus/*.json，所有 REST 操作继续显式 projectId 隔离。修复浏览器回归选择器冲突、首页 Bus 操作未绑定、关闭工作台后旧项目详情 DOM 残留的问题。验证通过：Roadmap Studio typecheck、Roadmap Studio tests 14/14、legacy typecheck/tests 23/23、single-project browser、multi-project browser。下一位 Agent 应先检查兼容 handler 的 any 边界，并继续保持 Roadmap Bus 与 handoff 上下文可见。"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "Implemented Agent-facing Roadmap Bus notifications without changing docs/roadmap.html: Bus CRUD is exposed through project-scoped MCP tools, the startup summary is available through read_agent_bus_summary and roadmap://projects/<projectId>/bus/agent-summary, and read_bus_feed plus GET /api/roadmap/bus/feed provide cursor-based lightweight polling. Added matching REST agent-summary endpoint, direct store coverage, MCP multi-project coverage, and usage documentation. The cursor is a hash of the selected project's Bus collection, so same-day mutations are observable; completed and declined requests remain stored but are omitted from the unfinished feed. Registered roadmap-image-viewer-drawing-annotations as a planned follow-up target; image viewer implementation remains intentionally deferred."
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "补齐 Roadmap Bus 的 Agent 提示链路：MCP 增加 list/get/create/update/delete Bus 工具、read_agent_bus_summary 启动摘要资源与工具、read_bus_feed cursor 轮询；HTTP 增加 /api/roadmap/bus/agent-summary 和 /api/roadmap/bus/feed。活动状态为 open、acknowledged、in-progress、blocked，completed/declined 保留在 canonical 文件但不进入活动摘要。Agent 文档补充启动读取和轮询流程。当前仍是 pull/poll 模式，尚未做 WebSocket/SSE 或系统通知。"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "完成图片查看器人工绘画标注目标：默认查看模式保持无工具栏，按 A 进入标注模式；覆盖式画布与原图共享坐标、缩放和平移，支持画笔、橡皮擦、颜色、线宽、撤销、重做、清空、PNG 导出和 Done。当前标注只存在于本次查看会话，关闭查看器时清除；持久化为 review asset、触控入口和形状/文字工具保留为后续设计项。Roadmap Bus 的 Agent 启动摘要与 revision cursor 轮询已同时完成。"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "完成 Roadmap Bus 与卡片/图片查看交互收敛：主页新增默认折叠的 Bus 面板和统一覆盖式请求表单，目标可选项目级或具体 Feature；详情页请求入口默认当前 Feature。Feature 卡片移除 Set up review 与 Details，整卡点击并支持 Enter/Space 键进入详情工作台。图片查看器持续显示 caption，改用右键拖动平移，A 进入标注模式，状态提示清晰，A/Escape 或 Exit annotation 退出标注后再由 Escape 关闭查看器。补充移动端 Bus/hand-off 容器的溢出约束。更新 scripts/test-roadmap-browser.mjs 与 scripts/test-roadmap-multi-project-browser.mjs。验证通过：Roadmap Studio typecheck、15 个 Studio 测试、legacy typecheck、23 个 legacy 测试、single-project browser、multi-project browser。"
+    },
+    {
+      "date": "2026-10-26",
+      "kind": "implementation",
+      "text": "完成详情工作台审阅体验收敛：Feature 卡片移除 Open details 视觉提示，整卡点击仍打开详情；卡片标题、phase 副标题、摘要、当前阶段和单一 Feature 进度条采用固定区域与截断规则，避免 Roadmap Image Viewer Drawing Annotations 等长标题内容互相遮挡。详情覆盖层拆分为默认 Overview 与可切换 Feature review 页面，Review 页面集中承载 priority、人工 notes、Roadmap Bus 请求和 Thread 入口，支持在两个页面间切换。修复打开详情时遗漏 tab 事件绑定的问题，并补充浏览器回归断言。验证通过：single-project browser、multi-project browser、Roadmap Studio typecheck、15 个 Studio tests。"
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "fix",
+      "text": "Fixed the persistent homepage card overlap: the previous 64px header could not contain the priority badge, two-line title, and phase. Feature cards now use explicit grid rows, an 80px header with separate badge/title/phase rows, and an always-present iteration slot. Priority badges use a flex row aligned to the title's left edge. Kept card height at 274px. Browser regression uses the Roadmap Image Viewer Drawing Annotations title and checks adjacent content bounds, actual priority badge alignment, and footer containment at 1440/1024/768/390px in API and static modes. Single-project and multi-project browser checks pass; visually inspected a screenshot matching the reported card."
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "implementation",
+      "text": "Added compact priority symbols beside card titles (high outline flag, urgent filled flag, low down arrow; normal hidden), configured through detail Feature review while preserving the selected tab. Feature writes now receive server-owned millisecond modifiedAt timestamps, including iteration and human note changes, with legacy date compatibility. API overview polls every five seconds and on window focus/visibility, sorting within status lanes by modification time while preserving open details, unfinished review inputs, Bus expansion, and project isolation. Verified studio/legacy typechecks, 48 backend tests, single-project browser coverage including external-client live reordering and draft preservation, and multi-project browser coverage."
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "implementation",
+      "text": "稳定详情工作台高度：Feature workspace dialog 现在使用固定的视口适配高度，内容区独立滚动，因此在 Overview 与 Feature review 之间切换时外框不再发生剧烈伸缩；补充浏览器回归验证切换前后高度保持不变。"
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "fix",
+      "text": "Changed the local web server default from 4177 to 14177 because Windows currently excludes TCP ports 4102-4201. ROADMAP_PORT override remains supported. Updated the Studio README, technical design and Chinese migration guide; historical evidence and mock Request URLs retain their original ports. Verification: bun run typecheck:roadmap:studio passes; restarting the compatibility entry point without ROADMAP_PORT listens on 127.0.0.1:14177, with HTTP 200 for the page and SSLens API. Module maintenance: inspected roadmap-transports; its declared category API contract is unchanged. Server bootstrap port configuration remains outside the currently scoped module declarations. No new dependency or abstraction was introduced."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "verification",
+      "text": "Delivered the owner-approved Feature detail ordering: Overview starts with expanded stages, execution and Next actions, then iteration/background material; Organization is a peer tab alongside Feature review. Current stages are emphasized and exposed as the current step. Fresh opens start at the top; same-Feature mutations retain the tab. All four Roadmap browser suites pass (detail API/static, Program management/extraction, categories, multi-project), including 1440/390px first-view checks and keyboard return. Evidence: feature-workspace-layout-browser-20261112. Dependency maintenance updated roadmap-overview with a declared navigation contract and associated moduleRefs; existing dependencies inspected/no change needed. No new layer or persistence/API change; existing compatibility follow-ups remain open."
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-studio-app/note.md",
+  "updatedAt": "2026-11-12",
+  "lastWorkedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T06:43:02.315Z",
+  "categoryId": "architecture",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-overview",
+      "roadmap-projects",
+      "roadmap-transports"
+    ],
+    "analysisIds": []
+  },
+  "evidence": [
+    {
+      "id": "feature-workspace-layout-browser-20261112",
+      "kind": "browser-test",
+      "status": "passed",
+      "summary": "Stage-first Overview and separate Organization tab pass all four Roadmap browser suites: API/static defaults, desktop/mobile visibility, keyboard return, same-Feature reopen, Program membership/extraction, categories and multi-project navigation.",
+      "command": "bun run test:roadmap:browser; bun run test:roadmap:programs:browser; bun run test:roadmap:categories:browser; bun run test:roadmap:multi:browser",
+      "capturedAt": "2026-11-12T05:55:37.000Z",
+      "environment": {
+        "browser": "Playwright Chromium",
+        "viewport": "1440x900, 390x900 and existing suite widths",
+        "os": "Windows"
+      },
+      "limitations": [
+        "Browser fixtures do not establish manual owner acceptance.",
+        "Category suite initially hit duplicate project-ID selectors from the project dock; scoped selectors to #project-nav and reran successfully."
+      ],
+      "featureId": "roadmap-studio-app"
+    }
+  ]
+}

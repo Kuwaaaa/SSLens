@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen marker 视觉探索：面向年轻极客</title>
+<style>
+  :root {
+    --bg: hsl(194 30% 97%);
+    --ink: hsl(194 55% 13%);
+    --ink-2: hsl(194 30% 32%);
+    --line: hsl(194 25% 86%);
+    --accent: hsl(194 56% 38%);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 24px 120px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 52px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: var(--ink-2); }
+  .sub { margin: 0 0 24px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+         background: hsl(194 40% 90%); color: var(--accent); margin-right: 6px; vertical-align: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; }
+  .box ul { margin: 4px 0 0; padding-left: 18px; }
+  .rec { border-left: 3px solid var(--accent); background: #fff; padding: 14px 18px; border-radius: 0 10px 10px 0; }
+  code { font: 13px ui-monospace, Consolas, monospace; background: hsl(194 30% 92%); padding: 0 4px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: hsl(194 30% 94%); }
+
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+             border-bottom: 1px solid var(--line); display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 5px 12px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .toolbar label { font-size: 13px; color: var(--ink-2); }
+
+  /* host page simulation */
+  .stage { position: relative; border-radius: 10px; padding: 28px 34px; margin: 12px 0 8px;
+           font: 17px/1.9 Georgia, "Songti SC", "Noto Serif SC", serif;
+           --mk: color-mix(in srgb, currentColor 50%, transparent);
+           --mk-faint: color-mix(in srgb, currentColor 22%, transparent);
+           --warm-mk: hsl(36 95% 55%); }
+  .stage p { margin: 0; max-width: 620px; color: inherit; }
+  .host-paper .stage { background: #f7f4ec; color: #2b2a27; }
+  .host-dark .stage  { background: #16181d; color: #d8dbe0; }
+  .host-blue .stage  { background: linear-gradient(135deg, #1e5aa8, #3d8bd9); color: #f2f6fb; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; }
+  .overlay > * { position: absolute; }
+  .hint { font-size: 13px; color: var(--ink-2); margin: 0; }
+
+  .caret { width: 2px; background: var(--warm-mk); border-radius: 1px; }
+  .corner { width: 8px; height: 8px; border: 0 solid var(--mk); }
+  .glyphrow { overflow: hidden; white-space: pre; font: 11px/1 Consolas, "Cascadia Mono", "Segoe UI Symbol", monospace;
+              letter-spacing: -0.6px; color: var(--mk); }
+  .glyphrow b { color: var(--warm-mk); font-weight: 400; }
+  .lab { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink-2); margin: 8px 0; }
+  .lab input[type="range"] { width: 150px; vertical-align: middle; }
+  .lab output { display: inline-block; width: 3em; font: 12px ui-monospace, Consolas, monospace; }
+  #forkStage .overlay { overflow: hidden; border-radius: inherit; }
+  #brush-angle-fork .lab output { width: 4em; }
+  #forkReset { border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px;
+               background: #fff; color: var(--ink-2); font: inherit; cursor: pointer; }
+  #brush-angle-fork :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hatch { -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  /* State changes snap with no easing: "percussive, not fluid". */
+  .fade { transition: none; }
+
+  ::highlight(lm-glow) {
+    text-shadow: 0 0 0.55em color-mix(in srgb, currentColor 55%, transparent),
+                 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+  }
+</style>
+</head>
+<body class="host-paper">
+<main>
+  <h1>lumen marker 视觉探索</h1>
+  <p class="sub">2026-11-01（同日按外部参考修订）· 目标：让年轻极客一眼被吸引，告别荧光笔感，并且在大段选区上依然好看。所有原型都按真实的 <code>Range.getClientRects()</code> 逐行绘制，颜色只取宿主的文字色。架构层面的讨论见 <a href="highlight-refactor-options.html">highlight-refactor-options.html</a>。</p>
+
+  <h2>先找到问题的根</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>为什么荧光笔显得低幼</h3>
+      <ul>
+        <li>纯色底色是“学生划重点”的视觉记忆，表达的是“这里重要”，而不是“这里有人”。</li>
+        <li>它用<b>面积</b>表达存在，所以没有形态可言，也就没有识别度。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>为什么三角形在大段文字上失效</h3>
+      <ul>
+        <li>三角形是铺满区域的，视觉成本 ∝ 选区面积。三行文字就是三倍的噪声。</li>
+        <li>减少三角形数量只是把它稀释，问题还在：成本仍然跟面积挂钩。</li>
+        <li><b>更好的做法是让成本只跟行数或端点数挂钩</b>：一行一条细线，或者整段只有四个角，选一句和选一整段一样克制。</li>
+      </ul>
+    </div>
+  </div>
+  <h3>外部参考带来的修正</h3>
+  <div class="grid2">
+    <div class="box"><ul>
+      <li><b>Kindle 热门划线</b>是“太安静”的反例：灰色虚线被刻意做得很难看见，结果毫无识别度，“怎么关掉”的教程到处都是。所以 Signal 在 1 条时加粗了，不能弱到那个程度。</li>
+      <li><b>Hypothesis、Glasp</b> 等社交标注工具都是单色或荧光笔调色板，这个品类在 marker 形态上没人做识别度，是空白地带。</li>
+      <li><b>Glasp 的研究</b>：划线附带笔记的比例中位数约为 0%。marker 本身必须足够吸引人，才能把人引进卡片。</li>
+    </ul></div>
+    <div class="box"><ul>
+      <li><b>抖动风</b>在 2025–2026 成了流行趋势，已有现成 shader 和“爆款教程”，很快会变成套路。方向 4 因此改成交叉排线，并且只做主题。</li>
+      <li><b>Nothing / Teenage Engineering</b>：“颜色是一个事件”，“只允许一个惊喜时刻”，动效“像按键一样干脆”。本页的状态切换因此全部改成直接切换，不做淡入淡出。</li>
+      <li><b>Rough.js / Excalidraw</b>：开发者天天在用的手绘草图风格，新增为方向 6，用来判断它是“亲切”还是“低幼”。</li>
+    </ul></div>
+  </div>
+
+  <h3>极客感从哪来，要避开什么</h3>
+  <p>从他们每天用的工具里借语言：示波器的信号线、编译器的 <code>^~~~</code> 诊断、取景器和设计软件的选框角标、1-bit 抖动、终端光标。这些东西的共同点是<b>精确、像仪器</b>，而不是可爱。要避开的是“极客 cosplay”：霓虹光、黑客帝国绿、故障风抖动动画，这些在他们眼里反而是尴尬的。</p>
+
+  <div class="toolbar">
+    <label>宿主</label>
+    <span class="seg" id="hostSeg">
+      <button data-host="paper" aria-pressed="true">纸面</button>
+      <button data-host="dark" aria-pressed="false">深色</button>
+      <button data-host="blue" aria-pressed="false">蓝色渐变</button>
+    </span>
+    <label>文字</label>
+    <span class="seg" id="langSeg">
+      <button data-lang="zh" aria-pressed="true">中文</button>
+      <button data-lang="en" aria-pressed="false">Latin</button>
+    </span>
+    <label style="margin-left:auto">每段示例：短语 1 条（未读）/ 短语 3 条 / 整段 7 条</label>
+  </div>
+
+  <h2><span class="tag">方向 1</span>Signal：示波器信号线</h2>
+  <p>每行下方一条连续的信号线，跨行时相位接续，读起来像一条绕行的波形。数量不画成个数，而是信号的“能量”：1 条时是一条平静漂移的线（比初版更粗、更实，避免 Kindle 式的隐形），3 条时起伏变密，7 条时变成两条交织的高频信号。因为是一笔连续的线，从来数不出个数，这一点正好满足 ui-design-language §3.4 对“连续笔触”的要求。未读用一根暖色光标停在段尾。</p>
+  <div class="stage" data-mode="signal"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>大段文字下成本恒定：一行一条线，选整段也不会变吵。</li>
+      <li>“有人在这里留下了信号”和 lumen 的语义很贴。</li>
+      <li>SVG 一行一个 path，节点数比三角形少一个数量级。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li>本质上还是在文字下方的一条线，你之前否掉过普通下划线。要你判断它是否已经脱离了“下划线”的感觉。</li>
+      <li>1 条时的平静线可能太弱，需要在真实页面上看。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">方向 1b</span>Brush：飞白笔触</h2>
+  <p>借鉴一张高速刷笔字 logo 的手法，只借手法，不借字形和配色。每行下方是快速刷过的一笔：起笔有一点墨点，收笔变尖并向上挑，跨行时接着同一笔的进度走。笔触由 6 根“笔毛”组成，笔毛沿运笔方向随机断开，形成飞白，越到笔画末尾越干。数量用笔的干湿表达：1 条是干笔，飞白多；7 条墨足，几乎是实笔。颜色仍取宿主文字色。<b>未读时，暖色只从飞白的缝隙里透出来</b>，就像那张 logo 里黄绿色从蓝色笔画的裂缝中露出。</p>
+  <div class="stage" data-mode="brush"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>纹理有因果：飞白来自速度和墨量，不是装饰，所以耐看。</li>
+      <li>飞白是长条、顺着笔画方向的，符合相变规则；成本 ∝ 行数，大段文字照样克制。</li>
+      <li>“暖色藏在裂缝里”把 5% 面积预算变成了一个具体、好看的画面。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li>能量感比 Signal 强很多，压在别人正文下可能抢戏，倾斜和上挑已经收敛到 1–3px。</li>
+      <li>带明显的二次元和街头气质，对一部分极客是加分，对另一部分不是。</li>
+      <li>SVG 路径比 Signal 复杂，要在长页面上测性能。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">方向 1c</span>Brush 变体：覆盖率 × 亮线 × 飞沫</h2>
+  <p>把 Brush 拆成三个量：<b>覆盖率</b>是笔触压进正文的高度，从只在字底到整行扫过，覆盖越多墨越淡，用来保住可读性；<b>亮线</b>是笔触里沿运笔方向的细亮线；<b>飞沫</b>是泼出去的墨点，做成顺着运笔方向的细长泪滴形，不用圆点，而且只落在行间，不压到 Lens 以外的文字。数量仍然用干湿表达：每段里 1 条最干，7 条最湿。</p>
+  <h3>颜色</h3>
+  <p>参考图取样（逐像素统计，排除白底）：墨色 <b>#0B88BC</b>，色相 198°，饱和度 0.89，96% 的着色像素落在 190°–200°，跟 lumen 的品牌色相 194° 几乎重合。亮线是浅黄绿 <b>#E3FCAF</b>，色相 79°，纯亮线只占约 0.3% 的着色面积，算上边缘过渡色也不到 3%。也就是说，它本身就是“单色相 + 极少量强调色”的结构。</p>
+  <p><b>与现有规则的冲突</b>：ui-design-language §3.1 规定页内图层只用宿主文字色，因为实测品牌色标记在蓝色渐变宿主上会完全消失。切到“参考图青蓝”再切到蓝色宿主就能复现这个问题。如果决定用品牌色，至少需要按宿主背景做回退。</p>
+  <div class="lab">
+    <label>墨色
+      <span class="seg" id="inkSeg">
+        <button data-ink="host" aria-pressed="true">宿主文字色</button>
+        <button data-ink="logo" aria-pressed="false">参考图青蓝</button>
+        <button data-ink="lumen" aria-pressed="false">lumen 194</button>
+        <button data-ink="custom" aria-pressed="false">自定义</button>
+      </span>
+      <input type="color" id="inkCustom" value="#0b88bc">
+    </label>
+    <label>亮线
+      <span class="seg" id="toneSeg">
+        <button data-tone="knock" aria-pressed="true">留白（镂空）</button>
+        <button data-tone="warm" aria-pressed="false">暖色</button>
+        <button data-tone="lime" aria-pressed="false">参考图黄绿</button>
+        <button data-tone="custom" aria-pressed="false">自定义</button>
+      </span>
+      <input type="color" id="toneCustom" value="#e3fcaf">
+    </label>
+    <label>墨浓度 <input type="range" id="inkScale" min="30" max="200" value="100"> <output id="inkScaleOut">100%</output></label>
+  </div>
+  <p class="hint">留白是从墨里镂空，露出宿主背景，不带任何颜色；其余三种是在墨上画亮线。墨浓度在覆盖率自动调淡的基础上再乘一个系数，用品牌色时通常要调高，才能接近参考图那种实墨感。颜色设置对下面的五个预设和实验台同时生效。</p>
+
+  <h3>托底 · 覆盖 0% · 亮线无 · 飞沫少</h3>
+  <div class="stage" data-mode="brushv" data-preset="base"><p></p><div class="overlay"></div></div>
+  <h3>压脚 · 覆盖 30% · 亮线少 · 飞沫少</h3>
+  <div class="stage" data-mode="brushv" data-preset="foot"><p></p><div class="overlay"></div></div>
+  <h3>半扫 · 覆盖 55% · 亮线中 · 飞沫中</h3>
+  <div class="stage" data-mode="brushv" data-preset="half"><p></p><div class="overlay"></div></div>
+  <h3>满扫 · 覆盖 100% · 亮线多 · 飞沫中</h3>
+  <div class="stage" data-mode="brushv" data-preset="full"><p></p><div class="overlay"></div></div>
+  <h3>泼墨 · 覆盖 70% · 亮线满 · 飞沫满</h3>
+  <div class="stage" data-mode="brushv" data-preset="splash"><p></p><div class="overlay"></div></div>
+
+  <h3>实验台：拖动滑块自己调</h3>
+  <div class="lab">
+    <label>覆盖率 <input type="range" id="labCover" min="0" max="100" value="55"> <output id="labCoverOut">55%</output></label>
+    <label>亮线 <input type="range" id="labBright" min="0" max="100" value="50"> <output id="labBrightOut">50%</output></label>
+    <label>飞沫 <input type="range" id="labSplat" min="0" max="100" value="45"> <output id="labSplatOut">45%</output></label>
+  </div>
+  <div class="stage" data-mode="brushv" id="labStage"><p></p><div class="overlay"></div></div>
+
+  <div class="grid2">
+    <div class="box"><h3>观察要点</h3><ul>
+      <li>覆盖率越高越接近“面”，成本又开始跟面积挂钩。满扫在大段文字上是否还能克制，是这一组要回答的核心问题。</li>
+      <li>它和荧光笔的区别在于有方向、有飞白、有收笔，不是均匀的色块。要看这个区别是否足以摆脱低幼感。</li>
+    </ul></div>
+    <div class="box"><h3>已知代价</h3><ul>
+      <li>覆盖正文的墨会降低对比度。覆盖越多我把墨调得越淡（100% 时约 16%），但必须按 ui-design-language §3.5 的方法重新测 4.5:1。</li>
+      <li>墨越淡，留白亮线越不明显；高覆盖时想要亮线清楚，就得用暖色，而暖色压在字上更影响阅读。</li>
+    </ul></div>
+  </div>
+
+  <section id="brush-angle-fork">
+  <h2><span class="tag">方向 1c · Fork</span>斜向亮线与飞沫</h2>
+  <p>参考图里的细亮线斜穿墨面，飞沫也带着向右上甩出的方向。这个分支保留 1c 的笔触，单独调整这两层：角度为正时向右上，0° 为水平，负值向右下。默认使用参考图蓝墨与浅黄绿。</p>
+  <div class="lab">
+    <label>覆盖率 <input type="range" id="forkCover" min="0" max="100" value="55"> <output id="forkCoverOut">55%</output></label>
+    <label>亮线密度 <input type="range" id="forkBright" min="0" max="100" value="35"> <output id="forkBrightOut">35%</output></label>
+    <label>飞沫密度 <input type="range" id="forkSplat" min="0" max="100" value="28"> <output id="forkSplatOut">28%</output></label>
+  </div>
+  <div class="lab">
+    <label>亮线倾角 <input type="range" id="forkStreakAngle" min="-75" max="75" value="24"> <output id="forkStreakAngleOut">24°</output></label>
+    <label>飞沫倾角 <input type="range" id="forkFleckAngle" min="-75" max="75" value="32"> <output id="forkFleckAngleOut">32°</output></label>
+    <label>角度散布 <input type="range" id="forkSpread" min="0" max="30" value="8"> <output id="forkSpreadOut">±8°</output></label>
+  </div>
+  <div class="lab">
+    <label>亮线长度 <input type="range" id="forkStreakLength" min="8" max="100" value="28"> <output id="forkStreakLengthOut">28px</output></label>
+    <label>飞沫长度 <input type="range" id="forkFleckLength" min="2" max="22" value="7"> <output id="forkFleckLengthOut">7px</output></label>
+    <label>墨浓度 <input type="range" id="forkInkScale" min="30" max="300" value="170"> <output id="forkInkScaleOut">170%</output></label>
+  </div>
+  <div class="lab">
+    <label>墨色 <input type="color" id="forkInk" value="#0b88bc"></label>
+    <label>亮线颜色 <input type="color" id="forkTone" value="#e3fcaf"></label>
+    <button type="button" id="forkReset">恢复参考预设</button>
+  </div>
+  <p class="hint">密度按整段笔触长度计算，换行不会额外添点。亮线以少量细长线搭配局部碎屑，保留大块完整墨面。长度是裁切前的目标值：亮线只显露在墨迹内；飞沫在行间不足时自动缩短。相同布局下随机纹理固定，方便比较角度变化。</p>
+  <div class="stage" data-mode="brush-angle" id="forkStage"><p></p><div class="overlay"></div></div>
+  </section>
+
+  <h2><span class="tag">方向 2</span>Bounds：取景器角标</h2>
+  <p>不管选区多大，只在轮廓上画四个角：首行左上、首行右上、末行右下、末行左下，像 Figma 的选框或相机取景器。中间每行只留一条很淡的发丝线，交代范围。这是最“仪器”的方案，但它不携带数量信息。</p>
+  <div class="stage" data-mode="bounds"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>选整段和选一个词的视觉重量几乎一样，大段文字表现最好。</li>
+      <li>精确、冷静，很符合极客审美。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li>不表达数量，需要和别的层组合。</li>
+      <li>多条重叠时角标会挤在一起。更适合作为“激活/打开”状态，而不是常驻。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">方向 3</span>Diagnostic：编译器下划线</h2>
+  <p>直接借 clang、rustc 的报错格式：段首一个 <code>^</code>，后面一串等宽字符。字符本身表达数量：<code>~</code> → <code>≈</code> → <code>≋</code>，越多越密。等宽字符首尾相接，成了一条连续的波纹，不会被数出个数。未读时 <code>^</code> 变成暖色。</p>
+  <div class="stage" data-mode="diag"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>程序员一眼就认得，有“梗”，最容易让人截图分享。</li>
+      <li>实现简单，大段文字下也是一行一条。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li>“报错”的联想偏负面，像在说这段文字有问题。</li>
+      <li>梗用久了会腻，适合作为一个可选主题，而不是默认。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">方向 4</span>Hatch：雕版交叉排线（仅做主题）</h2>
+  <p>初版是 1-bit 抖动，但抖动正在成为流行套路，而且像素点接近圆形，相变效果差。现在换成雕版画的排线阶梯：1 条时只有单向排线，3 条时变成交叉排线，7 条时再加第三个角度，密到融成一片。排线是长条形的，符合“只有长条或带角的标记才会相变”的结论。结构仍是上下两条窄带围成的容器，靠近文字一侧渐隐。</p>
+  <div class="stage" data-mode="hatch"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>继承了已经认可的“容器”结构和相变规则，跟设计语言的连续性最好。</li>
+      <li>单向 → 交叉 → 三向，是有历史的密度语言（雕版、钞票），比抖动耐看。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li>还是铺在面上的，大段文字下比方向 1、2 吵，所以只做主题。</li>
+      <li>深色宿主 + Latin + 最密一档的对比度要重新测。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">方向 5</span>Phosphor：荧光余辉（状态层）</h2>
+  <p>只用 CSS Custom Highlight 的 <code>text-shadow</code>，让文字本身带一层同色的辉光，像 CRT 的荧光余辉。零 DOM、不管多大的选区都没有成本。它平时不显示，只作为悬停状态。<b>把鼠标移到下面这段文字上。</b></p>
+  <p class="hint">兼容性：<code>::highlight()</code> 的 <code>text-shadow</code> 要到 Firefox 149 才支持，实现时用 <code>@supports selector(::highlight(x))</code> 门控，不支持时退回到只加亮信号线。</p>
+  <div class="stage" data-mode="glow"><p></p><div class="overlay"></div></div>
+
+  <h2><span class="tag">方向 6</span>Sketch：Excalidraw 式手绘</h2>
+  <p>参考 Rough.js：每条线画两遍，端点和中段各有一点随机偏移，像手快速画出来的。每行文字下方是一条手绘底线，下面是 Excalidraw 标志性的斜向排线填充，数量越多排线越密。首尾各一个手绘括号。随机量由行的位置决定，同一条 Lens 每次渲染都一样，不会闪动。</p>
+  <div class="stage" data-mode="sketch"><p></p><div class="overlay"></div></div>
+  <div class="grid2">
+    <div class="box"><h3>好处</h3><ul>
+      <li>开发者对 Excalidraw 非常熟悉，有“同类人”的亲切感。</li>
+      <li>“有人用手划过”的感觉最强，很贴合“页面里有人住着”。</li>
+    </ul></div>
+    <div class="box"><h3>风险</h3><ul>
+      <li><b>最可能落到你说的低幼感上</b>，这是本方向要你判断的核心。</li>
+      <li>排线仍是铺在面上的，大段文字下会偏吵。</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="tag">组合</span>我推荐的搭配：Signal + Phosphor + Bounds</h2>
+  <p>平时是信号线（方向 1），悬停某条 Lens 时文字泛起余辉、信号线变亮（方向 5），点击打开时出现取景器角标（方向 2）。三层分别对应“这里有人来过”“你正在看它”“你选中了它”。状态之间直接切换，没有过渡动画。<b>悬停并点击下面的标记试试。</b></p>
+  <p class="hint">常驻层：
+    <span class="seg" id="restSeg">
+      <button data-rest="signal" aria-pressed="true">Signal</button>
+      <button data-rest="brush" aria-pressed="false">Brush</button>
+    </span>
+  </p>
+  <div class="stage" data-mode="combo"><p></p><div class="overlay"></div></div>
+
+  <h2>对比</h2>
+  <table>
+    <tr><th></th><th>1 Signal</th><th>1b Brush</th><th>2 Bounds</th><th>3 Diagnostic</th><th>4 Hatch</th><th>5 Phosphor</th><th>6 Sketch</th></tr>
+    <tr><td>大段文字成本</td><td>∝ 行数</td><td>∝ 行数</td><td>∝ 1（四个角）</td><td>∝ 行数</td><td>∝ 面积</td><td>0</td><td>∝ 面积</td></tr>
+    <tr><td>表达数量</td><td>信号能量</td><td>干湿（飞白多少）</td><td>不表达</td><td>字符密度</td><td>排线阶梯</td><td>不表达</td><td>排线密度</td></tr>
+    <tr><td>极客识别度</td><td>高</td><td>高，偏二次元</td><td>高</td><td>最高，有梗</td><td>中高</td><td>中</td><td>高，但有低幼风险</td></tr>
+    <tr><td>过气风险</td><td>低</td><td>低</td><td>低</td><td>中（梗会腻）</td><td>低</td><td>低</td><td>中</td></tr>
+    <tr><td>适合作为</td><td>默认常驻</td><td>默认常驻（与 Signal 二选一）</td><td>激活状态</td><td>可选主题</td><td>可选主题</td><td>悬停状态</td><td>可选主题</td></tr>
+  </table>
+
+  <h2>我的建议</h2>
+  <div class="rec">
+    <ul>
+      <li><b>默认用组合方案</b>：Signal 常驻，Phosphor 悬停，Bounds 激活。大段文字问题被彻底解决，而不是靠减少图形数量来缓解。</li>
+      <li><b>Diagnostic、Hatch、Sketch 做成主题</b>，放进现有的 theme system，让喜欢的人自己切换。Diagnostic 很适合做传播素材。</li>
+      <li>暖色只出现在未读光标上，是页面上唯一的“颜色事件”，也是唯一的惊喜时刻。</li>
+      <li>三角形不再作为默认。如果还有感情，可以作为第三个主题保留。</li>
+    </ul>
+  </div>
+
+  <h2>需要你决定的问题</h2>
+  <ol>
+    <li>Signal 在你眼里是否已经脱离了“普通下划线”的廉价感？这是组合方案能否成立的关键。</li>
+    <li>未读状态用暖色光标是否合适？它是唯一出现在页面上的品牌色，面积很小，但会被注意到。</li>
+    <li>Diagnostic 的“报错”联想你能接受吗？能接受的话，我建议做成第一个可选主题。</li>
+    <li>Sketch 在你看来是亲切还是低幼？如果是低幼，就直接删掉这个方向。</li>
+    <li>默认常驻层选 Signal（冷静、仪器感）还是 Brush（能量、二次元）？在组合原型里切换对比。</li>
+  </ol>
+</main>
+
+<script>
+const TEXT = {
+  zh: {
+    body: "网页本身才是作品。lumen 只是一层克制的覆盖：有人来过的地方，文字边缘会留下一点痕迹。好的标注不需要喊叫。它只需要让下一个路过的人意识到，这里曾经有人停下来，想过同一件事，也许还留下了一个问题、一句玩笑，或者一个链接，指向另一个页面上另一个人在另一天写下的另一段话。没人来过的地方，页面和原来一模一样。",
+    lenses: [
+      { q: "网页本身才是作品", n: 1, unread: true },
+      { q: "有人来过的地方", n: 3 },
+      { q: "它只需要让下一个路过的人意识到，这里曾经有人停下来，想过同一件事，也许还留下了一个问题、一句玩笑，或者一个链接，指向另一个页面上另一个人在另一天写下的另一段话", n: 7 },
+    ],
+  },
+  en: {
+    body: "The page is the artifact. lumen is a restrained overlay: where people have been, the edges of the text carry a faint trace. A good mark does not shout. It only lets the next passerby notice that someone once stopped here and thought the same thing, and maybe left a question, a joke, or a link pointing to another passage on another page that someone else wrote on another day. Where nobody has been, the page looks exactly as it did.",
+    lenses: [
+      { q: "The page is the artifact.", n: 1, unread: true },
+      { q: "where people have been", n: 3 },
+      { q: "It only lets the next passerby notice that someone once stopped here and thought the same thing, and maybe left a question, a joke, or a link pointing to another passage on another page that someone else wrote on another day.", n: 7 },
+    ],
+  },
+};
+let lang = "zh";
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function seeded(seed) { let s = (Math.floor(seed * 9301) + 49297) % 233280; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function noise1D(seed) {
+  const r = seeded(seed), pts = Array.from({ length: 512 }, () => r() * 2 - 1);
+  return (x) => { const i = Math.floor(x), f = x - i, t = f * f * (3 - 2 * f);
+    const a = pts[((i % 512) + 512) % 512], b = pts[(((i + 1) % 512) + 512) % 512]; return a + (b - a) * t; };
+}
+function el(cls, style, html) { const d = document.createElement("div"); d.className = cls; Object.assign(d.style, style); if (html != null) d.innerHTML = html; return d; }
+function rangeFor(p, q) { const t = p.firstChild, i = t.data.indexOf(q); const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + q.length); return r; }
+function rectsFor(range, stage) {
+  const o = stage.getBoundingClientRect();
+  return Array.from(range.getClientRects()).filter((r) => r.width > 1)
+    .map((r) => ({ x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }));
+}
+const last = (a) => a[a.length - 1];
+
+function addCaret(group, rects) {
+  const r = last(rects);
+  group.appendChild(el("caret", { left: r.x + r.w + 1 + "px", top: r.y + r.h * 0.12 + "px", height: r.h * 0.78 + "px" }));
+}
+
+// Direction 1: continuous signal trace, phase carried across wrapped lines.
+const SIGNAL = (n) => (n >= 7 ? { amp: 2.4, lam: 3.6, traces: 2 } : n >= 3 ? { amp: 1.7, lam: 7, traces: 1 } : { amp: 1.2, lam: 16, traces: 1 });
+function drawSignal(overlay, rects, lens, opts = {}) {
+  const g = el("fade", { inset: 0, opacity: opts.opacity ?? 1 }); g.style.position = "absolute";
+  const cfg = SIGNAL(lens.n);
+  for (let k = 0; k < cfg.traces; k++) {
+    const nz = noise1D(lens.q.length * 13 + 7 + k * 101), nz2 = noise1D(lens.q.length * 7 + 3 + k * 57);
+    let off = 0;
+    rects.forEach((r, i) => {
+      const h = 10, top = r.y + r.h - 3;
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("width", r.w + 4); svg.setAttribute("height", h);
+      Object.assign(svg.style, { position: "absolute", left: r.x - 2 + "px", top: top + "px", overflow: "visible" });
+      let d = "";
+      for (let x = 0; x <= r.w; x += 1) {
+        const X = off + x;
+        const y = h / 2 + cfg.amp * (0.8 * nz(X / cfg.lam) + 0.35 * nz2(X / (cfg.lam * 0.31)));
+        d += (x ? "L" : "M") + (x + 2).toFixed(1) + " " + y.toFixed(2);
+      }
+      if (i === 0) d = `M2 ${h / 2 - 4}L2 ${h / 2 + 4}` + d;
+      if (i === rects.length - 1) d += `M${r.w + 2} ${h / 2 - 4}L${r.w + 2} ${h / 2 + 4}`;
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d); path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor");
+      // A lone Lens gets a heavier stroke so the quietest state never goes Kindle-invisible.
+      path.setAttribute("stroke-width", k ? "0.8" : lens.n < 3 ? "1.5" : "1.1"); path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("opacity", k ? "0.32" : lens.n < 3 ? "0.72" : "0.6");
+      svg.appendChild(path); g.appendChild(svg);
+      off += r.w;
+    });
+  }
+  if (lens.unread) addCaret(g, rects);
+  overlay.appendChild(g);
+  return g;
+}
+
+// Direction 1b: dry-brush stroke. Six bristles drop out along the stroke direction
+// (fei bai); the stroke gets drier toward its end. Phase is carried across wrapped lines.
+let restLayer = "signal", maskSeq = 0;
+const BRUSH = (n) => (n >= 7 ? { T: 5, dry: 0.06 } : n >= 3 ? { T: 4.2, dry: 0.2 } : { T: 3.6, dry: 0.42 });
+function drawBrush(overlay, rects, lens, opts = {}) {
+  const g = el("fade", { inset: 0, opacity: opts.opacity ?? 1 }); g.style.position = "absolute";
+  const cfg = BRUSH(lens.n), B = 6, total = rects.reduce((s, r) => s + r.w, 0);
+  const tail = Math.min(26, total * 0.25);
+  const bristles = Array.from({ length: B }, (_, k) => ({ off: (k - (B - 1) / 2) / (B - 1), nz: noise1D(lens.q.length * 11 + k * 37) }));
+  const ribbon = (pts) => {
+    if (pts.length < 2) return "";
+    const top = pts.map(([x, yc, hw]) => `${x},${(yc - hw).toFixed(2)}`);
+    const bot = pts.slice().reverse().map(([x, yc, hw]) => `${x},${(yc + hw).toFixed(2)}`);
+    return `M${top.join("L")}L${bot.join("L")}Z`;
+  };
+  let before = 0;
+  rects.forEach((r) => {
+    const padX = 4, H = 24, cy = H / 2;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", r.w + padX * 2); svg.setAttribute("height", H);
+    Object.assign(svg.style, { position: "absolute", left: r.x - padX + "px", top: r.y + r.h - 1 - cy + "px", overflow: "visible" });
+    const prof = (x) => {
+      const gx = before + x, left = total - gx;
+      let p = gx < 5 ? 1.15 : 1; // ink pool at the entry
+      let lift = -1.4 * (x / r.w); // slight forward rise per line
+      if (left < tail) { p *= Math.max(0.06, left / tail); lift -= (1 - left / tail) * 2.5; } // taper and flick
+      return { p, t: gx / total, lift };
+    };
+    let paths = "";
+    bristles.forEach((b) => {
+      let run = [];
+      for (let x = 0; x <= r.w; x += 1) {
+        const { p, t, lift } = prof(x);
+        const dry = cfg.dry * (0.45 + 0.9 * t);
+        if (b.nz((before + x) / 14) <= 2 * dry - 1) { paths += ribbon(run); run = []; continue; }
+        run.push([(x + padX).toFixed(1), cy + lift + b.off * cfg.T * p, (cfg.T / B) * 0.75 * p]);
+      }
+      paths += ribbon(run);
+    });
+    let inner = "";
+    if (lens.unread) {
+      // Warm accent shows only through the dry-brush gaps, never over the ink.
+      const id = "lmb" + maskSeq++, core = [];
+      for (let x = 0; x <= r.w; x += 2) { const { p, lift } = prof(x); core.push([(x + padX).toFixed(1), cy + lift, cfg.T * 0.32 * p]); }
+      inner += `<mask id="${id}" maskUnits="userSpaceOnUse"><rect x="-20" y="-20" width="${r.w + padX * 2 + 40}" height="${H + 40}" fill="#fff"/><path d="${paths}" fill="#000"/></mask>`;
+      inner += `<path d="${ribbon(core)}" style="fill: var(--warm-mk)" mask="url(#${id})"/>`;
+    }
+    inner += `<path d="${paths}" fill="currentColor" opacity="0.62"/>`;
+    svg.innerHTML = inner;
+    g.appendChild(svg);
+    before += r.w;
+  });
+  overlay.appendChild(g);
+  return g;
+}
+
+// Direction 1c: brush variants. Coverage raises the stroke into the text (thinner ink as
+// it rises), bright streaks run along the stroke, and spatter flecks land only in the
+// line gap so they never sit on text outside the Lens.
+const BRUSH_PRESETS = {
+  base: { cover: 0, bright: 0, splat: 0.15 },
+  foot: { cover: 0.3, bright: 0.25, splat: 0.3 },
+  half: { cover: 0.55, bright: 0.5, splat: 0.45 },
+  full: { cover: 1, bright: 0.75, splat: 0.6 },
+  splash: { cover: 0.7, bright: 1, splat: 1 },
+};
+const brushLab = { cover: 0.55, bright: 0.5, splat: 0.45 };
+// Sampled from the reference image: ink #0B88BC (hue 198), bright streaks #E3FCAF (hue 79).
+const INK_COLORS = { logo: "#0b88bc", lumen: "hsl(194 56% 38%)" };
+const TONE_COLORS = { warm: "var(--warm-mk)", lime: "#e3fcaf" };
+const brushColor = { ink: "host", inkCustom: "#0b88bc", toneCustom: "#e3fcaf", inkScale: 1 };
+let brushTone = "knock";
+function ribbonPath(pts) {
+  if (pts.length < 2) return "";
+  const top = pts.map(([x, yc, hw]) => `${x},${(yc - hw).toFixed(2)}`);
+  const bot = pts.slice().reverse().map(([x, yc, hw]) => `${x},${(yc + hw).toFixed(2)}`);
+  return `M${top.join("L")}L${bot.join("L")}Z`;
+}
+// The fork owns its palette and geometry; original 1c settings stay independent.
+const angleDefaults = Object.freeze({ cover: 0.55, bright: 0.35, splat: 0.28,
+  streakAngle: 24, fleckAngle: 32, spread: 8, streakLength: 28, fleckLength: 7,
+  inkScale: 1.7, ink: "#0b88bc", tone: "#e3fcaf" });
+const angleLab = { ...angleDefaults };
+function angledRibbon(x, y, length, width, angle) {
+  const a = -angle * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+  const top = [], bottom = [];
+  for (let i = 0; i <= 12; i++) {
+    const u = i / 12, along = (u - 0.5) * length;
+    const half = Math.sin(Math.PI * u) * width / 2;
+    top.push(`${(x + dx * along - dy * half).toFixed(2)},${(y + dy * along + dx * half).toFixed(2)}`);
+    bottom.unshift(`${(x + dx * along + dy * half).toFixed(2)},${(y + dy * along - dx * half).toFixed(2)}`);
+  }
+  return `M${top.join("L")}L${bottom.join("L")}Z`;
+}
+// Sample clusters once per Lens, not once per wrapped line. Density changes reveal
+// the same seeded candidates; changing angle or length never reshuffles them.
+function brushAccentLayout(total, lens, s) {
+  const rnd = seeded(lens.q.length * 53 + lens.n * 97);
+  const clusters = [], droplets = [];
+  const candidates = Math.max(1, Math.ceil(total / 70));
+  for (let i = 0; i < candidates; i++) {
+    const x = total * (0.06 + rnd() * 0.9), y = (rnd() - 0.5) * 0.65;
+    const threshold = rnd();
+    const marks = [{ x, y, length: 0.45 + rnd() * 0.55, width: 0.4 + rnd() * 0.4, angle: rnd() * 2 - 1 }];
+    const fragments = 1 + Math.floor(rnd() * 3);
+    for (let j = 0; j < fragments; j++) {
+      marks.push({ x: Math.max(0, Math.min(total - 0.01, x + (rnd() - 0.5) * 20)),
+        y: y + (rnd() - 0.5) * 0.35, length: 0.05 + rnd() * 0.18,
+        width: 0.25 + rnd() * 0.35, angle: rnd() * 2 - 1 });
+    }
+    if (threshold < s.bright * 0.55) clusters.push(...marks);
+  }
+  // Sparse exterior droplets, with a small concentration near the final lift.
+  const dropletCandidates = Math.ceil(total / 150) + 3;
+  for (let i = 0; i < dropletCandidates; i++) {
+    const atTail = i >= dropletCandidates - 3;
+    const x = atTail ? total - 12 + rnd() * 28 : rnd() * total;
+    const threshold = rnd();
+    const drop = { x, angle: rnd() * 2 - 1, width: 0.6 + rnd() * 0.8,
+      length: 0.45 + rnd() * 0.65, gapOffset: rnd() };
+    if (threshold < s.splat * (atTail ? 0.8 : 0.65)) droplets.push(drop);
+  }
+  return { clusters, droplets };
+}
+function drawBrushV(overlay, rects, lens, s, angled = false) {
+  const palette = angled ? { ink: "custom", inkCustom: s.ink, inkScale: s.inkScale } : brushColor;
+  const tone = angled ? "custom" : brushTone;
+  const dryBase = lens.n >= 7 ? 0.06 : lens.n >= 3 ? 0.2 : 0.42;
+  const total = rects.reduce((a, r) => a + r.w, 0), tail = Math.min(34, total * 0.25);
+  const inkAlpha = Math.min(1, (0.62 - 0.46 * s.cover) * palette.inkScale);
+  const inkPaint = palette.ink === "host" ? `fill="currentColor"`
+    : `style="fill: ${palette.ink === "custom" ? palette.inkCustom : INK_COLORS[palette.ink]}"`;
+  const tonePaint = angled ? s.tone : tone === "custom" ? brushColor.toneCustom : TONE_COLORS[tone];
+  const accents = angled ? brushAccentLayout(total, lens, s) : null;
+  const lineHeight = angled ? parseFloat(getComputedStyle(overlay.parentElement.querySelector("p")).lineHeight) : 0;
+  let before = 0;
+  rects.forEach((r, ri) => {
+    const rnd = seeded(r.x * 1.7 + r.y * 3.3 + lens.n * 11);
+    const T = 4 + s.cover * r.h, B = Math.max(6, Math.min(22, Math.round(T / 1.1)));
+    const padL = 6, padR = 44, padT = 16, H = r.h + padT + 24;
+    const bottom = padT + r.h + 2, cy = bottom - T / 2, isLast = ri === rects.length - 1;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", r.w + padL + padR); svg.setAttribute("height", H);
+    Object.assign(svg.style, { position: "absolute", left: r.x - padL + "px", top: r.y - padT + "px", overflow: "visible" });
+    const prof = (x) => {
+      const gx = before + x, left = total - gx;
+      let p = gx < 4 ? 0.8 + gx * 0.09 : gx < 8 ? 1.12 : 1;
+      let lift = -1.4 * (x / r.w);
+      if (left < tail) { const k = Math.max(0, left / tail); p *= Math.max(0.05, k); lift -= (1 - k) * (2.5 + T * 0.15); }
+      return { p, t: Math.min(1, gx / total), lift };
+    };
+
+    let ink = "";
+    for (let k = 0; k < B; k++) {
+      const off = (k - (B - 1) / 2) / (B - 1), edge = Math.abs(off) * 2, nz = noise1D(lens.q.length * 11 + k * 37);
+      let run = [];
+      for (let x = 0; x <= r.w; x += 2) {
+        const { p, t, lift } = prof(x);
+        const dry = Math.min(0.95, dryBase * (0.45 + 0.9 * t) + 0.18 * edge * edge); // ragged outer edge
+        if (nz((before + x) / 14) <= 2 * dry - 1) { ink += ribbonPath(run); run = []; continue; }
+        run.push([(x + padL).toFixed(1), cy + lift + off * T * p, (T / B) * 0.78 * p]);
+      }
+      ink += ribbonPath(run);
+    }
+
+    let streaks = "";
+    const lineMarks = angled ? accents.clusters.filter(mark => mark.x >= before && mark.x < before + r.w) : [];
+    const nS = angled ? lineMarks.length : Math.round((s.bright * r.w) / 45);
+    for (let i = 0; i < nS; i++) {
+      if (angled) {
+        const mark = lineMarks[i], x = mark.x - before, { p, lift } = prof(x);
+        const y = cy + lift + mark.y * T * p;
+        streaks += angledRibbon(x + padL, y, s.streakLength * mark.length,
+          mark.width, s.streakAngle + mark.angle * s.spread);
+        continue;
+      }
+      const xs = rnd() * r.w, len = 25 + rnd() * 90, w = 0.6 + rnd() * 1.1, o = (rnd() - 0.5) * 0.84, drift = (rnd() - 0.5) * 3;
+      const pts = [];
+      for (let x = xs; x <= Math.min(r.w, xs + len); x += 2) {
+        const u = (x - xs) / len, { p, lift } = prof(x);
+        pts.push([(x + padL).toFixed(1), cy + lift + o * T * p + drift * u, (w / 2) * Math.sin(Math.PI * u) * p + 0.05]);
+      }
+      streaks += ribbonPath(pts);
+    }
+
+    let flecks = "";
+    const lineDrops = angled ? accents.droplets.filter(drop => drop.x >= before && (isLast || drop.x < before + r.w)) : [];
+    const tailN = isLast ? Math.round(s.splat * 7) : 0;
+    const nF = angled ? lineDrops.length : Math.round(s.splat * (3 + r.w / 60)) + tailN;
+    for (let i = 0; i < nF; i++) {
+      const atTail = i >= nF - tailN;
+      const x = angled ? lineDrops[i].x - before : atTail ? r.w - 14 + rnd() * 44 : rnd() * r.w;
+      if (angled) {
+        const gap = Math.max(0, Math.min(9, lineHeight - r.h - 4));
+        if (gap < 1.5) continue;
+        const drop = lineDrops[i], angle = s.fleckAngle + drop.angle * s.spread;
+        const rad = angle * Math.PI / 180, W = Math.min(gap * 0.4, drop.width);
+        const desired = s.fleckLength * drop.length;
+        const L = Math.min(desired, (gap - W * Math.abs(Math.cos(rad))) / Math.max(0.001, Math.abs(Math.sin(rad))));
+        const extent = (L * Math.abs(Math.sin(rad)) + W * Math.abs(Math.cos(rad))) / 2;
+        const y = bottom + 0.5 + extent + drop.gapOffset * Math.max(0, gap - 2 * extent);
+        // Fine tail and a curved, weighted head, rather than a round dot.
+        flecks += `<path d="M${(-L / 2).toFixed(2)} 0 Q${(L * 0.12).toFixed(2)} ${(-W).toFixed(2)} ${(L / 2).toFixed(2)} 0 Q${(L * 0.12).toFixed(2)} ${W.toFixed(2)} ${(-L / 2).toFixed(2)} 0Z" transform="translate(${(x + padL).toFixed(2)} ${y.toFixed(2)}) rotate(${-angle})"/>`;
+        continue;
+      }
+      const above = !atTail && s.cover > 0.5 && rnd() < 0.5; // above the stroke is text unless the stroke covers it
+      const y = above ? cy - T / 2 - 1.5 - rnd() * 6 : bottom + 1 + rnd() * 6;
+      const ang = ((-8 + (rnd() - 0.5) * 24) * Math.PI) / 180, L = 2 + rnd() * 9, W = 0.7 + rnd() * 1.6;
+      const dx = (Math.cos(ang) * L) / 2, dy = (Math.sin(ang) * L) / 2, nx = (-Math.sin(ang) * W) / 2, ny = (Math.cos(ang) * W) / 2;
+      const X = x + padL, f = (a, b) => `${a.toFixed(1)} ${b.toFixed(1)}`;
+      // Teardrop: thin tail behind, fat head in the direction of travel.
+      flecks += `M${f(X - dx, y - dy)}L${f(X + dx * 0.3 + nx, y + dy * 0.3 + ny)}L${f(X + dx, y + dy)}L${f(X + dx * 0.3 - nx, y + dy * 0.3 - ny)}Z`;
+    }
+
+    let inner = "", inkAttr = `${inkPaint} opacity="${inkAlpha.toFixed(2)}"`;
+    if (tone === "knock" && streaks) {
+      const id = "lmv" + maskSeq++;
+      inner += `<mask id="${id}" maskUnits="userSpaceOnUse"><rect x="-60" y="-60" width="${r.w + padL + padR + 120}" height="${H + 120}" fill="#fff"/><path d="${streaks}" fill="#000"/></mask>`;
+      inkAttr += ` mask="url(#${id})"`;
+    }
+    inner += `<path d="${ink}" ${inkAttr}/>`;
+    if (tone !== "knock" && streaks) {
+      const clipId = "lmv-clip-" + maskSeq++;
+      if (angled) inner += `<defs><clipPath id="${clipId}"><path d="${ink}"/></clipPath></defs>`;
+      inner += `<path d="${streaks}" style="fill: ${tonePaint}" opacity="0.92"${angled ? ` clip-path="url(#${clipId})"` : ""}/>`;
+    }
+    if (flecks) {
+      const attrs = `${inkPaint} opacity="${Math.min(1, Math.max(inkAlpha, 0.5)).toFixed(2)}"`;
+      inner += angled ? `<g ${attrs}>${flecks}</g>` : `<path d="${flecks}" ${attrs}/>`;
+    }
+    svg.innerHTML = inner;
+    overlay.appendChild(svg);
+    before += r.w;
+  });
+}
+
+// Direction 2: contour corner marks, constant cost regardless of selection size.
+function drawBounds(overlay, rects, lens, opts = {}) {
+  const g = el("fade", { inset: 0 }); g.style.position = "absolute";
+  const f = rects[0], l = last(rects), pad = 3, bw = "1.5px";
+  const corners = [
+    [f.x - pad, f.y, { borderTopWidth: bw, borderLeftWidth: bw }],
+    [f.x + f.w + pad - 8, f.y, { borderTopWidth: bw, borderRightWidth: bw }],
+    [l.x + l.w + pad - 8, l.y + l.h - 8, { borderBottomWidth: bw, borderRightWidth: bw }],
+    [l.x - pad, l.y + l.h - 8, { borderBottomWidth: bw, borderLeftWidth: bw }],
+  ];
+  corners.forEach(([x, y, s]) => g.appendChild(el("corner", { left: x + "px", top: y + "px", ...s })));
+  if (!opts.cornersOnly) rects.forEach((r) => g.appendChild(el("", { left: r.x + "px", top: r.y + r.h + "px", width: r.w + "px", height: "1px", background: "var(--mk-faint)" })));
+  if (lens.unread && !opts.cornersOnly) addCaret(g, rects);
+  overlay.appendChild(g);
+  return g;
+}
+
+// Direction 3: compiler-diagnostic glyph row.
+function drawDiag(overlay, rects, lens) {
+  const glyph = lens.n >= 7 ? "≋" : lens.n >= 3 ? "≈" : "~";
+  rects.forEach((r, i) => {
+    const count = Math.ceil(r.w / 4) + 4;
+    const head = i === 0 ? (lens.unread ? "<b>^</b>" : "^") : "";
+    overlay.appendChild(el("glyphrow", { left: r.x + "px", top: r.y + r.h - 2 + "px", width: r.w + "px", height: "11px" }, head + glyph.repeat(count)));
+  });
+}
+
+// Direction 4: engraving hatch ladder. Single -> cross -> triple ruling; non-parallel
+// angles and non-integer pitch ratios avoid moire (ui-design-language section 7.3).
+const HATCH = (n) => (n >= 7 ? [[62, 3.4], [-58, 4.5], [83, 5.6]] : n >= 3 ? [[62, 5.2], [-58, 6.9]] : [[62, 6.5]]);
+function drawHatch(overlay, rects, lens) {
+  const bandH = 6;
+  rects.forEach((r, i) => {
+    const rnd = seeded(r.x * 3.1 + r.y * 7.7 + lens.n);
+    const layers = HATCH(lens.n);
+    const bg = layers.map(([a, s]) => `repeating-linear-gradient(${a}deg, var(--mk) 0 1px, transparent 1px ${s}px)`).join(",");
+    const pos = layers.map(() => `${(rnd() * 30).toFixed(1)}px 0`).join(",");
+    [[r.y - 1, "to top"], [r.y + r.h - bandH + 1, "to bottom"]].forEach(([top, dir]) => {
+      const band = el("hatch", { left: r.x + "px", top: top + "px", width: r.w + "px", height: bandH + "px", backgroundImage: bg, backgroundPosition: pos });
+      band.style.setProperty("--fade", `linear-gradient(${dir}, transparent, #000 75%)`);
+      overlay.appendChild(band);
+    });
+    const cap = { top: r.y - 1 + "px", height: r.h + "px", width: "2px", background: "var(--mk)" };
+    if (i === 0) overlay.appendChild(el("", { ...cap, left: r.x - 3 + "px" }));
+    if (i === rects.length - 1) overlay.appendChild(el("", { ...cap, left: r.x + r.w + 1 + "px", background: lens.unread ? "var(--warm-mk)" : "var(--mk)" }));
+  });
+}
+
+// Direction 6: Rough.js-style sketch. Every stroke is drawn twice with seeded jitter.
+function roughLine(x1, y1, x2, y2, rnd, amp = 1) {
+  const j = () => (rnd() - 0.5) * 1.1 * amp;
+  const len = Math.hypot(x2 - x1, y2 - y1), off = (rnd() - 0.5) * Math.min(len * 0.05, 1.8) * amp;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, nx = -(y2 - y1) / (len || 1), ny = (x2 - x1) / (len || 1);
+  return `M${(x1 + j()).toFixed(1)} ${(y1 + j()).toFixed(1)}Q${(mx + nx * off).toFixed(1)} ${(my + ny * off).toFixed(1)} ${(x2 + j()).toFixed(1)} ${(y2 + j()).toFixed(1)}`;
+}
+function drawSketch(overlay, rects, lens) {
+  const gap = lens.n >= 7 ? 2.6 : lens.n >= 3 ? 4.5 : 7, slant = 5; // Excalidraw-like -41deg hachure
+  rects.forEach((r, i) => {
+    const rnd = seeded(r.x * 5.3 + r.y * 2.9 + lens.n), padX = 6, base = r.h + 1, hh = 6;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", r.w + padX * 2); svg.setAttribute("height", r.h + 10);
+    Object.assign(svg.style, { position: "absolute", left: r.x - padX + "px", top: r.y + "px", overflow: "visible" });
+    let d = "";
+    for (let pass = 0; pass < 2; pass++) d += roughLine(padX, base, padX + r.w, base, rnd);
+    for (let x = padX + 1; x < padX + r.w - slant; x += gap * (0.85 + rnd() * 0.3)) d += roughLine(x, base + hh, x + slant, base + 1, rnd, 0.5);
+    const bracket = (x, dir) => {
+      for (let pass = 0; pass < 2; pass++) {
+        d += roughLine(x, r.h * 0.12, x, base + hh, rnd, 0.7);
+        d += roughLine(x, r.h * 0.12, x + dir * 4, r.h * 0.12, rnd, 0.5);
+        d += roughLine(x, base + hh, x + dir * 4, base + hh, rnd, 0.5);
+      }
+    };
+    if (i === 0) bracket(padX - 3, 1);
+    if (i === rects.length - 1) bracket(padX + r.w + 3, -1);
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", d); path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("opacity", "0.6");
+    svg.appendChild(path); overlay.appendChild(svg);
+  });
+  if (lens.unread) addCaret(overlay, rects);
+}
+
+const glowRanges = new Set();
+function syncGlow() { if (window.CSS && CSS.highlights) CSS.highlights.set("lm-glow", new Highlight(...glowRanges)); }
+
+function lensAt(stage, lenses, cx, cy) {
+  const hits = lenses.filter((l) => Array.from(l.range.getClientRects()).some((r) => cx >= r.left - 2 && cx <= r.right + 2 && cy >= r.top - 2 && cy <= r.bottom + 6));
+  return hits.sort((a, b) => a.q.length - b.q.length)[0] || null;
+}
+
+function renderStage(stage) {
+  const p = stage.querySelector("p"), overlay = stage.querySelector(".overlay"), data = TEXT[lang];
+  if (p.textContent !== data.body) p.textContent = data.body;
+  overlay.innerHTML = ""; p.onmouseenter = p.onmouseleave = p.onmousemove = p.onclick = null; p.style.cursor = "";
+  const lenses = data.lenses.map((l) => ({ ...l, range: rangeFor(p, l.q) }));
+  const mode = stage.dataset.mode;
+  const R = (l) => rectsFor(l.range, stage);
+
+  if (mode === "signal") lenses.forEach((l) => drawSignal(overlay, R(l), l));
+  if (mode === "bounds") lenses.forEach((l) => drawBounds(overlay, R(l), l));
+  if (mode === "diag") lenses.forEach((l) => drawDiag(overlay, R(l), l));
+  if (mode === "brush") lenses.forEach((l) => drawBrush(overlay, R(l), l));
+  if (mode === "brushv") {
+    const s = stage.dataset.preset ? BRUSH_PRESETS[stage.dataset.preset] : brushLab;
+    lenses.forEach((l) => drawBrushV(overlay, R(l), l, s));
+  }
+  if (mode === "brush-angle") lenses.forEach((l) => drawBrushV(overlay, R(l), l, angleLab, true));
+  if (mode === "hatch") lenses.forEach((l) => drawHatch(overlay, R(l), l));
+  if (mode === "sketch") lenses.forEach((l) => drawSketch(overlay, R(l), l));
+  if (mode === "glow") {
+    p.onmouseenter = () => { lenses.forEach((l) => glowRanges.add(l.range)); syncGlow(); };
+    p.onmouseleave = () => { lenses.forEach((l) => glowRanges.delete(l.range)); syncGlow(); };
+  }
+  if (mode === "combo") {
+    const drawRest = restLayer === "brush" ? drawBrush : drawSignal;
+    const signals = new Map(lenses.map((l) => [l, drawRest(overlay, R(l), l, { opacity: 0.75 })]));
+    let hover = null, active = null, bounds = null;
+    p.onmousemove = (e) => {
+      const hit = lensAt(stage, lenses, e.clientX, e.clientY);
+      if (hit === hover) return;
+      if (hover) { glowRanges.delete(hover.range); signals.get(hover).style.opacity = 0.75; }
+      hover = hit; p.style.cursor = hit ? "pointer" : "";
+      if (hover) { glowRanges.add(hover.range); signals.get(hover).style.opacity = 1; }
+      syncGlow();
+    };
+    p.onmouseleave = () => { if (hover) { glowRanges.delete(hover.range); signals.get(hover).style.opacity = 0.75; hover = null; syncGlow(); } };
+    p.onclick = (e) => {
+      const hit = lensAt(stage, lenses, e.clientX, e.clientY);
+      if (bounds) { bounds.remove(); bounds = null; }
+      active = hit === active ? null : hit;
+      if (active) bounds = drawBounds(overlay, R(active), active, { cornersOnly: true });
+    };
+  }
+}
+
+function renderAll() { glowRanges.clear(); document.querySelectorAll(".stage").forEach(renderStage); syncGlow(); }
+function wireSeg(id, attr, apply) {
+  const seg = document.getElementById(id);
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    apply(b.dataset[attr]); renderAll();
+  });
+}
+wireSeg("hostSeg", "host", (h) => { document.body.className = "host-" + h; });
+wireSeg("langSeg", "lang", (l) => { lang = l; });
+wireSeg("restSeg", "rest", (r) => { restLayer = r; });
+wireSeg("toneSeg", "tone", (t) => { brushTone = t; });
+wireSeg("inkSeg", "ink", (k) => { brushColor.ink = k; });
+const renderBrushStages = () => document.querySelectorAll('.stage[data-mode="brushv"]').forEach(renderStage);
+// Picking a custom colour also switches its segment to "custom".
+[["inkCustom", "inkSeg", "inkCustom"], ["toneCustom", "toneSeg", "toneCustom"]].forEach(([id, segId, key]) => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    brushColor[key] = e.target.value;
+    document.querySelector(`#${segId} button:last-child`).click();
+  });
+});
+document.getElementById("inkScale").addEventListener("input", (e) => {
+  brushColor.inkScale = e.target.value / 100;
+  document.getElementById("inkScaleOut").textContent = e.target.value + "%";
+  renderBrushStages();
+});
+[["labCover", "cover"], ["labBright", "bright"], ["labSplat", "splat"]].forEach(([id, key]) => {
+  const input = document.getElementById(id), out = document.getElementById(id + "Out");
+  input.addEventListener("input", () => {
+    brushLab[key] = input.value / 100; out.textContent = input.value + "%";
+    renderStage(document.getElementById("labStage"));
+  });
+});
+const angleControls = [
+  ["Cover", "cover", 100, "%"], ["Bright", "bright", 100, "%"], ["Splat", "splat", 100, "%"],
+  ["StreakAngle", "streakAngle", 1, "°"], ["FleckAngle", "fleckAngle", 1, "°"],
+  ["Spread", "spread", 1, "°"], ["StreakLength", "streakLength", 1, "px"],
+  ["FleckLength", "fleckLength", 1, "px"], ["InkScale", "inkScale", 100, "%"],
+];
+function syncAngleControls() {
+  angleControls.forEach(([name, key, scale, unit]) => {
+    const value = Math.round(angleLab[key] * scale);
+    document.getElementById("fork" + name).value = value;
+    document.getElementById("fork" + name + "Out").textContent = (key === "spread" ? "±" : "") + value + unit;
+  });
+  document.getElementById("forkInk").value = angleLab.ink;
+  document.getElementById("forkTone").value = angleLab.tone;
+}
+angleControls.forEach(([name, key, scale]) => {
+  document.getElementById("fork" + name).addEventListener("input", (e) => {
+    angleLab[key] = Number(e.target.value) / scale;
+    syncAngleControls(); renderStage(document.getElementById("forkStage"));
+  });
+});
+[["forkInk", "ink"], ["forkTone", "tone"]].forEach(([id, key]) => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    angleLab[key] = e.target.value; renderStage(document.getElementById("forkStage"));
+  });
+});
+document.getElementById("forkReset").addEventListener("click", () => {
+  Object.assign(angleLab, angleDefaults); syncAngleControls(); renderStage(document.getElementById("forkStage"));
+});
+let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderAll, 80); });
+renderAll();
+if (document.fonts) document.fonts.ready.then(renderAll);
+</script>
+</body>
+</html>

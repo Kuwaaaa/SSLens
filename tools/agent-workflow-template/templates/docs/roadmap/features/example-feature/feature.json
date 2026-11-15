@@ -1,0 +1,45 @@
+{
+  "id": "example-feature",
+  "title": "{{FEATURE_TITLE}}",
+  "status": "planned",
+  "phase": "{{FEATURE_PHASE}}",
+  "progress": 0,
+  "currentStage": "Define the first boundary",
+  "summary": "{{FEATURE_SUMMARY}}",
+  "why": "{{FEATURE_WHY}}",
+  "resumePoint": "Define the smallest useful first implementation slice.",
+  "nextActions": [
+    "Confirm the user outcome",
+    "Define scope and out of scope",
+    "Choose scoped verification"
+  ],
+  "scope": [
+    "{{FEATURE_SCOPE}}"
+  ],
+  "outOfScope": [
+    "Adjacent work that is intentionally deferred"
+  ],
+  "allowedAreas": [
+    "{{ALLOWED_PATH}}"
+  ],
+  "stages": [
+    {
+      "id": "boundary",
+      "title": "Define the first boundary",
+      "status": "now"
+    },
+    {
+      "id": "implementation",
+      "title": "Implement the smallest useful slice",
+      "status": "next"
+    },
+    {
+      "id": "verification",
+      "title": "Run scoped verification",
+      "status": "planned"
+    }
+  ],
+  "updates": [],
+  "links": [],
+  "updatedAt": "{{YYYY-MM-DD}}"
+}

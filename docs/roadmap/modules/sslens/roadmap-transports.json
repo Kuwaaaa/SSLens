@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "lifecycle": "active",
+  "id": "roadmap-transports",
+  "title": "Roadmap Local Transports",
+  "responsibility": "Adapt project-scoped canonical Feature/category, work/review, module/report and discovery services to local REST, MCP and CLI entry points; expose read-only graph projection without owning domain persistence.",
+  "nonResponsibilities": [
+    "Category domain rules or a separate persistence implementation",
+    "Browser rendering"
+  ],
+  "paths": [
+    "apps/roadmap-studio/src/http.ts",
+    "apps/roadmap-studio/src/mcp.ts",
+    "apps/roadmap-studio/src/cli.ts",
+    "apps/roadmap-studio/src/graph/assets.ts"
+  ],
+  "contracts": [
+    {
+      "id": "category-operations",
+      "promise": "Expose category reads, replacement and batch assignment with project scoping and usable revisions.",
+      "invariants": [
+        "All entry points delegate validation and writes to the same project store.",
+        "REST collection replacement uses If-Match; MCP and CLI accept the same exact collection revision.",
+        "Feature revisions are exposed for optimistic batch assignment; protocol adapters preserve domain errors."
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        }
+      ]
+    },
+    {
+      "id": "module-graph-read",
+      "promise": "Expose project-scoped canonical module graph declarations and advisory reports through read-only HTTP operations.",
+      "invariants": [
+        "Graph arrows represent consumer-to-provider assumptions; missing declarations and declared-only coverage remain explicit.",
+        "Return declaration revisions and historical report identities without executing checks or inferring undeclared relationships."
+      ],
+      "checks": [
+        {
+          "id": "graph-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser for compact entry, modal focus, pointer-centered zoom, pan, fit, bidirectional neighborhoods, large-graph/mobile coverage and preserved view.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-graph.ts"
+        }
+      ]
+    },
+    {
+      "id": "project-selection",
+      "promise": "Expose registered local project identities and scope overview reads to the selected project without trusting a copied project HTML shell.",
+      "invariants": [
+        "Project discovery returns stable IDs, names and roots used by navigation.",
+        "Explicit project IDs select one project store; unknown IDs fail instead of mixing data.",
+        "The local application supplies the shared HTML shell; project directories supply project-scoped records."
+      ],
+      "checks": [
+        {
+          "id": "project-navigation-browser",
+          "instruction": "Run bun run test:roadmap:navigation:browser and bun run test:roadmap:multi:browser for handoff geometry, focus, modal suppression, mobile disclosure and asynchronous project isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/projects.ts"
+        }
+      ]
+    },
+    {
+      "id": "feature-workspace-operations",
+      "promise": "Expose project-scoped Feature CRUD, stages/iterations, organization and acceptance/evidence reads and writes through the shared store.",
+      "invariants": [
+        "Adapters delegate domain rules to the selected project store and preserve usable errors/revisions.",
+        "Feature extraction and acceptance state retain catalog semantics across REST/MCP/CLI; static projections remain readable."
+      ],
+      "checks": [
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        },
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for Feature stages, Program organization, static/API browsing and acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        }
+      ]
+    },
+    {
+      "id": "module-management-operations",
+      "promise": "Expose project-scoped module CRUD, historical advisory analysis discovery/replay and explicit rerouting without executing recommendations.",
+      "invariants": [
+        "Module replacement requires exact revision; analysis may enforce the exact declaration collection revision.",
+        "Multi-project module operations require selected project scope; historical freshness and caller-supplied source identity limitations remain explicit."
+      ],
+      "checks": [
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        },
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        }
+      ]
+    },
+    {
+      "id": "work-review-operations",
+      "promise": "Expose project-scoped work and Bus operations through shared transports, and human review session/annotation operations through REST and MCP.",
+      "invariants": [
+        "Payload validation and routing/handling decisions remain authoritative in shared store/domain services.",
+        "Acknowledgement, human annotation and executable acceptance evidence remain distinct."
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        },
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        }
+      ]
+    },
+    {
+      "id": "browser-graph-assets",
+      "promise": "Serve app-owned React Flow JavaScript/CSS independently of project documentation roots through read-only same-origin HTTP requests.",
+      "invariants": [
+        "Allow only canvas.js/canvas.css and GET/HEAD; retain existing local-host/origin guards.",
+        "Bundle the browser entry with Bun on first request, cache the output for the process and reset failed builds for retry.",
+        "Preserve existing project graph API, canonical store and persistence behavior."
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/assets.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "catalog-categories",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "feature-categories",
+      "reason": "Transport payloads and returned revisions depend on shared category shapes and mutation semantics.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "category-operations"
+      ],
+      "checks": [
+        {
+          "id": "category-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/categories.test.ts and bun run test:roadmap:categories:browser; inspect project isolation and unchanged acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "docs/roadmap.html"
+        }
+      ]
+    },
+    {
+      "id": "catalog-feature-workspace",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "feature-records",
+      "reason": "Feature and organization endpoints consume shared canonical validation, relationship shapes and catalog state.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "feature-workspace-operations"
+      ],
+      "checks": [
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        },
+        {
+          "id": "workspace-browser",
+          "instruction": "Run bun run test:roadmap:browser and bun run test:roadmap:programs:browser for Feature stages, Program organization, static/API browsing and acceptance state.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/model.ts"
+        }
+      ]
+    },
+    {
+      "id": "catalog-store-facade",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "project-store-persistence",
+      "reason": "Adapters call the shared store facade and expose its revisions/errors and generated overview rather than implement independent persistence.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "feature-workspace-operations",
+        "category-operations",
+        "module-management-operations",
+        "project-selection"
+      ],
+      "checks": [
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        }
+      ]
+    },
+    {
+      "id": "catalog-work-operations",
+      "providerModuleId": "roadmap-catalog",
+      "contractId": "work-ledger-and-bus",
+      "reason": "Bus, Thread, Changeset, Attention, rerouting and Handoff operations consume work-ledger semantics from the selected store.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "work-review-operations",
+        "module-management-operations"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        },
+        {
+          "id": "transport-regression",
+          "instruction": "Run bun run test:roadmap:studio and bun run test:roadmap:multi:browser; inspect REST/MCP/CLI project scoping, revisions and domain errors.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        }
+      ]
+    },
+    {
+      "id": "module-records-and-snapshots",
+      "providerModuleId": "roadmap-module-storage",
+      "contractId": "revisioned-modules-and-reports",
+      "reason": "Module management, graph reads and advisory overlays consume validated declarations, collection revisions and replayed historical reports.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "module-graph-read",
+        "module-management-operations"
+      ],
+      "checks": [
+        {
+          "id": "snapshot-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-store.test.ts for exact revisions, competing writers, durable report integrity and stale declarations.",
+          "evidence": []
+        },
+        {
+          "id": "graph-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser for declaration details, historical overlays, project isolation and keyboard navigation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-store.ts"
+        }
+      ]
+    },
+    {
+      "id": "canonical-graph-projection",
+      "providerModuleId": "roadmap-modules",
+      "contractId": "advisory-impact-and-graph",
+      "reason": "HTTP builds the read-only graph using projectModuleGraph over canonical declarations, preserving direction and uncertainty.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "module-graph-read"
+      ],
+      "checks": [
+        {
+          "id": "graph-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser for declaration details, historical overlays, project isolation and keyboard navigation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/module-graph.ts"
+        }
+      ]
+    },
+    {
+      "id": "registered-project-runtime",
+      "providerModuleId": "roadmap-projects",
+      "contractId": "project-runtime-selection",
+      "reason": "REST uses project descriptors and per-project stores; MCP/CLI discover and select registered projects through shared runtime configuration.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "project-selection",
+        "feature-workspace-operations",
+        "module-management-operations",
+        "work-review-operations"
+      ],
+      "checks": [
+        {
+          "id": "project-isolation",
+          "instruction": "Run bun test apps/roadmap-studio/test/multi-project.test.ts apps/roadmap-studio/test/multi-project-mcp.test.ts apps/roadmap-studio/test/portable-project.test.ts; inspect configured roots and isolation.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/cli.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/projects.ts"
+        }
+      ]
+    },
+    {
+      "id": "human-review-service",
+      "providerModuleId": "roadmap-human-review",
+      "contractId": "human-review-records",
+      "reason": "REST/MCP review endpoints delegate session/annotation behavior to activeStore.reviews and preserve revision-aware responses and domain errors; CLI review parity is not claimed.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "work-review-operations"
+      ],
+      "checks": [
+        {
+          "id": "workflow-regression",
+          "instruction": "Run bun test apps/roadmap-studio/test/module-routing.test.ts apps/roadmap-studio/test/feature-review-bus.test.ts apps/roadmap-studio/test/reviews.test.ts; acknowledgement must remain separate from verification.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/http.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/mcp.ts"
+        },
+        {
+          "source": "apps/roadmap-studio/src/roadmap/reviews.ts"
+        }
+      ]
+    },
+    {
+      "id": "graph-browser-entry",
+      "providerModuleId": "roadmap-graph-canvas",
+      "contractId": "module-canvas-embedding",
+      "reason": "The app-owned browser-asset service bundles the React Flow entry and imported CSS into fixed same-origin canvas.js/canvas.css artifacts.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "browser-graph-assets"
+      ],
+      "checks": [
+        {
+          "id": "react-flow-browser",
+          "instruction": "Run bun run test:roadmap:graph:browser, bun test apps/roadmap-studio/test/graph-canvas.test.ts and both Roadmap typechecks. Inspect React Flow pan/zoom/selection, ELK ports/routes, original-contract access, viewport/search restoration, project isolation, mobile fit and local asset failure/retry.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/roadmap-studio/src/graph/canvas.tsx"
+        },
+        {
+          "source": "apps/roadmap-studio/src/graph/layout.ts"
+        }
+      ]
+    }
+  ]
+}

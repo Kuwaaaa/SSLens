@@ -80,6 +80,7 @@
       <li>Your invite redemption data: handle, user id, invite code usage, and bearer token metadata.</li>
       <li>Lens data: body text, type, tags, references, anchor quote/position data, URL, room id, author id, anonymous flag, and creation time.</li>
       <li>Reaction and report data: which user reacted to or reported which Lens, plus timestamps.</li>
+      <li>Aggregate UTC daily counts of Lens creation, reaction additions/removals, reports, and operator deletions. These counters contain no user, Lens, page, or URL identifiers and remain after individual content is deleted. They do not collect reading impressions or dwell time.</li>
       <li>Presence data while a tab is connected by WebSocket, such as the room id and user id needed to show who is currently there.</li>
     </ul>
   </section>
@@ -96,7 +97,7 @@
 
   <section>
     <h2>Reports</h2>
-    <p>When you report a Lens, the server stores the reported Lens id, your user id, a reason value, and the time of the report. Reports are used only to help the operator review beta content.</p>
+    <p>When you report a Lens, the server stores the reported Lens id, your user id, a reason value, and the time of the report. Reports are used only to help the operator review beta content. If the operator deletes a Lens, its reports and an operator-only evidence snapshot remain available for moderation review; deletion removes the public card and reactions.</p>
   </section>
 
   <section>

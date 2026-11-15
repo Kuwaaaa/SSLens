@@ -1,0 +1,104 @@
+{
+  "currentStage": "Blueprint, PIE, Runtime, and UMG acceptance",
+  "id": "storage-ui-equipment-integration",
+  "links": [
+    {
+      "label": "仓储 UI 与装备接入实施计划",
+      "href": "./architecture/storage-ui-equipment-integration-plan.md"
+    },
+    {
+      "label": "通用仓储系统",
+      "href": "./roadmap/features/storage-system/note.md"
+    }
+  ],
+  "nextActions": [
+    "完成 PIE 输入验收：I 打开/关闭、E 拾取、2 装备、Q 丢弃、R 刷新",
+    "验证项目 WBP 的选中详情、装备/卸下和丢弃反馈",
+    "实现同槽位替换、旧装备转回背包和失败回滚事务",
+    "接入 Lyra 风格 EquipmentInstance、AbilitySet 与装备 Actor 生命周期"
+  ],
+  "order": 6,
+  "outOfScope": [
+    "Drag-and-drop inventory editing",
+    "Network prediction and replication polish",
+    "Save/load integration",
+    "Full Mass item list mirroring"
+  ],
+  "phase": "Gameplay Presentation",
+  "progress": 70,
+  "resumePoint": "完成 PIE 中 I 键打开面板、拾取后列表刷新、选中详情、装备/卸下和丢弃的端到端验收；随后实现同槽位替换事务与失败回滚。",
+  "scope": [
+    "Runtime-backed storage UI presentation",
+    "Blueprint and UMG inventory access",
+    "Equipment slot binding",
+    "Lyra-style equipment instance and ability set integration",
+    "Demo and acceptance validation"
+  ],
+  "stages": [
+    {
+      "id": "presentation-data",
+      "title": "Item presentation definitions and UI ViewModel",
+      "status": "done"
+    },
+    {
+      "id": "storage-events",
+      "title": "Revision-driven storage refresh notifications",
+      "status": "done"
+    },
+    {
+      "id": "inventory-umg",
+      "title": "Blueprint inventory panel and item slots",
+      "status": "done"
+    },
+    {
+      "id": "equipment-binding",
+      "title": "Equipment slot binding and transactions",
+      "status": "next"
+    },
+    {
+      "id": "lyra-integration",
+      "title": "Lyra-style equipment instances and ability sets",
+      "status": "planned"
+    },
+    {
+      "id": "acceptance",
+      "title": "Blueprint, PIE, Runtime, and UMG acceptance",
+      "status": "now"
+    }
+  ],
+  "status": "now",
+  "summary": "将仓储 Runtime 的权威状态转换为蓝图和 UMG 可用的展示模型，并接入多装备槽、装备事务与 Lyra 风格装备实例生命周期。",
+  "title": "仓储 UI 与装备接入",
+  "why": "仓储已经具备 Runtime、蓝图基础接口和测试角色，但正式 UI 与装备层仍缺少稳定的展示数据、刷新通知、槽位绑定和高层事务接口。",
+  "updates": [
+    {
+      "date": "2026-10-24",
+      "kind": "plan",
+      "text": "已注册仓储 UI 与装备接入实施计划。首个阶段从物品展示定义、FFMStorageItemView、UFMStorageViewModel 和 Revision 驱动刷新开始，随后接入 UMG 库存面板、装备槽事务以及 Lyra 风格 EquipmentInstance / AbilitySet。"
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "implementation",
+      "text": "完成首阶段 Runtime 展示接入：扩展 DataTable / Primary Data Asset 展示字段，新增 FFMStorageItemPresentation、FFMStorageItemView 和 UFMStorageViewModel；UFMStorageSubsystem 增加 OnStorageChanged Revision 通知，支持分页、选择和缺失定义回退。FishManEditor 编译通过，FishMan.Storage.Runtime 自动化测试通过。"
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "implementation",
+      "text": "完成第一版可运行 UMG 适配层：新增 UFMStoragePanelWidget 与 UFMStorageItemSlotWidget 蓝图可继承基类，默认生成摘要、物品列表和可点击槽位；AFMStorageDemoCharacter 的 I 键可打开/关闭库存面板，InventoryPanelClass 可替换为项目 WBP。面板只绑定 UFMStorageViewModel，拾取/丢弃后的 Storage Revision 会自动刷新。FishManEditor 编译成功，FishMan.Storage.Runtime 自动化测试成功。当前进度 40%，下一步创建项目风格 WBP 并接入选中详情、装备/丢弃按钮。"
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-25",
+      "text": "完成装备绑定查询与 UI 传参边界：UFMStorageGameplayComponent 新增 FFMStorageEquipmentBinding，记录 ItemInstance、EquipmentSlot 和 EquipmentInstance，并提供 IsItemEquipped、GetEquippedItemForSlot、GetEquipmentInstanceForItem、GetEquipmentBindings 蓝图接口。新增 TryEquipItemWithDefinition，由面板把 FFMStorageItemView 的装备定义和槽位传入 Gameplay 层；装备成功后登记绑定，卸下和实体清理时移除绑定。UFMStorageViewModel 可绑定 Gameplay 查询源并投影 bIsEquipped。FishManEditor Win64 Development 编译成功，FishMan.Storage.Runtime 自动化测试成功。当前仍待实现多槽位替换事务、失败回滚和项目 WBP 资产。"
+    },
+    {
+      "kind": "implementation",
+      "date": "2026-10-25",
+      "text": "完成项目级 UMG 资产与操作路由：通过 UE Agent MCP 创建并保存 /Game/StorageDemo/WBP_StoragePanel 与 /Game/StorageDemo/WBP_StorageItemSlot，面板包含摘要、选中物品详情、装备/卸下、丢弃反馈和物品列表；槽位包含可点击按钮与物品文本。原生面板自动绑定这些命名控件，InventoryPanelClass 自动解析项目 WBP，失败时回退原生面板。FishManEditor 增量编译成功，UE-MCP 可读取两个蓝图树，PIE 可启动并通过 add_to_viewport 创建 WBP_StoragePanel_C_0 运行时实例。"
+    }
+  ],
+  "notePath": "./roadmap/features/storage-ui-equipment-integration/note.md",
+  "updatedAt": "2026-10-24",
+  "lastWorkedAt": "2026-10-25",
+  "archivedAt": "2026-10-24"
+}

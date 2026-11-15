@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "eventId": "event-theme-system-css-cascade-cleanup-changeset-20261025",
+  "type": "feature.changeset.created",
+  "source": {
+    "threadId": "theme-system-css-cascade-cleanup-20261025",
+    "changesetId": "theme-system-css-cascade-cleanup-changeset-20261025",
+    "featureId": "theme-system"
+  },
+  "scope": {
+    "changedPaths": [
+      "apps/extension/src/styles/00-tokens.css",
+      "apps/extension/src/styles/70-motion-and-shapes.css",
+      "apps/extension/src/styles/80-responsive-and-final-contract.css"
+    ],
+    "changedContracts": [
+      "extension-theme-token-contract",
+      "composer-css-cascade-contract",
+      "responsive-motion-contract"
+    ]
+  },
+  "summary": "Moved reading theme tokens into the theme token layer and consolidated duplicate responsive and LinusBio final CSS overrides while preserving the 96-state Composer contract.",
+  "impactPolicy": "review-dependent-features",
+  "createdAt": "2026-10-25"
+}

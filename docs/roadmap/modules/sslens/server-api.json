@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "server-api",
+  "title": "Server HTTP routing and Lens API",
+  "responsibility": "Own the current Bun HTTP composition root and REST handlers for account redemption, Lens reads/mutations and operator entry points. Contracts here cover Lens REST and account redemption; operator analytics/audit modules and HTTP rate-limit policy remain explicit uncovered dependencies, alongside the local ULID utility.",
+  "nonResponsibilities": [
+    "SQLite schema and migration ownership",
+    "Token cryptography and revocation storage policy",
+    "WebSocket subscription and peer authorization internals",
+    "Operator analytics/audit provider behavior and rate-limit policy",
+    "Reverse proxy, production release and operational configuration"
+  ],
+  "paths": [
+    "apps/server/src/index.ts",
+    "apps/server/src/routes.ts",
+    "apps/server/src/diagnostics.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "lens-rest",
+      "promise": "Expose authenticated Lens room reads, reference lookup, creation, permitted anchor repair, reactions and reports with shared target validation and room-scoped mutation notifications.",
+      "invariants": [
+        "The HTTP entry extracts a Bearer token before protected handlers; direct handler callers supply an authenticated TokenPayload themselves.",
+        "Creation validates/sanitizes shared input and recomputes webpage/PDF room identity, rejecting mismatches; author identity remains stored even when public projection is anonymous.",
+        "Room list responses include personalized flags/reactions; single-Lens reference previews deliberately omit personalized fields.",
+        "Anchor repair requires author/operator permission and matching target, and published image annotations remain immutable.",
+        "Create/reaction/report state changes participate in shared database transactions with activity recording; Lens create/anchor/reaction notifications are published after successful mutations.",
+        "HTTP rate-limit enforcement, operator audit/activity provider compatibility and operator-only moderation read/write contracts are not fully declared by this baseline."
+      ],
+      "checks": [
+        {
+          "id": "lens-rest-compatibility",
+          "instruction": "Run bun test apps/server/src/pdf-lens.test.ts apps/server/src/image-annotation.test.ts apps/server/src/lens-lookup.test.ts apps/server/src/operator-console.test.ts; inspect HTTP auth/rate-limit composition separately because handler fixtures do not establish full public HTTP acceptance.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        },
+        {
+          "source": "apps/server/src/pdf-lens.test.ts"
+        },
+        {
+          "source": "apps/server/src/lens-lookup.test.ts"
+        }
+      ]
+    },
+    {
+      "id": "account-redemption",
+      "promise": "Accept a new valid non-reserved handle and optional or required invite code, create the account and issue its signed token through POST /api/redeem.",
+      "invariants": [
+        "Handles use the current 2-32 character ASCII letter/digit/underscore/hyphen policy; anonymous is reserved case-insensitively and an existing handle is rejected.",
+        "LUMEN_INVITES_REQUIRED controls whether a code is required; invalid or consumed supplied codes are rejected.",
+        "Invite consumption and account insertion execute in one database transaction; token signing happens after that transaction, so a signing failure is not an atomic rollback of account creation.",
+        "The HTTP entry rate-checks redemption before the handler; no existing-account recovery/login promise or exhaustive concurrent redemption guarantee is claimed."
+      ],
+      "checks": [
+        {
+          "id": "redeem-callers",
+          "instruction": "Inspect handle/code rejection, account insertion, invite consumption and extension redeem response compatibility. Dedicated redemption acceptance coverage remains to be established; do not infer it from Lens handler suites.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/routes.ts"
+        },
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/extension/src/shared/api.ts"
+        }
+      ]
+    },
+    {
+      "id": "http-operational-status",
+      "promise": "Expose public HTTP liveness and operator-only database writability, uptime, WS counters and recent HTTP error diagnostics without changing Lens/Companion wire behavior.",
+      "invariants": [
+        "GET /api/health remains liveness-only; authenticated operator GET /api/status commits a singleton main.lumen_healthcheck revision, reports dbWritable and ok false on failure, and otherwise preserves existing fields.",
+        "recentErrorCount counts HTTP 5xx/rejected requests over five minutes in bounded one-second buckets; errorWindowMs is 300000. WebSocket callback failures are not counted.",
+        "HTTP requests taking at least 500 ms log normalized routes/status/duration without credentials, query strings or dynamic IDs. Successful upgrades preserve the undefined response.",
+        "The diagnostic table is additive and lazily created by the status probe, not a numbered business migration; the previous release ignores it."
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/server/src/diagnostics.ts"
+        },
+        {
+          "source": "apps/server/src/index.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "diagnostics-acceptance",
+          "instruction": "Run bun test apps/server/src/diagnostics.test.ts and bun scripts/ops/verify-lumen-server.ts. Separately verify live operator status and public HTTPS/WS entry; liveness alone does not prove database writability.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "http-token-auth",
+      "providerModuleId": "server-auth",
+      "contractId": "token-verification",
+      "reason": "The HTTP entry verifies extracted Bearer tokens, redemption signs new user tokens, and operator revocation handlers update the cutoff inside their audit transaction. Verification/signing or payload changes affect authenticated Lens access and issued credentials.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "lens-rest",
+        "account-redemption",
+        "http-operational-status"
+      ],
+      "checks": [
+        {
+          "id": "api-auth-consumer",
+          "instruction": "Run bun test apps/server/src/operator-console.test.ts and inspect HTTP Bearer extraction plus extension redeem consumption; dedicated redemption acceptance remains open.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "rest-query-schema",
+      "providerModuleId": "server-database",
+      "contractId": "sqlite-schema",
+      "reason": "Routes prepare direct SQL reads/writes for users, invitations, Lens targets/anchors, reactions, reports and operator data; the composition root initializes the same connection before handlers and uses it for status. Column or transaction changes can alter REST projections and redemption persistence. Operational status commits its own additive diagnostic row using that connection; readonly main must not be mistaken for writable TEMP storage.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "lens-rest",
+        "account-redemption",
+        "http-operational-status"
+      ],
+      "checks": [
+        {
+          "id": "api-db-consumer",
+          "instruction": "Run bun test apps/server/src/db-migrations.test.ts apps/server/src/pdf-lens.test.ts apps/server/src/operator-console.test.ts; inspect direct SQL and JSON column mappings.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/routes.ts"
+        },
+        {
+          "source": "apps/server/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "rest-lens-validation",
+      "providerModuleId": "shared-schema",
+      "contractId": "lens-target-anchor-schema",
+      "reason": "Creation and anchor repair delegate validation and target compatibility to shared-schema, and reaction handling consumes the shared reaction kind values. These acceptance and projection shapes form the Lens REST boundary.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [
+        "lens-rest"
+      ],
+      "checks": [
+        {
+          "id": "api-schema-consumer",
+          "instruction": "Run bun run test:schema and bun test apps/server/src/pdf-lens.test.ts apps/server/src/image-annotation.test.ts apps/server/src/lens-lookup.test.ts.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "rest-room-consistency",
+      "providerModuleId": "room-identity",
+      "contractId": "canonical-room-ids",
+      "reason": "The public room endpoint canonicalizes and hashes URLs, and Lens creation recomputes webpage/PDF room IDs before accepting writes. Identity algorithm changes affect persisted room reachability and client/server agreement.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "lens-rest"
+      ],
+      "checks": [
+        {
+          "id": "api-room-consumer",
+          "instruction": "Run bun run test:canonicalize and bun test apps/server/src/pdf-lens.test.ts; compare extension room identity producers with REST mismatch checks.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/server/src/routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "websocket-host-composition",
+      "providerModuleId": "server-websocket",
+      "contractId": "opt-in-room-events",
+      "reason": "The Bun HTTP composition root routes /ws upgrades, installs the websocket callbacks and shared server reference, prunes WebSocket memory and reads status. This is hosting orchestration rather than a Lens REST or redemption contract propagation promise.",
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "exposesContracts": [],
+      "checks": [
+        {
+          "id": "api-ws-composition",
+          "instruction": "Inspect handleUpgrade/websocket/setServerRef/pruneWsMemory/wsStats call compatibility and run bun test apps/server/src/companion-status.test.ts; real HTTP upgrade hosting requires separate acceptance.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/server/src/index.ts"
+        },
+        {
+          "source": "apps/server/src/ws.ts"
+        }
+      ]
+    }
+  ]
+}

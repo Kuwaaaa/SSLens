@@ -69,11 +69,16 @@ lumen 有三层：
 
 这不是 zero-knowledge anonymity system。当前公开 Lens 房间没有房间级私密成员校验；任何有效 beta 用户只要知道 room id，就可以拉取该房间 Lens。未来私密聊天室应该独立添加房间成员授权，不改变当前公开、页面绑定的 Lens 模型。
 
-## 6. 和 Atlas 的关系
+## 6. Prism 与 Atlas 的关系
 
-`docs/Chat.md` 中的原始设想描述了一个更大的生态：lumen 是 perception layer，Atlas 是未来的 path-weaving / project layer。
+`docs/Chat.md` 中的原始设想描述了一个更大的产品与生态：**Prism（棱镜）**。
+Prism 的核心是让人们通过他人的经验和自己的创造，从同一个现实中看见更多
+可能。lumen 是 Prism 的页面感知层；Atlas 则是未来负责技能树、路径编织和
+toy project 的模块。
 
-Atlas 是真实方向，但不属于 lumen 范围。lumen 应保留足够上下文，让部分 Lens 未来可以成为 node candidate；但不能把当前 beta UI 变成知识管理工具。
+Atlas 是真实方向，但不属于 lumen 范围。lumen 应保留足够上下文，让部分
+Lens 未来可以成为 Atlas 的 node candidate；但不能把当前 beta UI 变成知识
+管理工具。
 
 当前生态规划看 `docs/product/ecosystem-roadmap.md`。
 

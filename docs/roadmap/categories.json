@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "ui-interaction",
+      "name": "UI 与交互"
+    },
+    {
+      "id": "architecture",
+      "name": "架构调整"
+    },
+    {
+      "id": "workflow",
+      "name": "协作流程"
+    },
+    {
+      "id": "quality",
+      "name": "验收与质量"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "handoff-roadmap-programs-v1",
+  "threadId": "thread-roadmap-programs-v1",
+  "primaryFocus": {
+    "featureId": "roadmap-programs-and-feature-extraction"
+  },
+  "repository": {
+    "workingTree": "dirty-unrelated"
+  },
+  "completedForPrimaryFocus": [
+    "开发计划已注册，四个阶段完成并登记验收证据",
+    "关系、拆分、历史冻结、REST/MCP、Agent 上下文与 UI 已交付",
+    "FishMan 资源总纲及 Stage1 归属已接入，未改验收与历史",
+    "本地 4177 服务已重启且实际页面验证通过"
+  ],
+  "discoveredOutsidePrimaryFocus": [
+    "FishMan 总纲历史叙述称 Stage1 完成，但 Stage1 当前记录显示独立验收未通过；实时汇总以当前记录为准",
+    "工作树有大量其他未提交修改；不要整体重置、覆盖或提交",
+    "当前 MCP 常驻进程仍需客户端重连，才能加载新增工具 schema"
+  ],
+  "continueFrom": [
+    "先读 docs/technical/roadmap-programs-plan.zh-CN.md 和本特性 note.md",
+    "实现入口为 relations.ts、store.ts，测试为 programs.test.ts / programs-mcp.test.ts / test-roadmap-programs-browser.mjs",
+    "若继续重构，转到 roadmap-studio-refactoring 总纲，不重复实现本次第一版"
+  ],
+  "decisionsToPreserve": [
+    "program 组织长期方向，feature 独立交付，iteration 保持轻量；不改成任意深度树",
+    "programId 与不可变 origin 分离；平铺 canonical 目录与生成索引保留",
+    "拆分只创建目标，依 origin 冻结旧迭代及证据；归档目标不能解除冻结",
+    "新特性不复制通过证据；总纲不平均进度，Thread 保持软边界",
+    "没有 Git commit；canonical 与投影非跨文件事务，projection_failed 时先 reindex 检查结果"
+  ],
+  "verification": [
+    {
+      "command": "bun run typecheck:roadmap:studio",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "bun test apps/roadmap-studio/test",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "36 tests"
+    },
+    {
+      "command": "bun run test:roadmap",
+      "status": "passed",
+      "exitCode": 0,
+      "note": "23 tests"
+    },
+    {
+      "command": "bun run test:roadmap:browser; bun run test:roadmap:multi:browser; bun run test:roadmap:programs:browser",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "command": "node .codex-logs/check-roadmap-programs-live.mjs",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "blockers": [],
+  "evidenceSummary": {
+    "verified": 5,
+    "failed": 0,
+    "stale": 0,
+    "informational": 0,
+    "total": 5,
+    "uncoveredCriteria": []
+  },
+  "schemaVersion": 1,
+  "createdAt": "2026-10-29"
+}

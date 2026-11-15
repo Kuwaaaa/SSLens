@@ -1,0 +1,104 @@
+{
+  "id": "roadmap-thread-impact",
+  "title": "Roadmap Thread Context and Impact Ledger",
+  "status": "now",
+  "phase": "Roadmap Studio Productization",
+  "progress": 95,
+  "summary": "为 Roadmap Studio 增加 Thread 软边界、Changeset、项目变更账本和跨 Feature Attention，让下一位 Agent 能在局部工作上下文中继续，同时发现项目级影响。",
+  "scope": [
+    "实现 Thread、Changeset、Project Change Ledger、Feature Attention 和 Handoff 的结构化模型",
+    "支持 Feature 的 ownership、dependencies 和 watch 声明，并根据路径、契约和显式依赖生成影响提醒",
+    "通过 REST、MCP、本地 CLI 和静态投影提供查询、确认、解决与交接能力",
+    "保留 Git 作为版本锚点，不引入新的版本控制系统或实时多人总线"
+  ],
+  "outOfScope": [
+    "实时 WebSocket 总线",
+    "多人协作、权限和云端数据库",
+    "完整 Git 替代品",
+    "自动 import 图影响分析",
+    "Feature Package 跨项目导入导出",
+    "自动修改受影响 Feature"
+  ],
+  "nextActions": [
+    "人工审阅覆盖式 Feature 工作台的视觉层级、滚动边界和移动端体验",
+    "补充 dialog 焦点陷阱、aria-describedby 与 Markdown 渲染相关回归",
+    "验证真实 MCP 客户端调用 Thread、Attention 和 Handoff 工具，并检查 revision 冲突提示"
+  ],
+  "currentStage": "覆盖式 Feature 工作台与 Agent 交接",
+  "resumePoint": "Feature 详情已从卡片内展开改为 docs/roadmap.html 的页面级 feature-workspace dialog；API/static 详情加载、关闭按钮、遮罩、Escape、焦点恢复、滚动锁定和移动端布局均已实现。scripts/test-roadmap-browser.mjs 已通过。下一步优先做视觉/可访问性人工审阅，并补充 Thread 工作台的 Markdown 内容展示回归。",
+  "why": "每次 Roadmap 更新都可能由另一位 Agent 接手。Git commit 提供项目级版本锚点，却不能表达特性级上下文、项目级影响和下一位 Agent 的恢复入口，因此在 Git 之上增加可追踪的工作单元和变更传播层。",
+  "stages": [
+    {
+      "id": "domain-model",
+      "title": "领域模型与文件存储",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "impact-matching",
+      "title": "影响匹配与 Attention",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "transport-projection",
+      "title": "REST、MCP、CLI 与页面投影",
+      "status": "done",
+      "updatedAt": "2026-10-24"
+    },
+    {
+      "id": "verification-handoff",
+      "title": "验证与 Agent 交接",
+      "status": "now",
+      "updatedAt": "2026-10-24"
+    }
+  ],
+  "links": [],
+  "updates": [
+    {
+      "date": "2026-10-24",
+      "kind": "implementation",
+      "text": "Attention static projection, roadmap page summary, roadmap:cli, regression tests, and handoff documentation are implemented. Browser regression remains pending because Playwright Chromium is not installed locally."
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "implementation",
+      "text": "新增 docs/roadmap-thread.html Thread 完整工作台：展示 Thread brief、scope、Changeset 与 Project Event 时间线、跨 Feature Attention、历史 Handoff，并支持 Attention acknowledge/review/resolve 与创建 Handoff。Attention REST 状态变更返回 ETag；新增 HTTP 契约测试覆盖 Thread 详情、缺失 Thread 404、Attention 状态变更和 Handoff 创建。页面脚本已通过 node --check。浏览器回归仍受本机缺少 Playwright Chromium 阻塞。"
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "verification",
+      "text": "Playwright Chromium 已可用。扩展 scripts/test-roadmap-browser.mjs 后，浏览器回归覆盖 Thread 页面加载、Changeset/Event 时间线、跨 Feature Attention、Review 状态操作、Handoff 表单提交和提交后列表刷新；与原有 Roadmap API/static、卡片等高宽一致、键盘操作、移动端和归档检查一起通过。当前结果：Roadmap browser checks passed。"
+    },
+    {
+      "kind": "implementation",
+      "text": "Roadmap Feature 详情已改为页面级覆盖式 Thread 工作台：卡片保持固定概览高度，详情在独立 dialog 内加载并滚动；支持 API/static 详情路径、关闭按钮、遮罩点击、Escape、关闭后焦点恢复、body 滚动锁定和移动端全屏布局。scripts/test-roadmap-browser.mjs 已更新并通过 API/static、卡片等高、键盘、移动端和真实迁移数据回归。下一位 Agent 可从 docs/roadmap.html 的 feature-workspace 与 scripts/test-roadmap-browser.mjs 继续审阅，重点是视觉细节和可访问性。",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "implementation",
+      "text": "人工审阅后确认 roadmap.html 不是 A4 固定尺寸：主容器上限为 1240px，Hero 文案上限为 820px；偏纸张感来自留白、三列卡片和阅读型层级。Feature Thread 工作台新增覆盖层淡入、对话框上移缩放进入和遮罩过渡，关闭时反向退出；prefers-reduced-motion 下禁用过渡。浏览器回归保持通过。",
+      "date": "2026-10-24"
+    },
+    {
+      "kind": "fix",
+      "text": "修复覆盖式 Feature 工作台进入时背景磨砂突变：移除 backdrop-filter blur，背景保持清晰，仅由遮罩 opacity 平滑变暗；取消外层与遮罩叠加淡入，保留 dialog 浮入。增加 scrollbar-gutter: stable，避免滚动锁定导致布局宽度变化；显示后先解析起始布局再切换 is-open，确保进入过渡启动。浏览器回归通过，新增 no-preference 动效模式检查：背景 filter 为 none、打开前后 main 宽度不变、遮罩淡入完成，以及关闭恢复。人工可继续审阅视觉平滑度；未改变 Feature/Thread 数据模型或 API。",
+      "date": "2026-10-24"
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-thread-impact/note.md",
+  "updatedAt": "2026-11-12",
+  "lastWorkedAt": "2026-10-24",
+  "archivedAt": "2026-10-25",
+  "categoryId": "workflow",
+  "modifiedAt": "2026-11-12T06:43:02.206Z",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-transports",
+      "roadmap-workflow"
+    ],
+    "analysisIds": []
+  }
+}

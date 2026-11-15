@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { listeningPosition, type CompanionListeningState, type ListeningCommand } from "@lumen/schema";
 
 // Page-bound playback survives closing the panel, but stops on leave/navigation.
-export function useCompanionAudio(state: CompanionListeningState, active: boolean, connected: boolean, serverOffset: RefObject<number>, command: (command: ListeningCommand) => void) {
+export function useCompanionAudio(state: CompanionListeningState, active: boolean, connected: boolean, serverOffset: RefObject<number>, command: (command: ListeningCommand) => void, peerSource?: string, requestSource?: () => void, cancelSource?: () => void, retainSource?: (resource: string | null) => void) {
+  const resolvedSource = state.current?.peer ? peerSource : state.current?.url;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [volume, setVolume] = useState(.5);
@@ -16,9 +17,10 @@ export function useCompanionAudio(state: CompanionListeningState, active: boolea
   const enabledRef = useRef(enabled); enabledRef.current = enabled;
   const generation = useRef(0);
   const attemptedKey = useRef("");
+  const retainSourceRef = useRef(retainSource); retainSourceRef.current = retainSource;
   useEffect(() => {
     const audio = new Audio(); audio.preload = "none"; audioRef.current = audio;
-    const ended = () => { const current = stateRef.current; if (enabledRef.current && current.playing) commandRef.current({ action: "skip", revision: current.revision }); };
+    const ended = () => { retainSourceRef.current?.(null); const current = stateRef.current; if (enabledRef.current && current.playing) commandRef.current({ action: "skip", revision: current.revision }); };
     const failed = () => {
       setPlaying(false);
       const code = audio.error?.code;
@@ -39,6 +41,10 @@ export function useCompanionAudio(state: CompanionListeningState, active: boolea
       audio.removeEventListener("timeupdate", progress); audioRef.current = null; };
   }, []);
   useEffect(() => { if (!active) { setEnabled(false); setError(""); } }, [active]);
+  useEffect(() => {
+    retainSource?.(enabled && active && connected && !error && state.current?.peer ? state.current.id : null);
+    return () => retainSource?.(null);
+  }, [enabled, active, connected, error, state.current?.id, retainSource]);
   useEffect(() => { if (audioRef.current) audioRef.current.volume = volume; }, [volume]);
   const startPlayback = useCallback(async () => {
     const audio = audioRef.current;
@@ -58,7 +64,7 @@ export function useCompanionAudio(state: CompanionListeningState, active: boolea
     const audio = audioRef.current;
     if (!audio) return;
     const token = ++generation.current;
-    const target = state.current?.url;
+    const target = resolvedSource;
     const playbackKey = target ? `${target}:${state.current?.id ?? ""}:${state.revision}` : "";
     if (attemptedKey.current !== playbackKey) attemptedKey.current = "";
     if (!enabled || !active || !connected || !target) { localPlay.current = null; setPlaying(false); audio.pause(); audio.removeAttribute("src"); audio.load(); setPosition(0); return; }
@@ -86,19 +92,21 @@ export function useCompanionAudio(state: CompanionListeningState, active: boolea
     audio.addEventListener("loadedmetadata", sync);
     sync(); const timer = window.setInterval(sync, 1000);
     return () => { clearInterval(timer); audio.removeEventListener("loadedmetadata", sync); };
-  }, [enabled, active, connected, state.current?.url, state.playing, state.revision, serverOffset, startPlayback]);
+  }, [enabled, active, connected, resolvedSource, state.playing, state.revision, serverOffset, startPlayback]);
+  useEffect(() => { if(enabled && active && connected) requestSource?.(); },[enabled,active,connected,state.current?.id,requestSource]);
   const start = (playImmediately = false) => {
     setEnabled(true); setError("");
+    requestSource?.();
     attemptedKey.current = "";
     const audio = audioRef.current;
-    if (audio && active && connected && state.current) {
-      if (audio.getAttribute("src") !== state.current.url) audio.src = state.current.url;
+    if (audio && active && connected && state.current && resolvedSource) {
+      if (audio.getAttribute("src") !== resolvedSource) audio.src = resolvedSource;
       else if (audio.error) audio.load();
       if (playImmediately) localPlay.current = { revision: state.revision, until: Date.now() + 5000 };
       // play() must run in the click, not only after a WebSocket round trip.
       if (state.playing || playImmediately) void startPlayback();
     }
   };
-  return { enabled, playing, start, stop: () => { localPlay.current = null; setEnabled(false); }, volume, setVolume, error, position };
+  return { enabled, playing, start, stop: () => { localPlay.current = null; setEnabled(false); cancelSource?.(); }, volume, setVolume, error, position };
 }
 

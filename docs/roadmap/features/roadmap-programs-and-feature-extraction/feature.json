@@ -1,0 +1,195 @@
+{
+  "id": "roadmap-programs-and-feature-extraction",
+  "title": "Roadmap 总纲、关联特性与迭代拆分",
+  "status": "shipped",
+  "progress": 100,
+  "summary": "区分长期总纲、独立 Feature 和轻量迭代，提供主要归属、实时汇总、来源追溯和迭代拆为独立特性的第一版工作流。",
+  "scope": [
+    "总纲类型、主要归属与独立来源关系",
+    "实时关联列表与状态汇总",
+    "迭代拆分、历史保留与原入口冻结",
+    "REST/MCP、Agent 上下文与详情 UI",
+    "FishMan 总纲实例接入"
+  ],
+  "outOfScope": [
+    "任意深度总纲树、多父级和自动加权进度",
+    "自动修改总纲决策",
+    "批量迁移旧迭代"
+  ],
+  "currentStage": "第一版完成：领域、REST/MCP、UI、回归和真实项目接入通过",
+  "stages": [
+    {
+      "id": "domain",
+      "title": "关系模型与拆分领域操作",
+      "status": "done",
+      "updatedAt": "2026-10-29"
+    },
+    {
+      "id": "interfaces",
+      "title": "REST/MCP 与 Agent 上下文",
+      "status": "done",
+      "updatedAt": "2026-10-29"
+    },
+    {
+      "id": "workspace",
+      "title": "总纲与拆分 UI",
+      "status": "done",
+      "updatedAt": "2026-10-29"
+    },
+    {
+      "id": "verification",
+      "title": "兼容验证与实例接入",
+      "status": "done",
+      "updatedAt": "2026-10-29"
+    }
+  ],
+  "links": [
+    {
+      "label": "开发计划（中文）",
+      "href": "./technical/roadmap-programs-plan.zh-CN.md"
+    }
+  ],
+  "nextActions": [
+    "人工体验首页 New program、详情 Program 归属和 Iterations 拆分入口",
+    "后续结构重整按 roadmap-studio-refactoring 总纲推进；保留本次关系与历史冻结契约"
+  ],
+  "resumePoint": "第一版已完成。先读 docs/technical/roadmap-programs-plan.zh-CN.md、此特性的 note.md、relations.ts 与 programs 测试。恢复上下文见 thread-roadmap-programs-v1 / handoff-roadmap-programs-v1。FishMan 仅迁移资源总纲和 Stage1 主要归属，保留失败验收。已有 MCP 客户端需重连发现新工具。本地服务已重启；未提交 Git，工作树含其他用户修改。",
+  "phase": "Unphased",
+  "priority": "normal",
+  "acceptancePolicy": "optional",
+  "images": [
+    {
+      "src": "./roadmap/features/roadmap-programs-and-feature-extraction/assets/fishman-program-desktop.png",
+      "alt": "FishMan 资源总纲详情与 Stage1 实时关联",
+      "caption": "真实项目接入：资源总纲关联 Stage1，实时汇总显示 1 个进行中、1 个需关注；旧文档叙述与当前验收状态分开呈现。"
+    }
+  ],
+  "updates": [
+    {
+      "kind": "delivery",
+      "text": "第一版完成并通过 36 项应用测试、23 项兼容测试、三组浏览器检查和实际服务检查。总纲/独立特性/轻量迭代保持不同职责，拆分保留旧历史且新验收从待验证开始。FishMan 资源总纲及 Stage1 已接入。",
+      "date": "2026-10-29"
+    }
+  ],
+  "notePath": "./roadmap/features/roadmap-programs-and-feature-extraction/note.md",
+  "updatedAt": "2026-11-12",
+  "modifiedAt": "2026-11-12T06:43:02.167Z",
+  "programId": "roadmap-studio-refactoring",
+  "lastWorkedAt": "2026-10-29",
+  "acceptanceCriteria": [
+    {
+      "id": "relations",
+      "statement": "总纲归属、独立来源和项目隔离得到验证",
+      "status": "verified",
+      "evidenceIds": [
+        "program-domain-tests"
+      ]
+    },
+    {
+      "id": "extraction",
+      "statement": "迭代拆分保留历史、冻结旧写入、重置新验收并拒绝重复或过期写入",
+      "status": "verified",
+      "evidenceIds": [
+        "program-domain-tests"
+      ]
+    },
+    {
+      "id": "workspace",
+      "statement": "创建、归属、拆分、导航和静态/移动页面可以使用",
+      "status": "verified",
+      "evidenceIds": [
+        "program-browser-tests"
+      ]
+    },
+    {
+      "id": "adoption",
+      "statement": "FishMan 资源总纲接入 Stage1 并保留原验收状态",
+      "status": "verified",
+      "evidenceIds": [
+        "program-live-screenshot"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "program-typecheck",
+      "kind": "command",
+      "command": "bun run typecheck:roadmap:studio",
+      "summary": "Roadmap Studio 类型检查通过",
+      "status": "passed",
+      "limitations": [
+        "对应本地未提交工作树；没有单个 Git 提交代表全部变更。",
+        "验证 Roadmap UI 和数据服务，没有启动 FishMan 游戏或执行 PIE。"
+      ],
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "capturedAt": "2026-10-29T05:40:53.488Z"
+    },
+    {
+      "id": "program-domain-tests",
+      "kind": "test",
+      "command": "bun test apps/roadmap-studio/test",
+      "summary": "36 项应用测试通过，覆盖关系/拆分/证据冻结/过期写入/多项目 MCP",
+      "status": "passed",
+      "limitations": [
+        "对应本地未提交工作树；没有单个 Git 提交代表全部变更。",
+        "验证 Roadmap UI 和数据服务，没有启动 FishMan 游戏或执行 PIE。"
+      ],
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "capturedAt": "2026-10-29T05:40:53.519Z"
+    },
+    {
+      "id": "program-compatibility-tests",
+      "kind": "test",
+      "command": "bun run test:roadmap",
+      "summary": "23 项兼容测试通过",
+      "status": "passed",
+      "limitations": [
+        "对应本地未提交工作树；没有单个 Git 提交代表全部变更。",
+        "验证 Roadmap UI 和数据服务，没有启动 FishMan 游戏或执行 PIE。"
+      ],
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "capturedAt": "2026-10-29T05:40:53.550Z"
+    },
+    {
+      "id": "program-browser-tests",
+      "kind": "browser-test",
+      "command": "bun run test:roadmap:browser\nbun run test:roadmap:multi:browser\nbun run test:roadmap:programs:browser",
+      "summary": "三组浏览器检查通过：API/静态、卡片与移动布局、多项目、创建/归属/拆分/历史跳转",
+      "status": "passed",
+      "limitations": [
+        "对应本地未提交工作树；没有单个 Git 提交代表全部变更。",
+        "验证 Roadmap UI 和数据服务，没有启动 FishMan 游戏或执行 PIE。"
+      ],
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "capturedAt": "2026-10-29T05:40:53.577Z"
+    },
+    {
+      "id": "program-live-screenshot",
+      "kind": "screenshot",
+      "src": "./roadmap/features/roadmap-programs-and-feature-extraction/assets/fishman-program-desktop.png",
+      "summary": "实际 4177 服务验证 FishMan 实时关注状态、Stage1 关联跳转和 SSLens 项目隔离，并留存截图",
+      "environment": {
+        "viewport": "1440x1000",
+        "browser": "Playwright Chromium",
+        "os": "Windows"
+      },
+      "status": "passed",
+      "limitations": [
+        "对应本地未提交工作树；没有单个 Git 提交代表全部变更。",
+        "验证 Roadmap UI 和数据服务，没有启动 FishMan 游戏或执行 PIE。"
+      ],
+      "featureId": "roadmap-programs-and-feature-extraction",
+      "capturedAt": "2026-10-29T05:40:53.603Z"
+    }
+  ],
+  "categoryId": "workflow",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "roadmap-catalog",
+      "roadmap-overview",
+      "roadmap-transports"
+    ],
+    "analysisIds": []
+  }
+}

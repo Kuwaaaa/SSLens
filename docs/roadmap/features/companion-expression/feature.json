@@ -3,17 +3,16 @@
   "title": "Companion Expression",
   "status": "now",
   "phase": "Page Companion",
-  "progress": 15,
-  "currentStage": "Interaction prototype review",
-  "resumePoint": "Static prototype docs/companion-lab.html covers the rail entry, quiet deep-field panel, stickers, range-anchored point (marquee contour with a pale star, pending-until-visible delivery, seen acknowledgement), parametric fx composer, and opt-in listening. Owner has steered point visuals and toss behaviour; next is owner sign-off on the prototype, then splitting real implementation into protocol, server, and extension work.",
+  "progress": 85,
+  "currentStage": "Waveform entry, lurk join, and panel UX pass",
+  "resumePoint": "Companion expression work is implemented in the working tree. Point now remains visible to receivers across reading modes when effects are enabled, is represented by a quiet truncated bubble with close and return-to-reading-position actions, and sends a small sender-side seen acknowledgement. Presence payloads are deduplicated before display. Remaining: run the loaded-extension owner smoke, refresh browser assertions for point bubbles and restore position, then commit when requested.",
   "nextActions": [
-    "Get owner sign-off on the point star, contour settle motion, and paper-host visibility in docs/companion-lab.html",
-    "Write the protocol additions in packages/schema: companion_point, companion_point_seen, sticker toss, fx object and reference, listening state and queue",
-    "Decide implementation order across point, stickers, fx, and listening, then dispatch server and extension work",
-    "Define the sticker upload pipeline (server re-encode to WebP, size limits, no external URLs) and its moderation dependency on Operator Console",
-    "Decide listening playback architecture (offscreen document, platform embeds versus direct audio, server-clock sync)"
+    "Add browser assertions for receiver point bubble, quote truncation, restore position, sender seen notice, and deduplicated presence",
+    "Owner smoke in the loaded extension and server restart check",
+    "Review point acknowledgement wording and timeout with the owner",
+    "Commit the verified Companion pass"
   ],
-  "lastWorkedAt": "2026-10-09",
+  "lastWorkedAt": "2026-11-12",
   "summary": "Richer live expression inside opt-in Companion: stickers and custom images, a range-anchored point gesture with seen acknowledgement, parametric user-defined effects, and opt-in shared listening, presented through the edge rail and a quiet deep-field panel.",
   "why": "Companion currently offers six emoji and tiny chat. Expression should grow out of lumen's own vocabulary (edge, enclosure, star) rather than generic chat-room chrome, while staying opt-in, ephemeral, and quiet on the host page.",
   "scope": [
@@ -47,8 +46,8 @@
     {
       "id": "prototype",
       "title": "Interaction prototype review",
-      "status": "now",
-      "updatedAt": "2026-10-09"
+      "status": "next",
+      "updatedAt": "2026-10-17"
     },
     {
       "id": "protocol",
@@ -77,8 +76,14 @@
     {
       "id": "listening",
       "title": "Opt-in shared listening",
-      "status": "planned",
-      "updatedAt": "2026-10-09"
+      "status": "done",
+      "updatedAt": "2026-11-12"
+    },
+    {
+      "id": "entry-lurk",
+      "title": "Waveform entry, lurk join, and panel UX pass",
+      "status": "now",
+      "updatedAt": "2026-10-17"
     }
   ],
   "updates": [
@@ -96,6 +101,56 @@
       "date": "2026-10-09",
       "kind": "design",
       "text": "Owner steered the point star away from a warm filled star with a bright tail: it is now a pale outlined four-point star with a cool halo, no tail, a thinner and fainter contour, plain host-ink handle text, and a settle motion where the contour arrives loose and tightens onto the passage to locate it. Tossed emoji and stickers lost their dark backing chip."
+    },
+    {
+      "date": "2026-10-17",
+      "kind": "design",
+      "text": "UX review of the implemented Companion. Owner reframed it as a single-purpose chat layer and agreed: replace the Orb with a quiet waveform line (flat and unlit when nobody is here, slow breathing glow when someone is, a single pulse for new messages, fade while scrolling, ink-based states on light skins, no headcount); clicking joins invisibly until the first outgoing event; lurkers do not light the entry for others; the panel states that anyone can read along; hiding while lurking leaves, hiding while visible stays joined. Text leave/close controls become icon buttons. Bug, polish, accessibility and cleanup pass dispatched."
+    },
+    {
+      "date": "2026-10-18",
+      "kind": "progress",
+      "text": "Panel UX pass implemented by codex in two rounds (uncommitted): pending/failed chat sends with retry and old-server fallback matching, connecting vs offline with presence retained, service worker as the single join owner, mute from chat, persisted per-user mutes and effects policy, own-vs-received reading-mode rule including screen-reader announcements, icon header (leave/hide/overflow, leave contrast at least 3:1 in all skins), chat log live region, focus management and traps, re-anchor opens and keeps the details sheet, dead CSS removed. Independent review findings fixed. Typecheck, 139 extension, 12 server and schema tests, build and the Companion browser harness pass. Remaining: loaded-extension smoke, real screen-reader check, panel height tiers."
+    },
+    {
+      "date": "2026-10-18",
+      "kind": "design",
+      "text": "Owner prototype decisions: no unread dot and no message pulse on the waveform; only a very faint, slow change when someone is here. The lurk reveal hint is sufficient and the copy should shrink. Hit area slightly larger. The panel should carry less text: no chat timestamps, and consecutive messages from one author show the handle once. Implementation of the waveform entry, lurk protocol/server and text reduction dispatched to codex."
+    },
+    {
+      "date": "2026-10-19",
+      "kind": "progress",
+      "text": "Waveform entry, lurk join and panel text reduction implemented (uncommitted). The Orb is replaced by a 140x44 hairline button with quiet, someone-here and connecting states, scroll fade, host-aware ink and reduced motion. companion_join accepts an optional visibility of lurk or visible (missing means visible). The server excludes lurkers from presence and occupancy and reveals them on their first outgoing event, per user across tabs. The panel has a glyph and one-word status, no timestamps, grouped consecutive messages, and shorter copy. The listening waveform is kept but hidden behind SHOW_LISTENING_WAVEFORM=false. Typecheck, 138 extension, 21 server and 4 schema tests, and the browser harness pass. Remaining: status glyph spacing, owner smoke in the loaded extension, panel size tiers."
+    },
+    {
+      "date": "2026-10-19",
+      "kind": "progress",
+      "text": "Entry refinement chosen by the owner (options A+B): the quiet state is now a static, asymmetric, hand-drawn three-crest wave about 0.5px high with masked tapered ends and a slightly heavier centre. Someone-here flows that same shape over 7s. The entry is 120px wide with a 160x48 hit area, a slightly wider halo on dark hosts and a faint ink shadow on light hosts. The status glyph now has a 5px gap. Fixed a specificity bug that let the occupied flow run under reduced motion. Typecheck and 169 tests pass; browser harness and close-up screenshots refreshed."
+    },
+    {
+      "date": "2026-10-20",
+      "kind": "progress",
+      "text": "Merged the Companion sticker and toss entry points into one shared add layer. The layer still supports lumen, emoji, and mine sets, and browser coverage now exercises the shared emoji send path. Typecheck and Companion surface acceptance passed."
+    },
+    {
+      "kind": "implementation",
+      "text": "Moved the FX editor entry from the bottom chat toolbar into the top receiver-controls menu. The bottom toolbar now keeps immediate expression inputs such as sticker, emoji, point, and listening. Typecheck and Companion surface acceptance passed.",
+      "date": "2026-10-20"
+    },
+    {
+      "kind": "implementation",
+      "text": "将 FX 编辑器入口从底部聊天工具栏移入顶部 receiver controls（...）菜单，底部工具栏仅保留贴纸/emoji、point、listening 等即时表达入口。typecheck 与 Companion surface acceptance 已通过。",
+      "date": "2026-10-20"
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "implementation",
+      "text": "Implemented the first Point interaction pass: receiver-side quiet bubble with truncated quote, close, locate, and return-to-reading-position actions; sender-side transient seen notice; Point page effects are no longer hidden by ordinary reading-mode filtering; presence payloads are deduplicated before client count display."
+    },
+    {
+      "date": "2026-11-12",
+      "kind": "verification",
+      "text": "Reconciled the stale planned listening stage with the implemented Companion audio Features. Shared direct-link and local-file listening are locally implemented and verified; the audio-only and broader component browser suites pass, including audio dialog keyboard containment and focus restoration. Cross-network NAT/forced TURN and production deployment remain follow-up under companion-peer-audio and peer-transfer-infrastructure. Other Expression stages and acceptance are unchanged."
     }
   ],
   "links": [
@@ -112,6 +167,19 @@
       "href": "./product/ui-design-language.md"
     }
   ],
-  "updatedAt": "2026-10-09",
-  "order": 11
+  "updatedAt": "2026-11-12",
+  "order": 11,
+  "modifiedAt": "2026-11-12T06:43:02.431Z",
+  "moduleRefs": {
+    "projectId": "sslens",
+    "moduleIds": [
+      "companion-client",
+      "extension-preferences",
+      "server-companion",
+      "server-websocket",
+      "shared-schema",
+      "webpage-lens-runtime"
+    ],
+    "analysisIds": []
+  }
 }

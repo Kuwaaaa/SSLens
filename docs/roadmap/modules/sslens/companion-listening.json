@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sslens",
+  "id": "companion-listening",
+  "title": "Companion listening",
+  "responsibility": "Own page-bound audio sharing, explicit local listening, synchronized playback, audio cache and the embedded audio controls. The parent Companion panel/focus integration belongs to companion-client and Overlay wiring belongs to webpage-lens-runtime.",
+  "nonResponsibilities": [
+    "ICE negotiation and file chunk transport",
+    "Server authority over queue revisions and membership",
+    "Durable libraries or media persistence",
+    "Production relay operations"
+  ],
+  "paths": [
+    "apps/extension/src/content/companion/usePeerAudio.ts",
+    "apps/extension/src/content/companion/useCompanionAudio.ts",
+    "apps/extension/src/content/components/CompanionListening.tsx",
+    "apps/extension/src/content/companion/audio-cache.ts"
+  ],
+  "lifecycle": "active",
+  "contracts": [
+    {
+      "id": "explicit-page-listening",
+      "promise": "Keep readers silent until local opt-in, preserve shared queue/timeline controls and local volume, and make audio controls accessible inside Companion.",
+      "invariants": [
+        "No media fetch before explicit local listening, apart from the owner's prepared file import",
+        "Panel dismissal preserves opted-in playback; leave/disconnect/navigation clears page media",
+        "Peer tracks expose editable titles without uploader attribution or original filenames",
+        "The modal audio sheet contains Tab focus, handles Escape before the parent panel and restores its trigger focus",
+        "The locally opted-in current track keeps its playback URL across TTL expiry, shared pause and panel dismissal; stop, switch, end or error releases protection and revokes expired URLs. Transport expiry is unchanged and retained bytes still count against page capacity."
+      ],
+      "checks": [
+        {
+          "id": "audio-browser",
+          "instruction": "Run node scripts/test-companion-surface.mjs --audio-only for real media, local opt-in, retry and dialog keyboard behavior.",
+          "evidence": []
+        },
+        {
+          "id": "peer-integration",
+          "instruction": "Run bun run test:peer:browser for real worker/offscreen transfer and playback lifecycle.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "declared",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/usePeerAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/companion/useCompanionAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/components/CompanionPanel.tsx"
+        },
+        {
+          "source": "apps/extension/src/content/companion/audio-cache.ts"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "verified-peer-source",
+      "providerModuleId": "peer-transfer",
+      "contractId": "bounded-peer-files",
+      "reason": "Listening imports file-transfer helpers and consumes complete verified files through the runtime bridge; transport commands/reset/error events govern source availability. Playback URLs have an independent lifetime from transport copies. Bridge orchestration and server authorization are declared separately; no direct server call is implied.",
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "exposesContracts": [
+        "explicit-page-listening"
+      ],
+      "checks": [
+        {
+          "id": "peer-playback",
+          "instruction": "Run bun run test:peer:browser for opt-in, source readiness, TTL protection/revocation, retry, endpoint acknowledgement, orphan leases and reconnect behavior; run bun run test:peer for delayed-completion and capacity regressions.",
+          "evidence": []
+        }
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/usePeerAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ]
+    },
+    {
+      "id": "peer-port-commands",
+      "providerModuleId": "extension-runtime-bridge",
+      "contractId": "peer-command-bridge",
+      "reason": "usePeerAudio consumes requestPeer/subscribePeer supplied by Overlay, including request failures and local reset/ready/error events.",
+      "exposesContracts": [
+        "explicit-page-listening"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/usePeerAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/Overlay.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "peer-port-commands",
+          "instruction": "Run bun run test:peer:browser.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "listening-shared-state",
+      "providerModuleId": "shared-schema",
+      "contractId": "companion-state-schema",
+      "reason": "Playback hooks use shared timeline/command semantics and direct audio URL validation.",
+      "exposesContracts": [
+        "explicit-page-listening"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/useCompanionAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/components/CompanionListening.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "listening-shared-state",
+          "instruction": "Run bun run test:peer and bun run test:extension.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "page-audio-limits",
+      "providerModuleId": "shared-schema",
+      "contractId": "peer-metadata-limits",
+      "reason": "File import and playback cache consume file/cache/TTL constants independently of transport ownership.",
+      "exposesContracts": [
+        "explicit-page-listening"
+      ],
+      "triggers": [
+        "shape",
+        "behavior",
+        "persistence"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/companion/usePeerAudio.ts"
+        },
+        {
+          "source": "apps/extension/src/content/companion/audio-cache.ts"
+        }
+      ],
+      "checks": [
+        {
+          "id": "page-audio-limits",
+          "instruction": "Run bun run test:peer.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "audio-labels",
+      "providerModuleId": "extension-localization",
+      "contractId": "react-locale-messages",
+      "reason": "Audio controls and file/error disclosure labels consume useLocale.",
+      "exposesContracts": [
+        "explicit-page-listening"
+      ],
+      "triggers": [
+        "shape",
+        "behavior"
+      ],
+      "reviewState": "inferred",
+      "evidence": [
+        {
+          "source": "apps/extension/src/content/components/CompanionListening.tsx"
+        }
+      ],
+      "checks": [
+        {
+          "id": "audio-labels",
+          "instruction": "Run bun run test:extension and inspect audio controls in both locales.",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

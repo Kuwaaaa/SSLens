@@ -1,0 +1,32 @@
+import { expect, test } from "bun:test";
+import { createHmac } from "node:crypto";
+import { PeerSessions, peerIceConfig } from "./peer-sessions";
+test("scopes signals to distinct live sessions and authorized resources", () => {
+    const registry = new PeerSessions<string>(), events: unknown[] = [];
+    const a = registry.join("room-a", "same-account", () => { });
+    const b = registry.join("room-a", "same-account", e => events.push(e));
+    const other = registry.join("room-b", "other", () => { throw new Error("cross-room delivery"); });
+    const resource = crypto.randomUUID();
+    const signal = { target: b, connection: crypto.randomUUID(), resource, description: { type: "offer", sdp: "test" } };
+    expect(a).not.toBe(b);
+    expect(registry.relay(a, { ...signal, from: other }, r => r === resource)).toBe(true);
+    expect(events[0]).toMatchObject({ type: "peer_signal", from: a, signal });
+    expect(registry.relay(a, signal, () => false)).toBe(false);
+    expect(registry.relay(a, { ...signal, target: other }, () => true)).toBe(false);
+    registry.leave(a);
+    expect(events.at(-1)).toEqual({ type: "peer_left", peer: a });
+    expect(registry.relay(a, signal, () => true)).toBe(false);
+    registry.leave(b);
+    registry.leave(other);
+});
+test("issues expiring TURN credentials without disclosing shared secret", () => {
+    expect(peerIceConfig({}, 0)).toEqual({ iceServers: [], relay: false, expiresAt: 3600000 });
+    expect(peerIceConfig({ LUMEN_TURN_URLS: "turn:relay:3478" }, 0).relay).toBe(false);
+    const config = peerIceConfig({ LUMEN_STUN_URLS: "stun:stun:3478,https://bad", LUMEN_TURN_URLS: "turns:relay:5349", LUMEN_TURN_SECRET: "private" }, 10000);
+    expect(config.relay).toBe(true);
+    expect(config.expiresAt).toBe(3610000);
+    const turn = config.iceServers[1]!;
+    expect(turn.username?.startsWith("3610:")).toBe(true);
+    expect(turn.credential).toBe(createHmac("sha1", "private").update(turn.username!).digest("base64"));
+    expect(JSON.stringify(config)).not.toContain("private");
+});

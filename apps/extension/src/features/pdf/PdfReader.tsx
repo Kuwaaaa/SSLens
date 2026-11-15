@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadPdf, type LoadedPdf } from "./document";
+import { receiveLocalPdf } from "./local-open";
 import { PdfSession } from "./PdfSession";
 import { useLocale } from "../../shared/i18n";
 
@@ -10,12 +11,14 @@ export function PdfReader({ overlay }: { overlay: HTMLElement }) {
   const [loadingNotice, setLoadingNotice] = useState<"pdf.opening" | "pdf.fullDownload">("pdf.opening");
   const [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const cancelHandoff = useRef<() => void>(() => {});
   const [session, setSession] = useState(0);
   const draftFlush = useRef<(() => Promise<void>) | null>(null);
   const registerDraftFlush = useCallback((flush: (() => Promise<void>) | null) => { draftFlush.current = flush; }, []);
   useEffect(() => () => { controller.current?.abort(); }, []);
   useEffect(() => () => { if (loaded) void loaded.dispose().catch(() => {}); }, [loaded]);
   async function open(source: File | string) {
+    cancelHandoff.current();
     controller.current?.abort();
     const request = new AbortController(); controller.current = request;
     setBusy(true); setError(null); setLoadingNotice("pdf.opening");
@@ -34,6 +37,11 @@ export function PdfReader({ overlay }: { overlay: HTMLElement }) {
     } catch (err) { if (!request.signal.aborted) setError(err instanceof Error ? err.message : String(err)); }
     finally { if (controller.current === request) { controller.current = null; setBusy(false); } }
   }
+  useEffect(() => {
+    const cancel = receiveLocalPdf(file => { void open(file); }, error => setError(error.message));
+    cancelHandoff.current = cancel;
+    return cancel;
+  }, []);
   const filePicker = <label className="pdf-file-button">{t("pdf.openLocal")}<input type="file" accept=".pdf,application/pdf" onChange={event => {
     const file = event.target.files?.[0]; event.target.value = "";
     if (file) void open(file);

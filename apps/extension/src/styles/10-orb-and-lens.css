@@ -136,188 +136,34 @@
   }
 }
 
-.cluster-heat-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483645;
-  pointer-events: none;
-}
-
-.cluster-heat {
-  position: fixed;
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  filter: blur(0.25px);
-  transform-origin: center;
-}
-
-.cluster-heat::before,
-.cluster-heat::after {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  content: "";
-  pointer-events: none;
-}
-
-.cluster-heat::before {
-  opacity: 0.72;
-}
-
-.cluster-heat::after {
-  opacity: 0.38;
-}
-
-.cluster-heat.depth-1 {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(139, 92, 246, 0.018),
-      rgba(139, 92, 246, 0.09) 34%,
-      rgba(139, 92, 246, 0.07) 76%,
-      rgba(139, 92, 246, 0.01)
-    );
-  box-shadow: inset 0 0 0 1px rgba(107, 33, 168, 0.03);
-}
-
-.cluster-heat.depth-1::before {
-  background:
-    repeating-linear-gradient(
-      -9deg,
-      rgba(107, 33, 168, 0.03) 0 1px,
-      rgba(255, 255, 255, 0) 1px 4px
-    ),
-    radial-gradient(ellipse at 18% 55%, rgba(139, 92, 246, 0.045), transparent 48%),
-    radial-gradient(ellipse at 74% 40%, rgba(139, 92, 246, 0.035), transparent 42%);
-}
-
-.cluster-heat.depth-1::after {
-  background:
-    linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14) 46%, transparent 82%),
-    repeating-linear-gradient(
-      4deg,
-      rgba(255, 255, 255, 0.11) 0 2px,
-      rgba(255, 255, 255, 0) 2px 7px
-    );
-}
-
-.cluster-heat.depth-2 {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(245, 158, 11, 0.035),
-      rgba(245, 158, 11, 0.18) 34%,
-      rgba(245, 158, 11, 0.14) 76%,
-      rgba(245, 158, 11, 0.02)
-    );
-  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.075);
-}
-
-.cluster-heat.depth-2::before {
-  background:
-    repeating-linear-gradient(
-      -9deg,
-      rgba(180, 83, 9, 0.035) 0 1px,
-      rgba(255, 255, 255, 0) 1px 4px
-    ),
-    radial-gradient(ellipse at 16% 54%, rgba(245, 158, 11, 0.07), transparent 48%),
-    radial-gradient(ellipse at 76% 38%, rgba(245, 158, 11, 0.055), transparent 42%);
-}
-
-.cluster-heat.depth-2::after {
-  background:
-    linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15) 44%, transparent 82%),
-    repeating-linear-gradient(
-      4deg,
-      rgba(255, 255, 255, 0.1) 0 2px,
-      rgba(255, 255, 255, 0) 2px 7px
-    );
-}
-
-.cluster-heat.depth-3 {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(245, 158, 11, 0.045),
-      rgba(245, 158, 11, 0.25) 34%,
-      rgba(245, 158, 11, 0.19) 76%,
-      rgba(245, 158, 11, 0.025)
-    );
-  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.105);
-}
-
-.cluster-heat.depth-3::before {
-  background:
-    repeating-linear-gradient(
-      -9deg,
-      rgba(180, 83, 9, 0.045) 0 1px,
-      rgba(255, 255, 255, 0) 1px 4px
-    ),
-    radial-gradient(ellipse at 15% 55%, rgba(245, 158, 11, 0.09), transparent 48%),
-    radial-gradient(ellipse at 78% 38%, rgba(245, 158, 11, 0.07), transparent 42%);
-}
-
-.cluster-heat.depth-3::after {
-  background:
-    linear-gradient(to right, transparent, rgba(255, 255, 255, 0.13) 44%, transparent 82%),
-    repeating-linear-gradient(
-      4deg,
-      rgba(255, 255, 255, 0.085) 0 2px,
-      rgba(255, 255, 255, 0) 2px 7px
-    );
-}
-
-.cluster-heat.depth-4 {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(245, 158, 11, 0.055),
-      rgba(245, 158, 11, 0.34) 34%,
-      rgba(245, 158, 11, 0.26) 76%,
-      rgba(180, 83, 9, 0.035)
-    );
-  box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.135);
-}
-
-.cluster-heat.depth-4::before {
-  background:
-    repeating-linear-gradient(
-      -9deg,
-      rgba(120, 53, 15, 0.052) 0 1px,
-      rgba(255, 255, 255, 0) 1px 4px
-    ),
-    radial-gradient(ellipse at 14% 55%, rgba(245, 158, 11, 0.12), transparent 48%),
-    radial-gradient(ellipse at 79% 38%, rgba(180, 83, 9, 0.09), transparent 42%);
-}
-
-.cluster-heat.depth-4::after {
-  background:
-    linear-gradient(to right, transparent, rgba(255, 255, 255, 0.105) 44%, transparent 82%),
-    repeating-linear-gradient(
-      4deg,
-      rgba(255, 255, 255, 0.07) 0 2px,
-      rgba(255, 255, 255, 0) 2px 7px
-    );
-}
-
 .create-button {
   position: fixed;
   z-index: 2147483647;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid rgba(107, 33, 168, 0.3);
-  border-radius: 999px;
-  background: white;
-  color: #4a1a7a;
+  padding: 4px 11px;
+  border: 1px solid var(--lumen-color-primary);
+  border-radius: var(--lumen-radius-pill);
+  background: var(--lumen-color-primary);
+  color: var(--lumen-surface-solid);
   font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 6px 20px rgba(80, 60, 130, 0.2);
+  box-shadow: var(--lumen-shadow-control);
   cursor: pointer;
   white-space: nowrap;
+}
+
+.create-button:hover {
+  filter: brightness(0.92);
+}
+
+.create-button:focus-visible {
+  outline: 2px solid var(--lumen-color-primary);
+  outline-offset: 3px;
+}
+
+.create-button:active {
+  filter: brightness(0.84);
 }
 
 .card {
