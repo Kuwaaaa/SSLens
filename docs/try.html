@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 lumen 的公共体验页读一张卡片，选一句原文，留下自己的回应。">
+  <link rel="canonical" href="https://kuwaaaa.github.io/SSLens/try.html">
+  <title>把网页留给后来的人 · lumen 公共体验页</title>
+  <link rel="stylesheet" href="./try.css">
+  <script src="./try.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#story">跳到正文</a>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="lumen 介绍页">lumen<span aria-hidden="true">*</span></a>
+    <span>一块公共的阅读空间</span>
+    <a href="#guide">第一次使用？</a>
+  </header>
+  <main>
+    <header class="story-header">
+      <p class="eyebrow">读一小段，留一点什么</p>
+      <h1>把网页留给<br>后来的人。</h1>
+      <p class="lede">文字还是这些文字。<br>多了你看见它时，想说的那一句。</p>
+      <a class="start" href="#story">开始阅读 <span aria-hidden="true">↓</span></a>
+    </header>
+    <div class="reading-layout">
+      <!-- 正文及段落 ID 是公共 Lens 的长期锚点。发布后保留原句，不轮换或随机化。 -->
+      <article id="story" tabindex="-1" aria-labelledby="story-title">
+        <p class="eyebrow">lumen · 公共体验短文</p>
+        <h2 id="story-title">网页也有后来的人</h2>
+        <p id="passage-tabs">你大概也有这样的标签页：打开的时候觉得很有意思，关掉的时候已经忘了为什么打开。还有一些一直没关，像冰箱里那盒“明天一定会吃”的剩菜。</p>
+        <p id="passage-sentence">偶尔，一篇文章里有一句话让你停下来。你想说“我也这样”，或者“等一下，真的是这样吗？”但评论区在很远的底部，朋友又不在旁边，于是那句话只在脑子里出现了一下。</p>
+        <blockquote id="passage-margin">如果想法能留在它发生的地方呢？</blockquote>
+        <p id="passage-book">像一本被朋友读过的书。你翻到某一页，看见页边有人写了“这里我不同意”，还有另一个人画了一只不太像猫的猫。原文没有改变，但你知道，自己不是第一个在这里停下来的人。</p>
+        <p id="passage-web">网页也可以这样。一句吐槽、一个问题、一个恰好相关的链接，都可以成为附在原文旁边的小卡片。不需要写得完整，也不需要特别有用。有时候，一句“作者是不是也没睡醒”就够了。</p>
+        <p id="passage-later">你离开以后，卡片还在。后来的人读到同一句，也许会笑一下，也许会接着问。你们不必同时在线，也能在同一个地方碰面。</p>
+        <h3>现在，轮到你了。</h3>
+        <p id="passage-invitation">选一句让你想到什么的话，留下一点回应。如果暂时没有想说的，也可以只看看。这里没有签到任务，没有标准答案，也不用写“到此一游”——当然，想写也行。</p>
+        <p class="article-note">这篇正文会保持稳定，让后来的人仍能在同一句话旁边找到卡片。</p>
+      </article>
+      <aside id="guide" aria-labelledby="guide-title">
+        <div class="guide-heading"><h2 id="guide-title">在这里试试 lumen</h2><button id="hide-guide" type="button" aria-expanded="true" aria-controls="guide-body">收起</button></div>
+        <div id="guide-body">
+          <p class="status" id="extension-status" role="status">正在寻找 lumen 的页面界面…</p>
+          <p class="status-detail" id="extension-detail">装好插件后，刷新这个页面。下面的操作都通过真实的插件完成。</p>
+          <ol class="steps">
+            <li><h3>看看别人留下的卡片</h3><p>点击正文中的 lumen 标记，或者打开页面上的波形入口，查看“本页卡片”。</p><p class="small">还没有卡片？你可以成为第一个留言的人。</p></li>
+            <li><h3>选一句，写点什么</h3><p>用鼠标选中正文中的一句话，在出现的入口选择“添加 Lens”（Add a Lens）。写下感想、问题或吐槽。</p></li>
+            <li><h3>留给后来的人</h3><p>发布后，你的卡片会附在这段原文上。刷新页面，再打开它看看。</p></li>
+          </ol>
+          <p class="public-notice">这里是公共区域。发布的卡片对其他读者可见，请勿填写私人信息。留言会按当前身份设置显示；未起昵称时匿名显示。</p>
+          <details><summary>没看到标记或创作入口？</summary><p>先刷新页面，并确认浏览器允许 lumen 访问此网站。在插件弹窗中检查本站是否开启、是否处于安静模式；安静模式会隐藏正文标记，本页卡片仍可从波形入口阅读。</p><p>如果修改过操作快捷键，请按弹窗“交互”设置中的按键操作。网络或邀请验证失败时，请按插件内的提示重试；页面界面已加载不代表服务器已经连接。</p></details>
+          <details><summary>接下来去哪里？</summary><p>可以直接回到你平时阅读的网页，用同样的方式留卡。插件弹窗的“收藏”（Collections）中，“我发布的”可以找到当前浏览器身份发布的卡片。</p><p>实时 Companion 由你主动加入。阅读和留下卡片不需要先加入它。</p></details>
+        </div>
+      </aside>
+    </div>
+    <footer><p>这就是一个普通网页。你看见的 Lens 来自插件，留下的回应属于真实的读者。</p><a href="./index.html">了解 lumen</a><a href="./privacy.html">隐私说明</a></footer>
+  </main>
+</body>
+</html>
