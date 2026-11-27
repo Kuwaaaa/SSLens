@@ -4,3 +4,5 @@
 @media(min-width:1000px){.story-header .lede{position:absolute;left:60%;bottom:115px}.story-header .start{margin-top:6px}}
 @media(max-width:760px){.site-header{gap:14px}.site-header>span{display:none}main{padding:0 24px}.story-header{margin:12px -8px 40px;padding:36px 24px}.reading-layout{display:flex;flex-direction:column;gap:36px}aside{position:static;order:-1;width:100%}article h2{font-size:26px}article>p:not(.eyebrow){font-size:17px}article blockquote{font-size:22px}.eyebrow{letter-spacing:1px}footer{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.story-image{margin:0 0 32px}.story-image img{display:block;width:100%;height:auto;border-radius:4px}
