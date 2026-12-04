@@ -3,65 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在 lumen 的公共体验页读一张卡片，选一句原文，留下自己的回应。">
+  <meta name="description" content="在纯黑夜色与微弱篝火旁，试试 lumen 的文字卡片、图片涂鸦、区域框选与同页相遇。">
   <link rel="canonical" href="https://kuwaaaa.github.io/SSLens/try.html">
-  <title>最强的战绩，铭刻于新宿 · lumen 公共体验页</title>
+  <title>暗夜里的两团火 · lumen 公共体验页</title>
   <link rel="stylesheet" href="./try.css">
+  <script src="./assets/seed/bonfire/bonfire-3d.js" defer></script>
   <script src="./try.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#story">跳到正文</a>
-  <header class="site-header">
-    <a class="wordmark" href="./index.html" aria-label="lumen 介绍页">lumen<span aria-hidden="true">*</span></a>
-    <span>一块公共的阅读空间</span>
-    <a href="#guide">第一次使用？</a>
-  </header>
-  <main>
-    <header class="story-header">
-      <p class="eyebrow">读一小段，留一点什么</p>
-      <h1>把网页留给<br>后来的人。</h1>
-      <p class="lede">文字还是这些文字。<br>多了你看见它时，想说的那一句。</p>
-      <a class="start" href="#story">开始阅读 <span aria-hidden="true">↓</span></a>
-    </header>
-    <div class="reading-layout">
-      <!-- 正文由用户于 2026-11-27 指定替换。新段落采用独立 ID，避免冒充旧正文锚点。 -->
-      <article id="story" tabindex="-1" aria-labelledby="story-title">
-        <p class="eyebrow">咒术回战 · 新宿决战片段</p>
-        <h2 id="story-title">最强的战绩，铭刻于新宿！</h2>
-        <figure class="story-image">
-          <img src="./assets/seed/gojo-blue.png" width="1173" height="506" alt="五条悟微笑的漫画画面，背景为蓝色火焰。" fetchpriority="high">
-        </figure>
-        <p id="shinjuku-countdown">「茈」发动前的41秒内，新宿再次响起了五条悟的吟唱</p>
-        <blockquote id="shinjuku-chant">【九纲】【偏光】【乌与声明】【表里之间】</blockquote>
-        <p id="shinjuku-overlap">此刻「苍」「赫」再宿摊眼前完成了交叠，宿摊明白，自己再也没有任何机会阻止「茈」的诞生了。</p>
-        <p id="shinjuku-purple">充斥天地的紫色光辉仿佛利剑一般刺入所有人的双眼，当其中蕴涵的可怕力量开始喷涌时，这座城市便在假想质量的爆发中渐渐粉碎，曾经代表着浮世繁华的高楼与街区此刻都无法抵挡来自「最强」的无差别攻击，当一切归于平静，他们所处的街区也成为一片废墟。同时身体各处都破败不堪的宿傩自烟尘中踉踉跄跄走了出来似乎是来自战场的嘲讽，就连他依靠的半堵围墙也在此时直接倒塌而作为他对手的五条悟也开始了颇具嘲讽意味的战斗复盘</p>
-        <figure class="story-image">
-          <img src="./assets/seed/sukuna-red.png" width="1174" height="516" alt="宿傩微笑的漫画画面，背景为红色火焰。" loading="lazy" decoding="async">
-        </figure>
-        <p id="shinjuku-review">“不指定术式对象，就连我自己也会被卷进去的，无限制的「茈」……但是，受伤的程度却不太一样呢，看来是不是自己的咒力影响很大啊。不过……结果好就行了吧，即兴创作的远距离操作「茈」，好像完成的还不错？这还是我第一次自爆呢”</p>
-        <p id="shinjuku-reversal">比起靠黑闪取回了反转效率的五条，效率下降又失去了魔虚罗的宿傩只能带着身上的伤势，用领域展延和自己的拳…</p>
-        <p id="shinjuku-conclusion">“也就是说……”</p>
-        <p id="shinjuku-victory">“没错，是五条悟赢了！”</p>
-        <blockquote id="shinjuku-record">【最强的战绩，铭刻于新宿！】</blockquote>
-        <p class="article-note">选一句你想回应的话，用 lumen 留下感想、问题或吐槽。这里的卡片会公开留给后来的人。</p>
-      </article>
-      <aside id="guide" aria-labelledby="guide-title">
-        <div class="guide-heading"><h2 id="guide-title">在这里试试 lumen</h2><button id="hide-guide" type="button" aria-expanded="true" aria-controls="guide-body">收起</button></div>
-        <div id="guide-body">
-          <p class="status" id="extension-status" role="status">正在寻找 lumen 的页面界面…</p>
-          <p class="status-detail" id="extension-detail">装好插件后，刷新这个页面。下面的操作都通过真实的插件完成。</p>
-          <ol class="steps">
-            <li><h3>看看别人留下的卡片</h3><p>点击正文中的 lumen 标记，或者打开页面上的波形入口，查看“本页卡片”。</p><p class="small">还没有卡片？你可以成为第一个留言的人。</p></li>
-            <li><h3>选一句，写点什么</h3><p>用鼠标选中正文中的一句话，在出现的入口选择“添加 Lens”（Add a Lens）。写下感想、问题或吐槽。</p></li>
-            <li><h3>留给后来的人</h3><p>发布后，你的卡片会附在这段原文上。刷新页面，再打开它看看。</p></li>
-          </ol>
-          <p class="public-notice">这里是公共区域。发布的卡片对其他读者可见，请勿填写私人信息。留言会按当前身份设置显示；未起昵称时匿名显示。</p>
-          <details><summary>没看到标记或创作入口？</summary><p>先刷新页面，并确认浏览器允许 lumen 访问此网站。在插件弹窗中检查本站是否开启、是否处于安静模式；安静模式会隐藏正文标记，本页卡片仍可从波形入口阅读。</p><p>如果修改过操作快捷键，请按弹窗“交互”设置中的按键操作。网络或邀请验证失败时，请按插件内的提示重试；页面界面已加载不代表服务器已经连接。</p></details>
-          <details><summary>接下来去哪里？</summary><p>可以直接回到你平时阅读的网页，用同样的方式留卡。插件弹窗的“收藏”（Collections）中，“我发布的”可以找到当前浏览器身份发布的卡片。</p><p>实时 Companion 由你主动加入。阅读和留下卡片不需要先加入它。</p></details>
-        </div>
-      </aside>
+  <header class="top-bar">
+    <a class="wordmark" href="./index.html" aria-label="lumen 介绍页">lumen*</a>
+    <div class="top-actions">
+      <button id="sound-toggle" class="ghost-btn" type="button" aria-pressed="false">
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="sound-label">柴火声 · 关</span>
+      </button>
+      <button id="guide-toggle" class="ghost-btn" type="button" aria-expanded="false" aria-controls="guide-drawer">
+        在这里试试
+      </button>
     </div>
-    <footer><p>这就是一个普通网页。你看见的 Lens 来自插件，留下的回应属于真实的读者。</p><a href="./index.html">了解 lumen</a><a href="./privacy.html">隐私说明</a></footer>
+  </header>
+
+  <aside id="guide-drawer" class="guide-drawer" aria-labelledby="guide-heading" hidden>
+    <div class="guide-head">
+      <h2 id="guide-heading">在这页试试 lumen</h2>
+      <button id="guide-close" class="guide-close" type="button">收起</button>
+    </div>
+    <p class="ext-status" role="status">
+      <strong id="ext-status-title">正在寻找 lumen 的页面界面…</strong>
+      <span id="ext-status-detail">装好插件后刷新本页。以下全部交互均由真实扩展提供。</span>
+    </p>
+    <ul class="try-list">
+      <li>
+        <b>文字留卡与引用</b>
+        选中下方《贝静草原》中的任意一句，留下匿名卡片；输入 <code>[[</code> 可引用同页或收藏的卡片。
+      </li>
+      <li>
+        <b>图片矢量涂鸦（叠层）</b>
+        把鼠标停在正文中的任意插画上，打开画板随手涂鸦或加字，也可以开关不同路人的涂鸦图层。
+      </li>
+      <li>
+        <b>区域框选（Region Lens）</b>
+        按住 <code>Alt</code> 在画面任意空处或插画一角拖出一个框，钉下一张区域卡片。
+      </li>
+      <li>
+        <b>实时同在（Companion）</b>
+        点击页面边缘的波形入口，查看本页卡片，或主动加入实时同在，与此刻同在火边的陌生人碰个头。
+      </li>
+    </ul>
+    <p class="public-hint">
+      这里是 lumen 公共种子页。真实发布后的卡片与涂鸦对同页访客公开可见，请勿填写私人信息；未设昵称时默认匿名显示。页面界面已加载不代表服务器已连接；页面不会自动加入 Companion，也不会伪造任何留言。
+    </p>
+  </aside>
+
+  <section id="bonfire" class="bonfire-hero" aria-label="3D 篝火">
+    <div class="bonfire-viewport">
+      <canvas id="bonfire-canvas" aria-label="可微距视差互动的 3D 篝火与螺旋剑"></canvas>
+    </div>
+    <div class="bonfire-controls">
+      <div class="control-row">
+        <button id="stoke-btn" class="stoke-btn" type="button">添一根柴</button>
+      </div>
+      <p id="fire-whisper" class="fire-whisper">轻点火焰听见柴火声</p>
+    </div>
+    <a class="scroll-cue" href="#story">
+      <span>往下坐坐</span>
+      <span class="scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- 2026-12-04 更换为《猎人笔记·贝静草原》「暗夜里的两团火」，使用独立稳定的 bezhin-* ID，不复用旧 shinjuku-*/passage-* ID。 -->
+  <main id="story" class="night-reading" tabindex="-1">
+    <header class="story-meta">
+      <p class="story-source">伊万·屠格涅夫 · 《猎人笔记·贝静草原》（1851 · 公版节选重译）</p>
+      <h1 class="story-title">暗夜里的两团火</h1>
+      <p class="story-subtitle">初次装上 lumen 的人，大多会先路过这里。下面的文字和插画都是普通网页元素——读一读，划一句，或者在火堆旁的空地上随手画一笔。</p>
+    </header>
+
+    <article class="story-body" aria-label="贝静草原节选">
+      <p id="bezhin-01">我在陌生的旷野里走岔了路。暮色早就退尽，夜像一堵密不透风的黑墙，从四面八方悄无声息地合拢过来。周围没有一条能认出的车辙，连晚风也停了，只剩脚下干草轻轻摩挲裤脚的沙沙声。</p>
+
+      <p id="bezhin-02">我顺着一道低矮的土坡摸索着往前走，忽而脚下一空，原是站到了一处陡坡的边缘。我停住脚步朝黑漆漆的谷底望去——就在那片沉睡的河滩尽头、紧贴着黝黑如镜的水面旁，竟并排亮着两团小小的火光。</p>
+
+      <figure class="story-figure" id="bezhin-fig-valley">
+        <img src="./assets/seed/bonfire/valley-fires.jpg" width="1376" height="768" alt="纯黑夜色下的暗夜版画：站在荒草坡顶俯瞰黝黑河谷，远处河滩边亮着两团极小的暖橘色篝火，细烟袅袅升入稀疏星空。" loading="eager" decoding="async">
+        <figcaption>谷底亮着两团小小的火光。把鼠标停在图上，可以试试 lumen 的图片矢量涂鸦。</figcaption>
+      </figure>
+
+      <p id="bezhin-03">两堆篝火正冒着细细的淡烟，时而蹿起一截红亮的火舌。火光里隐约有人影晃动，偶尔照亮一两张低垂的侧脸和凌乱的卷发。我一下子认出了这片地方——这一带的人管这片低洼草甸叫作贝静草原。</p>
+
+      <p id="bezhin-04">这时候再摸黑回住处已经不现实了，腿也走得发沉。我索性沿着滑溜的斜坡一步步滑下谷底，踩着微凉的夜露，朝那两团跳动的暖光走去。离得近了，能听见干树枝在火里轻轻爆开的噼啪声，还有锅里水沸的微响。</p>
+
+      <p id="bezhin-05">围着火堆坐着几个守夜看马的少年。他们听见脚步声转过头来，被火光照得微微发亮的眼睛打量了我一会儿。我只说了一句自己在夜里迷了路，便顺势在火光边缘的干草地上坐了下来。谁也没有多问我是谁、从哪儿来、白天过着怎样的日子。</p>
+
+      <blockquote id="bezhin-06">火苗一跃一跃地舔着干树枝，把周围一小圈地面和几张年轻的脸照得通红。出了这一小圈光亮，夜色立刻重新沉入深不见底的黑里，仿佛整个世界只剩下这堆火，和几个恰好凑在一处的陌生人。</blockquote>
+
+      <p id="bezhin-07">过了一会儿，大家似乎忘了身旁还躺着一个外来的过客，话匣子又自然地松开了。有人盯着火炭低声说起河湾里半夜叹气的水鬼，有人急着插嘴争辩自己上周在芦苇荡里见过一团会跟着人走的幽光，还有人干脆笑话前一个讲得漏洞百出。</p>
+
+      <p id="bezhin-08">那全是一些白天在庄重场合里绝不会提起的荒诞念头、零碎猜想和没头没尾的闲话。没人急着显得聪明，也没人在乎谁说得更体面——干柴添进火里，火星一串串旋进黑夜，话语也跟着毫无拘束地飘向四面八方。</p>
+
+      <figure class="story-figure" id="bezhin-fig-clearing">
+        <img src="./assets/seed/bonfire/camp-clearing.jpg" width="1376" height="768" alt="纯黑夜色下的暗夜版画：左下角是一圈石块围成的暖橘色小篝火与一根可供落座的原木，右侧与上方留有大片纯黑的旷野空地与夜空。" loading="lazy" decoding="async">
+        <figcaption>火堆右边空着一大片夜色——装了 lumen 后，鼠标停在图上就能随手画点什么：添一把椅子、一只猫，或一句留给后来者的暗号。</figcaption>
+      </figure>
+
+      <p id="bezhin-09">我靠在微暖的草地上听着，偶尔添一根细枝，看火光在黑暗里微微呼吸。四周依然是漫长而安静的旷野，马匹在暗处缓慢地嚼着夜草；而在这一小圈温暖里，几个彼此并无交集的人，就这样把各自心底最奇特的念头抛进了同一片夜空。</p>
+
+      <p id="bezhin-10">不知过了多久，火势慢慢低成一层暗红的余烬。天还远没有亮，但刚才那几句毫无来由的话，却仿佛比这漫漫长夜还要久长些。</p>
+    </article>
+
+    <p class="ending-note">
+      这只是一个普通网页。你可以在上面任何一句文字旁留下一张匿名卡片，在两张插画里叠一层随手涂鸦，按住 Alt 框选任何一块夜色，或者从边缘打开 Companion 看看此刻有没有别人也坐在这团火旁边。准备好了，就回到你平时逛的任意网页继续走吧。
+    </p>
   </main>
+
+  <footer class="site-footer">
+    <span>lumen · 公共种子页（真实录火声来源：Red Library Fire · CC0 1.0）</span>
+    <span class="footer-links">
+      <a href="./index.html">了解 lumen</a>
+      <a href="./privacy.html">隐私说明</a>
+      <a href="#bonfire">回到火堆旁 ↑</a>
+    </span>
+  </footer>
+
+  <audio id="campfire-audio" src="./assets/seed/bonfire/campfire-ambient.mp3" loop preload="metadata"></audio>
+  <audio id="stoke-audio" src="./assets/seed/bonfire/stoke-fire.mp3" preload="auto"></audio>
 </body>
 </html>
